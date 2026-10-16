@@ -1,0 +1,164 @@
+/* ===================== ATOM UNDERGROUND — DATA ===================== */
+
+/* ---- All 118 elements (number order). Positions are computed for the periodic table. ---- */
+const EL_RAW = 'H Hydrogen|He Helium|Li Lithium|Be Beryllium|B Boron|C Carbon|N Nitrogen|O Oxygen|F Fluorine|Ne Neon|Na Sodium|Mg Magnesium|Al Aluminum|Si Silicon|P Phosphorus|S Sulfur|Cl Chlorine|Ar Argon|K Potassium|Ca Calcium|Sc Scandium|Ti Titanium|V Vanadium|Cr Chromium|Mn Manganese|Fe Iron|Co Cobalt|Ni Nickel|Cu Copper|Zn Zinc|Ga Gallium|Ge Germanium|As Arsenic|Se Selenium|Br Bromine|Kr Krypton|Rb Rubidium|Sr Strontium|Y Yttrium|Zr Zirconium|Nb Niobium|Mo Molybdenum|Tc Technetium|Ru Ruthenium|Rh Rhodium|Pd Palladium|Ag Silver|Cd Cadmium|In Indium|Sn Tin|Sb Antimony|Te Tellurium|I Iodine|Xe Xenon|Cs Cesium|Ba Barium|La Lanthanum|Ce Cerium|Pr Praseodymium|Nd Neodymium|Pm Promethium|Sm Samarium|Eu Europium|Gd Gadolinium|Tb Terbium|Dy Dysprosium|Ho Holmium|Er Erbium|Tm Thulium|Yb Ytterbium|Lu Lutetium|Hf Hafnium|Ta Tantalum|W Tungsten|Re Rhenium|Os Osmium|Ir Iridium|Pt Platinum|Au Gold|Hg Mercury|Tl Thallium|Pb Lead|Bi Bismuth|Po Polonium|At Astatine|Rn Radon|Fr Francium|Ra Radium|Ac Actinium|Th Thorium|Pa Protactinium|U Uranium|Np Neptunium|Pu Plutonium|Am Americium|Cm Curium|Bk Berkelium|Cf Californium|Es Einsteinium|Fm Fermium|Md Mendelevium|No Nobelium|Lr Lawrencium|Rf Rutherfordium|Db Dubnium|Sg Seaborgium|Bh Bohrium|Hs Hassium|Mt Meitnerium|Ds Darmstadtium|Rg Roentgenium|Cn Copernicium|Nh Nihonium|Fl Flerovium|Mc Moscovium|Lv Livermorium|Ts Tennessine|Og Oganesson';
+
+const TABLE = EL_RAW.split('|').map((x, i) => {
+  const sp = x.indexOf(' '), n = i + 1;
+  return { n, sym: x.slice(0, sp), name: x.slice(sp + 1), ...tablePos(n) };
+});
+const BYSYM = {}; TABLE.forEach(e => BYSYM[e.sym] = e);
+
+/* row/col on a standard 18-column table; lanthanides and actinides sit in rows 9 and 10 */
+function tablePos(n) {
+  if (n === 1) return { row: 1, col: 1 };
+  if (n === 2) return { row: 1, col: 18 };
+  if (n <= 10) return { row: 2, col: n <= 4 ? n - 2 : n + 8 };
+  if (n <= 18) return { row: 3, col: n <= 12 ? n - 10 : n };
+  if (n <= 36) return { row: 4, col: n - 18 };
+  if (n <= 54) return { row: 5, col: n - 36 };
+  if (n <= 56) return { row: 6, col: n - 54 };
+  if (n <= 71) return { row: 9, col: n - 54 };     // La–Lu  -> cols 3–17
+  if (n <= 86) return { row: 6, col: n - 68 };     // Hf–Rn  -> cols 4–18
+  if (n <= 88) return { row: 7, col: n - 86 };
+  if (n <= 103) return { row: 10, col: n - 86 };   // Ac–Lr  -> cols 3–17
+  return { row: 7, col: n - 100 };                 // Rf–Og  -> cols 4–18
+}
+
+/* ---- The six element friends in this mission ---- */
+const FRIENDS = {
+  H: { sym: 'H', name: 'Hydrogen', n: 1, group: 'Group 1, but not a metal like the rest of that column. It is a nonmetal gas.',
+    personality: 'Tiny, cheerful and older than almost anything. Hydrogen loves telling you it was there at the very beginning.',
+    fact: 'Hydrogen is the most common element in the universe. Nearly all of it formed in the first few minutes after the Big Bang.',
+    spec: { shape: 'round', body: ['#5fd0ff', '#e9fbff'], eyes: 'star', mouth: 'w', f: ['label', 'sparkle'], label: 'H', glow: '#c9f1ff' },
+    pix: ['#5fd0ff', '#c9f1ff'], pattern: 'bubbles' },
+  C: { sym: 'C', name: 'Carbon', n: 6, group: 'Group 14. A nonmetal.',
+    personality: 'A builder who can link up in more ways than almost any other element. Calm, clever and a little smug about it.',
+    fact: 'Graphite and diamond are both pure carbon. Their atoms are arranged differently, so they behave differently: graphite conducts electricity, diamond does not.',
+    spec: { shape: 'tall', body: ['#4a4d66', '#a9acc8'], eyes: 'happy', mouth: 'smile', f: ['rectglasses', 'label'], label: 'C', glassCol: '#e9ecff', glassW: 2 },
+    pix: ['#4a4d66', '#a9acc8'], pattern: 'sparks' },
+  O: { sym: 'O', name: 'Oxygen', n: 8, group: 'Group 16. A nonmetal.',
+    personality: 'Sulky until someone actually explains things. Then bubbly and impossible to stop.',
+    fact: 'Oxygen is about 21 percent of the air you breathe, and it is the most common element in Earth’s crust by mass.',
+    spec: { shape: 'round', body: ['#ff5d6c', '#ffd9de'], eyes: 'sleepy', mouth: 'flat', f: ['bubbles', 'label'], label: 'O' },
+    pix: ['#ff5d6c', '#ffd2d8'], pattern: 'rings' },
+  Ne: { sym: 'Ne', name: 'Neon', n: 10, group: 'Group 18, the noble gases.',
+    personality: 'Runs the theater. A star of the stage who refuses to join anybody’s argument.',
+    fact: 'Neon is a noble gas, generally unreactive under ordinary conditions. In a sign tube, neon gas glows red-orange when electricity passes through it.',
+    spec: { shape: 'wide', body: ['#ff6a2e', '#ffd8bf'], eyes: 'lash', mouth: 'open', f: ['halo', 'label'], label: 'Ne', glow: '#ffb38a' },
+    pix: ['#ff6a2e', '#ffc4a1'], pattern: 'spot' },
+  Na: { sym: 'Na', name: 'Sodium', n: 11, group: 'Group 1, the alkali metals.',
+    personality: 'Jittery and can’t sit still. Always offering to give something away.',
+    fact: 'Sodium is a soft, silvery metal that reacts quickly with air and water, so it is stored under oil. In table salt, sodium is there as sodium ions, not as the metal.',
+    spec: { shape: 'round', body: ['#9b6bff', '#ece2ff'], eyes: 'big', mouth: 'o', f: ['spiral', 'label'], label: 'Na' },
+    pix: ['#9b6bff', '#dccbff'], pattern: 'dart' },
+  Cl: { sym: 'Cl', name: 'Chlorine', n: 17, group: 'Group 17, the halogens.',
+    personality: 'Has opinions about everything. Reaches for whatever it wants.',
+    fact: 'Chlorine is a pale yellow-green gas made of Cl₂ molecules, and the gas is toxic. In table salt, chlorine is there as chloride ions, which are not toxic in the same way.',
+    spec: { shape: 'round', body: ['#9fd640', '#f1ffd2'], eyes: 'grumpy', mouth: 'flat', f: ['swirl', 'label'], label: 'Cl' },
+    pix: ['#9fd640', '#e6ffb0'], pattern: 'reach' },
+};
+const FRIEND_ORDER = ['H', 'C', 'O', 'Ne', 'Na', 'Cl'];
+
+const FOX = { id: 'cuddlefox', name: 'Cuddle Fox', shape: 'round', body: ['#ff9a5c', '#ffeadb'], eyes: 'star', mouth: 'w', f: ['halo', 'foxtail', 'foxears', 'muzzle', 'forestar', 'sparkle'], glow: '#ffc6ec' };
+const CAPTAIN_SQUISH = { id: 'captain-blob', name: 'Captain', shape: 'round', body: 'captain', eyes: 'star', mouth: 'smile', f: ['helmet', 'headphones'] };
+
+/* ---- Friend chats (Dex). Character dialogue, not chemistry claims. ---- */
+const CHATS = [
+  ['H', 'O', 'We should hang out more.', 'Two of you plus one of me makes a water molecule. I’m counting on it.'],
+  ['Na', 'Cl', 'Hey, want my outer electron? I’m not even using it.', '…I’m not saying yes. I’m not saying no. Ask me again in the Reaction Wastes.'],
+  ['Ne', 'C', 'Your graphite lit up my whole stage, darling.', 'Same carbon as a diamond, different arrangement. I contain multitudes.'],
+  ['Na', 'Ne', 'Can I be in your show?! Please please please?', 'I don’t join things, sweetie. Noble gas. But you may sit in the front row.'],
+  ['H', 'Ne', 'I’m from the Big Bang, you know.', 'And I was made inside a star. We both have origin stories.'],
+  ['C', 'O', 'Want to make carbon dioxide sometime?', 'Only if I bring a friend. It takes two of me for one of you.'],
+];
+
+/* ---- Luminaries unlocked in this mission ---- */
+const LUMS = [
+  { id: 'payne', name: 'Cecilia Payne-Gaposchkin', years: '1900–1979', where: 'Stardust',
+    who: 'Astronomer',
+    story: 'In her 1925 doctoral thesis, Cecilia Payne showed that stars are made mostly of hydrogen and helium. Many astronomers doubted it at first, including a leading expert who urged her to play it down, but her evidence held up. Today it is a basic fact about stars.',
+    link: 'https://en.wikipedia.org/wiki/Cecilia_Payne-Gaposchkin',
+    unlock: 'Finish the Stardust lesson' },
+  { id: 'mendeleev', name: 'Dmitri Mendeleev', years: '1834–1907', where: 'Element Underground',
+    who: 'Chemist',
+    story: 'In 1869 Dmitri Mendeleev arranged the known elements into a periodic table. He left gaps for elements nobody had found yet and predicted their properties. When gallium, scandium and germanium were discovered, they fit his predictions. Later, Henry Moseley’s experiments in 1913 showed that the table is really ordered by atomic number: the number of protons.',
+    link: 'https://en.wikipedia.org/wiki/Dmitri_Mendeleev',
+    unlock: 'Unmask your first fake tag' },
+  { id: 'daly', name: 'Marie Maynard Daly', years: '1921–2003', where: 'Element Underground',
+    who: 'Biochemist',
+    story: 'In 1947 Marie Maynard Daly became the first Black American woman to earn a PhD in chemistry, at Columbia University. She studied the chemistry inside living things, including proteins in the cell nucleus, and her research helped show how high cholesterol is linked to clogged arteries.',
+    link: 'https://en.wikipedia.org/wiki/Marie_Maynard_Daly',
+    unlock: 'Build a model at the Bond Bench' },
+];
+
+/* ---- Journal notes (model limits, always available) ---- */
+const MODEL_NOTES = [
+  ['Elements as characters', 'In this game, elements are characters with feelings. Real atoms don’t want anything. When a squish says it “wants an electron,” that’s a way to remember how electrons can rearrange, not a real desire.'],
+  ['Attack styles', 'Each squish’s attack style is character flavor and game difficulty. It is not a measurement of how reactive the real element is.'],
+  ['Shiny squishes', 'A shiny is a rare color variant for collecting. It is not an isotope and says nothing about neutrons.'],
+  ['The Underground is a model', 'Real atoms are tiny, roughly a tenth of a nanometer across, and they don’t have towns. The Underground is a map of ideas you can walk around in.'],
+  ['Rarity is a game setting', 'How rare a squish is in this game is a game choice. It is not a measurement of how common the element is in nature.'],
+];
+
+/* ---- Lessons ---- */
+const LESSONS = {
+  stardust: { title: 'Stardust: where elements come from', tokens: 5, lum: 'payne' },
+  atomic:   { title: 'Atomic number: who you really are', tokens: 5, lum: null },
+  conduct:  { title: 'Conductors: a path for electricity', tokens: 5, lum: null },
+  water:    { title: 'The Bond Bench: a water model', tokens: 5, lum: 'daly' },
+};
+
+/* ---- Inventory items (KIT). Never includes friends. ---- */
+const ITEMS = {
+  scanner:  { name: 'Proton Scanner', desc: 'Reads how many protons are in an atom’s nucleus. Use SCAN in encounters.' },
+  tester:   { name: 'Circuit Tester', desc: 'A battery, a bulb and two clips. Put a sample between the clips: if the bulb lights, the sample conducts.' },
+  graphite: { name: 'Graphite rod', desc: 'A rod of graphite, the same stuff in pencil “lead.” Graphite is a form of carbon.', conducts: true },
+  rubber:   { name: 'Rubber band', desc: 'Stretchy rubber.', conducts: false },
+  glass:    { name: 'Glass marble', desc: 'A smooth glass marble.', conducts: false },
+  wood:     { name: 'Dry stick', desc: 'A dry wooden stick.', conducts: false },
+};
+const SAMPLES = ['graphite', 'rubber', 'glass', 'wood'];
+
+/* ---- Classical music (public domain), arranged for the game synth ---- */
+function seq(str, q, oct, w, v) { // 'E4 E4 G4- ...' ; '-' = long (2 beats), '_' = 3 beats, '.' = half beat, 'r' = rest
+  const ev = []; let t = 0;
+  str.trim().split(/\s+/).forEach(tok => {
+    let d = 1;
+    if (tok.endsWith('_')) { d = 3; tok = tok.slice(0, -1); }
+    else if (tok.endsWith('.')) { d = .5; tok = tok.slice(0, -1); }
+    else while (tok.endsWith('-')) { d += 1; tok = tok.slice(0, -1); }
+    if (tok !== 'r') ev.push({ t, f: NF(tok) * (oct || 1), d: d * q * .92, w: w || 'triangle', v: v || .4, a: .02 });
+    t += d * q;
+  });
+  return { ev, len: t };
+}
+const AU_TRACKS = {
+  lullaby: { name: 'Lullaby (Wiegenlied)', by: 'Johannes Brahms (1868)', build() {
+    const q = .42;
+    const m = seq('E4. E4. G4_ E4. E4. G4_ E4. G4. C5- B4- A4- A4. G4. G4_ D4. E4. F4- D4- D4. E4. F4_ D4. F4. B4. A4. G4- B4- C5_ ' +
+      'C4. C4. C5_ A4. F4. G4_ E4. C4. F4- G4- A4- G4_ C4. C4. C5_ A4. F4. G4_ E4. C4. F4. E4. D4. C4_', q, 1, 'triangle', .38);
+    const bass = 'C3 G2 C3 G2 G2 C3 G2 C3 F2 C3 C3 G2 C3 F2 G2 C3'.split(' ');
+    const step = m.len / bass.length;
+    bass.forEach((n, i) => m.ev.push({ t: i * step, f: NF(n), d: step * .95, w: 'sine', v: .32, a: .08 }));
+    return m;
+  } },
+  turca: { name: 'Rondo alla Turca (theme)', by: 'W. A. Mozart (about 1783)', build() {
+    const q = .2;
+    const m = seq('B4. A4. G#4. A4. C5- r D5. C5. B4. C5. E5- r F5. E5. D#5. E5. B5. A5. G#5. A5. B5. A5. G#5. A5. C6-- ' +
+      'A5 C6 B5 A5 G5 A5 B5 A5 G5 A5 B5 A5 G5 F#5 E5-', q, 1, 'square', .16);
+    const bass = 'A2 E3 A2 E3 A2 E3 A2 E3 A2 E3 C3 G3 A2 E3 B2 E3 E2 E3'.split(' ');
+    const step = m.len / bass.length;
+    bass.forEach((n, i) => m.ev.push({ t: i * step, f: NF(n), d: step * .6, w: 'triangle', v: .3, a: .01 }));
+    return m;
+  } },
+  mountain: { name: 'In the Hall of the Mountain King', by: 'Edvard Grieg (1875)', build() {
+    const q = .26;
+    const phrase = 'B3 C#4 D4 E4 F#4 D4 F#4- F4 C#4 F4- E4 C4 E4- B3 C#4 D4 E4 F#4 D4 F#4 B4 A4 F#4 D4 F#4 A4--';
+    const a = seq(phrase, q, 1, 'square', .15), b = seq(phrase, q * .85, 2, 'square', .13);
+    const ev = a.ev.concat(b.ev.map(e => ({ ...e, t: e.t + a.len })));
+    const len = a.len + b.len, bass = [];
+    for (let t = 0; t < len; t += q * 2) bass.push({ t, f: NF(t < a.len ? 'B2' : 'F#2'), d: q * 1.2, w: 'triangle', v: .3, a: .01 });
+    return { ev: ev.concat(bass), len };
+  } },
+};

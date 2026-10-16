@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Squish Cosmos: Atom Underground</title>
+<meta name="description" content="A free chemistry adventure for curious players 12 and up. Shrink down to the atom, make element friends, and stop Director Drab. A standalone sequel to Squish Cosmos.">
+<meta name="theme-color" content="#0e0826">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Atom Underground">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>/*CSS*/</style>
+</head>
+<body data-mode="title">
+<div id="app">
+  <header id="hud">
+    <span id="hudName"></span>
+    <span id="hudShields" role="img"></span>
+    <span class="tokc" aria-label="Discovery Tokens">&#9670; <span id="hudTokens">0</span></span>
+    <span class="sp"></span>
+    <button class="hb" id="hudMom" aria-label="Radio Mom for a hint">&#128251; Mom</button>
+    <button class="hb" id="hudMenu" aria-label="Open menu">Menu</button>
+  </header>
+  <div id="objrow"><div id="objective" aria-live="polite"></div><span id="saveChip"></span></div>
+  <main id="stage"><canvas id="world" width="480" height="480" aria-label="Game world"></canvas></main>
+  <div id="controls">
+    <div id="pad" aria-label="Movement">
+      <button data-dir="up" aria-label="Up">&#9650;</button><button data-dir="left" aria-label="Left">&#9664;</button><button data-dir="right" aria-label="Right">&#9654;</button><button data-dir="down" aria-label="Down">&#9660;</button>
+    </div>
+    <div class="ab"><button id="btnB" aria-label="B: back">B<small>back</small></button><button id="btnA" aria-label="A: talk or OK">A<small>talk</small></button></div>
+  </div>
+  <div id="dlg" role="dialog" aria-live="polite"><div id="dlgPortrait"></div><div class="dlg-main"><div id="dlgName"></div><div id="dlgText"></div><div id="dlgChoices"></div></div><span id="dlgMore">&#9660;</span></div>
+  <section id="enc" aria-label="Encounter">
+    <div class="e-top"><div id="encArt"></div><div class="e-info"><div id="encName"></div><div id="encMeter" hidden></div><div id="encShields"></div></div></div>
+    <div class="e-box"><canvas id="arena"></canvas><div id="encMsg"></div></div>
+    <div id="encCmds"><button data-c="scan">SCAN</button><button data-c="act">ACT</button><button data-c="kit">KIT</button><button data-c="build">BUILD</button><button data-c="mom">MOM</button></div>
+    <div id="encNext" hidden></div>
+    <div id="encSub" hidden></div>
+    <div id="encPick" hidden></div>
+  </section>
+  <div id="panel" role="dialog" aria-modal="true"></div>
+  <div id="trans" aria-live="polite"></div>
+  <div id="title"></div>
+</div>
+<div id="toast" role="status"></div>
+<script>/*JS*/</script>
+</body>
+</html>
