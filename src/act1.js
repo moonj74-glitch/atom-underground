@@ -643,3 +643,5 @@ Object.assign(LESSON_REVIEW, {
   isotopes: ['<p>Protons decide the element. <b>Isotopes</b> are atoms of the same element with different numbers of neutrons, like carbon-12 and carbon-14.</p>', '<p><b>Ions</b> are atoms with more or fewer electrons than protons, which gives them a charge, like Na⁺ or Cl⁻. They are still the same element.</p><p>Radioactivity is about changes in the nucleus; it is separate from how reactive an element is in chemistry.</p>'],
   salt: ['<p>When sodium meets chlorine, an electron moves from each sodium atom to a chlorine atom, making Na⁺ and Cl⁻ ions.</p><p>Solid salt is a repeating 3D <b>lattice</b> of these ions, not a collection of separate “NaCl molecules.” Dissolving salt spreads the ions out in water; it doesn’t make sodium metal or chlorine gas.</p>'],
 });
+Object.assign(FLAG_FRIENDS, { famDone: ['He', 'Ar'], gapDone: ['Ga'], cartsDone: ['Mg'], jobsDone: ['Cu', 'Fe'], modelsDone: ['N'] });
+Object.assign(FLAG_ITEMS, { jobsDone: ['magnet', 'hammer'] });

@@ -459,13 +459,16 @@ function recruit(k, after) {
   openJoin(k, first && S.friends[k].shiny, after);
 }
 /* every story flag that promises a friend gets that friend, even if the game closed mid-reward */
+/* story friends and kit items owed by a finished mission; a game closed before the reward scene still gets them on load */
 const FLAG_FRIENDS = { hydrogen: ['H'], naDone: ['Na'], clDone: ['Cl'], theaterDone: ['Ne', 'C'], oxygenDone: ['O'] };
+const FLAG_ITEMS = {};
 function repairState() {
   deriveFlags(S.flags);
   const fixed = [];
   for (const [flag, ks] of Object.entries(FLAG_FRIENDS)) if (S.flags[flag]) ks.forEach(k => { if (grantFriend(k)) fixed.push(FRIENDS[k].name); });
+  for (const [flag, is] of Object.entries(FLAG_ITEMS)) if (S.flags[flag]) is.forEach(i => { if (!S.items.includes(i)) { S.items.push(i); fixed.push(ITEMS[i].name); } });
   if ((S.flags.naDone || S.flags.clDone) && !S.lums.includes('mendeleev')) S.lums.push('mendeleev');
-  if (fixed.length) { saveGame(); setTimeout(() => toast(`${fixed.join(' and ')} rejoined your crew.`, 3500), 600); }
+  if (fixed.length) { saveGame(); setTimeout(() => toast(`Recovered: ${fixed.join(', ')}.`, 3500), 600); }
 }
 
 /* ---------- shrink transition ---------- */

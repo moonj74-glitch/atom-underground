@@ -272,7 +272,7 @@ defArea('springs', {
   start: { x: 1, y: 4 },
   opens: [{ x: 28, y: 13, flag: 'springsDone' }],
   exits: [{ x: 0, y: 4, to: 'works', tx: 28, ty: 13, dir: 'left', note: 'West to the Rearrangement Works' }, { x: 29, y: 13, to: 'refinery', tx: 1, ty: 9, dir: 'right', note: 'East to Smog’s Refinery' }],
-  signs: { '23,4': 'ACID SPRINGS. Do not swim. Do not drink. Do not let Smog near them.', '3,10': 'TESTING STATION ↗. NEUTRALIZER →.', '24,9': 'FIELD CLINIC. Water tests and first aid.', '25,13': () => S.flags.springsDone ? 'EAST PATH → SMOG’S REFINERY.' : 'EAST PATH. Too foggy to pass. Test and neutralize the runoff first.' },
+  signs: { '23,4': 'ACID SPRINGS. Do not swim. Do not drink. Do not let Smog near them.', '3,10': 'TESTING STATION ↗. NEUTRALIZER →.', '25,9': 'FIELD CLINIC. Water tests and first aid.', '25,13': () => S.flags.springsDone ? 'EAST PATH → SMOG’S REFINERY.' : 'EAST PATH. Too foggy to pass. Test and neutralize the runoff first.' },
   use: { '11,5': indicatorStation, '12,10': neutralizer, '26,8': fieldClinic, '25,8': fieldClinic, '27,8': fieldClinic },
   tiles: { b: () => benchAnywhere(), a: () => say([['sign', S.flags.springsDone ? 'The spring is calmer now. Still not for drinking: neutral isn’t the same as clean.' : 'A bubbling acidic spring. The cabbage indicator would turn red in this.']]) },
   ents: (f, add) => {
@@ -423,3 +423,5 @@ Object.assign(LESSON_REVIEW, {
   acids: ['<p>pH below 7 is acidic, 7 is neutral, above 7 is basic. Indicators like red cabbage juice change color with pH.</p><p>Limestone can neutralize acidic water, but <b>neutral doesn’t mean safe to drink</b>: metals, other chemicals or germs can still be there.</p>'],
   pollution: ['<p>Ground-level ozone smog forms when NOx and VOCs react in sunlight. Soot is particle pollution. Acid rain comes mainly from sulfur dioxide and nitrogen oxides. Each needs its own fix, and the best fix is stopping pollution at its source.</p>'],
 });
+Object.assign(FLAG_FRIENDS, { marshDone: ['S'], catalystDone: ['Pt'], neutralDone: ['Ca'] });
+Object.assign(FLAG_ITEMS, { indicatorDone: ['indicator'], neutralDone: ['limestone'] });

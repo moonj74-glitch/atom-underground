@@ -244,3 +244,8 @@ body.reduced .tr-ring{animation:none}
 #pad{touch-action:none}
 #trans{padding-top:env(safe-area-inset-top)}
 #encSub .sub-q{font-weight:700;padding:2px 2px 4px;line-height:1.3}
+.phbox{margin:.6em 0;text-align:center}.phval{font:700 1.2rem var(--mono);margin-bottom:6px}
+.phbar{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#e8406a,#ff7ab8 30%,#9a6ad8 50%,#4aa0d8 65%,#4ac8a0 80%,#d8d84a);border:2px solid var(--line)}
+.phbar i{position:absolute;top:-5px;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #1a1236;transition:left .3s}
+.phlab{display:flex;justify-content:space-between;margin-top:3px}
+@media (prefers-reduced-motion:reduce){.phbar i{transition:none}}

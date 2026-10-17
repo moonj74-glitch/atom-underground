@@ -261,6 +261,11 @@ body.reduced .tr-ring{animation:none}
 #pad{touch-action:none}
 #trans{padding-top:env(safe-area-inset-top)}
 #encSub .sub-q{font-weight:700;padding:2px 2px 4px;line-height:1.3}
+.phbox{margin:.6em 0;text-align:center}.phval{font:700 1.2rem var(--mono);margin-bottom:6px}
+.phbar{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#e8406a,#ff7ab8 30%,#9a6ad8 50%,#4aa0d8 65%,#4ac8a0 80%,#d8d84a);border:2px solid var(--line)}
+.phbar i{position:absolute;top:-5px;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #1a1236;transition:left .3s}
+.phlab{display:flex;justify-content:space-between;margin-top:3px}
+@media (prefers-reduced-motion:reduce){.phbar i{transition:none}}
 </style>
 </head>
 <body data-mode="title">
@@ -2039,13 +2044,16 @@ function recruit(k, after) {
   openJoin(k, first && S.friends[k].shiny, after);
 }
 /* every story flag that promises a friend gets that friend, even if the game closed mid-reward */
+/* story friends and kit items owed by a finished mission; a game closed before the reward scene still gets them on load */
 const FLAG_FRIENDS = { hydrogen: ['H'], naDone: ['Na'], clDone: ['Cl'], theaterDone: ['Ne', 'C'], oxygenDone: ['O'] };
+const FLAG_ITEMS = {};
 function repairState() {
   deriveFlags(S.flags);
   const fixed = [];
   for (const [flag, ks] of Object.entries(FLAG_FRIENDS)) if (S.flags[flag]) ks.forEach(k => { if (grantFriend(k)) fixed.push(FRIENDS[k].name); });
+  for (const [flag, is] of Object.entries(FLAG_ITEMS)) if (S.flags[flag]) is.forEach(i => { if (!S.items.includes(i)) { S.items.push(i); fixed.push(ITEMS[i].name); } });
   if ((S.flags.naDone || S.flags.clDone) && !S.lums.includes('mendeleev')) S.lums.push('mendeleev');
-  if (fixed.length) { saveGame(); setTimeout(() => toast(`${fixed.join(' and ')} rejoined your crew.`, 3500), 600); }
+  if (fixed.length) { saveGame(); setTimeout(() => toast(`Recovered: ${fixed.join(', ')}.`, 3500), 600); }
 }
 
 /* ---------- shrink transition ---------- */
@@ -4239,6 +4247,8 @@ Object.assign(LESSON_REVIEW, {
   isotopes: ['<p>Protons decide the element. <b>Isotopes</b> are atoms of the same element with different numbers of neutrons, like carbon-12 and carbon-14.</p>', '<p><b>Ions</b> are atoms with more or fewer electrons than protons, which gives them a charge, like Na⁺ or Cl⁻. They are still the same element.</p><p>Radioactivity is about changes in the nucleus; it is separate from how reactive an element is in chemistry.</p>'],
   salt: ['<p>When sodium meets chlorine, an electron moves from each sodium atom to a chlorine atom, making Na⁺ and Cl⁻ ions.</p><p>Solid salt is a repeating 3D <b>lattice</b> of these ions, not a collection of separate “NaCl molecules.” Dissolving salt spreads the ions out in water; it doesn’t make sodium metal or chlorine gas.</p>'],
 });
+Object.assign(FLAG_FRIENDS, { famDone: ['He', 'Ar'], gapDone: ['Ga'], cartsDone: ['Mg'], jobsDone: ['Cu', 'Fe'], modelsDone: ['N'] });
+Object.assign(FLAG_ITEMS, { jobsDone: ['magnet', 'hammer'] });
 
 /* ===================== ATOM UNDERGROUND — ACT II: THE REACTION WASTES (Baron Von Smog) ===================== */
 /* The Captain follows Smog's pollution downstream: separating a mixture, telling physical from chemical change,
@@ -4514,7 +4524,7 @@ defArea('springs', {
   start: { x: 1, y: 4 },
   opens: [{ x: 28, y: 13, flag: 'springsDone' }],
   exits: [{ x: 0, y: 4, to: 'works', tx: 28, ty: 13, dir: 'left', note: 'West to the Rearrangement Works' }, { x: 29, y: 13, to: 'refinery', tx: 1, ty: 9, dir: 'right', note: 'East to Smog’s Refinery' }],
-  signs: { '23,4': 'ACID SPRINGS. Do not swim. Do not drink. Do not let Smog near them.', '3,10': 'TESTING STATION ↗. NEUTRALIZER →.', '24,9': 'FIELD CLINIC. Water tests and first aid.', '25,13': () => S.flags.springsDone ? 'EAST PATH → SMOG’S REFINERY.' : 'EAST PATH. Too foggy to pass. Test and neutralize the runoff first.' },
+  signs: { '23,4': 'ACID SPRINGS. Do not swim. Do not drink. Do not let Smog near them.', '3,10': 'TESTING STATION ↗. NEUTRALIZER →.', '25,9': 'FIELD CLINIC. Water tests and first aid.', '25,13': () => S.flags.springsDone ? 'EAST PATH → SMOG’S REFINERY.' : 'EAST PATH. Too foggy to pass. Test and neutralize the runoff first.' },
   use: { '11,5': indicatorStation, '12,10': neutralizer, '26,8': fieldClinic, '25,8': fieldClinic, '27,8': fieldClinic },
   tiles: { b: () => benchAnywhere(), a: () => say([['sign', S.flags.springsDone ? 'The spring is calmer now. Still not for drinking: neutral isn’t the same as clean.' : 'A bubbling acidic spring. The cabbage indicator would turn red in this.']]) },
   ents: (f, add) => {
@@ -4665,6 +4675,8 @@ Object.assign(LESSON_REVIEW, {
   acids: ['<p>pH below 7 is acidic, 7 is neutral, above 7 is basic. Indicators like red cabbage juice change color with pH.</p><p>Limestone can neutralize acidic water, but <b>neutral doesn’t mean safe to drink</b>: metals, other chemicals or germs can still be there.</p>'],
   pollution: ['<p>Ground-level ozone smog forms when NOx and VOCs react in sunlight. Soot is particle pollution. Acid rain comes mainly from sulfur dioxide and nitrogen oxides. Each needs its own fix, and the best fix is stopping pollution at its source.</p>'],
 });
+Object.assign(FLAG_FRIENDS, { marshDone: ['S'], catalystDone: ['Pt'], neutralDone: ['Ca'] });
+Object.assign(FLAG_ITEMS, { indicatorDone: ['indicator'], neutralDone: ['limestone'] });
 
 /* ===================== ATOM UNDERGROUND — TITLE, PLAYERS, BOOT ===================== */
 function toTitle() {

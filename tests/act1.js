@@ -136,5 +136,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/phase0-complete.txt'
   check(fin.friends >= 13, `friends after Act I: ${fin.friends}`);
   check(['payne', 'mendeleev', 'daly', 'curie', 'meitner'].every(l => fin.lums.includes(l)), 'Element Underground cards: Payne, Mendeleev, Daly, Curie, Meitner');
   await t.shot('a1-factory-done');
+  // hand the finished Act I save to the Act II test (made by real play, not by editing state)
+  fs.writeFileSync(path.join(__dirname, 'fixtures/act1-complete.txt'), await ev(() => __au.makeSaveCode()));
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });
