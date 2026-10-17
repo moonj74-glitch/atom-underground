@@ -64,6 +64,7 @@ function encMeter() {
   $('#encShields').innerHTML = shieldIcons(S.shields, MAX_SHIELDS);
 }
 function encMsg(html, cont) {
+  $('#encSub').hidden = true;
   const box = $('#encMsg'); box.innerHTML = `<div class="em-text">${html}</div>`; box.hidden = false; box.scrollTop = 0;
   const nx = $('#encNext'); nx.innerHTML = cont ? `<button class="btn big" id="encCont">${cont}</button>` : ''; nx.hidden = !cont;
   $('#encCmds').hidden = !!cont;
@@ -83,14 +84,19 @@ function encChoose(text) {
 function encA() {
   if (ENC.state === 'result') { const b = $('#encCont'); if (b) b.click(); }
 }
-function encB() { if (ENC.state === 'sub') encChoose(); }
+function encB() { if (ENC.state === 'sub') encSubClose(); }
 
 function encSub(items) {
   ENC.state = 'sub';
-  const s = $('#encSub'); s.hidden = false;
+  const s = $('#encSub'); s.hidden = false; s.scrollTop = 0;
   s.innerHTML = items.map((it, i) => `<button class="opt ${it.dim ? 'dim' : ''}" data-i="${i}">${esc(it.label)}${it.note ? `<small>${esc(it.note)}</small>` : ''}</button>`).join('') + '<button class="opt back" data-i="-1">← Back</button>';
-  $$('button', s).forEach(b => b.onclick = () => { const i = +b.dataset.i; if (i < 0) return encChoose(); s.hidden = true; items[i].fn(); });
+  $$('button', s).forEach(b => b.onclick = () => { const i = +b.dataset.i; if (i < 0) return encSubClose(); s.hidden = true; items[i].fn(); });
   setTimeout(() => { const b = $('button', s); if (b) b.focus({ preventScroll: true }); }, 30);
+}
+/* Back leaves the last message showing instead of replacing it */
+function encSubClose() {
+  $('#encSub').hidden = true; $('#encPick').hidden = true; ENC.state = 'choose';
+  setTimeout(() => { const b = $('#encCmds button'); if (b && MODE === 'enc') b.focus({ preventScroll: true }); }, 30);
 }
 /* show a result; ok=true ends, otherwise a dodge round follows */
 function encResult(html, after) {
@@ -158,14 +164,17 @@ function endEncounter(after) {
 }
 
 /* ---------- identify picker (elements 1–20) ---------- */
-function openIdentify(protons, cb) {
+function openIdentify(protons, cb, res) {
   const p = $('#encPick'); p.hidden = false;
-  p.innerHTML = `<div class="pick-in"><div class="row"><b>Element table: atomic numbers 1–20</b><span class="sp"></span><button class="btn ghost" data-k="x">Back</button></div>
-   <p class="tiny muted">${ENC.scanned || ENC.scanA || ENC.scanB ? 'Find the number that matches the scanner.' : 'Tip: SCAN first to get the proton count.'}</p>
+  const known = res ? ENC['scan' + res] : ENC.scanned;
+  const tip = known ? `${res ? `Resident ${res} scanned at` : 'Scanner reading:'} <b>${protons} protons</b>. Find the number that matches.`
+    : `Tip: SCAN ${res ? `Resident ${res} ` : ''}first to get the proton count.`;
+  p.innerHTML = `<div class="pick-in"><div class="pk-head"><b>Element table: 1–20</b><button class="btn ghost tiny" data-k="x">Back</button></div>
+   <p class="pk-tip">${tip}</p>
    <div class="pick">${TABLE.slice(0, 20).map(e => `<button data-n="${e.n}"><i>${e.n}</i><b>${e.sym}</b><span>${e.name}</span></button>`).join('')}</div>
    <p class="tiny muted">On the full periodic table these sit in rows (periods). Here they’re lined up in number order.</p></div>`;
   $$('.pick button', p).forEach(b => b.onclick = () => { p.hidden = true; cb(+b.dataset.n); });
-  $('[data-k=x]', p).onclick = () => { p.hidden = true; encChoose(); };
+  $('[data-k=x]', p).onclick = () => encSubClose();
   setTimeout(() => { const b = $('.pick button', p); if (b) b.focus({ preventScroll: true }); }, 30);
 }
 
@@ -184,7 +193,7 @@ function bossCommand(c) {
       encResult(`<b>SCAN • Resident ${r}</b><br>${done ? 'Already identified.' : `Tag says ${RES[r].tag} (${BYSYM[RES[r].tag].name}, ${BYSYM[RES[r].tag].n} protons). Scanner reads <b>${RES[r].protons} protons</b>.`}`, 'dodge');
     } })));
     if (c === 'act') return encSub([
-      ...['A', 'B'].filter(r => !ENC['res' + r]).map(r => ({ label: `Identify Resident ${r}`, fn: () => openIdentify(RES[r].protons, n => bossIdentify(r, n)) })),
+      ...['A', 'B'].filter(r => !ENC['res' + r]).map(r => ({ label: `Identify Resident ${r}`, fn: () => openIdentify(RES[r].protons, n => bossIdentify(r, n), r) })),
       { label: 'Argue with Drab', fn: () => { SFX.no(); say([['drab', 'Arguing? With ME? I LOVE arguing. Ka-CHUNK!']], () => encResult('Drab enjoyed that way too much. Evidence works better than arguing.', 'dodge')); } }]);
     if (c === 'kit') return encSub(S.items.map(i => ({ label: ITEMS[i].name, fn: () => encResult(i === 'scanner' ? 'Use SCAN to point the Proton Scanner at a resident.' : `${ITEMS[i].name}: there’s no circuit to fix yet. Jam the stamper first.`, 'dodge') })));
     if (c === 'build') { SFX.no(); return encResult('Nothing to build yet. Jam the stamper first.', null); }
@@ -354,8 +363,14 @@ function wireArena() {
   AR.cv.addEventListener('pointermove', e => { if (AR.target) AR.target = pos(e); });
   ['pointerup', 'pointercancel'].forEach(ev => AR.cv.addEventListener(ev, () => { AR.target = null; }));
   $$('#encCmds button').forEach(b => b.onclick = () => encCommand(b.dataset.c));
+  // a dodge round pauses while the game is hidden or the phone is sideways (the "turn upright" screen covers it)
+  const ROT = window.matchMedia ? matchMedia('(orientation: landscape) and (max-height: 500px) and (pointer: coarse)') : null;
+  const blocked = () => document.hidden || !!(ROT && ROT.matches);
+  const pause = () => { if (ENC.state === 'dodge') AR.paused = true; AR.target = null; for (const k in KEYS) KEYS[k] = false; };
+  const resume = () => { if (ENC.state === 'dodge' && AR.paused) { AR.paused = false; AR.ready = 3; AR.resume = true; setTimeout(() => AR.resume = false, 3100); } };
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { if (ENC.state === 'dodge') AR.paused = true; speakStop(); try { AC && AC.suspend(); } catch (e) { } }
-    else { try { AC && AC.resume(); } catch (e) { } if (ENC.state === 'dodge' && AR.paused) { AR.paused = false; AR.ready = 3; AR.resume = true; setTimeout(() => AR.resume = false, 3100); } }
+    if (document.hidden) { pause(); speakStop(); try { AC && AC.suspend(); } catch (e) { } }
+    else { if (AC) ac(); if (!blocked()) resume(); }
   });
+  if (ROT) { const f = () => { if (blocked()) pause(); else resume(); }; if (ROT.addEventListener) ROT.addEventListener('change', f); else if (ROT.addListener) ROT.addListener(f); }
 }

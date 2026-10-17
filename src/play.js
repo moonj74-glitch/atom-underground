@@ -27,8 +27,12 @@ function loadMap(id, x, y, dir) {
   S.pos = { map: id, x, y, dir: dir || 'down' };
   P.x = P.tx = x; P.y = P.ty = y; P.fx = x * TS; P.fy = y * TS; P.dir = dir || 'down'; P.moving = false; P.trail = [];
   FOL.length = 0;
-  if (id === 'town') { FOL.push({ kind: 'fox', x, y: y + 1, fx: x * TS, fy: (y + 1) * TS }); FOL.push({ kind: 'dad', x, y: y + 1, fx: x * TS, fy: (y + 1) * TS }); }
   buildEnts();
+  if (id === 'town') {
+    // a reloaded save can put the player above a wall, the stream or the wish pool, so start the fox and Dad on an open tile
+    const [fx, fy] = [[x, y + 1], [x - 1, y], [x + 1, y], [x, y - 1]].find(([a, b]) => passable(a, b)) || [x, y];
+    ['fox', 'dad'].forEach(kind => FOL.push({ kind, x: fx, y: fy, fx: fx * TS, fy: fy * TS }));
+  }
 }
 function cell(x, y) { return (y >= 0 && y < MAPH && x >= 0 && x < MAPW) ? GRID[y][x] : '#'; }
 function entAt(x, y) { return ENTS.find(e => e.x === x && e.y === y && !e.hidden); }
@@ -120,7 +124,7 @@ function interact() {
 function resizeCanvas() {
   const st = $('#stage'); if (!st || !DC) return;
   const r = st.getBoundingClientRect();
-  const size = Math.max(160, Math.floor(Math.min(r.width, r.height)));
+  const size = Math.max(120, Math.floor(Math.min(r.width, r.height)));
   const dpr = Math.min(3, window.devicePixelRatio || 1);
   DC.style.width = size + 'px'; DC.style.height = size + 'px';
   DC.width = Math.round(size * dpr); DC.height = Math.round(size * dpr);

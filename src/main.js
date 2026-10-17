@@ -93,6 +93,7 @@ function newPlayer() {
 
 function startGame() {
   $('#title').hidden = true;
+  foxSeek = null; for (const k in HINTSTEP) delete HINTSTEP[k]; // don't carry the last player's fox chase or hint level over
   applySettings(); ac();
   loadMap(S.pos.map, S.pos.x, S.pos.y, S.pos.dir);
   repairState();
@@ -110,6 +111,8 @@ function boot() {
   $('#hudMom').onclick = () => { if (MODE === 'world') askMom(worldHints()); };
   $('#hudMenu').onclick = () => openMenu();
   window.addEventListener('resize', () => { resizeCanvas(); arenaResize(); });
+  // the stage also shrinks when the objective text wraps to more lines, which isn't a window resize
+  if (window.ResizeObserver) new ResizeObserver(() => resizeCanvas()).observe($('#stage'));
   if (!lsSet('atomUnderground.test', '1')) STORAGE_OK = false; else lsDel('atomUnderground.test');
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { }
   toTitle();

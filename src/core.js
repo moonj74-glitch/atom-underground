@@ -149,9 +149,12 @@ function saveSummary(p) {
 let AC = null;
 function ac() {
   if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } }
-  if (AC && AC.state === 'suspended') { try { AC.resume(); } catch (e) { } }
+  // iPhone can leave audio 'suspended' or 'interrupted' after a lock screen, a call or an app switch
+  if (AC && AC.state !== 'running' && AC.state !== 'closed') { try { const r = AC.resume(); if (r && r.catch) r.catch(() => { }); } catch (e) { } }
   return AC;
 }
+// iPhone only lets audio restart from a real tap or key press, so retry on each one until it's running again
+['touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, () => { if (AC && AC.state !== 'running') ac(); }, { capture: true, passive: true }));
 function sfxVol() { return S.set.sfx ? S.set.sfxVol / 10 : 0; }
 function tone(f, dur, type = 'square', vol = .1, delay = 0, slide = 0) {
   if (!S.set.sfx) return; const a = ac(); if (!a || a.state !== 'running') return;
@@ -185,7 +188,7 @@ function musChain() {
   const a = AC, m = a.createGain(); m.gain.value = .0001; m.connect(a.destination);
   const d = a.createDelay(1); d.delayTime.value = .33; const fb = a.createGain(); fb.gain.value = .26; const wet = a.createGain(); wet.gain.value = .2;
   const inp = a.createGain(); inp.connect(m); inp.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(m);
-  m.gain.setTargetAtTime(musVol(), a.currentTime + .05, .4); MUS.master = m; MUS.out = inp;
+  m.gain.setTargetAtTime(musVol(), a.currentTime + .05, .4); MUS.master = m; MUS.out = inp; MUS.nodes = [m, inp, d, fb, wet];
 }
 function musLoad(k) { MUS.cur = k; const b = ALL_TRACKS[k].build(); MUS.ev = b.ev; MUS.len = b.len; MUS.i = 0; MUS.loops = 0; MUS.base = AC.currentTime + .15; }
 function musNote(e, T) { const a = AC, o = a.createOscillator(), g = a.createGain(); o.type = e.w; o.frequency.value = e.f; const pk = e.v * .5; g.gain.setValueAtTime(.0001, T); g.gain.exponentialRampToValueAtTime(Math.max(.0002, pk), T + e.a); g.gain.exponentialRampToValueAtTime(.0001, T + e.d + .25); o.connect(g); g.connect(MUS.out); o.start(T); o.stop(T + e.d + .3); }
@@ -217,8 +220,9 @@ function music(mood) {
 }
 function musicStop(keepWant) {
   if (MUS.timer) { clearInterval(MUS.timer); MUS.timer = null; }
-  if (MUS.master && AC) { const m = MUS.master; try { m.gain.setTargetAtTime(.0001, AC.currentTime, .12); setTimeout(() => { try { m.disconnect(); } catch (e) { } }, 800); } catch (e) { } }
-  MUS.master = null; MUS.out = null; if (!keepWant) MUS.cur = null;
+  // disconnect the whole chain, not just its output: the echo's feedback loop otherwise keeps the old nodes alive
+  if (MUS.master && AC) { const m = MUS.master, ns = MUS.nodes || [m]; try { m.gain.setTargetAtTime(.0001, AC.currentTime, .12); setTimeout(() => ns.forEach(n => { try { n.disconnect(); } catch (e) { } }), 800); } catch (e) { } }
+  MUS.master = null; MUS.out = null; MUS.nodes = null; if (!keepWant) MUS.cur = null;
 }
 function musicDuck(on) { MUS.duck = on; if (MUS.master && AC) { try { MUS.master.gain.setTargetAtTime(musVol(), AC.currentTime, .25); } catch (e) { } } }
 function musicRefresh() { if (MUS.master && AC) { try { MUS.master.gain.setTargetAtTime(musVol(), AC.currentTime, .2); } catch (e) { } } if (S.set.music && !MUS.timer && MUS.want) music(MUS.want); if (!S.set.music) musicStop(true); }
@@ -229,12 +233,12 @@ function speakText(txt, force) {
   if (!VOICE.ok) return false;
   if (!S.set.narr && !force) return false;
   try {
-    speechSynthesis.cancel();
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); // Safari can drop a line spoken right after an idle cancel
     const clean = String(txt).replace(/H₂O/g, 'H 2 O').replace(/Cl₂/g, 'C L 2').replace(/[←-⇿☀-➿]/g, '');
     const u = new SpeechSynthesisUtterance(clean);
     u.rate = 1; u.pitch = 1.05; u.volume = Math.max(0, Math.min(1, S.set.voiceVol / 10));
     u.onstart = () => musicDuck(true); u.onend = u.onerror = () => musicDuck(false);
-    VOICE.last = txt; speechSynthesis.speak(u); return true;
+    VOICE.last = txt; VOICE.u = u; speechSynthesis.speak(u); return true;
   } catch (e) { musicDuck(false); return false; }
 }
 function speakStop() { if (VOICE.ok) { try { speechSynthesis.cancel(); } catch (e) { } } musicDuck(false); }

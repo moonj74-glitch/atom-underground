@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>:root{--bg:#0e0826;--deep:#160d3a;--panel:#21155a;--line:#3f2f96;--ink:#f7f2ff;--muted:#c4b8ef;--pink:#ff8fc8;--mint:#78f0c6;--butter:#ffd76a;--sky:#82c9ff;--bad:#ff8a8a;--ctrlH:calc(156px + env(safe-area-inset-bottom));
   --display:"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Space Mono",ui-monospace,monospace;color-scheme:dark}
-html{font-size:17px;-webkit-text-size-adjust:100%;touch-action:manipulation}html[data-text=s]{font-size:15px}html[data-text=l]{font-size:19px}html[data-text=xl]{font-size:22px}
+html{font-size:17px;-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none}html[data-text=s]{font-size:15px}html[data-text=l]{font-size:19px}html[data-text=xl]{font-size:22px}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a1a6e 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font-family:var(--body);line-height:1.45;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
@@ -59,7 +59,7 @@ body.reduced .sq.bob,body.reduced .sq.pop{animation:none}
 #saveChip{font-size:.72rem;color:var(--muted);white-space:nowrap}#saveChip.bad{color:var(--bad);font-weight:700}
 .hb{flex:none;min-width:44px;min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font:800 .85rem/1 var(--display);padding:0 10px}
 #objrow{flex:none;display:flex;gap:8px;align-items:baseline;padding:2px 12px 6px}#objective{flex:1;font-size:.84rem;color:var(--butter);min-height:1.6em}
-#stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px;position:relative}
+#stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px;position:relative;overflow:hidden}
 #world{image-rendering:pixelated;image-rendering:crisp-edges;border-radius:10px;box-shadow:0 0 0 2px #2a1f5e,0 10px 30px rgba(0,0,0,.5);touch-action:none}
 #controls{flex:none;height:var(--ctrlH);display:flex;align-items:center;justify-content:space-between;padding:8px 18px calc(10px + env(safe-area-inset-bottom));gap:12px;user-select:none;-webkit-user-select:none}
 body.lefty #controls{flex-direction:row-reverse}
@@ -178,9 +178,12 @@ textarea{min-height:90px;font-family:var(--mono);font-size:16px}
 #encCmds button.dim{border-color:#5a4a3a;color:#7a6a5a}
 #encCmds button[data-c=mom]{border-color:var(--mint);color:var(--mint)}
 #encCmds button:disabled{opacity:.35}
-#encSub{display:grid;gap:6px}#encSub[hidden]{display:none}
-#encSub .opt{background:#000;border-color:#fff}
+/* ACT/KIT/SCAN choices open inside the message box, so they never land under the controls on short phones */
+#encSub{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;gap:6px;padding:8px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#000;border:2px solid #fff;border-radius:4px}#encSub[hidden]{display:none}
+#encSub .opt{flex:none;min-height:42px;padding:6px 12px;justify-content:center;background:#000;border-color:#fff}
+#encSub .opt.back{border-color:#5a4a7d;color:var(--muted)}
 #encPick{position:absolute;inset:0;z-index:5;background:rgba(5,3,15,.97);padding:10px;overflow:auto}#encPick[hidden]{display:none}
+.pk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.pk-tip{font-size:.88rem;color:var(--ink);margin:.4em 0 .5em}.pk-tip b{color:var(--butter)}
 .pick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .pick button{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:10px;border:2px solid var(--line);background:var(--panel);min-height:66px}
 .pick i{font-style:normal;font-size:.72rem;color:var(--muted)}.pick b{font:700 1.2rem var(--mono);color:var(--butter)}.pick span{font-size:.62rem;color:var(--muted);line-height:1.1;text-align:center}
@@ -215,11 +218,18 @@ body.reduced .tr-ring{animation:none}
 .tr-note{font-size:.8rem;color:var(--muted);text-align:center;padding:0 20px}
 #toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;z-index:80;background:#000;border:2px solid var(--butter);color:#fff;border-radius:12px;padding:10px 14px;max-width:min(92vw,480px);pointer-events:none;transition:.25s;font-weight:700;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-height:640px){:root{--ctrlH:calc(132px + env(safe-area-inset-bottom))}#pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,38px)}#btnA{width:62px;height:62px}#btnB{width:48px;height:48px}#hud{padding-top:4px}}
+@media (max-height:640px){:root{--ctrlH:calc(132px + env(safe-area-inset-bottom))}#pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,38px)}#btnA{width:62px;height:62px}#btnB{width:48px;height:48px}#hud{padding-top:4px}.pick button{min-height:54px;padding:3px 2px}}
 @media (min-width:900px){#app{border-left:2px solid #1e1450;border-right:2px solid #1e1450}}
 
 .failopts{display:flex;flex-direction:column;gap:4px;margin-top:6px}.seg.mini{grid-template-columns:repeat(3,1fr);margin:0}.seg.mini button{min-height:40px;padding:4px;font-weight:700}#encMsg .tog{min-height:40px}
 
+/* phones held sideways: the layout needs portrait, so ask for it instead of showing a broken screen */
+#rotate{display:none}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  #rotate{display:flex;position:fixed;inset:0;z-index:95;background:var(--bg);align-items:center;justify-content:center;text-align:center;padding:20px}
+  #rotate div{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:420px}
+  #rotate b{font:800 1.5rem/1.1 var(--display)}#rotate span{color:var(--muted)}.rot-ic{font-size:2.6rem}
+}
 #app,#app button,#dlg,#encCmds,#pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #app input,#app textarea,#app select,.lum p,.card p{-webkit-user-select:text;user-select:text}
 #pad{touch-action:none}
@@ -247,16 +257,16 @@ body.reduced .tr-ring{animation:none}
   <div id="dlg" role="dialog" aria-live="polite"><div id="dlgPortrait"></div><div class="dlg-main"><div id="dlgName"></div><div id="dlgText"></div><div id="dlgChoices"></div></div><span id="dlgMore">&#9660;</span></div>
   <section id="enc" aria-label="Encounter">
     <div class="e-top"><div id="encArt"></div><div class="e-info"><div id="encName"></div><div id="encMeter" hidden></div><div id="encShields"></div></div></div>
-    <div class="e-box"><canvas id="arena"></canvas><div id="encMsg"></div></div>
+    <div class="e-box"><canvas id="arena"></canvas><div id="encMsg"></div><div id="encSub" hidden></div></div>
     <div id="encCmds"><button data-c="scan">SCAN</button><button data-c="act">ACT</button><button data-c="kit">KIT</button><button data-c="build">BUILD</button><button data-c="mom">MOM</button></div>
     <div id="encNext" hidden></div>
-    <div id="encSub" hidden></div>
     <div id="encPick" hidden></div>
   </section>
   <div id="panel" role="dialog" aria-modal="true"></div>
   <div id="trans" aria-live="polite"></div>
   <div id="title"></div>
 </div>
+<div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
 <script>/* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -1092,9 +1102,12 @@ function saveSummary(p) {
 let AC = null;
 function ac() {
   if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } }
-  if (AC && AC.state === 'suspended') { try { AC.resume(); } catch (e) { } }
+  // iPhone can leave audio 'suspended' or 'interrupted' after a lock screen, a call or an app switch
+  if (AC && AC.state !== 'running' && AC.state !== 'closed') { try { const r = AC.resume(); if (r && r.catch) r.catch(() => { }); } catch (e) { } }
   return AC;
 }
+// iPhone only lets audio restart from a real tap or key press, so retry on each one until it's running again
+['touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, () => { if (AC && AC.state !== 'running') ac(); }, { capture: true, passive: true }));
 function sfxVol() { return S.set.sfx ? S.set.sfxVol / 10 : 0; }
 function tone(f, dur, type = 'square', vol = .1, delay = 0, slide = 0) {
   if (!S.set.sfx) return; const a = ac(); if (!a || a.state !== 'running') return;
@@ -1128,7 +1141,7 @@ function musChain() {
   const a = AC, m = a.createGain(); m.gain.value = .0001; m.connect(a.destination);
   const d = a.createDelay(1); d.delayTime.value = .33; const fb = a.createGain(); fb.gain.value = .26; const wet = a.createGain(); wet.gain.value = .2;
   const inp = a.createGain(); inp.connect(m); inp.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(m);
-  m.gain.setTargetAtTime(musVol(), a.currentTime + .05, .4); MUS.master = m; MUS.out = inp;
+  m.gain.setTargetAtTime(musVol(), a.currentTime + .05, .4); MUS.master = m; MUS.out = inp; MUS.nodes = [m, inp, d, fb, wet];
 }
 function musLoad(k) { MUS.cur = k; const b = ALL_TRACKS[k].build(); MUS.ev = b.ev; MUS.len = b.len; MUS.i = 0; MUS.loops = 0; MUS.base = AC.currentTime + .15; }
 function musNote(e, T) { const a = AC, o = a.createOscillator(), g = a.createGain(); o.type = e.w; o.frequency.value = e.f; const pk = e.v * .5; g.gain.setValueAtTime(.0001, T); g.gain.exponentialRampToValueAtTime(Math.max(.0002, pk), T + e.a); g.gain.exponentialRampToValueAtTime(.0001, T + e.d + .25); o.connect(g); g.connect(MUS.out); o.start(T); o.stop(T + e.d + .3); }
@@ -1160,8 +1173,9 @@ function music(mood) {
 }
 function musicStop(keepWant) {
   if (MUS.timer) { clearInterval(MUS.timer); MUS.timer = null; }
-  if (MUS.master && AC) { const m = MUS.master; try { m.gain.setTargetAtTime(.0001, AC.currentTime, .12); setTimeout(() => { try { m.disconnect(); } catch (e) { } }, 800); } catch (e) { } }
-  MUS.master = null; MUS.out = null; if (!keepWant) MUS.cur = null;
+  // disconnect the whole chain, not just its output: the echo's feedback loop otherwise keeps the old nodes alive
+  if (MUS.master && AC) { const m = MUS.master, ns = MUS.nodes || [m]; try { m.gain.setTargetAtTime(.0001, AC.currentTime, .12); setTimeout(() => ns.forEach(n => { try { n.disconnect(); } catch (e) { } }), 800); } catch (e) { } }
+  MUS.master = null; MUS.out = null; MUS.nodes = null; if (!keepWant) MUS.cur = null;
 }
 function musicDuck(on) { MUS.duck = on; if (MUS.master && AC) { try { MUS.master.gain.setTargetAtTime(musVol(), AC.currentTime, .25); } catch (e) { } } }
 function musicRefresh() { if (MUS.master && AC) { try { MUS.master.gain.setTargetAtTime(musVol(), AC.currentTime, .2); } catch (e) { } } if (S.set.music && !MUS.timer && MUS.want) music(MUS.want); if (!S.set.music) musicStop(true); }
@@ -1172,12 +1186,12 @@ function speakText(txt, force) {
   if (!VOICE.ok) return false;
   if (!S.set.narr && !force) return false;
   try {
-    speechSynthesis.cancel();
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); // Safari can drop a line spoken right after an idle cancel
     const clean = String(txt).replace(/H₂O/g, 'H 2 O').replace(/Cl₂/g, 'C L 2').replace(/[←-⇿☀-➿]/g, '');
     const u = new SpeechSynthesisUtterance(clean);
     u.rate = 1; u.pitch = 1.05; u.volume = Math.max(0, Math.min(1, S.set.voiceVol / 10));
     u.onstart = () => musicDuck(true); u.onend = u.onerror = () => musicDuck(false);
-    VOICE.last = txt; speechSynthesis.speak(u); return true;
+    VOICE.last = txt; VOICE.u = u; speechSynthesis.speak(u); return true;
   } catch (e) { musicDuck(false); return false; }
 }
 function speakStop() { if (VOICE.ok) { try { speechSynthesis.cancel(); } catch (e) { } } musicDuck(false); }
@@ -1271,8 +1285,12 @@ function loadMap(id, x, y, dir) {
   S.pos = { map: id, x, y, dir: dir || 'down' };
   P.x = P.tx = x; P.y = P.ty = y; P.fx = x * TS; P.fy = y * TS; P.dir = dir || 'down'; P.moving = false; P.trail = [];
   FOL.length = 0;
-  if (id === 'town') { FOL.push({ kind: 'fox', x, y: y + 1, fx: x * TS, fy: (y + 1) * TS }); FOL.push({ kind: 'dad', x, y: y + 1, fx: x * TS, fy: (y + 1) * TS }); }
   buildEnts();
+  if (id === 'town') {
+    // a reloaded save can put the player above a wall, the stream or the wish pool, so start the fox and Dad on an open tile
+    const [fx, fy] = [[x, y + 1], [x - 1, y], [x + 1, y], [x, y - 1]].find(([a, b]) => passable(a, b)) || [x, y];
+    ['fox', 'dad'].forEach(kind => FOL.push({ kind, x: fx, y: fy, fx: fx * TS, fy: fy * TS }));
+  }
 }
 function cell(x, y) { return (y >= 0 && y < MAPH && x >= 0 && x < MAPW) ? GRID[y][x] : '#'; }
 function entAt(x, y) { return ENTS.find(e => e.x === x && e.y === y && !e.hidden); }
@@ -1364,7 +1382,7 @@ function interact() {
 function resizeCanvas() {
   const st = $('#stage'); if (!st || !DC) return;
   const r = st.getBoundingClientRect();
-  const size = Math.max(160, Math.floor(Math.min(r.width, r.height)));
+  const size = Math.max(120, Math.floor(Math.min(r.width, r.height)));
   const dpr = Math.min(3, window.devicePixelRatio || 1);
   DC.style.width = size + 'px'; DC.style.height = size + 'px';
   DC.width = Math.round(size * dpr); DC.height = Math.round(size * dpr);
@@ -2201,7 +2219,8 @@ function tabSettings(tb) {
     <p class="tiny muted">Difficulty only changes the dodging. The science and your rewards stay the same.</p></fieldset>
    <fieldset><legend>Controls</legend><label class="tog"><input type="checkbox" data-s="lefty" ${st.lefty ? 'checked' : ''}> Left-handed (buttons on the left)</label>
     <p class="tiny muted">Keyboard: arrows or WASD to move, Z / Space / Enter for A, X / Esc for B, M for menu.</p></fieldset>`;
-  $$('[data-s]', tb).forEach(i => i.onchange = () => { st[i.dataset.s] = i.checked; applySettings(); saveGame(); });
+  // speaking inside the tap that turns read-aloud on is what lets iPhone voice later lines automatically
+  $$('[data-s]', tb).forEach(i => i.onchange = () => { st[i.dataset.s] = i.checked; applySettings(); saveGame(); if (i.dataset.s === 'narr' && i.checked) speakText('Read aloud is on.', true); });
   $$('[data-r]', tb).forEach(i => i.oninput = () => { st[i.dataset.r] = +i.value; applySettings(); });
   $$('[data-r]', tb).forEach(i => i.onchange = () => saveGame());
   $$('[data-sel]', tb).forEach(i => i.onchange = () => { st[i.dataset.sel] = i.value; if (i.dataset.sel === 'track') { musicStop(); music(MUS.want || 'explore'); } applySettings(); saveGame(); });
@@ -2315,6 +2334,7 @@ function encMeter() {
   $('#encShields').innerHTML = shieldIcons(S.shields, MAX_SHIELDS);
 }
 function encMsg(html, cont) {
+  $('#encSub').hidden = true;
   const box = $('#encMsg'); box.innerHTML = `<div class="em-text">${html}</div>`; box.hidden = false; box.scrollTop = 0;
   const nx = $('#encNext'); nx.innerHTML = cont ? `<button class="btn big" id="encCont">${cont}</button>` : ''; nx.hidden = !cont;
   $('#encCmds').hidden = !!cont;
@@ -2334,14 +2354,19 @@ function encChoose(text) {
 function encA() {
   if (ENC.state === 'result') { const b = $('#encCont'); if (b) b.click(); }
 }
-function encB() { if (ENC.state === 'sub') encChoose(); }
+function encB() { if (ENC.state === 'sub') encSubClose(); }
 
 function encSub(items) {
   ENC.state = 'sub';
-  const s = $('#encSub'); s.hidden = false;
+  const s = $('#encSub'); s.hidden = false; s.scrollTop = 0;
   s.innerHTML = items.map((it, i) => `<button class="opt ${it.dim ? 'dim' : ''}" data-i="${i}">${esc(it.label)}${it.note ? `<small>${esc(it.note)}</small>` : ''}</button>`).join('') + '<button class="opt back" data-i="-1">← Back</button>';
-  $$('button', s).forEach(b => b.onclick = () => { const i = +b.dataset.i; if (i < 0) return encChoose(); s.hidden = true; items[i].fn(); });
+  $$('button', s).forEach(b => b.onclick = () => { const i = +b.dataset.i; if (i < 0) return encSubClose(); s.hidden = true; items[i].fn(); });
   setTimeout(() => { const b = $('button', s); if (b) b.focus({ preventScroll: true }); }, 30);
+}
+/* Back leaves the last message showing instead of replacing it */
+function encSubClose() {
+  $('#encSub').hidden = true; $('#encPick').hidden = true; ENC.state = 'choose';
+  setTimeout(() => { const b = $('#encCmds button'); if (b && MODE === 'enc') b.focus({ preventScroll: true }); }, 30);
 }
 /* show a result; ok=true ends, otherwise a dodge round follows */
 function encResult(html, after) {
@@ -2409,14 +2434,17 @@ function endEncounter(after) {
 }
 
 /* ---------- identify picker (elements 1–20) ---------- */
-function openIdentify(protons, cb) {
+function openIdentify(protons, cb, res) {
   const p = $('#encPick'); p.hidden = false;
-  p.innerHTML = `<div class="pick-in"><div class="row"><b>Element table: atomic numbers 1–20</b><span class="sp"></span><button class="btn ghost" data-k="x">Back</button></div>
-   <p class="tiny muted">${ENC.scanned || ENC.scanA || ENC.scanB ? 'Find the number that matches the scanner.' : 'Tip: SCAN first to get the proton count.'}</p>
+  const known = res ? ENC['scan' + res] : ENC.scanned;
+  const tip = known ? `${res ? `Resident ${res} scanned at` : 'Scanner reading:'} <b>${protons} protons</b>. Find the number that matches.`
+    : `Tip: SCAN ${res ? `Resident ${res} ` : ''}first to get the proton count.`;
+  p.innerHTML = `<div class="pick-in"><div class="pk-head"><b>Element table: 1–20</b><button class="btn ghost tiny" data-k="x">Back</button></div>
+   <p class="pk-tip">${tip}</p>
    <div class="pick">${TABLE.slice(0, 20).map(e => `<button data-n="${e.n}"><i>${e.n}</i><b>${e.sym}</b><span>${e.name}</span></button>`).join('')}</div>
    <p class="tiny muted">On the full periodic table these sit in rows (periods). Here they’re lined up in number order.</p></div>`;
   $$('.pick button', p).forEach(b => b.onclick = () => { p.hidden = true; cb(+b.dataset.n); });
-  $('[data-k=x]', p).onclick = () => { p.hidden = true; encChoose(); };
+  $('[data-k=x]', p).onclick = () => encSubClose();
   setTimeout(() => { const b = $('.pick button', p); if (b) b.focus({ preventScroll: true }); }, 30);
 }
 
@@ -2435,7 +2463,7 @@ function bossCommand(c) {
       encResult(`<b>SCAN • Resident ${r}</b><br>${done ? 'Already identified.' : `Tag says ${RES[r].tag} (${BYSYM[RES[r].tag].name}, ${BYSYM[RES[r].tag].n} protons). Scanner reads <b>${RES[r].protons} protons</b>.`}`, 'dodge');
     } })));
     if (c === 'act') return encSub([
-      ...['A', 'B'].filter(r => !ENC['res' + r]).map(r => ({ label: `Identify Resident ${r}`, fn: () => openIdentify(RES[r].protons, n => bossIdentify(r, n)) })),
+      ...['A', 'B'].filter(r => !ENC['res' + r]).map(r => ({ label: `Identify Resident ${r}`, fn: () => openIdentify(RES[r].protons, n => bossIdentify(r, n), r) })),
       { label: 'Argue with Drab', fn: () => { SFX.no(); say([['drab', 'Arguing? With ME? I LOVE arguing. Ka-CHUNK!']], () => encResult('Drab enjoyed that way too much. Evidence works better than arguing.', 'dodge')); } }]);
     if (c === 'kit') return encSub(S.items.map(i => ({ label: ITEMS[i].name, fn: () => encResult(i === 'scanner' ? 'Use SCAN to point the Proton Scanner at a resident.' : `${ITEMS[i].name}: there’s no circuit to fix yet. Jam the stamper first.`, 'dodge') })));
     if (c === 'build') { SFX.no(); return encResult('Nothing to build yet. Jam the stamper first.', null); }
@@ -2605,10 +2633,16 @@ function wireArena() {
   AR.cv.addEventListener('pointermove', e => { if (AR.target) AR.target = pos(e); });
   ['pointerup', 'pointercancel'].forEach(ev => AR.cv.addEventListener(ev, () => { AR.target = null; }));
   $$('#encCmds button').forEach(b => b.onclick = () => encCommand(b.dataset.c));
+  // a dodge round pauses while the game is hidden or the phone is sideways (the "turn upright" screen covers it)
+  const ROT = window.matchMedia ? matchMedia('(orientation: landscape) and (max-height: 500px) and (pointer: coarse)') : null;
+  const blocked = () => document.hidden || !!(ROT && ROT.matches);
+  const pause = () => { if (ENC.state === 'dodge') AR.paused = true; AR.target = null; for (const k in KEYS) KEYS[k] = false; };
+  const resume = () => { if (ENC.state === 'dodge' && AR.paused) { AR.paused = false; AR.ready = 3; AR.resume = true; setTimeout(() => AR.resume = false, 3100); } };
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { if (ENC.state === 'dodge') AR.paused = true; speakStop(); try { AC && AC.suspend(); } catch (e) { } }
-    else { try { AC && AC.resume(); } catch (e) { } if (ENC.state === 'dodge' && AR.paused) { AR.paused = false; AR.ready = 3; AR.resume = true; setTimeout(() => AR.resume = false, 3100); } }
+    if (document.hidden) { pause(); speakStop(); try { AC && AC.suspend(); } catch (e) { } }
+    else { if (AC) ac(); if (!blocked()) resume(); }
   });
+  if (ROT) { const f = () => { if (blocked()) pause(); else resume(); }; if (ROT.addEventListener) ROT.addEventListener('change', f); else if (ROT.addListener) ROT.addListener(f); }
 }
 
 /* ===================== ATOM UNDERGROUND — TITLE, PLAYERS, BOOT ===================== */
@@ -2706,6 +2740,7 @@ function newPlayer() {
 
 function startGame() {
   $('#title').hidden = true;
+  foxSeek = null; for (const k in HINTSTEP) delete HINTSTEP[k]; // don't carry the last player's fox chase or hint level over
   applySettings(); ac();
   loadMap(S.pos.map, S.pos.x, S.pos.y, S.pos.dir);
   repairState();
@@ -2723,6 +2758,8 @@ function boot() {
   $('#hudMom').onclick = () => { if (MODE === 'world') askMom(worldHints()); };
   $('#hudMenu').onclick = () => openMenu();
   window.addEventListener('resize', () => { resizeCanvas(); arenaResize(); });
+  // the stage also shrinks when the objective text wraps to more lines, which isn't a window resize
+  if (window.ResizeObserver) new ResizeObserver(() => resizeCanvas()).observe($('#stage'));
   if (!lsSet('atomUnderground.test', '1')) STORAGE_OK = false; else lsDel('atomUnderground.test');
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { }
   toTitle();
