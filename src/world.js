@@ -136,6 +136,24 @@ const SPR = {
     '..mmmmmmmmmmmm..',
     '...dddddddddd...',
   ],
+  villain: [
+    '...aaaaaaaaaa...',
+    '..abbbbbbbbbba..',
+    '..abbbbbbbbbba..',
+    '..abwwbbbbwwba..',
+    '..abwkbbbbwkba..',
+    '..abbbbbbbbbba..',
+    '..abbbkkkkbbba..',
+    '..abbbbbbbbbba..',
+    '..aaaaaaaaaaaa..',
+    '...cccccccccc...',
+    '..cccccccccccc..',
+    '..cc.cccccc.cc..',
+    '..cc.cccccc.cc..',
+    '....dd....dd....',
+    '....dd....dd....',
+    '...ddd....ddd...',
+  ],
   fox: [
     '................',
     '..m..........m..',
@@ -172,7 +190,8 @@ const THEMES = {
 function drawTile(ctx, ch, tx, ty, px, py, theme, t, below) {
   const T = THEMES[theme], h = hash(tx, ty);
   const R = (c, x, y, w, hh) => { ctx.fillStyle = c; ctx.fillRect(px + x, py + y, w, hh); };
-  const floor = () => { R(h < .5 ? T.floor : T.floor2, 0, 0, 16, 16); if (h > .7) R(T.line, (h * 97 | 0) % 13 + 1, (h * 61 | 0) % 13 + 1, 2, 1); if (theme === 'station') { R(T.line, 0, 15, 16, 1); R(T.line, 15, 0, 1, 16); } };
+  const floor = () => { R(h < .5 ? T.floor : T.floor2, 0, 0, 16, 16); if (h > .7) R(T.line, (h * 97 | 0) % 13 + 1, (h * 61 | 0) % 13 + 1, 2, 1); if (theme === 'station' || theme === 'garden') { R(T.line, 0, 15, 16, 1); R(T.line, 15, 0, 1, 16); } };
+  if (typeof TILE_EXT !== 'undefined' && TILE_EXT[ch]) { TILE_EXT[ch](ctx, R, floor, h, t, theme, tx, ty); return; }
   switch (ch) {
     case '#': {
       R(T.wall, 0, 0, 16, 16);

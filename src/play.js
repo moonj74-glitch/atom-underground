@@ -176,6 +176,7 @@ function drawPlayer(t) {
     drawSprite(lctx, SPR.blob, x, y + 2 + bob, blobPal(m, l), false);
     lctx.fillStyle = '#ffffff'; lctx.fillRect(x + 4, y + 1 + bob, 8, 2);
   }
+  drawOutfit(x, y, bob);
 }
 function drawFollower(fo, t) {
   const x = Math.round(fo.fx - CAM.x + CAM.ox), y = Math.round(fo.fy - CAM.y + CAM.oy);
@@ -190,7 +191,15 @@ function drawEnt(e, t) {
     let dy = 2, dx = 0;
     if (!S.set.reduced) { if (e.float) dy += Math.round(Math.sin(t / 300) * 1.5) - 1; if (e.jitter) dx = ((t / 90 | 0) % 2) ? 1 : 0; }
     drawSprite(lctx, SPR.blob, x + dx, y + dy, e.pal, false);
+    if (e.holo) { lctx.fillStyle = 'rgba(120,240,255,.35)'; lctx.fillRect(x + 2, y + 4 + ((t / 120 | 0) % 10), 12, 1); }
   }
+  else if (e.spr === 'spark') {
+    const k = S.set.reduced ? 0 : (t / 160 | 0) % 4, c = e.event ? '#ffd23f' : '#ffffff';
+    lctx.fillStyle = c; lctx.fillRect(x + 7, y + 4 + (k % 2), 2, 8); lctx.fillRect(x + 4 + (k % 2), y + 7, 8, 2);
+    lctx.fillStyle = e.event ? '#ff7ab8' : '#78f0c6'; lctx.fillRect(x + 7, y + 7, 2, 2);
+    if (k > 1) { lctx.fillStyle = c; lctx.fillRect(x + 3, y + 3, 1, 1); lctx.fillRect(x + 12, y + 12, 1, 1); }
+  }
+  else if (SPR[e.spr]) drawSprite(lctx, SPR[e.spr], x, y + (e.spr === 'villain' ? 0 : 2), e.pal, e.flip);
 }
 function drawOverlays(t) {
   const sc = CAM.scale;
@@ -239,7 +248,12 @@ function objectives() {
     else o.push('Step onto the glowing Shrink Drive pad.');
     return o;
   }
-  if (f.bossDone) { o.push('Mission complete! Explore, collect, or make a wish at a secret spot.'); if (!f.oxygenDone) o.push('Optional: help Oxygen at the well (east).'); return o; }
+  if (f.bossDone) {
+    if (!f.passArrive) o.push('Follow Drab: ride Bro’s freight lift at the factory gate (northeast).');
+    else o.push(f.act1Done ? 'Tag Town is safe. Travel from any campfire, or explore.' : 'Ride the freight lift back down (factory gate) to keep chasing Drab.');
+    if (!f.oxygenDone) o.push('Optional: help Oxygen at the well (east).');
+    return o;
+  }
   if (!f.naDone) o.push('Unmask the fake tag in Tag Square (west).');
   if (!f.theaterDone) o.push('Get Neon’s theater glowing (north).');
   if (f.naDone && f.theaterDone && !f.clDone) o.push('Head for the Gray Factory gate (northeast).');
@@ -264,6 +278,7 @@ function worldHints() {
   }
   if (!f.clDone) return ['Someone is guarding the factory road, wearing a tag that says “Ar.”', 'The factory is in the top right. Talk to the guard in front of the gate.', 'Walk to the gate in the top right, talk to the “Ar” guard, then SCAN and match its proton count on the table.'];
   if (!f.bossDone) return ['Director Drab is behind the factory gate.', 'Stand right below the gate and press A.', 'Face the striped gate in the top right and press A. Rest at Dad’s campfire first if your shields are low.'];
+  if (!f.act1Done) return ['Drab escaped down Bro’s freight lift at the factory gate.', 'Stand below the striped gate in the top right and press A.', 'Face the gate in the top right, press A, and choose “Ride the lift down.”'];
   return ['There’s a secret corner in the southwest. The Cuddle Fox knows.', 'Wishes at the sparkle pool cost 5 Discovery Tokens and can turn up shiny squishes.', 'Check the Dex in the Menu to see your friends and their chats.'];
 }
 const HINTSTEP = {};
@@ -379,7 +394,7 @@ function talkOxygen() {
 }
 function talkGate() {
   const f = S.flags;
-  if (f.bossDone) return say([['bro', 'The factory’s a workshop now. I’m already planning the next mission.']]);
+  if (f.bossDone) return talkGateAfter(); // Bro's freight lift down to the rest of Act One
   if (!(f.naDone && f.theaterDone && f.clDone)) return say([['bro', 'The gate’s sealed. Unmask the fake tags and get the theater glowing first. You’ll need both skills in there.']]);
   say([{ who: 'mom', text: `Director Drab is behind this gate. Your shields: ${S.shields} of ${MAX_SHIELDS}. Ready?`, choices: [
     { label: 'Let’s go!', fn: () => startEncounter('drab') },
@@ -430,9 +445,9 @@ function wishPool() {
 }
 
 /* ---------- recruit ---------- */
-function grantFriend(k) { // state only; caller saves
+function grantFriend(k, bonus = 10) { // state only; caller saves
   if (S.friends[k]) return false;
-  S.friends[k] = { shiny: rnd() < (window.__forceShiny ? 1 : 1 / 40), at: Date.now() }; S.tokens += 10;
+  S.friends[k] = { shiny: rnd() < (window.__forceShiny ? 1 : 1 / 40), at: Date.now() }; S.tokens += bonus;
   if (k === 'H') S.flags.hydrogen = true;
   if (k === 'Na') S.flags.naDone = true;
   if (k === 'Cl') S.flags.clDone = true;
@@ -446,6 +461,7 @@ function recruit(k, after) {
 /* every story flag that promises a friend gets that friend, even if the game closed mid-reward */
 const FLAG_FRIENDS = { hydrogen: ['H'], naDone: ['Na'], clDone: ['Cl'], theaterDone: ['Ne', 'C'], oxygenDone: ['O'] };
 function repairState() {
+  deriveFlags(S.flags);
   const fixed = [];
   for (const [flag, ks] of Object.entries(FLAG_FRIENDS)) if (S.flags[flag]) ks.forEach(k => { if (grantFriend(k)) fixed.push(FRIENDS[k].name); });
   if ((S.flags.naDone || S.flags.clDone) && !S.lums.includes('mendeleev')) S.lums.push('mendeleev');

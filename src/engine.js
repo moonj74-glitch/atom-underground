@@ -43,7 +43,7 @@ function posReachable(map, x, y, flags) {
 
 /* ---------- travel ---------- */
 function travel(to, x, y, dir, note) {
-  if (MODE === 'trans') return;
+  if (MODE === 'trans' || !MAPS[to]) return;
   setMode('trans'); speakStop(); for (const k in KEYS) KEYS[k] = false;
   const el = $('#trans'); el.classList.add('on');
   el.innerHTML = `<div class="tr-ring" style="--k:2"></div><div class="tr-txt"><b>${esc(MAPS[to].name)}</b><span>${esc(note || '')}</span></div>`;
@@ -78,11 +78,18 @@ function openTravel() {
   $$('.opt', p).forEach(b => b.onclick = () => { const s = spots[+b.dataset.i]; closePanel(true); travel(s.map, s.x, s.y, s.dir, 'Shrink Drive beacon'); });
 }
 
+/* ---------- derived progress: "area finished" flags follow from the mission flags, so a game closed
+   between finishing a mission and the closing scene never leaves a barricade shut ---------- */
+const DERIVED = [];
+function derive(flag, when) { DERIVED.push({ flag, when }); }
+function deriveFlags(f) { let changed = true; while (changed) { changed = false; DERIVED.forEach(d => { if (!f[d.flag] && d.when(f)) { f[d.flag] = true; changed = true; } }); } return f; }
+
 /* ---------- rewards: everything is written in one save before any card is shown ---------- */
 function grant(spec, after) {
   const firstTime = spec.once ? !S.flags[spec.once] : true;
   const news = [];
   if (spec.flags) Object.assign(S.flags, spec.flags);
+  deriveFlags(S.flags);
   (spec.items || []).forEach(i => { if (!S.items.includes(i)) { S.items.push(i); news.push({ k: 'item', id: i }); } });
   (spec.friends || []).forEach(k => { if (grantFriend(k)) news.push({ k: 'friend', id: k }); });
   (spec.lums || []).forEach(l => { if (!S.lums.includes(l)) { S.lums.push(l); news.push({ k: 'lum', id: l }); } });

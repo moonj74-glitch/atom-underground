@@ -207,6 +207,31 @@ body.reduced .tr-ring{animation:none}
 
 .failopts{display:flex;flex-direction:column;gap:4px;margin-top:6px}.seg.mini{grid-template-columns:repeat(3,1fr);margin:0}.seg.mini button{min-height:40px;padding:4px;font-weight:700}#encMsg .tog{min-height:40px}
 
+/* activity widgets */
+.cards{display:flex;flex-wrap:wrap;gap:6px;margin:.6em 0}
+.card2{display:flex;flex-direction:column;align-items:flex-start;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--panel);text-align:left;font-weight:700}
+.card2 small{font-weight:400;color:var(--muted);font-size:.78rem}
+.card2.sel{border-color:#fff;transform:translateY(-3px);background:#2f2270}.card2.placed{opacity:.35}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:.6em 0}
+.bin{border:2px dashed var(--line);border-radius:14px;padding:6px;background:var(--deep);min-height:84px}
+.binh{width:100%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:44px;padding:6px 8px;border-radius:10px;border:2px solid var(--mint);background:#123a33}
+.binh small{font-weight:400;color:var(--muted);font-size:.75rem}
+.binin{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip2{min-height:36px;padding:3px 9px;border-radius:999px;border:2px solid var(--butter);background:var(--panel);font-weight:700;font-size:.85rem}
+.mt{display:grid;gap:4px;margin:.6em 0}.mtx{min-height:48px}
+.mts{min-height:48px;border-radius:8px;border:2px dashed var(--butter);background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font:700 .95rem var(--mono)}
+.mts i{font:400 .6rem var(--body);font-style:normal;color:var(--muted)}.mts.anc{border-style:solid;border-color:var(--line);opacity:.8}.mts.fill{border-style:solid;border-color:var(--mint);background:#123a33}
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:.6em 0;font:700 1.15rem var(--mono)}
+.term{display:flex;align-items:center;gap:4px;background:var(--deep);border-radius:12px;padding:4px 8px}
+.stp{display:flex;flex-direction:column;align-items:center}.stp button{width:36px;height:30px;border-radius:8px;border:2px solid var(--line);background:var(--panel);font-weight:800}.stp b{color:var(--butter);font-size:1.2rem}
+.op{color:var(--muted)}
+.tally table{margin:0 auto;border-collapse:collapse}.tally td,.tally th{padding:3px 12px;border-bottom:1px solid var(--line);text-align:center}.tally tr.ok td{color:var(--mint)}.tally tr.off td{color:var(--bad)}
+.ion{min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);font-weight:800}.ion[aria-pressed=true]{border-color:#fff;transform:translateY(-2px)}
+.ion.na,.lc.na{background:#5b3fb0;color:#fff}.ion.cl,.lc.cl{background:#4c8a2a;color:#fff}
+.lat{display:grid;gap:4px;max-width:300px;margin:.6em auto}.lc{aspect-ratio:1;border-radius:50%;border:2px dashed var(--muted);background:var(--deep);font-weight:800;font-size:.85rem;padding:0}.lc.na,.lc.cl{border-style:solid;border-color:#fff}
+.ord{min-height:2em;padding-left:1.4em}.ord li{margin:.2em 0;font-weight:700}
+.pick span{overflow-wrap:anywhere}
+
 /* phones held sideways: the layout needs portrait, so ask for it instead of showing a broken screen */
 #rotate{display:none}
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
@@ -218,3 +243,4 @@ body.reduced .tr-ring{animation:none}
 #app input,#app textarea,#app select,.lum p,.card p{-webkit-user-select:text;user-select:text}
 #pad{touch-action:none}
 #trans{padding-top:env(safe-area-inset-top)}
+#encSub .sub-q{font-weight:700;padding:2px 2px 4px;line-height:1.3}

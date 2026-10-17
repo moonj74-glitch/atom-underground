@@ -121,6 +121,8 @@ function boot() {
 }
 function exposeTest() {
   window.__au = { get S() { return S; }, get MODE() { return MODE; }, get ENC() { return ENC; }, get P() { return P; }, get DLG() { return DLG; },
+    AREAS, POOLS, LAB_RECORDS, STORY_FRIENDS, EVENTS, LUMS, LESSONS, ITEMS, rollWild, wildDef, grant, deriveFlags, travel, areaRows, posReachable, stateError, travelSpots,
+    seed: n => { RSEED = n == null ? null : n >>> 0; },
     MAPS, FRIENDS, TABLE, loadMap, buildEnts, interact, startEncounter, encCommand, identifyResult, bossIdentify, bossCircuit, openBuild, openTester, openCircuit, theaterSuccess, recruit, dlgAdvance, closePanel, openMenu, saveGame, makeSaveCode, readSaveCode, passable, cell, objectives, setMode, say, AR, startDodge, endDodge, openLesson, finishLesson, wishPool, restAtCamp, stepPad, toTitle, pickPlayer, plist };
 }
 boot();

@@ -104,6 +104,7 @@ function pinHash(pin) { return checksum('au-pin:' + pin); }
 function saveGame(reason) {
   if (!PID) return false;
   S.saved = Date.now();
+  const bad = stateError(S); if (bad) console.error('Atom Underground: this save would not reload (' + bad + ')'); // caught by the tests
   const cur = lsGet(SKEY(PID));
   if (cur) lsSet(BKEY(PID), cur); // keep the previous good save
   const ok = lsSet(SKEY(PID), JSON.stringify(S));

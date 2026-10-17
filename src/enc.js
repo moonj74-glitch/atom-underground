@@ -93,10 +93,10 @@ function encA() {
 }
 function encB() { if (ENC.state === 'sub') encSubClose(); }
 
-function encSub(items) {
+function encSub(items, head) {
   ENC.state = 'sub';
   const s = $('#encSub'); s.hidden = false; s.scrollTop = 0;
-  s.innerHTML = items.map((it, i) => `<button class="opt ${it.dim ? 'dim' : ''}" data-i="${i}">${esc(it.label)}${it.note ? `<small>${esc(it.note)}</small>` : ''}</button>`).join('') + '<button class="opt back" data-i="-1">← Back</button>';
+  s.innerHTML = (head ? `<div class="sub-q">${head}</div>` : '') + items.map((it, i) => `<button class="opt ${it.dim ? 'dim' : ''}" data-i="${i}">${esc(it.label)}${it.note ? `<small>${esc(it.note)}</small>` : ''}</button>`).join('') + '<button class="opt back" data-i="-1">← Back</button>';
   $$('button', s).forEach(b => b.onclick = () => { const i = +b.dataset.i; if (i < 0) return encSubClose(); s.hidden = true; items[i].fn(); });
   setTimeout(() => { const b = $('button', s); if (b) b.focus({ preventScroll: true }); }, 30);
 }

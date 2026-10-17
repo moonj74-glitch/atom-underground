@@ -144,7 +144,23 @@ function lessonShell(id, body, foot) {
   return `${X}<div class="eyebrow">Lesson</div><h2>${esc(LESSONS[id].title)}</h2><div class="lbody">${body}</div><div class="lfoot">${foot}</div>`;
 }
 function openLesson(id, after) {
-  ({ stardust: lessonStardust, atomic: lessonAtomic, conduct: lessonConduct, water: lessonWater })[id](after);
+  const fn = ({ stardust: lessonStardust, atomic: lessonAtomic, conduct: lessonConduct, water: lessonWater })[id];
+  if (fn) return fn(after);
+  if (LESSON_REVIEW[id]) return reviewCards(LESSONS[id].title, LESSON_REVIEW[id], after);
+}
+/* later lessons are learned in the field; the Journal replays their key ideas as short cards */
+const LESSON_REVIEW = {};
+function reviewCards(title, cards, after) {
+  let i = 0;
+  const show = () => {
+    const last = i === cards.length - 1;
+    const p = openPanel(`${X}<div class="eyebrow">Journal review</div><h2>${esc(title)}</h2><div class="lbody">${cards[i]}</div>
+      <div class="lfoot"><div class="row">${i ? '<button class="btn ghost" data-k="back">Back</button>' : ''}<span class="sp"></span><span class="tiny muted">${i + 1} / ${cards.length}</span><button class="btn" data-k="next">${last ? 'Done' : 'Next'}</button></div>${voiceBar()}</div>`, 'lesson', null);
+    wireVoice(p, () => $('.lbody', p).innerText);
+    $('[data-k=next]', p).onclick = () => { speakStop(); if (last) { closePanel(true); if (after) after(); } else { i++; show(); } };
+    const b = $('[data-k=back]', p); if (b) b.onclick = () => { speakStop(); i--; show(); };
+  };
+  show();
 }
 /* quick "Let me try" check */
 function tryCheck(id, q, opts, right, why, onPass, onFail) {
@@ -379,7 +395,7 @@ function openJoin(k, shiny, after) {
   onA = () => $('[data-k=ok]', p).click();
 }
 function lumCard(L, locked) {
-  return `<article class="lum ${locked ? 'locked' : ''}"><div class="lum-top"><b>${esc(L.name)}</b><span>${esc(L.years)} • ${esc(L.who)}</span></div>${locked ? `<p class="muted">Locked. ${esc(L.unlock)}.</p>` : `<p>${esc(L.story)}</p><a href="${L.link}" target="_blank" rel="noopener">Read more about ${esc(L.name.split(' ').slice(-1)[0])}</a>`}</article>`;
+  return `<article class="lum ${locked ? 'locked' : ''}"><div class="lum-top"><b>${esc(L.name)}</b><span>${esc(L.years)} • ${esc(L.who)}</span></div>${locked ? `<p class="muted">Locked. ${esc(L.unlock)}.</p>` : `<p>${esc(L.story)}</p><a href="${L.link}" target="_blank" rel="noopener">Read more about ${esc(L.short || L.name.split(' ').slice(-1)[0])}</a>`}</article>`;
 }
 function showLum(id, after, extra) {
   const L = LUMS.find(l => l.id === id); SFX.join();
@@ -539,11 +555,11 @@ function wireFeedback(root) {
 function tabNotes(tb) {
   const mins = Math.round(S.playMs / 60000);
   tb.innerHTML = `<h2>Playtest notes</h2>${feedbackBlock()}
-    <h3>Stats</h3><ul class="plain"><li>Time played: about ${mins} minute${mins === 1 ? '' : 's'}</li><li>Element friends: ${Object.keys(S.friends).length} of 6 (${FRIEND_ORDER.filter(k => S.friends[k] && S.friends[k].shiny).length} shiny)</li><li>Lessons: ${S.lessons.length} of 4</li><li>Wishes made: ${S.wishes}</li><li>Mission: ${S.flags.bossDone ? 'complete' : 'in progress'}</li></ul>
+    <h3>Stats</h3><ul class="plain"><li>Time played: about ${mins} minute${mins === 1 ? '' : 's'}</li><li>Element friends: ${Object.keys(S.friends).length} of 6 (${FRIEND_ORDER.filter(k => S.friends[k] && S.friends[k].shiny).length} shiny)</li><li>Lessons: ${S.lessons.length} of ${Object.keys(LESSONS).length}</li><li>Wishes made: ${S.wishes}</li><li>Mission: ${S.flags.bossDone ? 'complete' : 'in progress'}</li></ul>
     <div class="row"><button class="btn ghost" data-k="copy">Copy notes</button></div>`;
   wireFeedback(tb);
   $('[data-k=copy]', tb).onclick = async () => {
-    const txt = `Atom Underground playtest (${S.name})\nWants more: ${S.feedback.more.join(', ') || '(none picked)'}\nNotes: ${S.feedback.note || '(none)'}\nTime: ${mins} min | Friends ${Object.keys(S.friends).length}/6 | Lessons ${S.lessons.length}/4 | Wishes ${S.wishes} | Mission ${S.flags.bossDone ? 'complete' : 'in progress'}`;
+    const txt = `Atom Underground playtest (${S.name})\nWants more: ${S.feedback.more.join(', ') || '(none picked)'}\nNotes: ${S.feedback.note || '(none)'}\nTime: ${mins} min | Friends ${Object.keys(S.friends).length}/6 | Lessons ${S.lessons.length}/${Object.keys(LESSONS).length} | Wishes ${S.wishes} | Mission ${S.flags.bossDone ? 'complete' : 'in progress'}`;
     try { await navigator.clipboard.writeText(txt); toast('Notes copied.'); } catch (e) { toast('Couldn’t copy here. Notes are saved with this player.'); }
   };
 }
@@ -556,8 +572,8 @@ function missionComplete() {
     <div class="reveal">${capSquish({ size: 120, bob: true })}${squish(FOX, { size: 90, bob: true })}</div>
     <div class="stats3"><div><b>${have}/6</b><span>friends</span></div><div><b>${S.tokens}</b><span>tokens</span></div><div><b>${S.lessons.length}/4</b><span>lessons</span></div></div>
     ${feedbackBlock()}
-    <p class="tiny muted">Next mission: deeper into the Element Underground to find Drab\u2019s real factory. Until then, you can keep exploring Tag Town${have < 6 ? ', find the friends you missed' : ''}, and make wishes at the secret pool.</p>
-    <div class="row c"><button class="btn" data-k="ok">Keep exploring</button></div></div>`, 'joincard', null);
+    <p class="tiny muted">Next: talk to Bro at the factory gate. His freight lift goes deeper into the Element Underground, toward Drab\u2019s real factory${have < 6 ? '. You can also find the friends you missed first' : ''}.</p>
+    <div class="row c"><button class="btn" data-k="ok">Keep going</button></div></div>`, 'joincard', null);
   wireFeedback(p);
   $('[data-k=ok]', p).onclick = () => { closePanel(true); setMode('world'); music('explore'); updateObjective(); };
 }
