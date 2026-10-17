@@ -18,11 +18,21 @@ function portrait(who) {
   if (who === 'dad' || who === 'mom' || who === 'bro') return squish({ id: who });
   if (who === 'fox') return squish(FOX);
   if (who === 'drab') return `<span class="sq">${villainSVG('gray')}</span>`;
+  if (VILLAINS[who]) return `<span class="sq">${villainSVG(VILLAINS[who].art)}</span>`;
   if (who.startsWith('res')) { const tag = who.split(':')[1]; return squish({ id: 'res', shape: 'round', body: tag ? ['#8a8a92', '#d0d0d6'] : ['#ffb86b', '#ffe9cf'], eyes: tag ? 'sleepy' : 'happy', mouth: tag ? 'flat' : 'smile', f: tag ? ['label'] : [], label: tag || '' }); }
   const [k, mod] = who.split(':');
-  if (FRIENDS[k]) { const sq = squish({ id: 'el', ...FRIENDS[k].spec }); return mod === 'shiny' || (S.friends[k] && S.friends[k].shiny) ? sq.replace('class="sq', 'class="sq shiny') : sq; }
+  if (BYSYM[k]) { const sq = squish({ id: 'el', ...elSpec(k) }); return mod === 'shiny' || (S.friends[k] && S.friends[k].shiny) ? sq.replace('class="sq', 'class="sq shiny') : sq; }
   return '';
 }
+/* villains who speak in later acts; art comes from the Squish Cosmos villain drawings */
+const VILLAINS = {
+  eraser: { art: 'eraser', name: 'The Grayout Eraser' },
+  smog: { art: 'smog', name: 'Baron Von Smog' },
+  fog: { art: 'fog', name: 'Gloom Alliance: Fog' },
+  static: { art: 'static', name: 'Gloom Alliance: Static' },
+  junk: { art: 'junk', name: 'Gloom Alliance: Junk' },
+  gloom: { art: 'mecha', name: 'The Gloom Machine' },
+};
 function whoName(who) {
   const [k, mod] = who.split(':');
   if (k === 'cap') return 'Captain ' + S.name;
@@ -33,7 +43,9 @@ function whoName(who) {
   if (k === 'drab') return 'Director Drab';
   if (k === 'res') return mod ? `Resident (tag: “${mod}”)` : 'Resident';
   if (k === 'sign') return '';
-  if (FRIENDS[k]) return FRIENDS[k].name + (mod === 'shiny' ? ' ✨' : '');
+  if (VILLAINS[k]) return VILLAINS[k].name;
+  if (k === 'cell') return 'Cell';
+  if (BYSYM[k]) return BYSYM[k].name + (mod === 'shiny' ? ' ✨' : '');
   return '';
 }
 
@@ -354,7 +366,7 @@ function openBuild(after) {
 
 /* ---------- join + luminary cards ---------- */
 function openJoin(k, shiny, after) {
-  const fr = FRIENDS[k];
+  const fr = friendInfo(k);
   SFX[shiny ? 'shiny' : 'join']();
   const sq = squish({ id: 'el', ...fr.spec }, { size: 150 });
   const p = openPanel(`<div class="join"><div class="eyebrow">New element friend</div><div class="reveal">${shiny ? sq.replace('class="sq', 'class="sq shiny pop') : sq.replace('class="sq', 'class="sq pop')}</div>

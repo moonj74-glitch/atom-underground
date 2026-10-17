@@ -87,7 +87,7 @@ const OUT = require('path').resolve(__dirname, 'shots') + '/';
     'inside a wall': s => { s.pos = { map: 'town', x: 0, y: 0, dir: 'up' }; },
     'locked secret corner': s => { s.flags.secretOpen = false; s.pos = { map: 'town', x: 2, y: 20, dir: 'up' }; },
     'unknown map': s => { s.pos.map = 'moon'; },
-    'fake friend': s => { s.friends.Au = { shiny: true }; },
+    'fake friend': s => { s.friends.Xx = { shiny: true }; }, // every real element can be a friend now, so use a non-element
     'friend not an object': s => { s.friends.H = 5; },
     'proto color': s => { s.color = '__proto__'; },
     'volume 50': s => { s.set.vol = 50; },

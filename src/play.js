@@ -19,16 +19,13 @@ const GRAY = ['#8a8a92', '#c9c9d0'];
 
 /* ---------- map + entities ---------- */
 function loadMap(id, x, y, dir) {
-  const m = MAPS[id];
-  GRID = m.rows.map(r => r.split(''));
-  MAPH = GRID.length; MAPW = Math.max(...m.rows.map(r => r.length));
-  GRID.forEach(r => { while (r.length < MAPW) r.push('#'); });
-  if (id === 'town' && S.flags.secretOpen) GRID[21][6] = '.';
+  GRID = areaRows(id, S.flags);
+  MAPH = GRID.length; MAPW = GRID[0].length;
   S.pos = { map: id, x, y, dir: dir || 'down' };
   P.x = P.tx = x; P.y = P.ty = y; P.fx = x * TS; P.fy = y * TS; P.dir = dir || 'down'; P.moving = false; P.trail = [];
   FOL.length = 0;
   buildEnts();
-  if (id === 'town') {
+  if (id !== 'station') {
     // a reloaded save can put the player above a wall, the stream or the wish pool, so start the fox and Dad on an open tile
     const [fx, fy] = [[x, y + 1], [x - 1, y], [x + 1, y], [x, y - 1]].find(([a, b]) => passable(a, b)) || [x, y];
     ['fox', 'dad'].forEach(kind => FOL.push({ kind, x: fx, y: fy, fx: fx * TS, fy: fy * TS }));
@@ -58,7 +55,11 @@ function buildEnts() {
     if (!f.oxygenDone) add({ id: 'O', x: 26, y: 11, spr: 'blob', pal: blobPal(...FRIENDS.O.pix), label: 'O', talk: talkOxygen, mark: () => f.benchDone });
     if (!f.clDone) add({ id: 'Cl', x: 26, y: 5, spr: 'blob', pal: blobPal(...GRAY), tag: 'Ar', talk: talkChlorine, mark: () => f.naDone && f.theaterDone });
   }
+  const A = AREAS[map];
+  if (A && A.ents) A.ents(f, add);
 }
+/* a pixel squish for any element, in its friend colors if it has them */
+function elBlob(sym) { const F = FRIENDS[sym]; return blobPal(...(F ? F.pix : catPix(sym))); }
 
 /* ---------- movement ---------- */
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -88,8 +89,10 @@ function updateWorld(dt) {
 }
 function onStep(x, y) {
   const map = S.pos.map, c = cell(x, y);
+  if (checkExit(x, y)) return;
   if (map === 'station' && c === 'P') stepPad();
   if (map === 'town') checkFoxSecret();
+  const A = AREAS[map]; if (A && A.onStep) A.onStep(x, y);
 }
 
 function interact() {
@@ -99,9 +102,12 @@ function interact() {
   if (e && e.talk) { e.dir = { up: 'down', down: 'up', left: 'right', right: 'left' }[P.dir]; e.talk(e); return; }
   const c = cell(x, y), key = x + ',' + y, map = S.pos.map;
   const signs = SIGNS[map] || {};
-  if (signs[key]) return say([['sign', signs[key]]]);
+  if (signs[key]) return say([['sign', typeof signs[key] === 'function' ? signs[key]() : signs[key]]]);
+  const A = AREAS[map];
+  if (A && A.use && A.use[key]) return A.use[key]();
+  if (A && A.tiles && A.tiles[c]) return A.tiles[c](x, y);
   switch (c) {
-    case 'c': return restAtCamp();
+    case 'c': return campfire();
     case 'b': return openBench();
     case 'o': return say([['sign', S.flags.oxygenDone ? 'The well is full of clear water again. Oxygen waves from the bottom. (Oxygen is the middle of every water molecule, and it wants you to know.)' : 'An old well, dry and gray. Oxygen is sitting next to it, looking grumpy.']]);
     case 'x': return wishPool();
@@ -226,6 +232,7 @@ function loop(t) {
 /* ---------- objectives + hints ---------- */
 function objectives() {
   const f = S.flags, o = [];
+  const A = AREAS[S.pos.map]; if (A && A.objectives) return A.objectives(f);
   if (S.pos.map === 'station') {
     if (!f.stardust) o.push('Talk to Bro at the engineering console.');
     else if (!f.hydrogen) o.push('Say hi to the tiny squish near Bro.');
@@ -244,6 +251,7 @@ function updateObjective() { const el = $('#objective'); if (el) el.textContent 
 
 function worldHints() {
   const f = S.flags;
+  const A = AREAS[S.pos.map]; if (A && A.hints) return A.hints(f);
   if (S.pos.map === 'station') {
     if (!f.stardust) return ['Bro is standing by the blue console on the right side of the station.', 'Walk up next to Bro so you’re facing him, then press A to talk.', 'Use the arrows to walk right until you reach Bro, then press A. He’ll teach you about stardust.'];
     if (!f.hydrogen) return ['There’s a tiny light-blue squish floating near Bro.', 'Walk up to Hydrogen and press A. That starts your first encounter.', 'Face Hydrogen, press A, then pick SCAN, then ACT → Invite it along.'];

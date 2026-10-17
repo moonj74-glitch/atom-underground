@@ -120,6 +120,14 @@ const ITEMS = {
 };
 const SAMPLES = ['graphite', 'rubber', 'glass', 'wood'];
 
+/* ---- Badges (shown next to the player's name), outfits (cosmetic only) and event-only finds ---- */
+const BADGES = {
+  cosmos: { icon: '★', name: 'Squish Cosmos crew' },
+  stamp: { icon: '✖', name: 'Drab’s broken stamp' },
+};
+const OUTFITS = {};
+const EVENT_FINDS = {};
+
 /* ---- Classical music (public domain), arranged for the game synth ---- */
 function seq(str, q, oct, w, v) { // 'E4 E4 G4- ...' ; '-' = long (2 beats), '_' = 3 beats, '.' = half beat, 'r' = rest
   const ev = []; let t = 0;

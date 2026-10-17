@@ -4,15 +4,20 @@ const PKEY = 'atomUnderground.players', SKEY = id => 'atomUnderground.player.' +
 const MAX_SHIELDS = 5;
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
-const rnd = Math.random;
+// one random source for the whole game; tests can seed it so luck-based finds are repeatable
+let RSEED = null;
+function rnd() { if (RSEED === null) return Math.random(); RSEED = (Math.imul(RSEED, 1664525) + 1013904223) >>> 0; return RSEED / 4294967296; }
+function today() { return window.__auDate ? new Date(window.__auDate) : new Date(); }
 
 function defaultSet() { return { music: true, vol: 5, sfx: true, sfxVol: 6, narr: false, voiceVol: 8, text: 'm', instant: false, reduced: false, diff: 'normal', nodmg: false, lefty: false, track: 'mix' }; }
 function defaultState() {
   return { v: SAVE_V, app: APP, id: null, lock: null, name: 'Captain', color: 'pink', style: 'rockstar',
     flags: {}, friends: {}, tested: {}, items: ['scanner'], tokens: 0, lums: [], lessons: [], cos: [],
     feedback: { more: [], note: '' }, set: defaultSet(), pos: { map: 'station', x: 7, y: 9, dir: 'up' },
-    shields: MAX_SHIELDS, created: Date.now(), saved: 0, playMs: 0, wishes: 0 };
+    shields: MAX_SHIELDS, created: Date.now(), saved: 0, playMs: 0, wishes: 0, events: [], wear: null };
 }
+// every key a save may contain; anything else (including "__proto__") makes a Save Code invalid
+const TOP_KEYS = Object.keys(defaultState());
 let S = defaultState();
 let PID = null, STORAGE_OK = true, LAST_SAVE_OK = true;
 
@@ -25,13 +30,15 @@ function psave(list) { return lsSet(PKEY, JSON.stringify(list)); }
 
 function mergeState(p) {
   const d = defaultState();
-  const o = Object.assign(d, p);
+  p = JSON.parse(JSON.stringify(p)); // plain copies only; no shared or inherited objects
+  const o = d;
+  TOP_KEYS.forEach(k => { if (has(p, k)) o[k] = p[k]; });
   o.set = Object.assign(defaultSet(), p.set || {});
   o.flags = Object.assign({}, p.flags || {});
   o.friends = Object.assign({}, p.friends || {});
   o.tested = Object.assign({}, p.tested || {});
   o.feedback = Object.assign({ more: [], note: '' }, p.feedback || {});
-  ['items', 'lums', 'lessons', 'cos'].forEach(k => { if (!Array.isArray(o[k])) o[k] = d[k]; });
+  ['items', 'lums', 'lessons', 'cos', 'events'].forEach(k => { if (!Array.isArray(o[k])) o[k] = d[k]; });
   if (!o.items.includes('scanner')) o.items.unshift('scanner');
   if (!MAPS[o.pos && o.pos.map]) o.pos = d.pos;
   if (!(o.shields > 0)) o.shields = MAX_SHIELDS;
@@ -44,34 +51,38 @@ const isInt = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 const isNum = (v, lo, hi) => typeof v === 'number' && isFinite(v) && v >= lo && v <= hi;
 const optNum = (v, lo, hi) => v === undefined || v === null || isNum(v, lo, hi);
 const listOf = (a, allowed) => Array.isArray(a) && a.length <= 200 && a.every(x => typeof x === 'string' && allowed.includes(x)) && new Set(a).size === a.length;
+const onlyKeys = (o, keys) => Object.keys(o).every(k => keys.includes(k));
 function stateError(p) {
   try {
     if (!isObj(p) || p.app !== APP || p.v !== SAVE_V) return 'not an Atom Underground save';
+    if (!onlyKeys(p, TOP_KEYS)) return 'unknown data';
     if (typeof p.name !== 'string' || !p.name.trim() || p.name.length > 24) return 'player name';
     if (p.id != null && (typeof p.id !== 'string' || p.id.length > 40)) return 'player id';
     if (p.lock != null && !(typeof p.lock === 'string' && /^[0-9a-z]{1,16}$/.test(p.lock))) return 'PIN lock';
     if (!has(CAPTAIN_COLORS, p.color)) return 'color';
     if (!['rockstar', 'squish'].includes(p.style)) return 'look';
-    if (!isObj(p.flags) || Object.keys(p.flags).length > 100) return 'story progress';
-    for (const [k, v] of Object.entries(p.flags)) if (!/^[a-zA-Z]{1,24}$/.test(k) || !(typeof v === 'boolean' || isNum(v, 0, 1e6))) return 'story progress';
+    if (!isObj(p.flags) || Object.keys(p.flags).length > 400) return 'story progress';
+    for (const [k, v] of Object.entries(p.flags)) if (!/^[a-zA-Z][a-zA-Z0-9]{0,31}$/.test(k) || !(typeof v === 'boolean' || isNum(v, 0, 1e6))) return 'story progress';
     if (!isObj(p.friends)) return 'friends';
-    for (const [k, v] of Object.entries(p.friends)) if (!has(FRIENDS, k) || !isObj(v) || typeof v.shiny !== 'boolean' || !optNum(v.at, 0, 1e14)) return 'friends';
+    for (const [k, v] of Object.entries(p.friends)) if (!has(BYSYM, k) || !isObj(v) || !onlyKeys(v, ['shiny', 'at']) || typeof v.shiny !== 'boolean' || !optNum(v.at, 0, 1e14)) return 'friends';
     if (!isObj(p.tested)) return 'tested samples';
     for (const [k, v] of Object.entries(p.tested)) if (!SAMPLES.includes(k) || typeof v !== 'boolean') return 'tested samples';
     if (!listOf(p.items, Object.keys(ITEMS))) return 'inventory';
     if (!listOf(p.lums, LUMS.map(l => l.id))) return 'scientist cards';
     if (!listOf(p.lessons, Object.keys(LESSONS))) return 'lessons';
-    if (!listOf(p.cos, ['cosmos', 'stamp'])) return 'badges';
+    if (!listOf(p.cos, Object.keys(BADGES).concat(Object.keys(OUTFITS)))) return 'badges';
+    if (p.events !== undefined && !listOf(p.events, Object.keys(EVENT_FINDS))) return 'event finds';
+    if (p.wear != null && !(has(OUTFITS, p.wear) && p.cos.includes(p.wear))) return 'outfit';
     if (!isInt(p.tokens, 0, 1e6)) return 'Discovery Tokens';
     if (!isInt(p.shields, 0, MAX_SHIELDS)) return 'shields';
     if (p.wishes !== undefined && !isInt(p.wishes, 0, 1e6)) return 'wishes';
     if (!optNum(p.playMs, 0, 1e12) || !optNum(p.saved, 0, 1e14) || !optNum(p.created, 0, 1e14)) return 'timestamps';
     if (p.feedback !== undefined) {
       const fb = p.feedback;
-      if (!isObj(fb) || (fb.more !== undefined && !listOf(fb.more, ['Exploring', 'Collecting', 'Experiments', 'Jokes', 'Dodging'])) || (fb.note !== undefined && (typeof fb.note !== 'string' || fb.note.length > 1200))) return 'playtest notes';
+      if (!isObj(fb) || !onlyKeys(fb, ['more', 'note']) || (fb.more !== undefined && !listOf(fb.more, ['Exploring', 'Collecting', 'Experiments', 'Jokes', 'Dodging'])) || (fb.note !== undefined && (typeof fb.note !== 'string' || fb.note.length > 1200))) return 'playtest notes';
     }
     if (p.set !== undefined) {
-      const st = p.set; if (!isObj(st)) return 'settings';
+      const st = p.set; if (!isObj(st) || !onlyKeys(st, Object.keys(defaultSet()))) return 'settings';
       for (const k of ['music', 'sfx', 'narr', 'instant', 'reduced', 'nodmg', 'lefty']) if (st[k] !== undefined && typeof st[k] !== 'boolean') return 'settings';
       for (const k of ['vol', 'sfxVol', 'voiceVol']) if (st[k] !== undefined && !isInt(st[k], 0, 10)) return 'settings';
       if (st.text !== undefined && !['s', 'm', 'l', 'xl'].includes(st.text)) return 'settings';
@@ -79,12 +90,11 @@ function stateError(p) {
       if (st.track !== undefined && st.track !== 'mix' && !has(ALL_TRACKS, st.track)) return 'settings';
     }
     const pos = p.pos;
-    if (!isObj(pos) || !has(MAPS, pos.map) || !['up', 'down', 'left', 'right'].includes(pos.dir)) return 'position';
+    if (!isObj(pos) || !onlyKeys(pos, ['map', 'x', 'y', 'dir']) || !has(MAPS, pos.map) || !['up', 'down', 'left', 'right'].includes(pos.dir)) return 'position';
     const rows = MAPS[pos.map].rows;
     if (!isInt(pos.y, 0, rows.length - 1) || !isInt(pos.x, 0, rows[pos.y].length - 1)) return 'position';
-    const ch = rows[pos.y][pos.x], secret = pos.map === 'town' && pos.x <= 5 && pos.y >= 20;
-    if ((SOLID.has(ch) && !(ch === '%' && p.flags.secretOpen)) || (secret && !p.flags.secretOpen)) return 'position';
-    if (pos.map === 'town' && !p.flags.leftStation) return 'position';
+    // the spot must be one the player could actually walk to with this save's progress (covers walls, the locked secret corner and unopened areas)
+    if (!areaUnlocked(pos.map, p.flags) || !posReachable(pos.map, pos.x, pos.y, p.flags)) return 'position';
     return '';
   } catch (e) { return 'unreadable data'; }
 }

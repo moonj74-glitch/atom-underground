@@ -34,17 +34,21 @@ const AR = { W: 240, H: 140, cv: null, cx: null, px: 120, py: 70, haz: [], t: 0,
 
 function diffK() { return S.set.diff === 'chill' ? { spd: .62, int: 1.5, dur: 4 } : S.set.diff === 'challenge' ? { spd: 1.25, int: .8, dur: 6 } : { spd: 1, int: 1, dur: 5 }; }
 
-function startEncounter(id) {
-  const def = ENCS[id];
-  Object.assign(ENC, { def, id, state: 'choose', scanned: false, scanDetail: false, phase: 1, power: 3, resA: false, resB: false, scanA: false, scanB: false, hl: 0 });
+/* Encounters added after Phase Zero describe themselves with def.custom:
+   { name(), art(), start(), command(c), after() (text after a dodge), meter(), onFail() (text), pattern(), canBuild() } */
+function startEncounter(id, def) {
+  def = def || ENCS[id];
+  const C = def.custom;
+  Object.assign(ENC, { def, id, state: 'choose', scanned: false, scanDetail: false, phase: 1, power: 3, resA: false, resB: false, scanA: false, scanB: false, hl: 0, stampN: null, data: {} });
   speakStop();
   const el = $('#enc'); el.classList.add('on'); arenaResize(); requestAnimationFrame(arenaResize);
   $('#encMsg').innerHTML = ''; $('#encSub').hidden = true; $('#encPick').hidden = true; $('#encNext').hidden = true; $('#encCmds').hidden = false; AR.target = null;
   setMode('enc'); music(def.music);
-  $('#encName').textContent = def.boss ? 'Director Drab • Disguise Stamper' : (def.tag ? `“${FRIENDS[def.tag] ? FRIENDS[def.tag].name : def.tag}” (tag: ${def.tag})` : FRIENDS[def.k].name);
-  $('#encArt').innerHTML = def.boss ? `<span class="sq big">${villainSVG('gray')}</span>` : portrait(def.tag ? 'res:' + def.tag : def.k);
+  $('#encName').textContent = C ? C.name() : def.boss ? 'Director Drab • Disguise Stamper' : (def.tag ? `“${FRIENDS[def.tag] ? FRIENDS[def.tag].name : def.tag}” (tag: ${def.tag})` : FRIENDS[def.k].name);
+  $('#encArt').innerHTML = C ? C.art() : def.boss ? `<span class="sq big">${villainSVG('gray')}</span>` : portrait(def.tag ? 'res:' + def.tag : def.k);
   AR.px = AR.W / 2; AR.py = AR.H / 2; AR.haz = [];
   encMeter();
+  if (C) return C.start();
   if (def.boss) {
     say([['drab', 'Welcome to Grayout Corp.’s newest outpost! Down here, nobody can tell anybody apart. Same gray. Same tag. So efficient!'],
       ['drab', 'My Disguise Stamper never stops. Ka-CHUNK! Everyone is whoever I SAY they are!'],
@@ -59,7 +63,9 @@ function phaseIntro() {
 }
 function encMeter() {
   const m = $('#encMeter');
-  if (ENC.def.boss) { m.innerHTML = `<span class="tiny">Machine power</span><div class="pw">${[1, 2, 3].map(i => `<i class="${i <= ENC.power ? 'on' : ''}"></i>`).join('')}</div>`; m.hidden = false; }
+  const C = ENC.def.custom;
+  if (C) { const h = C.meter ? C.meter() : ''; m.innerHTML = h; m.hidden = !h; }
+  else if (ENC.def.boss) { m.innerHTML = `<span class="tiny">Machine power</span><div class="pw">${[1, 2, 3].map(i => `<i class="${i <= ENC.power ? 'on' : ''}"></i>`).join('')}</div>`; m.hidden = false; }
   else m.hidden = true;
   $('#encShields').innerHTML = shieldIcons(S.shields, MAX_SHIELDS);
 }
@@ -77,7 +83,8 @@ function encChoose(text) {
   encMsg(text || 'What will you do?');
   $('#enc').dataset.st = 'choose';
   $$('#encCmds button').forEach(b => { b.disabled = false; });
-  const build = $('#encCmds [data-c=build]'); build.classList.toggle('dim', !(ENC.def.boss && ENC.phase === 2));
+  const C = ENC.def.custom, build = $('#encCmds [data-c=build]');
+  build.classList.toggle('dim', C ? !(C.canBuild && C.canBuild()) : !(ENC.def.boss && ENC.phase === 2));
   encMeter();
   setTimeout(() => { const b = $('#encCmds button'); if (b && MODE === 'enc') b.focus({ preventScroll: true }); }, 30);
 }
@@ -109,6 +116,7 @@ function encCommand(c) {
   ac();
   if (MODE !== 'enc' || (ENC.state !== 'choose' && ENC.state !== 'sub')) return;
   const d = ENC.def;
+  if (d.custom) return d.custom.command(c);
   if (d.boss) return bossCommand(c);
   if (c === 'scan') {
     SFX.scan();
@@ -147,15 +155,27 @@ function identifyResult(n) {
 }
 function encWin() {
   const d = ENC.def;
+  // the friend, the story flag and the card are saved together the moment the encounter is won,
+  // so closing the game during the reveal or a card can't undo the win
+  const newLum = d.identify && !S.lums.includes('mendeleev');
+  if (newLum) S.lums.push('mendeleev');
+  const first = grantFriend(d.k);
+  updateHud(); saveGame();
   endEncounter(() => {
     const lines = d.reveal || [];
     const go = () => {
-      const join = () => recruit(d.k, () => { buildEnts(); updateObjective(); saveGame(); if (d.k === 'H') say([['bro', 'Hydrogen’s in! Now step on the Shrink Drive pad. It’s the glowing square in the middle.']]); });
-      if (d.identify && !S.lums.includes('mendeleev')) { S.lums.push('mendeleev'); saveGame(); showLum('mendeleev', join); }
+      const join = () => openJoin(d.k, first && S.friends[d.k].shiny, () => { buildEnts(); updateObjective(); if (d.k === 'H') say([['bro', 'Hydrogen’s in! Now step on the Shrink Drive pad. It’s the glowing square in the middle.']]); });
+      if (newLum) showLum('mendeleev', join);
       else join();
     };
     if (lines.length) say(lines, go); else go();
   });
+}
+/* shared Mom hint for custom encounters: nudge, then demonstration, then worked example */
+function encHint(hints) {
+  const lv = Math.min(ENC.hl, 2), lab = ['A little nudge', 'Show me what to try', 'Walk me through it'][lv];
+  ENC.hl++;
+  encResult(`<b>Mom • ${lab}</b><br>${esc(hints[Math.min(lv, hints.length - 1)])}<br><span class="tiny muted">Asking for help never costs you anything.</span>`, null);
 }
 function endEncounter(after) {
   speakStop(); AR.haz = []; ENC.state = 'done';
@@ -163,15 +183,16 @@ function endEncounter(after) {
   if (after) after();
 }
 
-/* ---------- identify picker (elements 1–20) ---------- */
-function openIdentify(protons, cb, res) {
+/* ---------- identify picker (a block of 20 elements in number order) ---------- */
+function openIdentify(protons, cb, res, known) {
   const p = $('#encPick'); p.hidden = false;
-  const known = res ? ENC['scan' + res] : ENC.scanned;
+  if (known === undefined) known = res ? ENC['scan' + res] : ENC.scanned;
   const tip = known ? `${res ? `Resident ${res} scanned at` : 'Scanner reading:'} <b>${protons} protons</b>. Find the number that matches.`
     : `Tip: SCAN ${res ? `Resident ${res} ` : ''}first to get the proton count.`;
-  p.innerHTML = `<div class="pick-in"><div class="pk-head"><b>Element table: 1–20</b><button class="btn ghost tiny" data-k="x">Back</button></div>
+  const lo = Math.floor((protons - 1) / 20) * 20, block = TABLE.slice(lo, lo + 20);
+  p.innerHTML = `<div class="pick-in"><div class="pk-head"><b>Element table: ${lo + 1}–${lo + block.length}</b><button class="btn ghost tiny" data-k="x">Back</button></div>
    <p class="pk-tip">${tip}</p>
-   <div class="pick">${TABLE.slice(0, 20).map(e => `<button data-n="${e.n}"><i>${e.n}</i><b>${e.sym}</b><span>${e.name}</span></button>`).join('')}</div>
+   <div class="pick">${block.map(e => `<button data-n="${e.n}"><i>${e.n}</i><b>${e.sym}</b><span>${e.name}</span></button>`).join('')}</div>
    <p class="tiny muted">On the full periodic table these sit in rows (periods). Here they’re lined up in number order.</p></div>`;
   $$('.pick button', p).forEach(b => b.onclick = () => { p.hidden = true; cb(+b.dataset.n); });
   $('[data-k=x]', p).onclick = () => encSubClose();
@@ -223,6 +244,10 @@ function bossCircuit(s) {
 }
 function bossWin() {
   ENC.power = 0; encMeter();
+  // the victory is saved before the closing scene, so leaving mid-scene never means fighting Drab again
+  const first = !S.flags.bossDone;
+  S.flags.bossDone = true; if (first) S.tokens += 50; if (!S.cos.includes('stamp')) S.cos.push('stamp');
+  updateHud(); saveGame();
   endEncounter(() => {
     say([
       ['drab', 'My Disguise Stamper! My beautiful, BEAUTIFUL gray!'],
@@ -232,7 +257,6 @@ function bossWin() {
       ['bro', 'And this outpost? I\u2019m turning it into a workshop. Next we find Drab\u2019s real factory.'],
       ['sign', 'You earned 50 Discovery Tokens and Drab’s Broken Stamp (look for the ✖ badge next to your name).'],
     ], () => {
-      S.flags.bossDone = true; S.tokens += 50; if (!S.cos.includes('stamp')) S.cos.push('stamp');
       buildEnts(); updateHud(); saveGame(); updateObjective(); missionComplete();
     });
   });
@@ -244,26 +268,33 @@ function startDodge() {
   $$('#encCmds button').forEach(b => b.disabled = true);
   const k = diffK();
   AR.t = 0; AR.dur = k.dur; AR.spawnT = 0; AR.ready = .9; AR.haz = []; AR.inv = 0; AR.k = k; AR.paused = false;
-  AR.pattern = ENC.def.pattern;
+  const C = ENC.def.custom;
+  AR.pattern = C && C.pattern ? C.pattern() : ENC.def.pattern;
+  AR.col = ENC.def.col || null;
 }
 function endDodge() {
   AR.haz = [];
   if (ENC.state !== 'dodge') return;
-  encChoose(ENC.def.boss ? 'Your turn. ' + (ENC.phase === 1 ? 'Scan and identify the residents.' : 'Close the shutdown circuit.') : 'Your turn. What will you do?');
+  const C = ENC.def.custom;
+  encChoose(C ? (C.after ? C.after() : 'Your turn. What will you do?') : ENC.def.boss ? 'Your turn. ' + (ENC.phase === 1 ? 'Scan and identify the residents.' : 'Close the shutdown circuit.') : 'Your turn. What will you do?');
 }
 function arenaFail() {
   ENC.state = 'fail'; AR.haz = [];
-  S.shields = MAX_SHIELDS; updateHud(); encMeter();
-  if (ENC.def.boss) { if (ENC.phase === 1) { ENC.resA = ENC.resB = false; ENC.power = 3; } }
+  S.shields = MAX_SHIELDS; updateHud();
+  const C = ENC.def.custom;
+  let note = '';
+  if (C) note = C.onFail ? C.onFail() : '';
+  else if (ENC.def.boss) { if (ENC.phase === 1) { ENC.resA = ENC.resB = false; ENC.power = 3; } note = ` This phase starts over${ENC.phase === 2 ? ', but the stamper stays jammed' : ''}.`; }
+  encMeter();
   ENC.state = 'result'; $$('#encCmds button').forEach(b => b.disabled = true);
-  const b = encMsg(`<b>Shields down!</b> Dad pulls you back to regroup. Shields restored.${ENC.def.boss ? ` This phase starts over${ENC.phase === 2 ? ', but the stamper stays jammed' : ''}.` : ''}
+  const b = encMsg(`<b>Shields down!</b> Dad pulls you back to regroup. Shields restored.${note}
     <div class="failopts"><span class="tiny">Make dodging easier? Rewards stay the same.</span>
     <div class="seg mini" role="radiogroup" aria-label="Dodge difficulty">${[['chill', 'Chill'], ['normal', 'Normal'], ['challenge', 'Challenge']].map(([v, l]) => `<button role="radio" aria-checked="${S.set.diff === v}" data-fd="${v}">${l}</button>`).join('')}</div>
     <label class="tog"><input type="checkbox" class="fnd" ${S.set.nodmg ? 'checked' : ''}> No-damage mode</label></div>`, 'Try again');
   const box = $('#encMsg');
   $$('[data-fd]', box).forEach(x => x.onclick = () => { S.set.diff = x.dataset.fd; $$('[data-fd]', box).forEach(y => y.setAttribute('aria-checked', y === x)); saveGame(); SFX.blip(); });
   $('.fnd', box).onchange = e => { S.set.nodmg = e.target.checked; saveGame(); SFX.blip(); };
-  b.onclick = () => encChoose(ENC.def.boss ? phaseIntro() : 'Let\u2019s try that again.');
+  b.onclick = () => encChoose(C ? (C.after ? C.after() : 'Let\u2019s try that again.') : ENC.def.boss ? phaseIntro() : 'Let\u2019s try that again.');
 }
 const PAT = {
   bubbles: { every: .55, spawn: (A, s) => A.haz.push({ k: 'circle', x: 14 + rnd() * (A.W - 28), y: A.H + 8, r: 5 + rnd() * 3, vx: 0, vy: -48 * s, tele: .35 }) },
@@ -273,9 +304,15 @@ const PAT = {
   rings: { every: 1.4, spawn: (A, s) => A.haz.push({ k: 'ring', x: A.W / 2, y: A.H / 2, r: 6, gap: rnd() * Math.PI * 2, vr: 62 * s, tele: .55 }) },
   spot: { every: 1, spawn: (A, s) => { const w = 28, x = rnd() * (A.W - w); A.haz.push({ k: 'col', x, w, tele: .7, act: .45 }); } },
   stamp: { every: 1.15, spawn: (A, s) => {
-    const n = ENC.phase === 2 ? 2 : Math.max(1, ENC.power), cols = [0, 1, 2, 3, 4].sort(() => rnd() - .5).slice(0, n), w = A.W / 5;
+    const n = ENC.stampN != null ? ENC.stampN : ENC.phase === 2 ? 2 : Math.max(1, ENC.power), cols = [0, 1, 2, 3, 4].sort(() => rnd() - .5).slice(0, n), w = A.W / 5;
     cols.forEach(c => A.haz.push({ k: 'col', x: c * w + 2, w: w - 4, tele: .8, act: .35, stamp: true }));
   } },
+  // electrons circling the middle; character flavor, not a picture of real orbits
+  orbit: { every: .9, spawn: (A, s) => A.haz.push({ k: 'orb', cx: A.W / 2, cy: A.H / 2, rad: 22 + rnd() * 40, ang: rnd() * 7, va: (rnd() < .5 ? -1 : 1) * 2.1 * s, r: 5, tele: .5, life: 0 }) },
+  drops: { every: .32, spawn: (A, s) => A.haz.push({ k: 'circle', x: 10 + rnd() * (A.W - 20), y: -6, r: 3.5, vx: 0, vy: 85 * s, tele: .3, drop: true }) },
+  clouds: { every: 1.2, spawn: (A, s) => A.haz.push({ k: 'cloud', x: 20 + rnd() * (A.W - 40), y: 20 + rnd() * (A.H - 40), r: 4, max: 20 + rnd() * 10, vr: 16 * s, tele: .6, life: 0 }) },
+  flicker: { every: .7, spawn: (A, s) => { for (let i = 0; i < 2; i++) { const w = 22, x = rnd() * (A.W - w), y = rnd() * (A.H - w); A.haz.push({ k: 'box', x, y, w, h: w, tele: .6, act: .4 }); } } },
+  beams: { every: 1.6, spawn: (A, s) => { const w = 54, x = rnd() * (A.W - w); A.haz.push({ k: 'col', x, w, tele: 1.1, act: .5, gold: true }); } },
 };
 function arenaTick(dt, t) {
   if (!AR.cx) return;
@@ -300,6 +337,9 @@ function arenaTick(dt, t) {
         if (h.k === 'arm') { h.life += dt; const ext = h.life < .25 ? h.life / .25 : h.life < .7 ? 1 : Math.max(0, 1 - (h.life - .7) / .25); h.len = h.max * ext; if (h.life > .95) h.dead = true; const x0 = h.L ? 0 : A.W - h.len, x1 = h.L ? h.len : A.W; if (A.px > x0 - 3 && A.px < x1 + 3 && A.py > h.y - 3 && A.py < h.y + h.h + 3) hit = true; }
         if (h.k === 'ring') { h.r += h.vr * dt; if (h.r > 160) h.dead = true; const d = Math.hypot(A.px - h.x, A.py - h.y); if (Math.abs(d - h.r) < 5) { let a = Math.atan2(A.py - h.y, A.px - h.x) - h.gap; a = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.abs(a) > .55) hit = true; } }
         if (h.k === 'col') { h.act -= dt; if (h.act <= 0) h.dead = true; if (A.px > h.x - 3 && A.px < h.x + h.w + 3) hit = true; if (h.stamp && !h.sfx) { h.sfx = 1; SFX.stamp(); } }
+        if (h.k === 'orb') { h.life += dt; h.ang += h.va * dt; h.x = h.cx + Math.cos(h.ang) * h.rad * 1.6; h.y = h.cy + Math.sin(h.ang) * h.rad; if (h.life > 2.6) h.dead = true; if (Math.hypot(h.x - A.px, h.y - A.py) < h.r + 3.5) hit = true; }
+        if (h.k === 'cloud') { h.life += dt; h.r = Math.min(h.max, h.r + h.vr * dt); if (h.life > 2.2) h.dead = true; if (Math.hypot(h.x - A.px, h.y - A.py) < h.r * .8 + 2) hit = true; }
+        if (h.k === 'box') { h.act -= dt; if (h.act <= 0) h.dead = true; if (A.px > h.x - 3 && A.px < h.x + h.w + 3 && A.py > h.y - 3 && A.py < h.y + h.h + 3) hit = true; }
       });
       A.haz = A.haz.filter(h => !h.dead);
       if (A.inv > 0) A.inv -= dt;
@@ -323,7 +363,7 @@ function drawArena(t) {
     c.lineWidth = 1.5;
     if (h.k === 'circle') {
       if (tele) { c.strokeStyle = 'rgba(255,255,255,.55)'; c.setLineDash([3, 3]); if (h.lineY !== undefined) { c.beginPath(); c.moveTo(0, h.lineY); c.lineTo(A.W, h.lineY); c.stroke(); } else { c.beginPath(); c.arc(h.x, Math.min(A.H - 6, Math.max(6, h.y)), h.r, 0, 7); c.stroke(); } c.setLineDash([]); }
-      else { c.fillStyle = h.hex ? '#a9acc8' : ENC.def.k === 'Na' ? '#b892ff' : '#7fd8ff'; c.beginPath(); if (h.hex) { for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; c.lineTo(h.x + Math.cos(a) * h.r, h.y + Math.sin(a) * h.r); } } else c.arc(h.x, h.y, h.r, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.stroke(); }
+      else { c.fillStyle = h.drop ? '#c8ff6a' : h.hex ? '#a9acc8' : A.col || (ENC.def.k === 'Na' ? '#b892ff' : '#7fd8ff'); c.beginPath(); if (h.hex) { for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; c.lineTo(h.x + Math.cos(a) * h.r, h.y + Math.sin(a) * h.r); } } else c.arc(h.x, h.y, h.r, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.stroke(); }
     }
     if (h.k === 'arm') {
       const x0 = h.L ? 0 : A.W - h.len;
@@ -336,7 +376,19 @@ function drawArena(t) {
     }
     if (h.k === 'col') {
       if (tele) { c.strokeStyle = h.stamp ? 'rgba(255,210,63,.85)' : 'rgba(255,180,140,.8)'; c.setLineDash([5, 4]); c.strokeRect(h.x, 1, h.w, A.H - 2); c.setLineDash([]); if (h.stamp) { c.fillStyle = 'rgba(255,210,63,.25)'; c.fillRect(h.x, 1, h.w, 10); } }
-      else { c.fillStyle = h.stamp ? '#8a8a92' : 'rgba(255,106,46,.85)'; c.fillRect(h.x, 0, h.w, A.H); if (h.stamp) { c.fillStyle = '#5d5d68'; for (let y = 6; y < A.H; y += 14) c.fillRect(h.x + 3, y, h.w - 6, 4); } }
+      else { c.fillStyle = h.stamp ? '#8a8a92' : h.gold ? 'rgba(255,210,63,.8)' : A.col || 'rgba(255,106,46,.85)'; c.fillRect(h.x, 0, h.w, A.H); if (h.stamp) { c.fillStyle = '#5d5d68'; for (let y = 6; y < A.H; y += 14) c.fillRect(h.x + 3, y, h.w - 6, 4); } }
+    }
+    if (h.k === 'orb') {
+      if (tele) { c.strokeStyle = 'rgba(255,255,255,.35)'; c.setLineDash([2, 4]); c.beginPath(); c.ellipse(h.cx, h.cy, h.rad * 1.6, h.rad, 0, 0, 7); c.stroke(); c.setLineDash([]); }
+      else { c.fillStyle = A.col || '#78f0c6'; c.beginPath(); c.arc(h.x, h.y, h.r, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.stroke(); }
+    }
+    if (h.k === 'cloud') {
+      if (tele) { c.strokeStyle = 'rgba(255,255,255,.5)'; c.setLineDash([3, 3]); c.beginPath(); c.arc(h.x, h.y, h.max * .8, 0, 7); c.stroke(); c.setLineDash([]); }
+      else { c.fillStyle = A.col || 'rgba(160,150,140,.85)'; c.beginPath(); c.arc(h.x, h.y, h.r, 0, 7); c.arc(h.x - h.r * .6, h.y + 2, h.r * .7, 0, 7); c.arc(h.x + h.r * .6, h.y + 2, h.r * .7, 0, 7); c.fill(); }
+    }
+    if (h.k === 'box') {
+      if (tele) { c.strokeStyle = 'rgba(200,220,255,.8)'; c.setLineDash([3, 3]); c.strokeRect(h.x, h.y, h.w, h.h); c.setLineDash([]); }
+      else { c.fillStyle = A.col || 'rgba(200,210,255,.85)'; c.fillRect(h.x, h.y, h.w, h.h); }
     }
   });
   // player star
@@ -363,6 +415,7 @@ function wireArena() {
   AR.cv.addEventListener('pointermove', e => { if (AR.target) AR.target = pos(e); });
   ['pointerup', 'pointercancel'].forEach(ev => AR.cv.addEventListener(ev, () => { AR.target = null; }));
   $$('#encCmds button').forEach(b => b.onclick = () => encCommand(b.dataset.c));
+  $('#encSet').onclick = () => openEncSettings();
   // a dodge round pauses while the game is hidden or the phone is sideways (the "turn upright" screen covers it)
   const ROT = window.matchMedia ? matchMedia('(orientation: landscape) and (max-height: 500px) and (pointer: coarse)') : null;
   const blocked = () => document.hidden || !!(ROT && ROT.matches);
