@@ -9,9 +9,9 @@ function toTitle() {
     <div class="ti-art">${squish({ id: 'captain' }, { size: 110, bob: true })}${squish(FOX, { size: 84, bob: true })}${squish({ id: 'el', ...FRIENDS.Na.spec }, { size: 70, bob: true })}</div>
     <p class="tag">The villains got small. Time to follow them all the way down.</p>
     ${STORAGE_OK ? '' : '<p class="bad">This browser isn’t letting the game save (private browsing?). You can still play and use a Save Code to keep progress.</p>'}
-    <div class="players">${list.map(p => `<div class="pl"><button class="btn big plb" data-id="${p.id}">${esc(p.name)}${p.pin ? ' 🔒' : ''}</button><button class="btn ghost tiny del" data-id="${p.id}" aria-label="Delete ${esc(p.name)}">Delete</button></div>`).join('')}</div>
+    <div class="players">${list.map(p => `<div class="pl"><button class="btn big plb" data-id="${p.id}">${esc(p.name)}${p.pin || p.lock ? ' 🔒' : ''}</button><button class="btn ghost tiny del" data-id="${p.id}" aria-label="Delete ${esc(p.name)}">Delete</button></div>`).join('')}</div>
     <div class="row c"><button class="btn big" data-k="new">${list.length ? 'New player' : 'Start a new game'}</button><button class="btn ghost" data-k="code">Load a Save Code</button></div>
-    <p class="tiny muted">Free to play. A standalone sequel to Squish Cosmos. Music: public-domain classical. Version: Mission 1 prototype.</p></div>`;
+    <p class="tiny muted">Free to play. A standalone sequel to Squish Cosmos. Music: public-domain classical. Full campaign • build ${esc(BUILD_ID)}.</p></div>`;
   $$('.plb', t).forEach(b => b.onclick = () => pickPlayer(b.dataset.id));
   $$('.del', t).forEach(b => b.onclick = () => { const p = plist().find(x => x.id === b.dataset.id); if (p && confirm(`Delete ${p.name}’s game? This can’t be undone.`)) { deletePlayer(p.id); toTitle(); } });
   $('[data-k=new]', t).onclick = newPlayer;

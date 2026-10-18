@@ -246,13 +246,13 @@ function pairPuzzle(o) {
   const dna = o.dna.split(''), rna = dna.map(() => null); let cur = 0;
   const hb = hintButton(o.hints);
   const p = openPanel(`${X}<div class="eyebrow">${esc(o.eyebrow || 'Nucleus Library')}</div><h2>${esc(o.title)}</h2><p>${o.prompt}</p>
-    <div class="strands"><div class="strand dna" aria-label="DNA strand">${dna.map((b, i) => `<span class="bs b${b}${i % 3 === 2 ? ' gap' : ''}">${b}</span>`).join('')}</div>
-    <div class="strand rna">${dna.map((b, i) => `<button class="bs slotb${i % 3 === 2 ? ' gap' : ''}" data-i="${i}" aria-label="RNA spot ${i + 1}, across from DNA ${b}">?</button>`).join('')}</div></div>
+    <div class="strands" role="group" aria-label="DNA strand, with the RNA copy below it">${Array.from({ length: Math.ceil(dna.length / 3) }, (_, g) => `<div class="cdb"><div class="strand dna">${dna.slice(g * 3, g * 3 + 3).map(b => `<span class="bs b${b}">${b}</span>`).join('')}</div><div class="strand rna">${dna.slice(g * 3, g * 3 + 3).map((b, j) => `<button class="bs slotb" data-i="${g * 3 + j}" aria-label="RNA spot ${g * 3 + j + 1}, across from DNA ${b}">?</button>`).join('')}</div></div>`).join('')}</div>
+    <p class="tiny muted">Top row: the DNA being copied. Bottom row: your RNA copy.</p>
     <div class="row c basepick">${['A', 'U', 'G', 'C'].map(b => `<button class="btn bsb b${b}" data-b="${b}">${b}</button>`).join('')}</div>
     <p class="tiny muted">DNA uses A, T, G and C. RNA uses A, U, G and C: U (uracil) takes the place of T.</p>
     <p class="fb" aria-live="polite"></p><div class="row">${hb.html}<button class="btn ghost" data-k="clear">Clear</button><span class="sp"></span><button class="btn" data-k="check">Check copy</button></div>`, 'lesson', null);
   const fb = $('.fb', p); hb.wire(p, fb);
-  const draw = () => $$('.slotb', p).forEach(b => { const i = +b.dataset.i, v = rna[i]; b.textContent = v || '?'; b.className = 'bs slotb' + (i % 3 === 2 ? ' gap' : '') + (v ? ' b' + v : '') + (i === cur ? ' cur' : ''); b.setAttribute('aria-pressed', i === cur); });
+  const draw = () => $$('.slotb', p).forEach(b => { const i = +b.dataset.i, v = rna[i]; b.textContent = v || '?'; b.className = 'bs slotb' + (v ? ' b' + v : '') + (i === cur ? ' cur' : ''); b.setAttribute('aria-pressed', i === cur); });
   $$('.slotb', p).forEach(b => b.onclick = () => { cur = +b.dataset.i; SFX.blip(); draw(); });
   $$('.bsb', p).forEach(b => b.onclick = () => { rna[cur] = b.dataset.b; SFX.blip(); fb.textContent = ''; const nx = rna.findIndex((v, i) => !v && i > cur); cur = nx >= 0 ? nx : Math.min(cur + 1, dna.length - 1); draw(); });
   $('[data-k=clear]', p).onclick = () => { rna.fill(null); cur = 0; draw(); };
@@ -290,7 +290,7 @@ function codonPuzzle(o) {
       draw(); SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(x => { if (!x.classList.contains('close')) x.disabled = true; });
       setTimeout(() => { closePanel(true); o.onDone(chain.slice()); }, 1700); chain.push('stop'); $$('.cdn', p).forEach(c => c.classList.add('done')); return;
     }
-    chain.push(a.split(' ')[0]); draw();
+    chain.push(a.split(':')[0]); draw();
   });
   $('[data-k=reset]', p).onclick = () => { chain.length = 0; fb.textContent = ''; draw(); };
   draw();

@@ -2,16 +2,17 @@
 // with real controls: arrow keys to walk, A to talk, taps on puzzle and encounter buttons.
 const { start } = require('./lib');
 const fs = require('fs'), path = require('path');
-const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/phase0-complete.txt'), 'utf8').trim();
+const FIX = process.env.AU_FIXTURE || 'phase0-complete.txt'; // default: a real save made by the Oct 16 build
+const CODE = fs.readFileSync(path.join(__dirname, 'fixtures', FIX), 'utf8').trim();
 (async () => {
   const t = await start('iPhone 13');
   const { p, ev, check } = t;
   // load the old save from the title screen, as a player would
   await p.click('[data-k=code]'); await p.fill('.paste', CODE); await p.click('[data-k=chk]'); await p.waitForTimeout(150);
-  check(await p.isVisible('text=Mission complete'), 'old Phase Zero save previews as “Mission complete”');
+  check(/Act I, the Element Underground • Tag Town/.test(await p.textContent('.preview')), 'the Phase Zero save previews as the start of Act I in Tag Town');
   await p.click('.preview [data-k=new]'); await p.waitForTimeout(900); await t.talkThrough();
   const s0 = await ev(() => ({ map: __au.S.pos.map, bossDone: __au.S.flags.bossDone, friends: Object.keys(__au.S.friends).length, obj: document.querySelector('#objective').textContent }));
-  check(s0.map === 'town' && s0.bossDone && s0.friends === 6, 'old save continues in Tag Town with 6 friends');
+  check(s0.map === 'town' && s0.bossDone && s0.friends === 6, `${FIX}: continues in Tag Town with 6 friends`);
   check(/freight lift/i.test(s0.obj), 'objective now points to the freight lift (Act I continues): ' + s0.obj);
   // turn on no-damage through the real Settings menu so dodge rounds can't end the run
   await p.click('#hudMenu'); await p.click('.tabs [data-t=settings]'); await p.check('[data-s=nodmg]'); await p.click('#panel .close'); await p.waitForTimeout(150);

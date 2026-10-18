@@ -151,9 +151,10 @@ function readSaveCode(code) {
   return { err: 'That doesn’t look like a Save Code from Atom Underground or Squish Cosmos.' };
 }
 function saveSummary(p) {
-  const n = Object.keys(p.friends || {}).length;
-  const where = p.flags.bossDone ? 'Mission complete' : p.flags.leftStation ? 'In Tag Town' : 'At the station';
-  return `${p.name}: ${n} of 6 element friends, ${p.tokens || 0} Discovery Tokens. ${where}.`;
+  const n = Object.keys(p.friends || {}).length, f = p.flags || {};
+  const stage = f.finaleDone ? 'Campaign finished' : f.act2Done ? 'Act III, the Living Layer' : f.act1Done ? 'Act II, the Reaction Wastes' : f.bossDone ? 'Act I, the Element Underground' : f.leftStation ? 'Phase Zero' : 'At the station';
+  const place = p.pos && MAPS[p.pos.map] ? MAPS[p.pos.map].name : '';
+  return `${p.name}: ${n} of 118 elements met, ${p.tokens || 0} Discovery Tokens. ${stage}${place && stage !== 'At the station' ? ' • ' + place : ''}.`;
 }
 
 /* ---------- audio ---------- */

@@ -89,6 +89,7 @@ async function start(devName = 'iPhone 13', opts = {}) {
   t.closeCards = async () => { // click through join / luminary / mission cards
     for (let i = 0; i < 20; i++) { const m = await t.mode(); if (m !== 'panel') return; const ok = await p.$('#panel.on [data-k=ok]'); if (!ok) return; await ok.click(); await p.waitForTimeout(250); if (await t.mode() === 'dialog') await t.talkThrough(); }
   };
+  t.finish = async () => { for (let i = 0; i < 8; i++) { await t.talkThrough(); await t.closeCards(); await p.waitForTimeout(120); const m = await t.mode(); if (m === 'world' || m === 'enc') return m; if (m === 'dialog' && await t.ev(() => !!(__au.DLG.cur && __au.DLG.cur.choices))) return m; } return t.mode(); };
   t.reloadPick = async (nth = -1) => { await p.reload(); await p.waitForSelector('.plb', { timeout: 10000 }); await p.waitForTimeout(200); await p.click(`.plb >> nth=${nth}`); await t.waitMode('world', 6000); await p.waitForTimeout(300); await t.talkThrough(); };
   t.done = async () => { console.log('\n' + (errs.join('\n') || 'NO ERRORS')); await b.close(); };
   return t;

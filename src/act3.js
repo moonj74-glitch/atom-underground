@@ -183,7 +183,7 @@ derive('membraneDone', f => f.transportDone && f.fogDone);
 
 /* ===================== THE NUCLEUS AND RIBOSOME ROW (DNA → RNA → protein → delivery) ===================== */
 const GENE = 'TACCCGAAAATT';
-const CODON_CHART = { AUG: 'Met (start)', GGC: 'Gly', UUU: 'Phe', UAA: 'STOP', UUA: 'Leu', GCC: 'Ala', AAA: 'Lys', UGG: 'Trp' };
+const CODON_CHART = { AUG: 'Met: methionine (start)', GGC: 'Gly: glycine', UUU: 'Phe: phenylalanine', UAA: 'STOP', UUA: 'Leu: leucine', GCC: 'Ala: alanine', AAA: 'Lys: lysine', UGG: 'Trp: tryptophan' };
 function libraryCopy() {
   const f = S.flags;
   if (f.copyDone) return say([['sign', 'THE NUCLEUS LIBRARY. The DNA stays here, safe. Copies go out as messenger RNA.']]);
@@ -242,7 +242,7 @@ function ribosomeRow() {
     intro: '<p>The ribosome starts at the start codon <b>AUG</b>, adds one amino acid for each codon, and stops at a <b>stop codon</b>.</p><p>Use the codon chart to find each one.</p><p class="tiny muted">A real channel protein is hundreds of amino acids long. This model builds the first few.</p>',
     demo: ['<p>Codon AUG → the chart says Met (methionine), the start.</p><p>Next codon → find it on the chart → add that amino acid to the chain.</p><p>At a STOP codon, the ribosome lets go of the finished chain.</p>'],
     run: () => codonPuzzle({ title: 'Read the message', codons: ['AUG', 'GGC', 'UUU', 'UAA'], chart: CODON_CHART, prompt: 'Tap the chart entry for each codon in order, starting with the highlighted one.',
-      hints: ['Find the highlighted codon on the chart.', 'AUG is the start. Then GGC, then UUU, then UAA.', 'AUG = Met, GGC = Gly, UUU = Phe, UAA = STOP.'],
+      hints: ['Find the highlighted codon on the chart.', 'AUG is the start. Then GGC, then UUU, then UAA.', 'AUG = Met (methionine), GGC = Gly (glycine), UUU = Phe (phenylalanine), UAA = STOP.'],
       success: 'Met–Gly–Phe… STOP! The chain is done.',
       onDone: () => { grant({ flags: { proteinDone: true }, lums: ['hodgkin'] }, () => say([['mom', 'A new protein chain. It still has to fold into shape and get delivered to the membrane. The Golgi handles shipping.']], () => { buildEnts(); updateObjective(); })); } }),
   }));
