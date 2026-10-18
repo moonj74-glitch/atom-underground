@@ -1,0 +1,65 @@
+/* ===================== ATOM UNDERGROUND — FINALE: ZOOM OUT, CREDITS, THE RECOVERED GARDEN ===================== */
+/* After the Gloom Machine: the view pulls back from an atom to a molecule, a cell, the earthworm, the Captain, Earth and
+   space, with each step's real size. Then credits, then home to the station garden and free exploration.
+   finaleDone is saved with the victory (in gloomWin), so closing the game partway through never loses the ending:
+   travel home from any campfire and the homecoming plays on arrival. */
+
+const ZOOM = [
+  { t: 'An atom', size: 'about 0.1 nanometer across', line: 'Where you started: protons, neutrons and electrons. Hydrogen was your first friend down here.', art: () => squish({ id: 'el', ...elSpec('H') }, { size: 110 }) },
+  { t: 'A molecule', size: 'water: about 0.3 nanometer • a protein: about 5 nanometers', line: 'Atoms joined into molecules: water, carbon dioxide, and the long protein chains you built at Ribosome Row.', art: () => `<svg viewBox="0 0 120 90" width="150" aria-hidden="true"><line x1="60" y1="40" x2="28" y2="66" stroke="#fff" stroke-width="5"/><line x1="60" y1="40" x2="92" y2="66" stroke="#fff" stroke-width="5"/><circle cx="60" cy="40" r="22" fill="#ff5d6c"/><circle cx="28" cy="66" r="14" fill="#5fd0ff"/><circle cx="92" cy="66" r="14" fill="#5fd0ff"/></svg>` },
+  { t: 'A cell', size: 'about 20 micrometers: roughly 200,000 atoms side by side', line: 'Molecules working together make a living cell. You saw its membrane, nucleus, ribosomes, Golgi and mitochondria.', art: () => `<svg viewBox="0 0 120 100" width="150" aria-hidden="true"><ellipse cx="60" cy="50" rx="54" ry="44" fill="#f0a0c8" stroke="#c86ad0" stroke-width="4"/><circle cx="52" cy="46" r="16" fill="#8a6af0"/><ellipse cx="88" cy="64" rx="10" ry="5" fill="#ff8a4a"/><ellipse cx="30" cy="70" rx="9" ry="5" fill="#ff8a4a"/><circle cx="84" cy="34" r="3" fill="#6a4a9a"/><circle cx="76" cy="40" r="3" fill="#6a4a9a"/></svg>` },
+  { t: 'An earthworm', size: 'about 10 centimeters: about 5,000 cells end to end', line: 'An earthworm is built from a huge number of cells of many different kinds, all working together.', art: () => `<svg viewBox="0 0 160 70" width="170" aria-hidden="true"><path d="M10 40 C30 10 50 60 70 35 S110 10 130 35 S150 50 152 40" stroke="#e08a8a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M58 30 l0 18 M64 28 l0 18" stroke="#c06a6a" stroke-width="3"/><circle cx="148" cy="38" r="2.5" fill="#1b1030"/></svg>` },
+  { t: 'You, the Captain', size: 'about 1.5 meters: about 15 earthworms tall', line: 'Your body is made of cells too: tens of trillions of them.', art: () => capSquish({ size: 120 }) },
+  { t: 'Earth', size: 'about 12,700 kilometers across: roughly 8 million Captains', line: 'One planet, full of living things built from the same elements you met underground.', art: () => `<svg viewBox="0 0 100 100" width="140" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#2a6cc4"/><path d="M24 34 C34 22 50 26 48 40 S30 52 26 44Z M58 58 C70 50 82 60 74 74 S56 74 58 58Z M60 20 C68 18 76 26 70 32Z" fill="#3a9a5a"/><circle cx="50" cy="50" r="44" fill="none" stroke="#9fe8ff" stroke-width="3" opacity=".6"/></svg>` },
+  { t: 'Space', size: 'our galaxy: about 100,000 light-years across', line: 'Stars are mostly hydrogen and helium, just as Cecilia Payne showed. Many of the heavier elements in you were made in stars and stellar explosions long ago.', art: () => `<svg viewBox="0 0 140 90" width="170" aria-hidden="true">${[[10, 12], [40, 70], [70, 20], [100, 60], [128, 18], [20, 50], [86, 84], [116, 40], [56, 46]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.6 : 3}" fill="${i % 2 ? '#ffd76a' : '#ffffff'}"/>`).join('')}<circle cx="70" cy="45" r="5" fill="#ffd23f"/></svg>` },
+];
+function finale() {
+  speakStop(); music('explore');
+  let i = 0;
+  const step = () => {
+    if (i >= ZOOM.length) return credits(homecoming);
+    const z = ZOOM[i], last = i === ZOOM.length - 1;
+    const p = openPanel(`<div class="eyebrow">Zooming out • ${i + 1} of ${ZOOM.length}</div><div class="scale"><div class="big">${z.art()}</div><h2>${esc(z.t)}</h2><p><b>${esc(z.size)}</b></p><div class="lbody"><p>${esc(z.line)}</p></div>
+      <div class="bar" aria-hidden="true"><i style="margin-left:${Math.round(i / (ZOOM.length - 1) * 96)}%"></i></div></div>
+      <div class="lfoot"><div class="row"><span class="tiny muted">Sizes are rounded.</span><span class="sp"></span><button class="btn" data-k="next">${last ? 'Roll the credits' : 'Zoom out'}</button></div>${voiceBar()}</div>`, 'lesson', null);
+    wireVoice(p, () => `${z.t}. ${z.size}. ${z.line}`);
+    if (S.set.narr) speakText(`${z.t}. ${z.size}. ${z.line}`);
+    $('[data-k=next]', p).onclick = () => { speakStop(); SFX.blip(); i++; step(); };
+  };
+  step();
+}
+function credits(done) {
+  const tracks = Object.values(ALL_TRACKS).map(t => `<p>${esc(t.name)} • ${esc(t.by)}</p>`).join('');
+  const n = Object.keys(S.friends).length;
+  const p = openPanel(`<div class="eyebrow">Squish Cosmos</div><h2>Atom Underground</h2><div class="credits">
+    <h3>Starring</h3><p>The Captain (that’s you)</p><p>Mom, on the radio</p><p>Dad, with his guitar</p><p>Bro, with the Shrink Drive</p><p>The Cuddle Fox</p><p>…and ${n} element friends</p>
+    <h3>Villains</h3><p>Director Drab • Baron Von Smog • the Gloom Alliance: Fog, Static and Junk</p>
+    <h3>Scientists on the Luminary cards</h3><p>${LUMS.map(l => esc(l.name)).join(' • ')}</p>
+    <h3>Music</h3><p class="tiny muted">Public-domain compositions in new synthesized arrangements</p>${tracks}
+    <h3>Science sources</h3><p>IUPAC • Royal Society of Chemistry • American Chemical Society • OpenStax Chemistry 2e and Biology 2e • US EPA • NASA • NIH NCBI Bookshelf</p>
+    <p class="tiny muted">The game simplifies real science into models. Where a model stops working, the game says so.</p>
+    <h3>Thank you for playing</h3><p>The garden is waiting.</p></div>
+    <div class="row c"><button class="btn big" data-k="ok">Go home</button></div>`, 'lesson', null);
+  $('[data-k=ok]', p).onclick = () => { closePanel(true); done(); };
+}
+function homecoming() {
+  closePanel(true);
+  setMode('trans');
+  const el = $('#trans'); el.classList.add('on');
+  el.innerHTML = `<div class="tr-ring" style="--k:3"></div><div class="tr-txt"><b>${esc(MAPS.station.name)}</b><span>back to full size</span></div>`;
+  setTimeout(() => {
+    el.classList.remove('on');
+    S.flags.homeSeen = true; loadMap('station', 7, 9, 'up'); setMode('world'); music('explore'); saveGame(); updateObjective();
+    say([['sign', 'Back at full size. The station garden is green again, and the soil is moving.'],
+      ['bro', 'Look! The earthworm! Its cells are working again, and so is the soil it keeps loose.'],
+      ['mom', 'Atoms make molecules. Molecules make cells. Cells make the earthworm, and the earthworm helps the whole garden. Everything’s connected, Captain.'],
+      ['dad', 'So… campfire song? I’ve been saving one.'],
+      ['fox', 'The Cuddle Fox flops down in the flowers, very pleased with everybody.'],
+      ['bro', 'The Shrink Drive pad can take you back to anywhere we’ve been. And the expedition beacons at the Carbon Gate are online now: a plant cell and a bacterium.'],
+      ['mom', 'There are still elements out there to meet, Captain. All 118 of them. And a few Luminary cards you might have missed.']], () => updateObjective());
+  }, S.set.reduced ? 500 : 1200);
+}
+/* the station after the story: the pad becomes a travel beacon */
+function stationTravel() {
+  say([{ who: 'bro', text: 'Shrink Drive’s warm. Where to, Captain?', choices: [{ label: 'Pick a place', fn: openTravel }, { label: 'Not now', fn: () => { } }] }]);
+}

@@ -389,7 +389,7 @@ function smogWin() {
     ['sign', 'Baron Von Smog dives into his own particle filter. It works perfectly: he’s trapped in there with all his soot. Baron Von Smog is defeated.'],
     ['dad', 'Look outside, Captain. The springs are calming down. The marsh is clearing.'],
     ['bro', 'Uh, guys? My scanner just picked up the Gloom Alliance. They grabbed parts from Drab’s stamper and Smog’s stacks…'],
-    ['mom', '…and they’re heading into a living cell. An animal cell in the station garden. The exit past the refinery leads to the Carbon Gate.']], () => { loadMap('refinery', P.x, P.y, P.dir); buildEnts(); updateObjective(); })));
+    ['mom', '…and they’re heading into a living cell: an animal cell, inside one of the earthworms in our station garden. The exit past the refinery leads to the Carbon Gate.']], () => { loadMap('refinery', P.x, P.y, P.dir); buildEnts(); updateObjective(); })));
 }
 defArea('refinery', {
   act: 2, name: 'Smog’s Refinery', theme: 'refinery', arrive: 'refArrive', need: 'springsDone', camp: { x: 4, y: 8, dir: 'left' },

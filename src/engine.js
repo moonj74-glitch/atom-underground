@@ -51,6 +51,7 @@ function travel(to, x, y, dir, note) {
   setTimeout(() => {
     el.classList.remove('on');
     loadMap(to, x, y, dir || 'down'); setMode('world'); music('explore'); updateObjective();
+    if (to === 'station' && S.flags.finaleDone && !S.flags.homeSeen && typeof homecoming === 'function') return homecoming();
     const A = AREAS[to];
     if (A && A.arrive && !S.flags[A.arrive]) { S.flags[A.arrive] = true; saveGame(); if (A.onArrive) return A.onArrive(); }
     saveGame();
@@ -74,7 +75,7 @@ function openTravel() {
   const spots = travelSpots().filter(s => s.map !== S.pos.map);
   if (!spots.length) return say([['dad', 'This is the only campfire we’ve built so far. More places will show up here as we explore.']]);
   const p = openPanel(`${X}<div class="eyebrow">Shrink Drive beacon</div><h2>Travel</h2><p class="muted">Dad’s campfires double as Shrink Drive beacons. Pick a place you’ve already visited.</p>
-    <div class="opts">${spots.map((s, i) => `<button class="opt" data-i="${i}">${esc(s.name)}${s.act ? `<small>Act ${s.act}</small>` : ''}</button>`).join('')}</div>`, 'lesson', null);
+    <div class="opts">${spots.map((s, i) => `<button class="opt" data-i="${i}">${esc(s.name)}${s.act ? `<small>${typeof s.act === 'number' ? 'Act ' + s.act : esc(s.act)}</small>` : ''}</button>`).join('')}</div>`, 'lesson', null);
   $$('.opt', p).forEach(b => b.onclick = () => { const s = spots[+b.dataset.i]; closePanel(true); travel(s.map, s.x, s.y, s.dir, 'Shrink Drive beacon'); });
 }
 

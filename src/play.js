@@ -44,6 +44,7 @@ function buildEnts() {
     add({ id: 'bro', x: 12, y: 5, spr: 'person', pal: PALS.bro, dir: 'down', name: 'Bro', talk: talkBro, mark: () => f.intro && !f.stardust });
     add({ id: 'dad', x: 10, y: 9, spr: 'person', pal: PALS.dad, dir: 'left', name: 'Dad', talk: () => say([['dad', f.hydrogen ? 'Ready when you are, Captain. I packed my guitar.' : 'Go see what your brother built. I’ll be right here.']]) });
     add({ id: 'fox', x: 4, y: 9, spr: 'fox', pal: PALS.fox, name: 'Cuddle Fox', talk: () => say([['fox', 'The Cuddle Fox wags its whole body. It definitely wants to come along.']]) });
+    if (f.finaleDone) add({ id: 'worm', x: 13, y: 2, spr: 'blob', pal: blobPal('#e08a8a', '#ffd0d0'), name: 'Earthworm', talk: () => say([['sign', 'The earthworm wriggles happily through the soil. Somewhere inside it, one particular cell is doing just fine.']]) });
     if (f.stardust && !f.hydrogen) add({ id: 'H', x: 11, y: 7, spr: 'blob', pal: blobPal(...FRIENDS.H.pix), label: 'H', float: true, talk: () => startEncounter('hydrogen'), mark: () => true });
   }
   if (map === 'town') {
@@ -117,7 +118,7 @@ function interact() {
     case 'G': return talkGate();
     case 'K': return talkMomStation();
     case 'B': return talkBro();
-    case 'f': case 'q': return say([['sign', S.flags.leftStation ? 'The flowers are bright again, at least up here.' : 'The flowers are fading to gray. Drab is definitely involved.']]);
+    case 'f': case 'q': return say([['sign', S.flags.finaleDone ? 'The flowers are bright again, and the soil is soft and dark. The earthworms are busy.' : 'The flowers are fading to gray. Drab is definitely involved.']]);
     case '*': return say([['sign', 'A glowing crystal. It hums a little when you stand close.']]);
     case 'w': return say([['sign', 'An underground stream. The bridge is the dry way across.']]);
     case 'F': return say([['sign', S.flags.bossDone ? 'The old factory is a cozy workshop now.' : 'Gray metal walls. You can hear stamping inside: ka-CHUNK, ka-CHUNK.']]);
@@ -243,6 +244,7 @@ function objectives() {
   const f = S.flags, o = [];
   const A = AREAS[S.pos.map]; if (A && A.objectives) return A.objectives(f);
   if (S.pos.map === 'station') {
+    if (f.finaleDone) return ['Garden saved! Step on the pad to travel.', 'Optional: expeditions, all 118 elements.'];
     if (!f.stardust) o.push('Talk to Bro at the engineering console.');
     else if (!f.hydrogen) o.push('Say hi to the tiny squish near Bro.');
     else o.push('Step onto the glowing Shrink Drive pad.');
@@ -267,6 +269,7 @@ function worldHints() {
   const f = S.flags;
   const A = AREAS[S.pos.map]; if (A && A.hints) return A.hints(f);
   if (S.pos.map === 'station') {
+    if (f.finaleDone) return ['Step on the glowing pad to travel anywhere you’ve been.', 'The Carbon Gate has expedition beacons: a plant cell and a bacterium. Wild spots everywhere still turn up new elements.', 'Check Menu → Dex to see which elements you haven’t met yet, and where to look.'];
     if (!f.stardust) return ['Bro is standing by the blue console on the right side of the station.', 'Walk up next to Bro so you’re facing him, then press A to talk.', 'Use the arrows to walk right until you reach Bro, then press A. He’ll teach you about stardust.'];
     if (!f.hydrogen) return ['There’s a tiny light-blue squish floating near Bro.', 'Walk up to Hydrogen and press A. That starts your first encounter.', 'Face Hydrogen, press A, then pick SCAN, then ACT → Invite it along.'];
     return ['The Shrink Drive pad is the glowing square in the middle.', 'Walk onto any of the four glowing tiles.', 'Walk down and to the middle of the room and step on the green pad.'];
@@ -318,11 +321,13 @@ function talkBro() {
       say([['bro', 'Oh, and one of the sandwich atoms followed me back. It’s floating right there. Say hi!']], () => { buildEnts(); updateObjective(); });
     }));
   if (!f.hydrogen) return say([['bro', 'Go say hi to the little one! It’s right there.']]);
+  if (f.finaleDone) return stationTravel();
   say([['bro', 'Shrink Drive’s warmed up. Step on the pad when you’re ready. Try not to turn into a sandwich.']]);
 }
 function stepPad() {
   const f = S.flags;
   if (!f.hydrogen) { say([['bro', 'Whoa, hold up! Talk to me first. The Shrink Drive needs a little prep.']]); return; }
+  if (f.finaleDone) return stationTravel();
   say([
     ['dad', 'I’m coming with you. Somebody has to play the campfire songs.'],
     ['fox', 'The Cuddle Fox leaps into your arms. It’s coming too!'],

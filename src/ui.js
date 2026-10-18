@@ -17,6 +17,7 @@ function portrait(who) {
   if (who === 'cap') return capSquish();
   if (who === 'dad' || who === 'mom' || who === 'bro') return squish({ id: who });
   if (who === 'fox') return squish(FOX);
+  if (who === 'cell') return squish({ id: 'res', shape: 'big', body: S.flags.gloomDone ? ['#f0a0c8', '#ffe0f0'] : ['#9a8a96', '#d8ccd4'], eyes: S.flags.gloomDone ? 'happy' : 'sleepy', mouth: S.flags.gloomDone ? 'smile' : 'flat', f: [] });
   if (who === 'drab') return `<span class="sq">${villainSVG('gray')}</span>`;
   if (VILLAINS[who]) return `<span class="sq">${villainSVG(VILLAINS[who].art)}</span>`;
   if (who.startsWith('res')) { const tag = who.split(':')[1]; return squish({ id: 'res', shape: 'round', body: tag ? ['#8a8a92', '#d0d0d6'] : ['#ffb86b', '#ffe9cf'], eyes: tag ? 'sleepy' : 'happy', mouth: tag ? 'flat' : 'smile', f: tag ? ['label'] : [], label: tag || '' }); }

@@ -246,7 +246,7 @@ function drawTile(ctx, ch, tx, ty, px, py, theme, t, below) {
     case 'k': floor(); { const open = S.flags.chestOpen; R('#7a4f2e', 2, open ? 8 : 6, 12, open ? 7 : 9); R('#ffd23f', 7, open ? 9 : 9, 2, 2); if (open) R('#3a2510', 2, 6, 12, 2); else R('#5a3a20', 2, 9, 12, 1); } break;
     case 'P': R(theme === 'station' ? '#2c3266' : T.floor, 0, 0, 16, 16); R('#78f0c6', 1, 1, 14, 14); R('#2c3266', 3, 3, 10, 10); if ((t / 300 | 0) % 2) R('#c9fff0', 6, 6, 4, 4); break;
     case 'f': case 'q': {
-      const gray = !S.flags.leftStation;
+      const gray = !S.flags.finaleDone;
       R('#5a3a20', 0, 0, 16, 16); R('#6b4528', 0, 0, 16, 2);
       const cols = gray ? ['#8a8a92', '#a0a0a8', '#6f6f78'] : ['#ff7fbf', '#ffd23f', '#78f0c6'];
       R(gray ? '#6f6f78' : '#3a9a5a', 2, 6, 12, 8); R(cols[(tx + ty) % 3], 3 + (h * 6 | 0), 3, 3, 3); R(cols[(tx + ty + 1) % 3], 9 - (h * 3 | 0), 7, 3, 3);

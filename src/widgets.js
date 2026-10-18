@@ -239,3 +239,59 @@ function orderPuzzle(o) {
   };
   draw();
 }
+
+/* ---------- copy a DNA strand into RNA, base by base (tap a spot, then a base) ---------- */
+const RNA_PAIR = { A: 'U', T: 'A', C: 'G', G: 'C' };
+function pairPuzzle(o) {
+  const dna = o.dna.split(''), rna = dna.map(() => null); let cur = 0;
+  const hb = hintButton(o.hints);
+  const p = openPanel(`${X}<div class="eyebrow">${esc(o.eyebrow || 'Nucleus Library')}</div><h2>${esc(o.title)}</h2><p>${o.prompt}</p>
+    <div class="strands"><div class="strand dna" aria-label="DNA strand">${dna.map((b, i) => `<span class="bs b${b}${i % 3 === 2 ? ' gap' : ''}">${b}</span>`).join('')}</div>
+    <div class="strand rna">${dna.map((b, i) => `<button class="bs slotb${i % 3 === 2 ? ' gap' : ''}" data-i="${i}" aria-label="RNA spot ${i + 1}, across from DNA ${b}">?</button>`).join('')}</div></div>
+    <div class="row c basepick">${['A', 'U', 'G', 'C'].map(b => `<button class="btn bsb b${b}" data-b="${b}">${b}</button>`).join('')}</div>
+    <p class="tiny muted">DNA uses A, T, G and C. RNA uses A, U, G and C: U (uracil) takes the place of T.</p>
+    <p class="fb" aria-live="polite"></p><div class="row">${hb.html}<button class="btn ghost" data-k="clear">Clear</button><span class="sp"></span><button class="btn" data-k="check">Check copy</button></div>`, 'lesson', null);
+  const fb = $('.fb', p); hb.wire(p, fb);
+  const draw = () => $$('.slotb', p).forEach(b => { const i = +b.dataset.i, v = rna[i]; b.textContent = v || '?'; b.className = 'bs slotb' + (i % 3 === 2 ? ' gap' : '') + (v ? ' b' + v : '') + (i === cur ? ' cur' : ''); b.setAttribute('aria-pressed', i === cur); });
+  $$('.slotb', p).forEach(b => b.onclick = () => { cur = +b.dataset.i; SFX.blip(); draw(); });
+  $$('.bsb', p).forEach(b => b.onclick = () => { rna[cur] = b.dataset.b; SFX.blip(); fb.textContent = ''; const nx = rna.findIndex((v, i) => !v && i > cur); cur = nx >= 0 ? nx : Math.min(cur + 1, dna.length - 1); draw(); });
+  $('[data-k=clear]', p).onclick = () => { rna.fill(null); cur = 0; draw(); };
+  $('[data-k=check]', p).onclick = () => {
+    if (rna.some(v => !v)) { SFX.no(); fb.textContent = 'Fill every spot first.'; return; }
+    const bad = rna.findIndex((v, i) => v !== RNA_PAIR[dna[i]]);
+    if (bad < 0) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; }); setTimeout(() => { closePanel(true); o.onDone(rna.join('')); }, 1600); return; }
+    SFX.no(); const d = dna[bad];
+    fb.textContent = `Spot ${bad + 1}: DNA ${d} pairs with RNA ${RNA_PAIR[d]}${d === 'A' ? ' (RNA has U instead of T)' : ''}, not ${rna[bad]}.`;
+    cur = bad; draw();
+  };
+  draw();
+}
+
+/* ---------- read codons with a small codon chart and build the amino-acid chain ---------- */
+function codonPuzzle(o) {
+  const chain = []; const hb = hintButton(o.hints);
+  const p = openPanel(`${X}<div class="eyebrow">${esc(o.eyebrow || 'Ribosome Row')}</div><h2>${esc(o.title)}</h2><p>${o.prompt}</p>
+    <div class="codons">${o.codons.map((c, i) => `<span class="cdn" data-i="${i}">${c}</span>`).join('')}</div>
+    <div class="chain" aria-live="polite"></div>
+    <p class="tiny">Codon chart (a small part of it):</p>
+    <div class="opts chart">${Object.entries(o.chart).map(([c, a]) => `<button class="opt" data-c="${c}"><b>${c}</b><small>${a}</small></button>`).join('')}</div>
+    <p class="fb" aria-live="polite"></p><div class="row">${hb.html}<button class="btn ghost" data-k="reset">Start over</button></div>`, 'lesson', null);
+  const fb = $('.fb', p); hb.wire(p, fb);
+  const draw = () => {
+    $$('.cdn', p).forEach(c => { const i = +c.dataset.i; c.classList.toggle('done', i < chain.length); c.classList.toggle('cur', i === chain.length); });
+    $('.chain', p).innerHTML = chain.length ? chain.map(a => `<span class="aa">${a}</span>`).join('<i>–</i>') : '<span class="muted tiny">The chain starts here.</span>';
+  };
+  $$('.chart .opt', p).forEach(b => b.onclick = () => {
+    const want = o.codons[chain.length]; if (!want) return;
+    if (b.dataset.c !== want) { SFX.no(); fb.textContent = `The ribosome is reading ${want}, not ${b.dataset.c}. Find ${want} on the chart.`; return; }
+    SFX.blip(); fb.textContent = '';
+    const a = o.chart[want];
+    if (/stop/i.test(a)) {
+      draw(); SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(x => { if (!x.classList.contains('close')) x.disabled = true; });
+      setTimeout(() => { closePanel(true); o.onDone(chain.slice()); }, 1700); chain.push('stop'); $$('.cdn', p).forEach(c => c.classList.add('done')); return;
+    }
+    chain.push(a.split(' ')[0]); draw();
+  });
+  $('[data-k=reset]', p).onclick = () => { chain.length = 0; fb.textContent = ''; draw(); };
+  draw();
+}

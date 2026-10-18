@@ -15,15 +15,17 @@ Object.assign(THEMES, {
   plant: { floor: '#3f6e3a', floor2: '#467842', wall: '#123014', wallFace: '#285a26', line: '#6aa55e' },
   bact: { floor: '#2f6a6e', floor2: '#357478', wall: '#0f2a2c', wallFace: '#1f4c50', line: '#5aa6aa' },
   garden: { floor: '#2c3266', floor2: '#343b78', wall: '#141838', wallFace: '#232a5c', line: '#3e4688' },
+  gate: { floor: '#3a3a48', floor2: '#424252', wall: '#121218', wallFace: '#2a2a36', line: '#5a5a70' },
 });
-'mZXprvyORnaL~CVDtWQ'.split('').forEach(ch => SOLID.add(ch));
+'mZXprvyORnaL~CVDtWQhei'.split('').forEach(ch => SOLID.add(ch));
 /* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
+const CELLISH = ['cell', 'nucleus', 'mito'];
 const recovered = th => (['marsh', 'works', 'springs', 'refinery'].includes(th) && S.flags.smogDone) || (['cell', 'nucleus', 'mito'].includes(th) && S.flags.gloomDone) || (th === 'factory' && S.flags.drabDone);
 
 const TILE_EXT = {
   '>': (c, R, floor, h, t) => { floor(); R('#0b0820', 3, 1, 10, 15); R('#78f0c6', 3, 1, 10, 1); R('#78f0c6', 3, 1, 1, 15); R('#78f0c6', 12, 1, 1, 15); if ((t / 300 | 0) % 2) R('#c9fff0', 7, 6 + ((t / 150 | 0) % 6), 2, 2); },
   'm': (c, R, floor, h, t, th) => { floor(); const on = recovered(th) || ((t / 500 | 0) % 2); R('#3d4a7a', 1, 2, 14, 13); R(th === 'factory' && !S.flags.drabDone ? '#8a8a92' : '#6fe8ff', 3, 4, 10, 5); R('#1a1f40', 3, 11, 10, 2); if (on) R('#ffffff', 4 + (h * 6 | 0), 6, 2, 1); R('#ffd23f', 12, 11, 2, 2); },
-  'Z': (c, R) => { R('#4b4b55', 0, 0, 16, 16); for (let i = 0; i < 4; i++) R(i % 2 ? '#c0182a' : '#e8e8ee', 0, 2 + i * 3, 16, 2); R('#2a2a30', 7, 0, 2, 16); },
+  'Z': (c, R, floor, h, t, th) => { if (CELLISH.includes(th)) { floor(); R('#4a4a58', 1, 3, 14, 11); R('#6a6a7a', 3, 1, 9, 5); R('#2a2a34', 4, 7, 2, 2); R('#2a2a34', 10, 7, 2, 2); R('#2a2a34', 6, 11, 4, 1); return; } R('#4b4b55', 0, 0, 16, 16); for (let i = 0; i < 4; i++) R(i % 2 ? '#c0182a' : '#e8e8ee', 0, 2 + i * 3, 16, 2); R('#2a2a30', 7, 0, 2, 16); },
   'X': (c, R, floor, h, t) => { R('#05030f', 0, 0, 16, 16); R('#120b30', 0, 0, 16, 3); if (h > .7) R('#2a1f5e', (h * 13 | 0), 8, 2, 1); },
   'r': (c, R, floor, h) => { floor(); R('#5a4a40', 2, 4, 12, 10); R('#7a6656', 3, 4, 8, 4); R('#3a2e28', 2, 12, 12, 2); },
   'j': (c, R, floor, h, t, th) => { floor(); if (th === 'factory') { R('#3a3a44', 0, 3, 16, 10); for (let i = 0; i < 4; i++) R('#6e6e7a', ((i * 4 + (S.set.reduced ? 0 : (t / 120 | 0))) % 16), 5, 2, 6); } else { R('#6a4a30', 2, 0, 2, 16); R('#6a4a30', 12, 0, 2, 16); for (let i = 0; i < 4; i++) R('#8a6a48', 1, i * 4 + 1, 14, 2); } },
@@ -42,5 +44,11 @@ const TILE_EXT = {
   't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
   'W': (c, R, floor, h, t, th) => { R(th === 'plant' ? '#6a8a3a' : '#2a6a5a', 0, 0, 16, 16); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 0, 16, 2); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 8, 16, 2); },
   'Q': (c, R, floor, h, t) => { floor(); R('#1a3c6e', 1, 1, 14, 14); R('#5ae8ff', 3, 3, 10, 10); if (!S.set.reduced) R('#ffffff', 4 + ((t / 200 | 0) % 8), 7, 2, 2); },
+  /* a mitochondrion (orange, folded inner membrane) in any cell */
+  'h': (c, R, floor, h, t, th) => { floor(); R('#ff8a4a', 1, 2, 14, 12); R('#ffc49c', 3, 5, 3, 6); R('#ffc49c', 7, 4, 2, 8); R('#ffc49c', 10, 5, 3, 6); if (S.flags.gloomDone || th !== 'mito') R('#fff2c0', 13, 3, 1, 1); },
+  /* a plant cell's large central vacuole */
+  'e': (c, R, floor, h, t) => { R('#3a86c8', 0, 0, 16, 16); R('#6ab4f0', (h * 10 | 0) + 1, 3, 3, 1); if (!S.set.reduced && (t / 500 | 0) % 2) R('#a8dcff', (h * 7 | 0) + 4, 10, 2, 1); },
+  /* a bacterium's DNA in its nucleoid: no nucleus around it */
+  'i': (c, R, floor, h, t) => { floor(); R('#ffd76a', 2, 3 + (h * 3 | 0), 12, 2); R('#ff9ad0', 3, 8, 10, 2); R('#ffd76a', 5, 12 - (h * 3 | 0), 8, 2); R('#ff9ad0', 2, 3, 2, 9); },
   'u': (c, R, floor, h, t, th) => { const T = THEMES[th]; R(h < .5 ? T.floor2 : T.floor, 0, 0, 16, 16); if (h > .6) R(T.line, (h * 9 | 0) + 2, (h * 13 | 0) % 12 + 2, 3, 3); },
 };
