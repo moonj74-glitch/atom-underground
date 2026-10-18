@@ -1,0 +1,171 @@
+# Atom Underground — science ledger
+
+This ledger links each lesson, puzzle, Dex entry and Luminary card to a source, says how far that claim was checked,
+and names the simplification the game makes. **This is not a statement that the game has been fact-checked.**
+Nothing here has been independently reviewed yet. ChatGPT's review of the returned source is the first outside check.
+
+## How the claims were checked (October 2026 build)
+
+From this build environment the source sites (iupac.org, periodic-table.rsc.org, acs.org, openstax.org, epa.gov,
+nobelprize.org, wikipedia.org) **could not be opened**: requests failed with DNS or proxy errors. A web *search* tool
+did work. It returns a search engine's summary of matching pages, not the page itself. So the strongest status below
+is "search-corroborated", which is weaker than reading the source.
+
+| Code | Meaning |
+|---|---|
+| **SC** | Search-corroborated: matched by a web search summary in this session. The source page itself was not opened. |
+| **TB** | Standard textbook content consistent with the listed source. Not individually checked in this session. |
+| **SIM** | A deliberate simplification. The game's own text names the limit (shown in quotes). |
+| **OPEN** | Unresolved: needs a human check before release. |
+
+Source shorthand: **OS-C** = OpenStax *Chemistry 2e*; **OS-B** = OpenStax *Biology 2e*; **RSC** = Royal Society of
+Chemistry periodic table (one page per element, linked from every Dex entry); **ACS-MS** = ACS Middle School Chemistry;
+**EPA-O3** = EPA ground-level ozone basics; **EPA-AR** = EPA "What is acid rain"; **IUPAC** = IUPAC periodic table.
+
+## Required safeguards (from the authorization) and where the game shows each
+
+| Safeguard | Where the game shows it | Status |
+|---|---|---|
+| Atomic number = protons | Tag Town identify; Isotope Mines; every Dex entry ("every X atom has N protons"); every wild find (SCAN → proton count → table) | TB (OS-C ch. 2) |
+| Isotopes differ in neutrons | Carbon twins (C-12 / C-14); Scan Falsifier claim 2; Drab's Scan Falsifier | TB |
+| Ion charge from electrons | Magnesium cart (12p 12n 10e = Mg²⁺); Falsifier claim 1; Crystal Crossing electron transfer | TB |
+| Radioactivity ≠ chemical reactivity | Carbon-14 line ("its nucleus changes… a nuclear change"); Hologram Lab ("chemistry and the Bond Bench can’t do it") | TB |
+| Noble gases "generally unreactive" | Argon fact ("generally doesn’t react") | TB |
+| Salt is an ionic lattice, not NaCl molecules | Crystal Crossing (choosing "one NaCl molecule" is explained as wrong); lattice builder | TB (pitch ref [2]) |
+| Conserve atoms (and charge where relevant) | Reactor Log, catalyst, scrubber, respiration and photosynthesis balancers count every atom; lattice alternates charges | TB |
+| Balance by quantities, not subscripts | Balancer locks formulas ("changing them would make a different substance"); smallest-whole-number check | TB |
+| Bond breaking takes energy, forming releases it | Energy Ledger sort + "energy from nothing" rejected | TB (OS-C ch. 5/7) |
+| Unsupported = "not supported by this model" | Bond Bench wrong set ("Other arrangements may exist… but they aren’t supported by this model") | SIM |
+| Measurements vs predictions vs unknown | Hall of Predictions sort; Dex note on elements 104–118 ("predictions") | TB |
+| Carbon alone is not alive | Carbon Gate sort (diamond, graphite, CO₂, coal vs earthworm, leaf, bacterium) | TB (OS-B ch. 2–3) |
+| ATP transfers energy, not from nothing | Splitter, Mitochondrion control, Gloom Machine | TB (OS-B ch. 6–7) |
+| Explain scale simply | Shrink Drive steps (1 m → 10 µm → <1 nm → 0.1 nm); grow steps; finale zoom-out | see "Scale" below |
+| One filter can’t remove every pollutant | Muck Monster "one big filter"; Smog's Mega-Filter | TB |
+| Neutral pH ≠ safe to drink | Neutralizer choice; springs tile text after recovery | TB |
+| Smog vs particles vs acid rain | Air monitor sort; Smog boss diagnosis | SC (EPA-O3, EPA-AR) |
+| No chloroplasts or cell wall in the animal cell | Animal-cell maps (membrane, nucleus, mito, core) use no `W` wall or chloroplast tiles; tests/areas.js lists every area's tiles | checked in code |
+| Plants have mitochondria; bacteria have ribosomes, no nucleus, no mitochondria | Plant comparison sort; plant `h` tiles; bacterium checklist | SC (see Act III) |
+
+## Phase Zero and Act I — the Element Underground
+
+| Claim (as written in the game) | Where | Source | Status / simplification |
+|---|---|---|---|
+| Nearly all hydrogen formed in the first few minutes after the Big Bang; stars are mostly H and He (Payne) | Stardust lesson; H Dex; Payne card; finale | OS-C; NASA (pitch ref [1]) | SC (Payne thesis 1925; Russell urged her to qualify it, then agreed in 1929) |
+| Neutron-star mergers are *a* source of gold | Stardust lesson | NASA (pitch ref [1]) | TB; wording avoids "only" |
+| Elements arranged by atomic number; families share properties (groups 1, 2, 17, 18) | Family Reunion | OS-C ch. 2.5; IUPAC | TB |
+| Mendeleev predicted gallium (1871); found 1875; predicted density 5.9 g/cm³, re-measured 5.9 | Hall of Predictions; Ga Dex; Mendeleev card | RSC (Ga) | SC. **OPEN:** the first measurement value (4.7) is reported differently in sources; the game says only "measured again, and got 5.9". |
+| Moseley (1913) showed the table is ordered by atomic number | Mendeleev card | — | TB |
+| Carbon-12 and carbon-14: same 6 protons, different neutrons; C-14 radioactive over thousands of years | Carbon twins | RSC (C) | SC (C-14 half-life about 5,700 years) |
+| Mg ion: 12 protons, 10 electrons is still magnesium | Sorting carts; Mg card | OS-C | TB |
+| Graphite (carbon, a nonmetal) conducts | Property Lab; C Dex | RSC (C) | TB |
+| Copper conducts; iron is strongly attracted by magnets (with cobalt and nickel) | Property Lab; Cu/Fe Dex | RSC | TB. SIM: "one of the few" (gadolinium near room temperature omitted) |
+| Water, CO₂, methane, ammonia models; methane and ammonia are really 3D | Bond Bench | ACS-MS | TB; SIM noted in each model ("This flat model shows the connections") |
+| Electron moves Na → Cl; ions attract; salt is a repeating lattice | Crystal Crossing; Drab boss BUILD | pitch ref [2] (UT Austin) | TB |
+| Curie: polonium and radium (1898); Nobel 1903 (shared) and 1911 | Curie card | nobelprize.org | SC |
+| Meitner and Frisch explained fission (1938–39); Hahn and Strassmann found barium | Meitner card | — | SC |
+| Elements 93–118 are made in labs (Np, Pu also in tiny natural traces); many last fractions of a second | Hologram Lab; Dex | RSC; IUPAC | TB |
+| Tc first artificially made element (1937); Pm has no stable isotopes | Tc/Pm Dex | RSC | TB |
+| Drab falsifies labels and readings; he never changes nuclei | Whole act; Scan Falsifier; boss "His stamps change the tags, not the atoms" | design rule | checked in text |
+
+## Act II — the Reaction Wastes
+
+| Claim | Where | Source | Status / simplification |
+|---|---|---|---|
+| A mixture's parts keep their properties: skim oil, magnet for iron, filter sand, evaporate for dissolved salt | Muck Monster | ACS-MS (ch. 5); OS-C ch. 1 | TB |
+| A filter can't catch dissolved salt (ions spread among water molecules) | Muck Monster SCAN; lesson review | OS-C ch. 11 | TB |
+| Physical vs chemical change; boiling bubbles are water vapor | Change Checker | ACS-MS (ch. 6) | TB |
+| 2 H₂ + O₂ → 2 H₂O; CH₄ + 2 O₂ → CO₂ + 2 H₂O; 2 CO + O₂ → 2 CO₂; CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂ | Reactor Log; Catalyst Lab; scrubber BUILD | OS-C ch. 4 | Checked by the balancer's own atom counts (tests/act2.js) |
+| Lavoisier: mass conserved; named oxygen and hydrogen; Marie-Anne recorded and illustrated experiments | Lavoisiers card | — | SC. **OPEN:** claims that Marie-Anne co-named elements are overstated in some sources; the card does not make them. |
+| Breaking bonds takes energy; forming releases it; net heat from burning methane | Energy Ledger | OS-C ch. 7 | TB |
+| A catalyst speeds a reaction and is not used up; platinum in catalytic converters | Catalyst Lab; Pt Dex | OS-C ch. 12 | SC |
+| Julian: physostigmine (1935); soybean sterols to hormones; NAS 1973 | Julian card | — | SC |
+| pH below 7 acidic, 7 neutral, above 7 basic; each unit ×10 | Testing station | OS-C ch. 14 | TB |
+| Red cabbage indicator: red/pink in acid, purple near neutral, blue-green to yellow in base | Testing station; item | ACS-MS | SC. SIM: "colors are a rough guide, not an exact measurement" |
+| Rain near the stacks pH 4.5 is acid rain | Testing station | EPA-AR | SC (EPA: normal rain about 5.6; acid rain lower) |
+| Limestone neutralizes acid; liming lakes and fields | Neutralizer; Ca | EPA-AR | SC |
+| Neutral water can still hold metals, chemicals or germs | Neutralizer choice | — | TB |
+| Ball: injectable chaulmoogra oil treatment; died at 24; credit restored later | Ball card | — | SC. **OPEN:** cause of death is disputed in sources; the card omits it. |
+| Ground-level ozone forms from NOx + VOCs in sunlight; worst on hot sunny days | Air monitor; Smog boss | EPA-O3 | SC |
+| Particle pollution = tiny solid/liquid bits; small enough to breathe deep | Air monitor | EPA (PM basics) | SC |
+| Acid rain mainly from SO₂ and NOx | Air monitor; Sulfur | EPA-AR | SC |
+| Particle filters (baghouses) trap soot; limestone scrubbers catch SO₂; taller stacks spread pollution | Smog boss | EPA | SC |
+| Molina and Rowland (1974): CFCs destroy stratospheric ozone; Montreal Protocol; Nobel 1995 | Molina card | — | SC; card distinguishes stratospheric from ground-level ozone |
+| Bertozzi: bioorthogonal chemistry; glycans; Nobel 2022 shared with Meldal and Sharpless | Bertozzi card (Carbon Gate) | nobelprize.org | SC |
+| Smog's refinery puts three pollution types in one place for comparison | Smog boss | — | SIM (model note "Villains and pollution") |
+
+## Act III — the Living Layer
+
+The host is one cell of an earthworm in the station garden (an animal cell). No chloroplasts and no cell wall
+appear there; plant and bacterial cells appear only on the post-story expeditions.
+
+| Claim | Where | Source | Status / simplification |
+|---|---|---|---|
+| Carbon is in living and nonliving things; life is organized cells built from carbohydrates, lipids, proteins, nucleic acids, plus water and ions | Carbon Gate | OS-B ch. 3 | TB |
+| Coal formed from ancient plants but is not made of working cells | Carbon Gate feedback | — | TB |
+| Small uncharged molecules (O₂, CO₂) diffuse through the bilayer; ions and glucose use channels/carriers down a gradient; pumps use ATP to move against it | Membrane Gate; Fog | OS-B ch. 5 | TB |
+| Sodium–potassium pump: Na⁺ out, K⁺ in, both against gradients, uses ATP | Membrane Gate; Gloom Machine | OS-B ch. 5.4 | TB |
+| Endocytosis: membrane folds around cargo into a vesicle | Entering the cell | OS-B ch. 5.4 | TB; SIM (the crew rides in a vesicle) |
+| Some cells (white blood cells) engulf bacteria; this one keeps it out | Fog | OS-B | TB |
+| DNA stays in the nucleus; a gene is copied into mRNA; pairing DNA A→U, T→A, C→G, G→C | Nucleus Library; Static | OS-B ch. 15 | TB. SIM: "This one is shortened to 12" bases |
+| Codons: AUG = Met (start), GGC = Gly, UUU = Phe, UAA = stop; distractors UUA Leu, GCC Ala, AAA Lys, UGG Trp | Ribosome Row | standard genetic code | SC (codon table) |
+| Ribosomes start at AUG and read three bases at a time to a stop codon | Static; Ribosome Row | OS-B ch. 15 | TB |
+| Protein path: rough ER ribosome → folds in ER → vesicle → Golgi tags/sorts → vesicle to membrane | Golgi; Gloom BUILD | OS-B ch. 4.4 | TB. SIM: "A real channel protein is hundreds of amino acids long" |
+| Lysosomes recycle worn-out proteins and old mitochondria | Junk | OS-B ch. 4 | TB (autophagy/mitophagy) |
+| Glycolysis happens in the cytoplasm: glucose → 2 pyruvate + a little ATP; pyruvate then enters mitochondria | Splitter | OS-B ch. 7.2 | SC (net 2 ATP, 2 NADH) |
+| C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O overall; energy captured in ATP, the rest heat | Mitochondrion control | OS-B ch. 7 | TB; SIM "really happens in many small steps" |
+| ATP → ADP when used; recharged with energy from food; three phosphates | ATP gauge; Phosphorus | OS-B ch. 6.4 | TB |
+| Mitochondria have their own DNA resembling bacterial DNA; endosymbiosis (Margulis 1967; Mereschkowski, Wallin earlier) | Margulis exhibit and card | — | SC |
+| Glial cells do more than support neurons; Barres | Neighbor Window; Barres card | — | SC |
+| An impaired cell can recover when its systems work again; a dead cell cannot be fixed by swapping parts | Gloom Machine | pitch [6–8] | TB; SIM (the dependency order is simplified to six systems) |
+| Plant cells: membrane, nucleus, mitochondria, ribosomes, plus chloroplasts, cellulose wall, large central vacuole | Plant expedition | OS-B ch. 4.3 | SC (plants retain mitochondria) |
+| 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂ with light energy | Chloroplast console | OS-B ch. 8 | TB |
+| Bacteria: DNA in a nucleoid, ribosomes, membrane, usually a wall; no nucleus, no mitochondria; ATP made at the membrane; translation can start while transcription continues | Bacterium expedition | OS-B ch. 4.2; Frontiers in Microbiology review (2021) | SC |
+| Many soil bacteria recycle nutrients for plants | Bacterium console | — | TB |
+| Franklin and Gosling: Photo 51; her data used by Watson and Crick; no single photo established the model | Franklin card and exhibit | — | SC |
+| Just: cell surface in fertilization; Spingarn Medal 1915; 1939 book | Just card | — | SC |
+| Hodgkin: penicillin, B12, insulin (1969); Nobel 1964 | Hodgkin card | — | SC |
+| Tu Youyou: artemisinin from sweet wormwood; cold extraction from an old text; Nobel 2015 (shared) | Tu card and exhibit | nobelprize.org | SC |
+| Turing (1952): reaction–diffusion patterns; found behind some, not all, biological patterns | Turing card and exhibit | — | SC |
+
+## Scale (Shrink Drive, grow pad, finale)
+
+| Value used | Status |
+|---|---|
+| Atom about 0.1 nm; water molecule about 0.3 nm; protein about 5 nm | TB (rounded) |
+| Animal cell "about 10 µm" (shrink) / "about 20 µm" (earthworm cell) | SC: typical animal cells are about 10–30 µm |
+| Bacterium about 1–2 µm | SC (sources range 0.2–10 µm; 1–2 µm is typical) |
+| 200,000 atoms across a cell (20 µm ÷ 0.1 nm) | arithmetic |
+| Earthworm about 10 cm; about 5,000 cells end to end (10 cm ÷ 20 µm) | arithmetic; earthworm length varies widely by species |
+| Human body: tens of trillions of cells | SC (about 30 trillion, Sender, Fuchs and Milo 2016) |
+| Earth about 12,700 km across; roughly 8 million Captains of 1.5 m | TB; arithmetic |
+| Milky Way about 100,000 light-years across | TB. **OPEN:** some recent estimates are larger; the text says "about". |
+
+## Dex: 118 element entries
+
+* Names, symbols and atomic numbers come from the game's 118-element table (`src/data.js`), which matches the IUPAC
+  table as of 2026 (118 named elements; nihonium, moscovium, tennessine, oganesson named 2016). TB.
+* Every entry links its RSC page (`srcFor()` in `src/elements.js`). Those pages could not be opened from this
+  environment, so **the 118 one-line facts in `ELFACTS` are not individually verified**. Facts for Li, C, Ga, Sm, Re, Fr, Ac and At were search-corroborated in this session; the rest are TB at best.
+* Elements 104–118 carry `pred: true`; their Dex entries say some properties are predictions.
+* Gameplay rarity (common / rare / ultra-rare) is a game setting and is labeled that way on every wild find and in
+  the Dex. It is not abundance.
+* Shinies are a color variant. The Dex and the wish pool both say a shiny is not an isotope.
+
+## Event-only finds
+
+| Event | Date used | Status |
+|---|---|---|
+| Mole Day | 22–24 October (23 Oct) | TB |
+| National Periodic Table Day (US) | 6–8 February (7 Feb) | SC (marks Newlands's 1863 table). **OPEN:** founding year reported as 2015 or 2016. The game does not state it. |
+| International Day of Women and Girls in Science (UN) | 10–12 February (11 Feb) | TB |
+| Earth Day | 21–23 April (22 Apr) | TB |
+
+## Luminary cards: open editorial items
+
+* Cards carry no portraits and no quotations, so there is no image or quote to source yet.
+* Daly's card now says she "is believed to be the first Black American woman" to earn a chemistry PhD, matching
+  Columbia's own wording (SC). Her cholesterol and nuclear-protein work: SC.
+* Identity statements ( Julian's NAS first; Barres's transgender identity and NAS membership;
+  Turing's prosecution) are search-corroborated only. They need a human check against a primary or encyclopedic
+  source before release, per CLAUDE.md.
+* Card links point to Wikipedia or nobelprize.org. Consider replacing Wikipedia links with institutional pages.
