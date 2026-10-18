@@ -132,7 +132,7 @@ body.reduced #dlgMore{animation:none}
 .lum{background:var(--panel);border:2px solid var(--butter);border-radius:16px;padding:12px 14px;margin:.6em 0;text-align:left}.lum.locked{border-color:var(--line);border-style:dashed}
 .lum-top b{display:block;font:800 1.15rem var(--display)}.lum-top span{font-size:.82rem;color:var(--muted)}
 /* menu */
-.tabs{display:flex;gap:4px;overflow-x:auto;margin-right:50px;padding-bottom:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-right:50px;padding-bottom:4px}
 .tabs button{flex:none;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--deep);font:800 .9rem var(--display)}
 .tabs button[aria-selected=true]{background:var(--mint);color:#0e2a22;border-color:var(--mint)}
 .friends{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -266,9 +266,9 @@ body.reduced .tr-ring{animation:none}
 .phbar i{position:absolute;top:-5px;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #1a1236;transition:left .3s}
 .phlab{display:flex;justify-content:space-between;margin-top:3px}
 @media (prefers-reduced-motion:reduce){.phbar i{transition:none}}
-.strands{display:flex;flex-direction:column;gap:6px;align-items:center;margin:.6em 0;overflow-x:auto}
+.strands{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:.6em 0}.cdb{display:flex;flex-direction:column;gap:4px}
 .strand{display:flex;gap:3px}.bs{display:inline-flex;align-items:center;justify-content:center;width:30px;height:34px;border-radius:8px;font:700 1rem var(--mono);border:2px solid var(--line);background:var(--panel)}
-.bs.gap{margin-right:8px}.strand.dna .bs{border-style:solid;background:#22305e}
+.strand.dna .bs{border-style:solid;background:#22305e}
 .bs.bA{background:#3a7a4a}.bs.bT{background:#7a3a3a}.bs.bU{background:#8a5a1a}.bs.bG{background:#2a5a8a}.bs.bC{background:#6a3a8a}
 .slotb.cur{outline:3px solid #fff;outline-offset:1px}
 .basepick .bsb{min-width:56px;font:700 1.1rem var(--mono)}
@@ -318,7 +318,8 @@ body.reduced .tr-ring{animation:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>/* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
+<script>const BUILD_ID = '2026-10-18-a092908';
+/* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
 const CAPTAIN_COLORS={lavender:['#a98bff','#e6daff'],pink:['#ff7fbf','#ffd6ec'],mint:['#45d6a6','#cbffea'],sky:['#5aaeff','#d6edff'],peach:['#ff9a62','#ffe2cc']};
@@ -1451,9 +1452,10 @@ function readSaveCode(code) {
   return { err: 'That doesn’t look like a Save Code from Atom Underground or Squish Cosmos.' };
 }
 function saveSummary(p) {
-  const n = Object.keys(p.friends || {}).length;
-  const where = p.flags.bossDone ? 'Mission complete' : p.flags.leftStation ? 'In Tag Town' : 'At the station';
-  return `${p.name}: ${n} of 6 element friends, ${p.tokens || 0} Discovery Tokens. ${where}.`;
+  const n = Object.keys(p.friends || {}).length, f = p.flags || {};
+  const stage = f.finaleDone ? 'Campaign finished' : f.act2Done ? 'Act III, the Living Layer' : f.act1Done ? 'Act II, the Reaction Wastes' : f.bossDone ? 'Act I, the Element Underground' : f.leftStation ? 'Phase Zero' : 'At the station';
+  const place = p.pos && MAPS[p.pos.map] ? MAPS[p.pos.map].name : '';
+  return `${p.name}: ${n} of 118 elements met, ${p.tokens || 0} Discovery Tokens. ${stage}${place && stage !== 'At the station' ? ' • ' + place : ''}.`;
 }
 
 /* ---------- audio ---------- */
@@ -3110,13 +3112,13 @@ function pairPuzzle(o) {
   const dna = o.dna.split(''), rna = dna.map(() => null); let cur = 0;
   const hb = hintButton(o.hints);
   const p = openPanel(`${X}<div class="eyebrow">${esc(o.eyebrow || 'Nucleus Library')}</div><h2>${esc(o.title)}</h2><p>${o.prompt}</p>
-    <div class="strands"><div class="strand dna" aria-label="DNA strand">${dna.map((b, i) => `<span class="bs b${b}${i % 3 === 2 ? ' gap' : ''}">${b}</span>`).join('')}</div>
-    <div class="strand rna">${dna.map((b, i) => `<button class="bs slotb${i % 3 === 2 ? ' gap' : ''}" data-i="${i}" aria-label="RNA spot ${i + 1}, across from DNA ${b}">?</button>`).join('')}</div></div>
+    <div class="strands" role="group" aria-label="DNA strand, with the RNA copy below it">${Array.from({ length: Math.ceil(dna.length / 3) }, (_, g) => `<div class="cdb"><div class="strand dna">${dna.slice(g * 3, g * 3 + 3).map(b => `<span class="bs b${b}">${b}</span>`).join('')}</div><div class="strand rna">${dna.slice(g * 3, g * 3 + 3).map((b, j) => `<button class="bs slotb" data-i="${g * 3 + j}" aria-label="RNA spot ${g * 3 + j + 1}, across from DNA ${b}">?</button>`).join('')}</div></div>`).join('')}</div>
+    <p class="tiny muted">Top row: the DNA being copied. Bottom row: your RNA copy.</p>
     <div class="row c basepick">${['A', 'U', 'G', 'C'].map(b => `<button class="btn bsb b${b}" data-b="${b}">${b}</button>`).join('')}</div>
     <p class="tiny muted">DNA uses A, T, G and C. RNA uses A, U, G and C: U (uracil) takes the place of T.</p>
     <p class="fb" aria-live="polite"></p><div class="row">${hb.html}<button class="btn ghost" data-k="clear">Clear</button><span class="sp"></span><button class="btn" data-k="check">Check copy</button></div>`, 'lesson', null);
   const fb = $('.fb', p); hb.wire(p, fb);
-  const draw = () => $$('.slotb', p).forEach(b => { const i = +b.dataset.i, v = rna[i]; b.textContent = v || '?'; b.className = 'bs slotb' + (i % 3 === 2 ? ' gap' : '') + (v ? ' b' + v : '') + (i === cur ? ' cur' : ''); b.setAttribute('aria-pressed', i === cur); });
+  const draw = () => $$('.slotb', p).forEach(b => { const i = +b.dataset.i, v = rna[i]; b.textContent = v || '?'; b.className = 'bs slotb' + (v ? ' b' + v : '') + (i === cur ? ' cur' : ''); b.setAttribute('aria-pressed', i === cur); });
   $$('.slotb', p).forEach(b => b.onclick = () => { cur = +b.dataset.i; SFX.blip(); draw(); });
   $$('.bsb', p).forEach(b => b.onclick = () => { rna[cur] = b.dataset.b; SFX.blip(); fb.textContent = ''; const nx = rna.findIndex((v, i) => !v && i > cur); cur = nx >= 0 ? nx : Math.min(cur + 1, dna.length - 1); draw(); });
   $('[data-k=clear]', p).onclick = () => { rna.fill(null); cur = 0; draw(); };
@@ -3154,7 +3156,7 @@ function codonPuzzle(o) {
       draw(); SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(x => { if (!x.classList.contains('close')) x.disabled = true; });
       setTimeout(() => { closePanel(true); o.onDone(chain.slice()); }, 1700); chain.push('stop'); $$('.cdn', p).forEach(c => c.classList.add('done')); return;
     }
-    chain.push(a.split(' ')[0]); draw();
+    chain.push(a.split(':')[0]); draw();
   });
   $('[data-k=reset]', p).onclick = () => { chain.length = 0; fb.textContent = ''; draw(); };
   draw();
@@ -4994,7 +4996,7 @@ derive('membraneDone', f => f.transportDone && f.fogDone);
 
 /* ===================== THE NUCLEUS AND RIBOSOME ROW (DNA → RNA → protein → delivery) ===================== */
 const GENE = 'TACCCGAAAATT';
-const CODON_CHART = { AUG: 'Met (start)', GGC: 'Gly', UUU: 'Phe', UAA: 'STOP', UUA: 'Leu', GCC: 'Ala', AAA: 'Lys', UGG: 'Trp' };
+const CODON_CHART = { AUG: 'Met: methionine (start)', GGC: 'Gly: glycine', UUU: 'Phe: phenylalanine', UAA: 'STOP', UUA: 'Leu: leucine', GCC: 'Ala: alanine', AAA: 'Lys: lysine', UGG: 'Trp: tryptophan' };
 function libraryCopy() {
   const f = S.flags;
   if (f.copyDone) return say([['sign', 'THE NUCLEUS LIBRARY. The DNA stays here, safe. Copies go out as messenger RNA.']]);
@@ -5053,7 +5055,7 @@ function ribosomeRow() {
     intro: '<p>The ribosome starts at the start codon <b>AUG</b>, adds one amino acid for each codon, and stops at a <b>stop codon</b>.</p><p>Use the codon chart to find each one.</p><p class="tiny muted">A real channel protein is hundreds of amino acids long. This model builds the first few.</p>',
     demo: ['<p>Codon AUG → the chart says Met (methionine), the start.</p><p>Next codon → find it on the chart → add that amino acid to the chain.</p><p>At a STOP codon, the ribosome lets go of the finished chain.</p>'],
     run: () => codonPuzzle({ title: 'Read the message', codons: ['AUG', 'GGC', 'UUU', 'UAA'], chart: CODON_CHART, prompt: 'Tap the chart entry for each codon in order, starting with the highlighted one.',
-      hints: ['Find the highlighted codon on the chart.', 'AUG is the start. Then GGC, then UUU, then UAA.', 'AUG = Met, GGC = Gly, UUU = Phe, UAA = STOP.'],
+      hints: ['Find the highlighted codon on the chart.', 'AUG is the start. Then GGC, then UUU, then UAA.', 'AUG = Met (methionine), GGC = Gly (glycine), UUU = Phe (phenylalanine), UAA = STOP.'],
       success: 'Met–Gly–Phe… STOP! The chain is done.',
       onDone: () => { grant({ flags: { proteinDone: true }, lums: ['hodgkin'] }, () => say([['mom', 'A new protein chain. It still has to fold into shape and get delivered to the membrane. The Golgi handles shipping.']], () => { buildEnts(); updateObjective(); })); } }),
   }));
@@ -5451,9 +5453,9 @@ function toTitle() {
     <div class="ti-art">${squish({ id: 'captain' }, { size: 110, bob: true })}${squish(FOX, { size: 84, bob: true })}${squish({ id: 'el', ...FRIENDS.Na.spec }, { size: 70, bob: true })}</div>
     <p class="tag">The villains got small. Time to follow them all the way down.</p>
     ${STORAGE_OK ? '' : '<p class="bad">This browser isn’t letting the game save (private browsing?). You can still play and use a Save Code to keep progress.</p>'}
-    <div class="players">${list.map(p => `<div class="pl"><button class="btn big plb" data-id="${p.id}">${esc(p.name)}${p.pin ? ' 🔒' : ''}</button><button class="btn ghost tiny del" data-id="${p.id}" aria-label="Delete ${esc(p.name)}">Delete</button></div>`).join('')}</div>
+    <div class="players">${list.map(p => `<div class="pl"><button class="btn big plb" data-id="${p.id}">${esc(p.name)}${p.pin || p.lock ? ' 🔒' : ''}</button><button class="btn ghost tiny del" data-id="${p.id}" aria-label="Delete ${esc(p.name)}">Delete</button></div>`).join('')}</div>
     <div class="row c"><button class="btn big" data-k="new">${list.length ? 'New player' : 'Start a new game'}</button><button class="btn ghost" data-k="code">Load a Save Code</button></div>
-    <p class="tiny muted">Free to play. A standalone sequel to Squish Cosmos. Music: public-domain classical. Version: Mission 1 prototype.</p></div>`;
+    <p class="tiny muted">Free to play. A standalone sequel to Squish Cosmos. Music: public-domain classical. Full campaign • build ${esc(BUILD_ID)}.</p></div>`;
   $$('.plb', t).forEach(b => b.onclick = () => pickPlayer(b.dataset.id));
   $$('.del', t).forEach(b => b.onclick = () => { const p = plist().find(x => x.id === b.dataset.id); if (p && confirm(`Delete ${p.name}’s game? This can’t be undone.`)) { deletePlayer(p.id); toTitle(); } });
   $('[data-k=new]', t).onclick = newPlayer;
