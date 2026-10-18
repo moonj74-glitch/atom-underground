@@ -433,7 +433,7 @@ function openChest() {
   say([['sign', 'A hidden chest! You found 15 Discovery Tokens.'], ['mom', 'The sparkle pool next to it grants wishes for tokens. Sometimes it turns up a shiny squish!']]);
 }
 function wishPool() {
-  const owned = FRIEND_ORDER.filter(k => S.friends[k]);
+  const owned = Object.keys(S.friends);
   if (!owned.length) return say([['sign', 'The pool sparkles. Maybe once you’ve made some element friends…']]);
   const left = owned.filter(k => !S.friends[k].shiny);
   if (!left.length) return say([['sign', 'Every one of your friends already sparkles. The pool looks impressed.']]);
@@ -443,7 +443,7 @@ function wishPool() {
       S.tokens -= 5; S.wishes++; updateHud();
       if (rnd() < (window.__forceShiny ? 1 : 1 / 8)) {
         const k = left[(rnd() * left.length) | 0]; S.friends[k].shiny = true; SFX.shiny(); saveGame();
-        say([['sign', `The pool erupts with sparkles… ${FRIENDS[k].name} turned SHINY!`], [k + ':shiny', 'Look at me! I’m SPARKLY now!'], ['mom', 'A shiny is a rare color variant for your collection. Same element, same protons, just extra sparkle.']]);
+        say([['sign', `The pool erupts with sparkles… ${BYSYM[k].name} turned SHINY!`], [k + ':shiny', 'Look at me! I’m SPARKLY now!'], ['mom', 'A shiny is a rare color variant for your collection. Same element, same protons, just extra sparkle.']]);
       } else { SFX.blip(); saveGame(); say([['sign', ['Ripples… Not this time.', 'The pool hums thoughtfully. Not this time.', 'A single bubble pops. No sparkle yet.'][S.wishes % 3]]]); }
     } },
     { label: 'Not now', fn: () => { } }] }]);

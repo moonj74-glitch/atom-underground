@@ -419,41 +419,78 @@ function renderTab(p) {
   const tb = $('.tabbody', p);
   ({ dex: tabDex, journal: tabJournal, lums: tabLums, save: tabSave, settings: tabSettings, notes: tabNotes })[MENU_TAB](tb);
 }
-function tabDex(tb) {
-  const have = FRIEND_ORDER.filter(k => S.friends[k]);
-  const shinies = have.filter(k => S.friends[k].shiny).length;
+/* where each element can be found, for the Dex: story friends by place, wild finds by area and rarity, lab records */
+const STORY_WHERE = { H: 'the Station Garden, at the very start', C: 'Tag Town: Neon’s theater', O: 'Tag Town: the old well (optional)', Ne: 'Tag Town: Neon’s theater', Na: 'Tag Town: Tag Square', Cl: 'Tag Town: the factory road',
+  He: 'Periodic Pass: the Job Board', Ar: 'Periodic Pass: the Job Board', Ga: 'Periodic Pass: the Hall of Predictions', Mg: 'Nucleus Mines: the mine carts', Cu: 'Material Market: the Property Lab', Fe: 'Material Market: the Property Lab',
+  N: 'Material Market: the Bond Bench', S: 'Muddle Marsh', Pt: 'Rearrangement Works: the Catalyst Lab', Ca: 'Acid Springs: the Neutralizer', K: 'The Membrane', P: 'The Nucleus' };
+function dexWhere(sym) {
+  if (STORY_WHERE[sym]) return { k: 'story', text: `Joins the crew in the story: ${STORY_WHERE[sym]}.` };
+  const spots = Object.entries(POOLS).map(([a, P]) => ({ a, tier: ['ultra', 'rare', 'common'].find(t => P[t].includes(sym)) })).filter(x => x.tier);
+  if (spots.length) return { k: 'wild', text: `Turns up at discovery sparkles: ${spots.map(x => `${AREAS[x.a] ? AREAS[x.a].name : x.a} (${TIER_NAMES[x.tier].toLowerCase()})`).join(', ')}.` };
+  if (LAB_RECORDS.includes(sym)) return { k: 'lab', text: 'A lab record: print it at the Hologram Lab in the Nucleus Mines (5 Discovery Tokens a print).' };
+  return { k: 'none', text: '' };
+}
+function tabDex(tb, view) {
+  view = view || tabDex.view || 'friends'; tabDex.view = view;
+  const have = TABLE.filter(e => S.friends[e.sym]), shinies = have.filter(e => S.friends[e.sym].shiny).length;
+  const story = STORY_FRIENDS.filter(k => S.friends[k]).length, labs = LAB_RECORDS.filter(k => S.friends[k]).length;
   const cellHtml = e => {
-    const mine = S.friends[e.sym], inMission = FRIENDS[e.sym];
-    const cls = mine ? 'have' : inMission ? 'mission' : 'future';
-    return `<button class="pt ${cls} ${mine && mine.shiny ? 'shn' : ''}" style="grid-row:${e.row + (e.row >= 9 ? 1 : 0)};grid-column:${e.col}" data-n="${e.n}" aria-label="${e.name}, ${mine ? 'found' : inMission ? 'in this mission, not found yet' : 'future mission'}"><i>${e.n}</i><b>${mine || !inMission ? e.sym : '?'}</b></button>`;
+    const mine = S.friends[e.sym], w = dexWhere(e.sym).k;
+    const cls = mine ? 'have' : w === 'story' ? 'mission' : w === 'lab' ? 'lab' : 'future';
+    return `<button class="pt ${cls} ${mine && mine.shiny ? 'shn' : ''}" style="grid-row:${e.row + (e.row >= 9 ? 1 : 0)};grid-column:${e.col}" data-n="${e.n}" aria-label="${e.name}, ${mine ? 'found' : 'not found yet'}"><i>${e.n}</i><b>${mine || w !== 'story' ? e.sym : '?'}</b></button>`;
   };
-  tb.innerHTML = `<h2>Element Dex</h2><p class="muted">${have.length} of 6 friends in this mission • ${shinies} shiny • 118 elements in all</p>
-    <div class="friends">${FRIEND_ORDER.map(k => { const f = S.friends[k], sq = squish({ id: 'el', ...FRIENDS[k].spec }, { size: 64, sil: !f }); return `<button class="fr" data-k="${k}" ${f ? '' : 'aria-label="Not found yet"'}>${f && f.shiny ? sq.replace('class="sq', 'class="sq shiny') : sq}<span>${f ? FRIENDS[k].name : '???'}</span></button>`; }).join('')}</div>
+  const sq = (k, sil) => { const f = S.friends[k], q = squish({ id: 'el', ...elSpec(k) }, { size: 56, sil }); return f && f.shiny ? q.replace('class="sq', 'class="sq shiny') : q; };
+  const list = view === 'friends' ? STORY_FRIENDS.map(k => BYSYM[k]).sort((a, b) => a.n - b.n) : have;
+  tb.innerHTML = `<h2>Element Dex</h2><p class="muted">${have.length} of 118 elements met • ${story} of ${STORY_FRIENDS.length} story friends • ${labs} of ${LAB_RECORDS.length} lab records • ${shinies} shiny</p>
+    <div class="seg mini" role="radiogroup" aria-label="Dex view">${[['friends', 'Story friends'], ['all', 'Everyone I’ve met'], ['table', 'Periodic table']].map(([v, l]) => `<button role="radio" aria-checked="${view === v}" data-v="${v}">${l}</button>`).join('')}</div>
     <div class="frdetail" aria-live="polite"></div>
-    <h3>Periodic table</h3><p class="tiny muted">Bright: your friends. Dashed “?”: hiding in this mission. Faint: future missions. Scroll sideways to see it all.</p>
-    <div class="ptwrap"><div class="ptable">${TABLE.map(cellHtml).join('')}<div class="ptgap" style="grid-row:6;grid-column:3">57–71</div><div class="ptgap" style="grid-row:7;grid-column:3">89–103</div></div></div>`;
+    ${view === 'table' ? `<p class="tiny muted">Bright: met. Dashed “?”: a story friend still ahead. Blue-edged: a lab record. Faint: waiting at discovery sparkles. Tap any square to see where to look. Scroll sideways to see it all.</p>
+    <div class="ptwrap"><div class="ptable">${TABLE.map(cellHtml).join('')}<div class="ptgap" style="grid-row:6;grid-column:3">57–71</div><div class="ptgap" style="grid-row:7;grid-column:3">89–103</div></div></div>`
+    : `<div class="friends">${list.map(e => { const f = S.friends[e.sym]; return `<button class="fr" data-k="${e.sym}" ${f ? '' : 'aria-label="Not found yet"'}>${sq(e.sym, !f)}<span>${f ? e.sym + ' • ' + e.name : '???'}</span></button>`; }).join('') || '<p class="muted">No friends yet.</p>'}</div>`}
+    ${S.events.length ? `<h3>Event visitors</h3><ul class="plain">${S.events.filter(id => EVENT_FINDS[id]).map(id => `<li>✨ ${esc(EVENT_FINDS[id].name)}</li>`).join('')}</ul>` : ''}
+    <p class="tiny muted">How rare a find is in this game is a game setting for fun. It is not how common an element is in nature.</p>`;
+  $$('[data-v]', tb).forEach(b => b.onclick = () => tabDex(tb, b.dataset.v));
   $$('.fr', tb).forEach(b => b.onclick = () => showFriend(tb, b.dataset.k));
-  $$('.pt', tb).forEach(b => b.onclick = () => { const e = TABLE[+b.dataset.n - 1]; if (FRIENDS[e.sym]) { showFriend(tb, e.sym); tb.querySelector('.frdetail').scrollIntoView({ block: 'nearest' }); } else toast(`${e.name} (${e.sym}), atomic number ${e.n}: waiting in a future mission.`); });
+  $$('.pt', tb).forEach(b => b.onclick = () => { showFriend(tb, TABLE[+b.dataset.n - 1].sym); tb.querySelector('.frdetail').scrollIntoView({ block: 'nearest' }); });
 }
 function showFriend(tb, k) {
-  const d = $('.frdetail', tb), f = S.friends[k], fr = FRIENDS[k];
-  if (!f) { d.innerHTML = `<div class="card"><b>???</b><p class="muted">Somewhere in this mission. ${k === 'O' ? 'Try the well in the east.' : k === 'Cl' ? 'Something on the factory road is acting very un-calm.' : ''}</p></div>`; return; }
+  const d = $('.frdetail', tb), f = S.friends[k], e = BYSYM[k], fr = FRIENDS[k], info = friendInfo(k), w = dexWhere(k);
+  if (!f) { d.innerHTML = `<div class="card"><b>${w.k === 'story' ? '??? (a story friend)' : `${e.name} (${e.sym}) • atomic number ${e.n}`}</b><p class="muted">Not met yet. ${esc(w.text)}</p></div>`; return; }
   const chats = CHATS.filter(c => S.friends[c[0]] && S.friends[c[1]] && (c[0] === k || c[1] === k));
-  d.innerHTML = `<div class="card"><h3>${fr.name} (${fr.sym})${f.shiny ? ' <span class="shinytag">✨ shiny</span>' : ''}</h3><p><b>Atomic number ${fr.n}</b>: ${fr.n} protons. ${esc(fr.group)}</p><p>${esc(fr.personality)}</p><p>${esc(fr.fact)}</p>
-    ${chats.length ? `<button class="btn ghost" data-k="chat">Hear a chat</button>` : `<p class="tiny muted">Make more friends to hear ${fr.name} chat with them.</p>`}</div>`;
+  const D = ELFACTS[k], lab = LAB_RECORDS.includes(k);
+  d.innerHTML = `<div class="card"><h3>${e.name} (${e.sym})${f.shiny ? ' <span class="shinytag">✨ shiny</span>' : ''}${lab ? ' <span class="tiny">• lab record (hologram)</span>' : ''}</h3>
+    <p><b>Atomic number ${e.n}</b>: every ${e.name.toLowerCase()} atom has ${e.n} protons. ${fr ? esc(fr.group) : esc(CATS[e.cat].name) + '.'}</p>
+    ${fr ? `<p>${esc(fr.personality)}</p>` : ''}<p>${esc(info.fact)}</p>
+    ${D && D.pred ? '<p class="tiny muted">Some of this element’s properties have never been measured, because only a few atoms have ever been made. Those are predictions.</p>' : ''}
+    ${f.shiny ? '<p class="tiny muted">Shiny is a rare color for your collection. It’s the same element with the same protons, not a different isotope.</p>' : ''}
+    <p class="tiny muted">Source: <a href="${srcFor(k)}" target="_blank" rel="noopener">Royal Society of Chemistry periodic table</a>. ${esc(w.text)}</p>
+    ${chats.length ? `<button class="btn ghost" data-k="chat">Hear a chat</button>` : fr ? `<p class="tiny muted">Make more friends to hear ${e.name} chat with them.</p>` : ''}</div>`;
   const cb = $('[data-k=chat]', d);
   if (cb) cb.onclick = () => { const c = chats[(rnd() * chats.length) | 0]; closePanel(true); say([[c[0], c[2]], [c[1], c[3]]], () => openMenu('dex')); };
 }
+const ATLAS = [
+  { flag: 'transportDone', name: 'Cell membrane', desc: 'A thin, oily double layer with protein channels, carriers and pumps. It decides what gets in and out.', where: 'Animal, plant and bacterial cells' },
+  { flag: 'fogDone', name: 'Cytoplasm', desc: 'The jelly-like inside of a cell, where many jobs happen, including the first steps of breaking down glucose.', where: 'Animal, plant and bacterial cells' },
+  { flag: 'copyDone', name: 'Nucleus', desc: 'Holds the cell’s DNA behind a double envelope with pores.', where: 'Animal and plant cells (not bacteria)' },
+  { flag: 'proteinDone', name: 'Ribosomes and rough ER', desc: 'Ribosomes read RNA and build proteins. Many sit on the rough endoplasmic reticulum.', where: 'Ribosomes: every kind of cell' },
+  { flag: 'deliverDone', name: 'Golgi and vesicles', desc: 'The Golgi tags and sorts proteins; vesicles carry them where they’re needed.', where: 'Animal and plant cells' },
+  { flag: 'junkDone', name: 'Lysosome', desc: 'A recycling center that breaks worn-out parts into reusable building blocks.', where: 'Animal cells (plants use their vacuole for some of this)' },
+  { flag: 'respDone', name: 'Mitochondrion', desc: 'Releases energy from food molecules and captures it in ATP.', where: 'Animal and plant cells (not bacteria)' },
+  { flag: 'photoDone', name: 'Chloroplast', desc: 'Captures light energy and stores it in sugar (photosynthesis).', where: 'Plant cells (not animal cells)' },
+  { flag: 'plantSortDone', name: 'Cell wall and central vacuole', desc: 'A tough outer wall and a big water-filled sac that keep a plant cell firm.', where: 'Plant cells (bacteria have their own kind of wall)' },
+  { flag: 'bactSortDone', name: 'Nucleoid', desc: 'The region where a bacterium’s DNA sits, with no envelope around it.', where: 'Bacteria' },
+];
 function tabJournal(tb) {
   const L = S.lessons.map(id => `<li><b>${esc(LESSONS[id].title)}</b> ✓</li>`).join('') || '<li class="muted">No lessons yet.</li>';
   tb.innerHTML = `<h2>Journal</h2><h3>Lessons</h3><ul class="plain">${L}</ul>
     ${S.lessons.length ? `<div class="row"><select class="relearn">${S.lessons.map(id => `<option value="${id}">${esc(LESSONS[id].title)}</option>`).join('')}</select><button class="btn ghost" data-k="again">Replay lesson</button></div>` : ''}
     <h3>Kit</h3><ul class="plain">${S.items.map(i => `<li><b>${ITEMS[i].name}</b>: ${esc(ITEMS[i].desc)}${S.tested[i] !== undefined ? ` <em>Tested: ${S.tested[i] ? 'conducts' : 'insulator'}.</em>` : ''}</li>`).join('')}</ul>
+    <h3>Cell Atlas</h3><p class="tiny muted">Cell parts you’ve repaired or explored.</p><div class="atlas">${ATLAS.map(a => { const got = S.flags[a.flag]; return `<div class="card ${got ? '' : 'no'}"><b>${got ? esc(a.name) : '???'}</b><p class="tiny">${got ? esc(a.desc) : 'Not found yet.'}</p>${got ? `<p class="tiny muted">${esc(a.where)}</p>` : ''}</div>`; }).join('')}</div>
     <h3>How this game models science</h3>${MODEL_NOTES.map(([t, d]) => `<details><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join('')}`;
   const a = $('[data-k=again]', tb); if (a) a.onclick = () => { const id = $('.relearn', tb).value; closePanel(true); openLesson(id, () => { }); };
 }
 function tabLums(tb) {
-  tb.innerHTML = `<h2>Luminary cards</h2><p class="muted">Real scientists connected to what you’re discovering. ${S.lums.length} of ${LUMS.length} in this mission.</p>${LUMS.map(L => lumCard(L, !S.lums.includes(L.id))).join('')}`;
+  tb.innerHTML = `<h2>Luminary cards</h2><p class="muted">Real scientists connected to what you’re discovering. ${S.lums.length} of ${LUMS.length} found. Cards are optional discoveries; tap a locked card to see where to look.</p>${LUMS.map(L => lumCard(L, !S.lums.includes(L.id))).join('')}`;
 }
 function tabSave(tb) {
   tb.innerHTML = `<h2>Save</h2><p>Your game saves itself after big moments and every time you rest at the campfire. <b id="saveWhen"></b></p>

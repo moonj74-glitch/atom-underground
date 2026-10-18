@@ -264,3 +264,6 @@ body.reduced .tr-ring{animation:none}
 .scale .bar i{display:block;width:14px;height:14px;margin-top:-2px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #1a1236}
 .credits{max-height:68vh;overflow:auto;text-align:center}.credits h3{margin:1em 0 .3em;color:var(--mint)}.credits p{margin:.2em 0}
 .atlas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.atlas .card{padding:8px 10px}.atlas .card.no{opacity:.45}
+.pt.lab{border:2px solid #6fe8ff;color:#6fe8ff;background:#10183a}
+.friends{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.fr span{font-size:.72rem;text-align:center;line-height:1.15}
