@@ -1,0 +1,15 @@
+{
+  "name": "Squish Cosmos: Atom Underground",
+  "short_name": "Atom Underground",
+  "description": "A free chemistry adventure. Shrink down to the atom, make element friends, and stop Director Drab.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0826",
+  "theme_color": "#0e0826",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,564 @@
+/* ===================== ATOM UNDERGROUND — ACT III: THE LIVING LAYER (the Gloom Alliance) ===================== */
+/* The Carbon Gate stands where the Reaction Wastes meet the Living Layer. Past it, the Shrink Drive grows the crew up
+   to the scale of a living cell: one cell of the earthworm that keeps the station garden's soil healthy.
+   The Gloom Alliance (Fog, Static and Junk, then their Gloom Machine) is shutting that cell down.
+   Science safeguards: carbon alone isn't alive; this is an ANIMAL cell (no chloroplasts, no cell wall); the cell is
+   impaired, not dead, and recovers when its own systems work together again; mitochondria transfer energy into ATP,
+   they don't make it from nothing; glucose breakdown starts in the cytoplasm. */
+
+Object.assign(FRIENDS, {
+  P: { sym: 'P', name: 'Phosphorus', n: 15, group: 'Group 15. A nonmetal.',
+    personality: 'Holds things together and passes energy along. Gets very excited about backbones.',
+    fact: 'Phosphorus is a nonmetal. In living things it is part of phosphate groups: in the backbone of DNA and RNA, in ATP, and in the calcium phosphate of bones and teeth.',
+    spec: { shape: 'round', body: ['#ff9a5a', '#ffe0c8'], eyes: 'sparkle', mouth: 'open', f: ['label', 'glow'], label: 'P' }, pix: ['#f08a4a', '#ffd8b8'], pattern: 'beams' },
+  K: { sym: 'K', name: 'Potassium', n: 19, group: 'Group 1, the alkali metals.',
+    personality: 'Jumpy and quick, always heading somewhere. Never stays in one place for long.',
+    fact: 'Potassium is a soft alkali metal that reacts with water. In your body it is found as potassium ions (K⁺). Cells pump them in and let them out through channels, which helps nerves and muscles work.',
+    spec: { shape: 'round', body: ['#c8a0ff', '#f0e4ff'], eyes: 'happy', mouth: 'open', f: ['label', 'sparkle'], label: 'K' }, pix: ['#b48af0', '#ece0ff'], pattern: 'dart' },
+});
+Object.assign(LESSONS, {
+  life: { title: 'Carbon and life', tokens: 5, lum: null },
+  transport: { title: 'Crossing the cell membrane', tokens: 5, lum: null },
+  genes: { title: 'From DNA to protein', tokens: 5, lum: null },
+  respiration: { title: 'Cellular respiration and ATP', tokens: 5, lum: null },
+  cells: { title: 'Animal, plant and bacterial cells', tokens: 5, lum: null },
+});
+Object.assign(BADGES, { act3: { icon: '♥', name: 'The cell is saved' }, explorer: { icon: '⌖', name: 'Cell explorer' } });
+const PAL_GLOOM = { a: '#3a3a48', b: '#5a5a6a', w: '#8af0ff', k: '#1a1a24', c: '#4a4a58', d: '#2a2a34' };
+const CELL_NOTE = 'Not to scale: the Living Layer is a model. Real cells are crowded and always moving.';
+
+/* scale changes along the Shrink Drive: each step names a real size */
+function scaleShow(steps, done) {
+  setMode('trans'); speakStop(); for (const k in KEYS) KEYS[k] = false;
+  const el = $('#trans'); el.classList.add('on');
+  let i = 0;
+  const tick = () => {
+    if (i >= steps.length) { el.classList.remove('on'); done(); return; }
+    el.innerHTML = `<div class="tr-ring" style="--k:${i}"></div><div class="tr-txt"><b>${esc(steps[i][0])}</b><span>${esc(steps[i][1])}</span></div><div class="tr-note">Shrink Drive • scale ${i + 1} of ${steps.length}. ${CELL_NOTE}</div>`;
+    SFX.scan(); i++; setTimeout(tick, S.set.reduced ? 900 : 1150);
+  };
+  tick();
+}
+function arriveAt(to, x, y, dir) {
+  loadMap(to, x, y, dir || 'right'); setMode('world'); music('explore'); updateObjective();
+  const A = AREAS[to];
+  if (A && A.arrive && !S.flags[A.arrive]) { S.flags[A.arrive] = true; saveGame(); if (A.onArrive) return A.onArrive(); }
+  saveGame();
+}
+const GROW_STEPS = [['Atom model', 'about 0.1 nanometer'], ['Molecule', 'about 1 nanometer'], ['Protein', 'about 5 nanometers'], ['Living Layer', 'you’re about the size of a tiny vesicle, inside a cell about 20 micrometers across']];
+
+/* ===================== THE CARBON GATE (edge of the Reaction Wastes) ===================== */
+function carbonCheck() {
+  if (S.flags.gateDone) return say([['C', 'Carbon’s in diamonds and in earthworms. Being carbon doesn’t make you alive. Being part of a working cell does.']]);
+  say([['C', 'Captain! Remember me from the theater? Welcome to the Carbon Gate. I built it. Well, it’s built OF me.'], ['C', 'Smog keeps telling everyone carbon is “the stuff of life,” so carbon must be ALIVE. I’ve been a pencil. I was not alive.'], ['mom', 'Let’s sort this out before we go in.']], () => missionIntro({
+    eyebrow: 'Carbon Gate', title: 'Is carbon alive?',
+    intro: '<p>Carbon is in living things <b>and</b> nonliving things: diamonds, pencil graphite and carbon dioxide gas have carbon too.</p><p>Living things are made of cells. Cells are built from big families of carbon-based molecules (carbohydrates, lipids, proteins and nucleic acids like DNA) plus lots of water and ions, all working together.</p>',
+    demo: ['<p>A diamond is pure carbon. It doesn’t grow, eat or copy itself: it’s <b>nonliving</b>.</p><p>A leaf is full of carbon too, and its cells take in materials, use energy, grow and make copies of themselves: it’s <b>living</b>.</p><p>Same element. The difference is how the matter is organized and what it does.</p>'],
+    run: () => sortPuzzle({ eyebrow: 'Carbon Gate', title: 'Living or nonliving?', prompt: 'Every one of these contains carbon. Sort them.',
+      bins: [{ id: 'live', label: 'Living', sub: 'made of working cells' }, { id: 'non', label: 'Nonliving', sub: 'not made of cells' }],
+      items: [{ id: 'a', label: 'A diamond', bin: 'non' }, { id: 'b', label: 'Pencil graphite', bin: 'non' }, { id: 'c', label: 'Carbon dioxide gas', bin: 'non' }, { id: 'd', label: 'A lump of coal', sub: 'made from plants long ago', bin: 'non' },
+        { id: 'e', label: 'An earthworm', bin: 'live' }, { id: 'f', label: 'A growing leaf', bin: 'live' }, { id: 'g', label: 'A soil bacterium', sub: 'one cell', bin: 'live' }],
+      hints: ['Ask: is it made of cells that take in materials, use energy and grow?', 'Diamond, graphite, carbon dioxide and coal are carbon without cells. The worm, the leaf and the bacterium are made of cells.', 'Living: earthworm, leaf, bacterium. Nonliving: diamond, graphite, carbon dioxide, coal.'],
+      explain: it => it.id === 'd' ? 'Coal came from plants that lived long ago, but coal itself isn’t made of working cells now.' : it.bin === 'live' ? `${it.label} is made of working cells.` : `${it.label} has carbon, but no cells.`,
+      success: 'Carbon is in all of them. Only some are alive.',
+      onDone: () => { const first = learn('life'); grant({ flags: { gateDone: true }, tokens: first ? 5 : 0, once: 'gateReward' }, () => say([['C', 'See? Carbon is a building block, not a magic life spark.'], ['bro', 'Okay, the grow pad is ready. Same Shrink Drive, running the other way: we get BIGGER, up to the size of things inside a cell.'], ['bro', 'Step on the pad over by me when you’re ready.']], () => { buildEnts(); updateObjective(); })); } }),
+  }));
+}
+function bertozziExhibit() {
+  const lines = [['sign', 'AN EXHIBIT: “Chemistry inside living things.” Glowing tags light up sugar chains on the surface of a cell.'], ['mom', 'Most chemical reactions would wreck a living cell. Carolyn Bertozzi designed reactions that work inside living things without disturbing them, so scientists can watch molecules in action.']];
+  if (S.lums.includes('bertozzi')) return say(lines);
+  say(lines, () => grant({ lums: ['bertozzi'] }));
+}
+function gatePad() {
+  const f = S.flags;
+  if (!f.gateDone) return say([['bro', 'Whoa, not yet! Carbon wants a word first. Talk to Carbon by the gate.']]);
+  say([{ who: 'bro', text: 'Grow pad’s ready. Up to the Living Layer?', choices: [{ label: 'Grow!', fn: () => say([['dad', 'Going UP in size this time. That’s new.'], ['bro', 'Growing in three… two… one!']], () => scaleShow(GROW_STEPS, () => arriveAt('membrane', 1, 8, 'right'))) }, { label: 'Not yet', fn: () => { } }] }]);
+}
+function expeditionConsole() {
+  const f = S.flags;
+  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell and a bacterium. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
+  const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells.</p>
+    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil</small></button></div>`, 'lesson', null);
+  $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[to === 'plant' ? 'Plant cell' : 'Bacterium', to === 'plant' ? 'a leaf cell, often 20 to 100 micrometers long' : 'about 1 to 2 micrometers long, much smaller than the earthworm cell']]), () => arriveAt(to, to === 'plant' ? 1 : 1, to === 'plant' ? 7 : 6, 'right')); });
+}
+defArea('gate', {
+  act: 2, name: 'The Carbon Gate', theme: 'gate', arrive: 'gateArrive', need: 'act2Done', camp: { x: 4, y: 10, dir: 'left' },
+  rows: ['##############################', '#............................#', '#...*....*....*....*....*....#', '#............................#', '#......OOO..........OOO......#', '#......OmO..........OmO......#', '#......O.O....s.....O.O......#', '#........................PP..#', '>........................PP..#', '#............................#', '#..c.........................#', '#..........................m.#', '#...*....*....*....*....*....#', '#............................#', '##############################'],
+  start: { x: 1, y: 8 },
+  exits: [{ x: 0, y: 8, to: 'refinery', tx: 28, ty: 13, dir: 'left', note: 'Back to Smog’s Refinery' }],
+  signs: { '14,6': () => S.flags.gloomDone ? 'THE CARBON GATE. Living Layer: saved! Expedition beacons: online (east).' : 'THE CARBON GATE. Beyond: the Living Layer. Carbon inside. Life? That takes a whole cell.' },
+  use: { '8,5': carbonCheck, '21,5': bertozziExhibit, '27,11': expeditionConsole },
+  tiles: { '*': () => say([['sign', 'A diamond, grown into the gate. Pure carbon, and not even a little bit alive.']]), O: () => say([['sign', 'An exhibit case for carbon in its many forms.']]) },
+  onStep: (x, y) => { if ((x === 25 || x === 26) && (y === 7 || y === 8)) gatePad(); },
+  ents: (f, add) => {
+    add(Object.assign({ id: 'C', x: 11, y: 7, talk: carbonCheck, mark: () => !f.gateDone }, friendly('C')));
+    add({ id: 'bro', x: 23, y: 10, spr: 'person', pal: PALS.bro, dir: 'left', name: 'Bro', talk: () => f.gateDone ? gatePad() : say([['bro', 'I’m tuning the grow pad. Carbon wants to talk to you first.']]) });
+    add(wildSpot('gate', 25, 7)); add(wildSpot('gate', 6, 13));
+  },
+  onArrive: () => say([['sign', 'A towering gate of diamond and graphite. Past it, something pulses, slow and warm.'], ['mom', 'The Carbon Gate. Beyond it is the Living Layer: a real, living cell.'], ['bro', 'Specifically, one cell of an earthworm in our station garden. Earthworms keep garden soil loose and healthy. If the Gloom Alliance shuts this cell down…'], ['dad', '…the garden keeps fading. Got it. Let’s go save a worm.']], () => updateObjective()),
+  objectives: f => f.gloomDone ? ['Expedition beacons are online (east console).'] : !f.gateDone ? ['Talk to Carbon at the gate.'] : ['Step on the grow pad (east side of the gate).'],
+  hints: f => !f.gateDone ? ['Carbon is standing near the middle of the gate.', 'Sort each carbon thing by asking whether it’s made of working cells.', 'Living: earthworm, leaf, bacterium. Nonliving: diamond, graphite, carbon dioxide, coal.']
+    : !f.gloomDone ? ['The grow pad is the glowing square on the east side.', 'Walk onto the pad and choose “Grow!”.', 'Walk right along the middle row onto the green pad and pick “Grow!”.']
+      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick a plant cell or a bacterium.'],
+});
+
+/* ===================== THE MEMBRANE (selective transport) ===================== */
+function membraneGate() {
+  const f = S.flags;
+  if (f.transportDone) return say([['sign', 'THE MEMBRANE GATE. Channels, carriers and pumps all back on the job.']]);
+  say([['sign', 'The cell’s outer membrane: a thin, oily double layer studded with protein channels, carriers and pumps. Fog has jammed everything.'], ['mom', 'A membrane is choosy. Some things slip through it, some need a protein doorway, and some have to be pumped across using energy.']], () => missionIntro({
+    eyebrow: 'The Membrane', title: 'How does it cross?',
+    intro: '<p>The membrane’s middle is oily, so <b>small, uncharged molecules</b> like oxygen and carbon dioxide slip right through.</p><p><b>Ions</b> and bigger molecules like glucose need a protein <b>channel</b> or <b>carrier</b>. Moving from more to less is downhill and needs no extra energy.</p><p>Moving something <b>uphill</b>, toward where there’s already more of it, takes a <b>pump</b> powered by ATP.</p>',
+    demo: ['<p>Oxygen is small and uncharged: it diffuses straight through the oily layer.</p><p>A potassium ion is charged, so the oily layer blocks it. It uses a potassium channel.</p><p>The cell keeps lots of potassium inside. Pushing even more potassium in is uphill: that’s a job for the pump, which uses ATP.</p>'],
+    run: () => sortPuzzle({ eyebrow: 'The Membrane', title: 'Route each traveler', prompt: 'Which way does each one cross the membrane?',
+      bins: [{ id: 'thru', label: 'Slips through the membrane', sub: 'small, uncharged' }, { id: 'door', label: 'Channel or carrier', sub: 'downhill, no extra energy' }, { id: 'pump', label: 'Pump', sub: 'uphill, uses ATP' }],
+      items: [{ id: 'a', label: 'Oxygen (O₂)', sub: 'coming in', bin: 'thru' }, { id: 'b', label: 'Carbon dioxide (CO₂)', sub: 'going out', bin: 'thru' },
+        { id: 'c', label: 'Glucose', sub: 'into the cell, from more to less', bin: 'door' }, { id: 'd', label: 'Potassium ions (K⁺)', sub: 'leaking out, from more to less', bin: 'door' },
+        { id: 'e', label: 'Potassium ions (K⁺)', sub: 'pushed in, where there’s already more', bin: 'pump' }, { id: 'f', label: 'Sodium ions (Na⁺)', sub: 'pushed out, where there’s already more', bin: 'pump' }],
+      hints: ['Small and uncharged slips through. Charged or big needs a protein. Uphill needs a pump.', 'Oxygen and carbon dioxide slip through. Glucose and the leaking potassium go through a carrier or channel. Anything pushed toward “already more” needs the pump.', 'Through: O₂, CO₂. Channel or carrier: glucose, K⁺ leaking out. Pump: K⁺ pushed in, Na⁺ pushed out.'],
+      explain: it => it.bin === 'thru' ? `${it.label} is small and uncharged, so it slips through.` : it.bin === 'door' ? `${it.label} ${it.sub}: that’s downhill, through a protein channel or carrier.` : `${it.label} ${it.sub}: that’s uphill, so it needs the pump and ATP.`,
+      success: 'Every traveler routed! The membrane folds around you in a bubble and carries you inside.',
+      onDone: () => { const first = learn('transport'); grant({ flags: { transportDone: true }, tokens: first ? 5 : 0, once: 'transportReward' }, () => { loadMap('membrane', P.x, P.y, P.dir); say([['sign', 'The membrane bends inward and pinches off around the crew: a vesicle. A gap opens in the wall of the cell.'], ['bro', 'We just got eaten by a cell. On purpose! That’s called endocytosis.'], ['mom', 'Fog is inside. Let’s find it.']], () => { buildEnts(); updateObjective(); }); }); } }),
+  }));
+}
+const FOG_TRAVELERS = [
+  { id: 'ox', name: 'An oxygen molecule', ok: 'thru', why: 'Small and uncharged: it slips through the oily layer.' },
+  { id: 'gl', name: 'A glucose molecule', ok: 'carrier', why: 'Glucose is too big and polar for the oily layer. The glucose carrier lets it in.' },
+  { id: 'na', name: 'A sodium ion that leaked in', ok: 'pump', why: 'The cell keeps sodium low inside. Sending it back out is uphill, so the pump does it with ATP.' },
+  { id: 'bac', name: 'A whole soil bacterium', ok: 'out', why: 'Far too big for any channel. This cell keeps it out. (Some special cells, like white blood cells, can engulf invaders.)' },
+];
+const FOG_ROUTES = { thru: 'Let it slip through the membrane', carrier: 'Open the glucose carrier', pump: 'Run the sodium pump (uses ATP)', out: 'Keep it outside' };
+function fogEncounter() {
+  if (S.flags.fogDone) return say([['sign', 'Where Fog was, the cytoplasm is clear and busy.']]);
+  startEncounter('fog', {
+    music: 'battle', pattern: 'clouds', col: '#8f8f9c',
+    custom: {
+      name: () => 'Fog of the Gloom Alliance', art: () => `<span class="sq big">${villainSVG('fog')}</span>`,
+      meter: () => `<span class="tiny">Travelers routed</span><div class="pw">${FOG_TRAVELERS.map(t => `<i class="${ENC.data[t.id] ? 'on' : ''}"></i>`).join('')}</div>`,
+      start: () => say([['fog', 'Ooooh. The Captain. I’m Fog. I make things… vague. Who goes in? Who goes out? Who can say?'], ['fog', 'I say: open EVERYTHING. Or close everything. Whichever is gloomier.'], ['mom', 'A membrane that lets everything through, or nothing, can’t keep a cell alive. Route each traveler the right way.']], () => encChoose('Fog is clogging the membrane. Travelers are piling up. SCAN, then ACT to route each one.')),
+      after: () => { const left = FOG_TRAVELERS.filter(t => !ENC.data[t.id]); return left.length ? `Your turn. Still waiting: ${left.map(t => t.name.toLowerCase()).join(', ')}.` : ''; },
+      onFail: () => ' Travelers you routed stay routed.',
+      command: c => {
+        const D = ENC.data;
+        if (c === 'mom') return encHint(['Think about size and charge, and whether the trip is uphill.', 'Oxygen slips through. Glucose uses its carrier. Leaked sodium goes back out by pump. A whole bacterium stays out.', 'ACT → oxygen: slip through; glucose: carrier; sodium: pump; bacterium: keep it outside.']);
+        if (c === 'scan') { SFX.scan(); D.scanned = true; return encResult('<b>SCAN • Membrane traffic</b><br>' + FOG_TRAVELERS.filter(t => !D[t.id]).map(t => `${t.name}: ${t.id === 'ox' ? 'tiny, no charge' : t.id === 'gl' ? 'medium, polar' : t.id === 'na' ? 'charged; the cell keeps sodium low inside' : 'huge: a whole living cell'}`).join('<br>'), 'dodge'); }
+        if (c === 'act') return encSub(FOG_TRAVELERS.filter(t => !D[t.id]).map(t => ({ label: `Route: ${t.name.toLowerCase()}`, fn: () => encSub(Object.entries(FOG_ROUTES).map(([k, label]) => ({ label, fn: () => {
+          if (k === t.ok) { SFX.ok(); D[t.id] = true; encMeter(); if (FOG_TRAVELERS.every(x => D[x.id])) return encResult(`${t.why}<br><b>All traffic flowing!</b> Fog thins out to nothing.`, () => fogWin()); return encResult(t.why, 'dodge'); }
+          SFX.no(); encResult(k === 'thru' ? 'That one can’t get through the oily middle of the membrane.' : k === 'out' ? 'The cell needs that one moving. Keeping it out would starve the cell or upset its balance.' : k === 'pump' ? 'No uphill push needed here, and pumping wastes ATP.' : 'The glucose carrier only fits glucose.', 'dodge');
+        } })), `Which way for ${t.name.toLowerCase()}?`) })).concat([{ label: 'Open the membrane to everything', fn: () => { SFX.no(); encResult('Then the cell’s insides would just mix with the outside. A membrane works because it’s choosy.', 'dodge'); } }]));
+        if (c === 'kit') { SFX.no(); return encResult('Your kit can’t route traffic. Use ACT.', null); }
+        if (c === 'build') { SFX.no(); return encResult('Nothing to build here.', null); }
+      },
+    },
+  });
+}
+function fogWin() {
+  grant({ flags: { fogDone: true }, friends: ['K'], lums: ['just'], tokens: 10, once: 'fogReward' }, () => endEncounter(() => say([
+    ['fog', 'Too… clear… I can see EVERYTHING. I hate it.'], ['sign', 'Fog drifts off toward the middle of the cell, thinner than before.'],
+    ['K', 'Whoo! I can move again! In, out, in, out! Potassium, at your service.'], ['mom', 'Transport’s working. Next, the nucleus: Bro’s scanner says Static is messing with the cell’s instructions.']], () => { loadMap('membrane', P.x, P.y, P.dir); buildEnts(); updateObjective(); })));
+}
+defArea('membrane', {
+  act: 3, name: 'The Membrane', theme: 'cell', arrive: 'memArrive', need: 'gateDone', camp: { x: 3, y: 6, dir: 'right' },
+  rows: ['##############################', '#.......n....................#', '#.......n...uuuu.............#', '#.......n...uuuu.............#', '#.......m...........RR.......#', '#.......n....................#', '#.c.....n.........O..........#', '#.......n........OOO.........#', '>.......m........OO..........#', '#.......n....................#', '#.......n.....s..............#', '#.......n...............uuuu.#', '#.......m...............uuuu.#', '#.......n....................#', '#.......n...................Z>', '#.......n....................#', '##############################'],
+  start: { x: 1, y: 8 },
+  opens: [{ x: 8, y: 10, flag: 'transportDone', to: 'u' }, { x: 28, y: 14, flag: 'membraneDone' }],
+  exits: [{ x: 0, y: 8, to: 'gate', tx: 22, ty: 8, dir: 'left', note: 'Shrink back down to the Carbon Gate' }, { x: 29, y: 14, to: 'nucleus', tx: 1, ty: 10, dir: 'right', note: 'Deeper in: the nucleus' }],
+  signs: { '14,10': () => S.flags.membraneDone ? 'CYTOPLASM. Traffic: normal. Fog: gone.' : 'CYTOPLASM. The jelly-like inside of the cell. Visibility: foggy.' },
+  use: { '8,4': membraneGate, '8,8': membraneGate, '8,12': membraneGate },
+  tiles: { n: () => say([['sign', 'The cell membrane: two layers of lipid molecules, with oily tails in the middle. Proteins poke through it.']]), O: () => say([['sign', 'Vesicles: little membrane bubbles that carry cargo around the cell.']]), R: () => say([['sign', 'Ribosomes, floating free in the cytoplasm. They build proteins.']]) },
+  ents: (f, add) => {
+    if (f.transportDone && !f.fogDone) add({ id: 'fog', x: 20, y: 9, spr: 'villain', pal: PAL_GLOOM, talk: fogEncounter, mark: () => true });
+    if (!f.fogDone) add(Object.assign({ id: 'K', x: 24, y: 7, talk: () => say([['K', f.transportDone ? 'I’m STUCK! Fog jammed my channel. Can you clear Fog out?' : 'Hey! Out there! The channels are jammed. Fix the Membrane Gate!']]) }, friendly('K')));
+    add({ id: 'gluc', x: 4, y: 3, spr: 'blob', pal: blobPal('#ffe08a', '#fff6d0'), talk: () => say([['res', f.transportDone ? 'The glucose carrier is open! See you inside!' : 'I’m glucose. I’m lunch! But I can’t get into the cell. The carriers are jammed.']]) });
+    if (f.transportDone) add({ id: 'cyto', x: 14, y: 5, spr: 'blob', pal: blobPal('#f0a0c8', '#ffe0f0'), talk: () => say([['res', f.fogDone ? 'Thanks, Captain! Everything’s moving again.' : 'I’m a busy little protein. Or I WOULD be, if Fog would let anything through.']]) });
+    add(wildSpot('membrane', 4, 13)); add(wildSpot('membrane', 25, 9));
+  },
+  onArrive: () => say([['sign', 'A wall that ripples like the skin of a bubble rises in front of you, stretching up and down as far as you can see.'], ['mom', 'That’s the cell membrane. We’re just outside an earthworm cell. It’s alive, but it’s struggling.'], ['bro', 'Campfire’s right here. Dad insisted.'], ['dad', 'A campfire. Inside a worm. I’ve really done it all now.']], () => updateObjective()),
+  objectives: f => !f.transportDone ? ['Fix the Membrane Gate (a console in the membrane).'] : !f.fogDone ? ['Clear Fog out of the cytoplasm.'] : ['Head deeper in, to the nucleus (bottom right).'],
+  hints: f => !f.transportDone ? ['The Membrane Gate consoles are built into the long wall.', 'Small, uncharged things slip through; ions and glucose need a channel or carrier; uphill needs a pump.', 'Through: O₂, CO₂. Channel or carrier: glucose, K⁺ leaking out. Pump: K⁺ pushed in, Na⁺ pushed out.']
+    : !f.fogDone ? ['Fog is a gray cloud inside the cell.', 'Talk to Fog, SCAN, then ACT to route each traveler.', 'Oxygen: slip through. Glucose: carrier. Sodium: pump. Bacterium: keep it outside.']
+      : ['The way to the nucleus is open.', 'Head to the bottom right.', 'Walk out through the opening at the bottom right.'],
+});
+derive('membraneDone', f => f.transportDone && f.fogDone);
+
+/* ===================== THE NUCLEUS AND RIBOSOME ROW (DNA → RNA → protein → delivery) ===================== */
+const GENE = 'TACCCGAAAATT';
+const CODON_CHART = { AUG: 'Met: methionine (start)', GGC: 'Gly: glycine', UUU: 'Phe: phenylalanine', UAA: 'STOP', UUA: 'Leu: leucine', GCC: 'Ala: alanine', AAA: 'Lys: lysine', UGG: 'Trp: tryptophan' };
+function libraryCopy() {
+  const f = S.flags;
+  if (f.copyDone) return say([['sign', 'THE NUCLEUS LIBRARY. The DNA stays here, safe. Copies go out as messenger RNA.']]);
+  say([['sign', 'THE NUCLEUS LIBRARY: long strands of DNA, coiled up and labeled. One gene is flashing: “MEMBRANE CHANNEL • NEEDED.”'], ['P', 'Hi! I’m Phosphorus. I hold the backbone of every DNA strand together. Very important job. Very sticky.'], ['mom', 'The DNA never leaves the nucleus. The cell makes a copy of one gene in RNA, called messenger RNA, and sends the copy out.']], () => missionIntro({
+    eyebrow: 'Nucleus Library', title: 'Copy the gene',
+    intro: '<p>A gene is a stretch of DNA that holds instructions for making something, often a protein.</p><p>To copy it, the cell builds a matching strand of <b>RNA</b>, base by base. The pairing rules: DNA <b>A</b> → RNA <b>U</b>, DNA <b>T</b> → RNA <b>A</b>, DNA <b>C</b> → RNA <b>G</b>, DNA <b>G</b> → RNA <b>C</b>.</p><p class="tiny muted">Real genes are hundreds or thousands of bases long. This one is shortened to 12.</p>',
+    demo: ['<p>DNA strand: <b>T A C</b></p><p>T pairs with A, A pairs with U (RNA has no T), C pairs with G.</p><p>RNA copy: <b>A U G</b>. That happens to be the “start” signal.</p>'],
+    run: () => pairPuzzle({ title: 'Copy the gene into RNA', dna: GENE, prompt: 'Build the RNA copy. Tap a spot (or let it move along), then tap the RNA base that pairs with the DNA above it.',
+      hints: ['Look at each DNA base and use the pairing rules.', 'T→A, A→U, C→G, G→C. Groups of three are just there to make reading easier.', 'TAC CCG AAA ATT copies to AUG GGC UUU UAA.'],
+      success: 'The RNA message is ready: AUG GGC UUU UAA.',
+      onDone: () => grant({ flags: { copyDone: true }, friends: ['P'], lums: ['franklin'] }, () => say([['P', 'A perfect copy! I’m coming with you. Every ATP has phosphate groups in it too, so I’m kind of a big deal.'], ['mom', 'Now the message has to get out through a nuclear pore… and Static is sitting in it.']], () => { buildEnts(); updateObjective(); })) }),
+  }));
+}
+function franklinExhibit() { say([['sign', 'An X-ray picture of DNA fibers: an X-shaped pattern of smudges, labeled “Photo 51.”'], ['mom', 'Rosalind Franklin’s X-ray measurements showed DNA is a helix and gave key numbers for its shape. Watson and Crick used her data, along with other evidence, to build their model.']]); }
+const STATIC_STEPS = [
+  { id: 'what', q: 'Static is grabbing at everything near the pore. What should leave the nucleus?', opts: [['The messenger RNA copy', true, 'Right: the copy goes out; the DNA stays protected.'], ['The DNA itself', false, 'DNA stays in the nucleus, safe. Only copies go out. If the DNA got damaged out there, the cell would lose the original.'], ['Both, to be safe', false, 'The DNA stays home. The copy is what travels.']] },
+  { id: 'start', q: 'Static scrambled where the message starts. Where does the ribosome begin reading?', opts: [['At the start codon, AUG', true, 'Yes. Reading starts at AUG and goes three bases at a time.'], ['At any letter at all', false, 'Starting one letter off would make every codon after it wrong.'], ['From the end, backward', false, 'Ribosomes read in one direction, from the start codon.']] },
+  { id: 'stop', q: 'Static wants the protein to go on forever. What ends it?', opts: [['A stop codon, like UAA', true, 'Exactly. Stop codons don’t code for an amino acid: they end the chain.'], ['Nothing: proteins never end', false, 'Every protein has an end. A stop codon tells the ribosome to let go.'], ['The ribosome runs out of energy', false, 'The stop codon ends it, not tiredness.']] },
+];
+function staticEncounter() {
+  if (S.flags.staticDone) return;
+  if (!S.flags.copyDone) return say([['static', 'BZZT. Nothing to scramble yet. Come back with a message, Captain. KSSHHH.'], ['mom', 'Copy the gene in the Nucleus Library first.']]);
+  startEncounter('static', {
+    music: 'battle', pattern: 'flicker', col: '#cfcfd8',
+    custom: {
+      name: () => 'Static of the Gloom Alliance', art: () => `<span class="sq big">${villainSVG('static')}</span>`,
+      meter: () => `<span class="tiny">Static cleared</span><div class="pw">${STATIC_STEPS.map(s => `<i class="${ENC.data[s.id] ? 'on' : ''}"></i>`).join('')}</div>`,
+      start: () => say([['static', 'KSSHHH. I’m Static. I love a good message. I love it more when it’s NOISE.'], ['static', 'Your RNA copy? Mine now. Bzzt.'], ['mom', 'Static jams the nuclear pore. Answer its tricks with what you know about messages.']], () => encChoose('Static blocks the nuclear pore. SCAN it, then use ACT to clear each trick.')),
+      after: () => { const s = STATIC_STEPS.find(x => !ENC.data[x.id]); return s ? 'Your turn. ' + s.q : ''; },
+      onFail: () => ' Tricks you cleared stay cleared.',
+      pattern: () => ['flicker', 'beams', 'flicker'][STATIC_STEPS.filter(s => ENC.data[s.id]).length] || 'flicker',
+      command: c => {
+        const D = ENC.data, s = STATIC_STEPS.find(x => !D[x.id]);
+        if (c === 'mom') return encHint(['The DNA stays home; messages are read from a start to a stop.', 'Send out the RNA copy. Start at AUG. A stop codon ends the protein.', 'ACT → the messenger RNA copy; then the start codon AUG; then a stop codon like UAA.']);
+        if (c === 'scan') { SFX.scan(); return encResult('<b>SCAN • Static</b><br>A crackling cloud of noise stuck in the nuclear pore. Your RNA message, AUG GGC UUU UAA, is tangled up in it.', 'dodge'); }
+        if (c === 'act') return encSub(s.opts.map(([label, ok, why]) => ({ label, fn: () => {
+          if (!ok) { SFX.no(); return encResult(why, 'dodge'); }
+          SFX.ok(); D[s.id] = true; encMeter();
+          if (STATIC_STEPS.every(x => D[x.id])) return encResult(why + '<br><b>Static fizzles out!</b> The message slides through the pore.', () => staticWin());
+          encResult(why, 'dodge');
+        } })), s.q);
+        if (c === 'kit' || c === 'build') { SFX.no(); return encResult('Static only listens to good answers. Use ACT.', null); }
+      },
+    },
+  });
+}
+function staticWin() {
+  grant({ flags: { staticDone: true }, tokens: 10, once: 'staticReward' }, () => endEncounter(() => say([['static', 'Bzzt… you… made… SENSE. Ugh.'], ['sign', 'Static crackles away, out of the nucleus. The RNA message drifts through the pore toward the ribosomes.'], ['mom', 'The message is on its way to Ribosome Row. Let’s go build that protein.']], () => { buildEnts(); updateObjective(); })));
+}
+function ribosomeRow() {
+  const f = S.flags;
+  if (f.proteinDone) return say([['sign', 'RIBOSOME ROW. Ribosomes on the rough ER, reading messages and building chains.']]);
+  if (!f.staticDone) return say([['sign', 'RIBOSOME ROW. The ribosomes are idle: no message has arrived.'], ['mom', 'The message is stuck in the nucleus. Static is blocking the pore.']]);
+  say([['sign', 'RIBOSOME ROW. Ribosomes stud the rough endoplasmic reticulum (ER) like beads.'], ['mom', 'A ribosome reads the RNA three bases at a time. Each three-base “codon” stands for one amino acid. The chain of amino acids is the protein.']], () => missionIntro({
+    eyebrow: 'Ribosome Row', title: 'Build the protein',
+    intro: '<p>The ribosome starts at the start codon <b>AUG</b>, adds one amino acid for each codon, and stops at a <b>stop codon</b>.</p><p>Use the codon chart to find each one.</p><p class="tiny muted">A real channel protein is hundreds of amino acids long. This model builds the first few.</p>',
+    demo: ['<p>Codon AUG → the chart says Met (methionine), the start.</p><p>Next codon → find it on the chart → add that amino acid to the chain.</p><p>At a STOP codon, the ribosome lets go of the finished chain.</p>'],
+    run: () => codonPuzzle({ title: 'Read the message', codons: ['AUG', 'GGC', 'UUU', 'UAA'], chart: CODON_CHART, prompt: 'Tap the chart entry for each codon in order, starting with the highlighted one.',
+      hints: ['Find the highlighted codon on the chart.', 'AUG is the start. Then GGC, then UUU, then UAA.', 'AUG = Met (methionine), GGC = Gly (glycine), UUU = Phe (phenylalanine), UAA = STOP.'],
+      success: 'Met–Gly–Phe… STOP! The chain is done.',
+      onDone: () => { grant({ flags: { proteinDone: true }, lums: ['hodgkin'] }, () => say([['mom', 'A new protein chain. It still has to fold into shape and get delivered to the membrane. The Golgi handles shipping.']], () => { buildEnts(); updateObjective(); })); } }),
+  }));
+}
+function golgiShipping() {
+  const f = S.flags;
+  if (f.deliverDone) return say([['sign', 'THE GOLGI. Proteins tagged, sorted and shipped.']]);
+  if (!f.proteinDone) return say([['sign', 'THE GOLGI: the cell’s shipping center. Nothing to ship yet.']]);
+  orderPuzzle({ eyebrow: 'The Golgi', title: 'Ship the channel protein', prompt: 'Put the protein’s trip in order, from message to membrane.',
+    steps: ['A ribosome on the rough ER builds the chain from the RNA message', 'The chain folds into its working shape inside the ER', 'A vesicle carries it from the ER to the Golgi', 'The Golgi modifies it, tags it and sorts it', 'A vesicle carries it to the cell membrane, where it’s needed'],
+    hints: ['It starts at the ribosome and ends at the membrane.', 'Build, fold, then a vesicle to the Golgi, then tagging and sorting, then a vesicle to the membrane.', 'Build → fold → vesicle to Golgi → Golgi tags and sorts → vesicle to membrane.'],
+    explain: i => ['It all starts where the chain is built.', 'Before it can be shipped, it has to fold.', 'Vesicles carry proteins from the ER to the Golgi.', 'The Golgi is where proteins get tagged and sorted.', 'The last trip is to where the protein is needed.'][i],
+    success: 'Delivered! A fresh channel protein slides into the membrane.',
+    onDone: () => { const first = learn('genes'); grant({ flags: { deliverDone: true }, tokens: first ? 10 : 0, once: 'deliverReward' }, () => say([['K', 'A brand-new channel! Fog can’t clog THAT one.'], ['mom', 'Instructions copied, protein built, protein delivered. Next stop: the mitochondria. Something is jamming the cell’s energy supply.']], () => { loadMap('nucleus', P.x, P.y, P.dir); buildEnts(); updateObjective(); })); } });
+}
+defArea('nucleus', {
+  act: 3, name: 'The Nucleus', theme: 'nucleus', arrive: 'nucArrive', need: 'membraneDone', camp: { x: 4, y: 11, dir: 'right' },
+  rows: ['##############################', '#nnnnnnnnnnnn................#', '#n....t.....n..RRRR......OOO.#', '#n..........n..R..R......O.O.#', '#n...mm.....n..RRRR......OOO.#', '#n..........n................#', '#n..........u......m.........#', '#n..........n................#', '#n..........n.......s...m....#', '#nnnnnunnnnnn................#', '>............................#', '#..c.........................#', '#.....................O......#', '#....................OOO.....#', '#...........................Z>', '#............................#', '##############################'],
+  start: { x: 1, y: 10 },
+  opens: [{ x: 28, y: 14, flag: 'nucleusDone' }],
+  exits: [{ x: 0, y: 10, to: 'membrane', tx: 28, ty: 14, dir: 'left', note: 'Back to the membrane' }, { x: 29, y: 14, to: 'mito', tx: 1, ty: 7, dir: 'right', note: 'On to the mitochondria' }],
+  signs: { '20,8': 'RIBOSOME ROW ↖. THE GOLGI →.' },
+  use: { '5,4': libraryCopy, '6,4': libraryCopy, '6,2': franklinExhibit, '19,6': ribosomeRow, '24,8': golgiShipping },
+  tiles: { n: (x, y) => say([['sign', y === 9 || x === 12 ? 'The nuclear envelope: a double membrane around the nucleus, with pores to let messages out.' : 'The nuclear envelope.']]), R: () => say([['sign', 'The rough ER: folded membranes covered in ribosomes.']]), O: (x, y) => say([['sign', y < 6 ? 'The Golgi: stacks of flattened membrane sacs that sort and ship proteins.' : 'A transport vesicle, waiting for cargo.']]) },
+  ents: (f, add) => {
+    if (!f.staticDone) add({ id: 'static', x: 12, y: 6, spr: 'villain', pal: PAL_GLOOM, talk: staticEncounter, mark: () => f.copyDone });
+    if (!f.copyDone) add(Object.assign({ id: 'P', x: 3, y: 6, talk: libraryCopy, mark: () => true }, friendly('P')));
+    add({ id: 'pol', x: 9, y: 7, spr: 'blob', pal: blobPal('#8ad0ff', '#e0f4ff'), talk: () => say([['res', f.copyDone ? 'I’m RNA polymerase, the copier. Nice pairing, Captain.' : 'I copy genes into RNA. Or I would, if someone helped me get started!']]) });
+    add({ id: 'chap', x: 16, y: 11, spr: 'blob', pal: blobPal('#ffb86b', '#ffe9cf'), talk: () => say([['res', f.deliverDone ? 'Shipped and delivered. I love a good vesicle.' : 'I help new proteins fold. Proteins have to be the right SHAPE to work.']]) });
+    add(wildSpot('nucleus', 24, 12)); add(wildSpot('nucleus', 10, 15));
+  },
+  onArrive: () => say([['sign', 'A huge round chamber with a double wall: the nucleus. Long coiled strands glow inside.'], ['mom', 'The nucleus stores the cell’s DNA: its instructions. The membrane needs a new channel protein. Let’s get the instructions for one.'], ['static', 'KSSHHH. Instructions? I’ll make them… interesting.']], () => updateObjective()),
+  objectives: f => !f.copyDone ? ['Copy the gene in the Nucleus Library (inside the nucleus).'] : !f.staticDone ? ['Get past Static in the nuclear pore.'] : !f.proteinDone ? ['Build the protein at Ribosome Row.'] : !f.deliverDone ? ['Ship the protein at the Golgi (east).'] : ['On to the mitochondria (bottom right).'],
+  hints: f => !f.copyDone ? ['The library consoles are inside the nucleus, near the top. Enter through the pore in the bottom wall.', 'Pair each DNA base with its RNA partner: T→A, A→U, C→G, G→C.', 'TAC CCG AAA ATT copies to AUG GGC UUU UAA.']
+    : !f.staticDone ? ['Static is stuck in the pore on the nucleus’s east wall.', 'Talk to Static from inside or outside the nucleus. DNA stays in; messages start at AUG and end at a stop codon.', 'ACT → the messenger RNA copy; the start codon AUG; a stop codon like UAA.']
+      : !f.proteinDone ? ['Ribosome Row is the console right of the rough ER.', 'Find each codon on the chart in order.', 'AUG = Met, GGC = Gly, UUU = Phe, UAA = STOP.']
+        : !f.deliverDone ? ['The Golgi console is southeast of Ribosome Row.', 'Build, fold, ship to the Golgi, tag and sort, ship to the membrane.', 'Build → fold → vesicle to Golgi → Golgi tags and sorts → vesicle to membrane.']
+          : ['The way to the mitochondria is open.', 'Head to the bottom right.', 'Walk out through the opening at the bottom right.'],
+});
+derive('nucleusDone', f => f.copyDone && f.staticDone && f.proteinDone && f.deliverDone);
+
+/* ===================== THE POWERHOUSE (respiration and ATP) ===================== */
+const JUNK_PILES = [
+  { id: 'old', name: 'a pile of worn-out proteins', scan: 'old proteins that don’t fold right anymore' },
+  { id: 'mito', name: 'a broken old mitochondrion', scan: 'a leaky mitochondrion that can’t do its job' },
+  { id: 'clump', name: 'a sticky clump of junk', scan: 'damaged bits stuck together, jamming the ATP line' },
+];
+const JUNK_ROUTES = { lyso: 'Send it to a lysosome to be recycled', nuc: 'Shove it into the nucleus', keep: 'Leave it where it is', burn: 'Burn it all for energy right now' };
+function junkEncounter() {
+  if (S.flags.junkDone) return;
+  startEncounter('junk', {
+    music: 'battle', pattern: 'drops', col: '#9aa6bb',
+    custom: {
+      name: () => 'Junk of the Gloom Alliance', art: () => `<span class="sq big">${villainSVG('junk')}</span>`,
+      meter: () => `<span class="tiny">Junk recycled</span><div class="pw">${JUNK_PILES.map(j => `<i class="${ENC.data[j.id] ? 'on' : ''}"></i>`).join('')}</div>`,
+      start: () => say([['junk', 'CLANK. I’m Junk. I collect broken stuff and leave it EVERYWHERE.'], ['junk', 'The mitochondria are buried. No more power for you!'], ['mom', 'Cells have a recycling system. Lysosomes break worn-out parts down into building blocks the cell can reuse.']], () => encChoose('Junk has buried the mitochondria. SCAN the piles, then ACT to deal with each one.')),
+      after: () => { const left = JUNK_PILES.filter(j => !ENC.data[j.id]); return left.length ? `Your turn. Still in the way: ${left.map(j => j.name).join(', ')}.` : ''; },
+      onFail: () => ' Recycled junk stays recycled.',
+      command: c => {
+        const D = ENC.data;
+        if (c === 'mom') return encHint(['What does a cell do with worn-out parts?', 'Lysosomes are the cell’s recycling centers. They break old parts into reusable pieces.', 'ACT → each pile → send it to a lysosome.']);
+        if (c === 'scan') { SFX.scan(); D.scanned = true; return encResult('<b>SCAN • Junk piles</b><br>' + JUNK_PILES.filter(j => !D[j.id]).map(j => `${j.name[0].toUpperCase() + j.name.slice(1)}: ${j.scan}.`).join('<br>'), 'dodge'); }
+        if (c === 'act') return encSub(JUNK_PILES.filter(j => !D[j.id]).map(j => ({ label: `Deal with ${j.name}`, fn: () => encSub(Object.entries(JUNK_ROUTES).map(([k, label]) => ({ label, fn: () => {
+          if (k === 'lyso') { SFX.ok(); D[j.id] = true; encMeter(); const t = j.id === 'mito' ? 'The lysosome breaks down the old mitochondrion. Cells really do recycle worn-out mitochondria this way.' : 'The lysosome breaks it into building blocks the cell can reuse.'; if (JUNK_PILES.every(x => D[x.id])) return encResult(t + '<br><b>All clear!</b> The mitochondria are free.', () => junkWin()); return encResult(t, 'dodge'); }
+          SFX.no(); encResult(k === 'nuc' ? 'The nucleus guards the DNA. Junk doesn’t go there.' : k === 'keep' ? 'Leaving it just keeps the power line jammed.' : 'Junk isn’t fuel. Mitochondria need glucose pieces and oxygen.', 'dodge');
+        } })), `What should happen to ${j.name}?`) })));
+        if (c === 'kit' || c === 'build') { SFX.no(); return encResult('Use ACT to send each pile where it belongs.', null); }
+      },
+    },
+  });
+}
+function junkWin() {
+  grant({ flags: { junkDone: true }, tokens: 10, once: 'junkReward' }, () => endEncounter(() => say([['junk', 'My beautiful junk… recycled into USEFUL things. Gross.'], ['sign', 'Junk clatters off toward the center of the cell.'], ['mom', 'The mitochondria are clear, but they’re cold. Let’s get them running again.']], () => { buildEnts(); updateObjective(); })));
+}
+function splitter() {
+  const f = S.flags;
+  if (f.glycoDone) return say([['sign', 'THE SPLITTER. Glucose comes in; two pieces called pyruvate go out to the mitochondria, plus a little ATP.']]);
+  if (!f.junkDone) return say([['sign', 'THE SPLITTER. Buried under Junk’s piles.']]);
+  choicePanel({ eyebrow: 'The Powerhouse', title: 'Where does it start?', prompt: '<p>This console sits in the cytoplasm, <b>outside</b> the mitochondria. A glucose molecule arrives. What happens here?</p>',
+    choices: [{ label: 'Nothing: all glucose breakdown happens inside mitochondria', why: 'Not quite. The first steps happen out here in the cytoplasm.' },
+      { label: 'Glucose is split into two smaller pieces, making a little ATP', ok: true, why: 'Yes! This first stage, glycolysis, happens in the cytoplasm. The pieces (pyruvate) then go into the mitochondria.' },
+      { label: 'Glucose is turned into energy from nothing', why: 'Energy is never made from nothing. It’s transferred from the glucose’s chemical bonds.' }],
+    hints: ['Look where this console is: outside the mitochondria.', 'The first part of breaking down glucose happens in the cytoplasm.', 'Pick: glucose is split into two smaller pieces, making a little ATP.'],
+    onDone: () => grant({ flags: { glycoDone: true }, tokens: 5, once: 'glycoReward' }, () => { buildEnts(); updateObjective(); }) });
+}
+function respirationConsole() {
+  const f = S.flags;
+  if (f.respDone) return say([['sign', 'MITOCHONDRION CONTROL. Glucose and oxygen in; carbon dioxide, water and ATP out.']]);
+  if (!f.glycoDone) return say([['sign', 'MITOCHONDRION CONTROL. No fuel arriving.'], ['mom', 'The glucose needs to be split first. Try the console out in the cytoplasm.']]);
+  say([['mom', 'Overall, cellular respiration takes glucose and oxygen and makes carbon dioxide and water. The energy released gets captured in ATP. Let’s balance the overall equation.']], () => balancer({ eyebrow: 'Mitochondrion control', title: 'Cellular respiration (overall)', left: ['C6H12O6', 'O2'], right: ['CO2', 'H2O'], prompt: 'Glucose + oxygen → carbon dioxide + water. Balance the atoms. (It really happens in many small steps; this is the overall total.)',
+    hints: ['Start with carbon: glucose has 6 carbons.', '6 CO₂ uses the 6 carbons and 6 H₂O uses the 12 hydrogens. Now count the oxygens on the right.', 'C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O.'], success: 'Balanced! 6 carbons, 12 hydrogens and 18 oxygens on each side.',
+    onDone: () => grant({ flags: { respDone: true } }, () => choicePanel({ eyebrow: 'Mitochondrion control', title: 'Where does the energy come from?', prompt: '<p>The mitochondria hum back to life and ATP starts flowing. Where does ATP’s energy come from?</p>',
+      choices: [{ label: 'Mitochondria make energy out of nothing', why: 'Energy can’t be made from nothing. Mitochondria transform energy; they don’t create it.' },
+        { label: 'From the chemical energy in glucose, transferred into ATP', ok: true, why: 'Right. Breaking down glucose releases energy, and the mitochondria capture some of it in ATP. The rest becomes heat.' },
+        { label: 'ATP is a battery that never runs out', why: 'ATP gets used up all the time. Cells recharge it, over and over, using energy from food.' }],
+      hints: ['Energy is transferred, not created.', 'The energy starts out stored in glucose.', 'Pick: from the chemical energy in glucose, transferred into ATP.'],
+      onDone: () => { const first = learn('respiration'); grant({ flags: { atpDone: true }, lums: ['margulis'], tokens: first ? 10 : 0, once: 'atpReward' }, () => say([['P', 'ATP! Adenosine TRIphosphate. Three phosphates! Use one, and it becomes ADP. Recharge it, and it’s ATP again.'], ['mom', 'The power’s back. And the Gloom Alliance just retreated to the center of the cell. Bro’s scanner shows… a machine.'], ['bro', 'They built the Gloom Machine. Out of Drab’s stamper parts and Smog’s stacks. Inside a worm. Rude.']], () => { loadMap('mito', P.x, P.y, P.dir); buildEnts(); updateObjective(); })); } })) }));
+}
+function margulisExhibit() { say([['sign', 'An exhibit: “Where did mitochondria come from?” A small bacterium swims into a bigger cell… and stays.'], ['mom', 'Mitochondria have their own DNA, and it looks a lot like bacterial DNA. Lynn Margulis gathered the evidence that mitochondria began as bacteria living inside other cells. Others had suggested it before her.']]); }
+function neighborWindow() {
+  const lines = [['sign', 'A window in the cell’s side. Next door: a long nerve cell, wrapped by smaller helper cells.'], ['mom', 'Those helpers are glial cells. People used to think they just held nerve cells in place. Ben Barres showed they do much more.']];
+  if (S.lums.includes('barres')) return say(lines);
+  say(lines, () => grant({ lums: ['barres'] }));
+}
+defArea('mito', {
+  act: 3, name: 'The Powerhouse', theme: 'mito', arrive: 'mitoArrive', need: 'nucleusDone', camp: { x: 4, y: 8, dir: 'right' },
+  rows: ['##############Q###############', '#............................#', '#..hhhhh.........hhhhh.......#', '#..h...h....m....h...h.......#', '#..hhmhh.........hhmhh.......#', '#............................#', '#....t.......................#', '>............................#', '#..c.........s...............#', '#............................#', '#......hhhhh.........RR......#', '#......h...h.................#', '#......hhmhh.................#', '#...........................Z>', '#............................#', '##############################'],
+  start: { x: 1, y: 7 },
+  opens: [{ x: 28, y: 13, flag: 'mitoDone' }],
+  exits: [{ x: 0, y: 7, to: 'nucleus', tx: 28, ty: 14, dir: 'left', note: 'Back to the nucleus' }, { x: 29, y: 13, to: 'core', tx: 1, ty: 8, dir: 'right', note: 'Into the center of the cell' }],
+  signs: { '13,8': () => S.flags.atpDone ? 'THE POWERHOUSE. ATP output: steady.' : 'THE POWERHOUSE. ATP output: almost nothing.' },
+  use: { '14,0': neighborWindow, '12,3': splitter, '5,4': respirationConsole, '19,4': respirationConsole, '9,12': () => say([['sign', S.flags.atpDone ? 'An ATP gauge, needle steady in the green.' : 'An ATP gauge. The needle barely moves.']]), '5,6': margulisExhibit },
+  tiles: { h: () => say([['sign', 'A mitochondrion: an outer membrane wrapped around a folded inner membrane. Lots of folds, lots of room for making ATP.']]), R: () => say([['sign', 'Free ribosomes, building proteins for the cell.']]) },
+  ents: (f, add) => {
+    if (!f.junkDone) add({ id: 'junk', x: 20, y: 8, spr: 'villain', pal: PAL_GLOOM, talk: junkEncounter, mark: () => true });
+    add({ id: 'adp', x: 24, y: 5, spr: 'blob', pal: blobPal('#ffd76a', '#fff4c0'), talk: () => say([['res', f.atpDone ? 'I’m ATP again! Fully charged. Off to power a pump!' : 'I’m ADP. I used to be ATP, but I spent a phosphate. I need recharging!']]) });
+    add(wildSpot('mito', 16, 13)); add(wildSpot('mito', 25, 11));
+  },
+  onArrive: () => say([['sign', 'Long, bean-shaped structures fill this part of the cell, dim and cold. Piles of junk block the way.'], ['mom', 'Mitochondria. They release energy from food and store it in ATP, the cell’s energy carrier.'], ['junk', 'CLANK CLANK. Mine. All of it.']], () => updateObjective()),
+  objectives: f => !f.junkDone ? ['Clear Junk out of the Powerhouse.'] : !f.glycoDone ? ['Start the Splitter console in the cytoplasm (top middle).'] : !f.respDone || !f.atpDone ? ['Restart a mitochondrion (its console is in the wall).'] : ['Go to the center of the cell (bottom right).'],
+  hints: f => !f.junkDone ? ['Junk is sitting on the junk piles in the middle.', 'Lysosomes recycle worn-out parts.', 'ACT → each pile → send it to a lysosome.']
+    : !f.glycoDone ? ['The Splitter is the console between the two top mitochondria.', 'It’s in the cytoplasm, outside the mitochondria. What happens to glucose there?', 'Pick: glucose is split into two smaller pieces, making a little ATP.']
+      : !f.atpDone ? ['Each mitochondrion has a control console built into its wall.', 'Balance carbon first, then hydrogen, then oxygen. Then think about where the energy comes from.', 'C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O. The energy comes from glucose, transferred into ATP.']
+        : ['The center of the cell is through the bottom right.', 'Head to the bottom right.', 'Walk out through the opening at the bottom right.'],
+});
+derive('mitoDone', f => f.junkDone && f.glycoDone && f.respDone && f.atpDone);
+
+/* ===================== THE CELL CENTER: THE GLOOM MACHINE ===================== */
+/* Coordinated repairs: each system depends on the one before it, just like in a real cell. */
+const GLOOM_SYS = [
+  { id: 'gluc', name: 'Glucose carriers' }, { id: 'oxy', name: 'Oxygen supply' }, { id: 'atp', name: 'ATP from the mitochondria' },
+  { id: 'msg', name: 'Repair instructions' }, { id: 'prot', name: 'Repair proteins delivered' }, { id: 'pump', name: 'Ion pumps powered' },
+];
+function gloomStatus() {
+  const D = ENC.data, left = GLOOM_SYS.filter(s => !D[s.id]);
+  return left.length ? 'Systems still down: ' + left.map(s => s.name.toLowerCase()).join(', ') + '.' : '';
+}
+function gloomBoss() {
+  const f = S.flags;
+  if (f.gloomDone) return say([{ who: 'sign', text: 'The Gloom Machine, switched off for good. The cell hums around it.', choices: [{ label: 'Watch the ending again', fn: () => finale() }, { label: 'Leave it', fn: () => { } }] }]);
+  say([{ who: 'mom', text: `The Gloom Machine is draining the whole cell. Your shields: ${S.shields} of ${MAX_SHIELDS}. Ready?`, choices: [{ label: 'Let’s go!', fn: () => startEncounter('gloom', GLOOM_DEF) }, { label: 'Not yet', fn: () => say([['dad', 'Campfire’s by the entrance, Captain.']]) }] }]);
+}
+const GLOOM_DEF = {
+  music: 'boss', col: 'rgba(140,150,180,.85)',
+  custom: {
+    name: () => 'The Gloom Machine', art: () => `<span class="sq big">${villainSVG('mecha')}</span>`,
+    meter: () => { const D = ENC.data, n = GLOOM_SYS.filter(s => D[s.id]).length; return `<span class="tiny">Cell systems restored: ${n} of ${GLOOM_SYS.length}</span><div class="pw">${GLOOM_SYS.map(s => `<i class="${D[s.id] ? 'on' : ''}" title="${s.name}"></i>`).join('')}</div>`; },
+    start: () => say([['gloom', 'WE ARE THE GLOOM MACHINE. Fog clogs. Static scrambles. Junk jams. And with Drab’s stamper and Smog’s stacks, we do it all AT ONCE.'],
+      ['gloom', 'This cell is shutting down. You can’t fix it, Captain. You’re one tiny visitor.'],
+      ['mom', 'The cell is struggling, but it’s still alive. If its systems work together again, it can repair itself. A dead cell couldn’t be fixed by swapping parts, so we act now.'],
+      ['mom', 'Everything depends on something else. Fuel and oxygen make ATP. ATP powers copying, building and pumping. Think about the order.']], () => encChoose('The Gloom Machine has shut down six cell systems. SCAN to see what each one needs.')),
+    after: () => 'Your turn. ' + gloomStatus(),
+    onFail: () => ' The cell is holding on. Systems you restored stay restored.',
+    pattern: () => { const n = GLOOM_SYS.filter(s => ENC.data[s.id]).length; return ['clouds', 'flicker', 'drops', 'beams', 'dart', 'orbit'][Math.min(n, 5)]; },
+    canBuild: () => !!ENC.data.msg && !ENC.data.prot,
+    command: c => gloomCommand(c),
+  },
+};
+function gloomNext(text) {
+  const D = ENC.data; encMeter();
+  if (GLOOM_SYS.every(s => D[s.id])) return encResult(text + '<br><b>Every system is running together. The Gloom Machine shudders, sparks and powers down.</b>', () => gloomWin());
+  encResult(text, 'dodge');
+}
+function gloomCommand(c) {
+  const D = ENC.data;
+  const need = GLOOM_SYS.find(s => !D[s.id]);
+  if (c === 'mom') return encHint(!D.gluc || !D.oxy ? ['Mitochondria need two things delivered first.', 'Open the glucose carriers and let oxygen in.', 'ACT → open the glucose carriers. ACT → let oxygen into the cell.']
+    : !D.atp ? ['Fuel and oxygen are arriving. What can the cell make now?', 'Restart the mitochondria so they make ATP.', 'ACT → restart the mitochondria.']
+      : !D.msg ? ['Repairs need instructions.', 'Copy the repair gene in the nucleus and send the message out.', 'ACT → copy the repair gene.']
+        : !D.prot ? ['The message is out. Who reads it?', 'Ribosomes build the proteins, and the Golgi ships them. Use BUILD.', 'BUILD → put the steps in order: build, fold, Golgi, deliver.']
+          : ['Repair proteins are in place. What do the pumps need?', 'The ion pumps run on ATP. Potassium can show you the way.', 'KIT → Potassium, or ACT → power the pumps with ATP.']);
+  if (c === 'scan') { SFX.scan(); return encResult('<b>SCAN • Cell systems</b><br>' + GLOOM_SYS.map(s => `${D[s.id] ? '✔' : '✖'} ${s.name}${D[s.id] ? '' : ': ' + { gluc: 'clamped shut', oxy: 'oxygen isn’t reaching the mitochondria', atp: 'mitochondria idle: they need glucose pieces AND oxygen', msg: 'the repair gene is waiting to be copied (copying takes ATP)', prot: 'no repair proteins (ribosomes need the message and ATP)', pump: 'pumps damaged; they’ll need repair proteins and ATP' }[s.id]}`).join('<br>'), 'dodge'); }
+  if (c === 'act') return encSub([
+    { label: 'Open the glucose carriers', fn: () => { if (D.gluc) { SFX.no(); return encResult('Already open.', null); } SFX.ok(); D.gluc = true; gloomNext('The carriers unclamp. Glucose flows in.'); } },
+    { label: 'Let oxygen into the cell', fn: () => oxygenStep() },
+    { label: 'Restart the mitochondria', fn: () => { if (D.atp) { SFX.no(); return encResult('They’re already running.', null); } if (!D.gluc || !D.oxy) { SFX.no(); return encResult(`The mitochondria have nothing to work with: ${!D.gluc && !D.oxy ? 'no glucose and no oxygen are' : !D.gluc ? 'no glucose is' : 'no oxygen is'} getting through.`, 'dodge'); } SFX.ok(); D.atp = true; gloomNext('Glucose pieces and oxygen in, carbon dioxide and water out, and ATP starts flowing!'); } },
+    { label: 'Copy the repair gene and send the message', fn: () => { if (D.msg) { SFX.no(); return encResult('The message is already out.', null); } if (!D.atp) { SFX.no(); return encResult('Copying a gene takes energy. With no ATP, the copier stalls.', 'dodge'); } SFX.ok(); D.msg = true; gloomNext('The repair gene is copied into RNA, and the message slips out of the nucleus.'); } },
+    { label: 'Power the pumps with ATP', fn: () => pumpStep() },
+    { label: 'Install brand-new parts from the kit', fn: () => { SFX.no(); encResult('A cell isn’t a machine you rebuild from spare parts. A living cell repairs itself when its own systems work. Get them running.', 'dodge'); } },
+  ]);
+  if (c === 'kit') return encSub([
+    { label: 'Oxygen: slip into the cell', note: S.friends.O ? 'your friend Oxygen leads the way' : '', fn: () => oxygenStep() },
+    { label: 'Potassium: reopen the potassium pumps', fn: () => pumpStep() },
+    { label: 'Phosphorus: recharge ADP into ATP', fn: () => { if (!D.gluc || !D.oxy) { SFX.no(); return encResult('Recharging ATP needs energy from food. No glucose and oxygen, no recharge.', 'dodge'); } if (!D.atp) { SFX.ok(); D.atp = true; return gloomNext('Phosphorus snaps phosphate groups back onto ADP as the mitochondria restart. ATP is flowing!'); } SFX.no(); encResult('ATP is already being recharged.', null); } },
+  ]);
+  if (c === 'build') {
+    if (!D.msg) { SFX.no(); return encResult('No message has arrived. The ribosomes have nothing to read.', null); }
+    if (D.prot) { SFX.no(); return encResult('The repair proteins are already delivered.', null); }
+    return orderPuzzle({ eyebrow: 'Gloom Machine • repair crew', title: 'Build and ship the repair proteins', prompt: 'Put the repair proteins’ trip in order.',
+      steps: ['Ribosomes read the message and build the chains', 'The chains fold into working shapes', 'The Golgi tags and sorts them', 'Vesicles deliver them to the broken pumps'],
+      hints: ['Same trip as before.', 'Build, fold, Golgi, deliver.', 'Ribosomes build → fold → Golgi → vesicles deliver.'],
+      success: 'Repair proteins delivered!',
+      onDone: () => { setMode('enc'); D.prot = true; gloomNext('Fresh proteins slot into the damaged pumps and channels.'); } });
+  }
+}
+function oxygenStep() {
+  const D = ENC.data;
+  if (D.oxy) { SFX.no(); return encResult('Oxygen is already flowing in.', null); }
+  SFX.ok(); D.oxy = true; gloomNext('Oxygen slips straight through the membrane. Small, uncharged, no door needed.');
+}
+function pumpStep() {
+  const D = ENC.data;
+  if (D.pump) { SFX.no(); return encResult('The pumps are already running.', null); }
+  if (!D.prot) { SFX.no(); return encResult('The pumps are still broken. Deliver repair proteins first.', 'dodge'); }
+  if (!D.atp) { SFX.no(); return encResult('The pumps run on ATP, and there isn’t any.', 'dodge'); }
+  SFX.ok(); D.pump = true; gloomNext('ATP powers the repaired pumps. Sodium goes out, potassium comes in, and the cell’s balance comes back.');
+}
+function gloomWin() {
+  grant({ flags: { gloomDone: true, finaleDone: true }, tokens: 150, once: 'gloomReward', cos: ['act3'] }, () => endEncounter(() => say([
+    ['gloom', 'Systems… restored? All at… once? That’s… not… gloomy…'],
+    ['sign', 'The Gloom Machine falls apart. Fog, Static and Junk tumble out of it, along with a very dizzy Director Drab and Baron Von Smog.'],
+    ['drab', 'Is it over? Can we be ordinary somewhere, quietly?'], ['smog', 'I’m never shrinking again. Everything down here is so… CLEAN now.'],
+    ['mom', 'Bro, can the Shrink Drive send five villains back to full size, very far from our garden?'], ['bro', 'Already on it. Goodbye, Gloom Alliance!'],
+    ['sign', 'All around you, the cell brightens. Channels open, ribosomes hum, mitochondria glow. The cell is repairing itself.']], () => finale())));
+}
+defArea('core', {
+  act: 3, name: 'The Cell Center', theme: 'cell', arrive: 'coreArrive', need: 'mitoDone', camp: { x: 4, y: 9, dir: 'right' },
+  rows: ['##############################', '#RR.......................RR.#', '#R.....OOO.........OOO.....R.#', '#......OOO.........OOO.......#', '#............................#', '#..........mmmmmm............#', '#..........mmmmmm............#', '#............................#', '>............................#', '#..c......................s..#', '#............................#', '#......OOO.........OOO.......#', '#......OOO.........OOO.......#', '#R..........................R#', '##############################'],
+  start: { x: 1, y: 8 },
+  exits: [{ x: 0, y: 8, to: 'mito', tx: 28, ty: 13, dir: 'left', note: 'Back to the Powerhouse' }],
+  signs: { '26,9': () => S.flags.gloomDone ? 'THE CELL CENTER. All systems: go.' : 'THE CELL CENTER. Warning: Gloom Machine.' },
+  use: Object.fromEntries([11, 12, 13, 14, 15, 16].flatMap(x => [[x + ',5', gloomBoss], [x + ',6', gloomBoss]])),
+  tiles: { O: (x, y) => say([['sign', y < 6 ? 'Smooth ER: tubes of membrane that make lipids for new membranes.' : 'A lysosome: one of the cell’s recycling centers.']]), R: () => say([['sign', 'Free ribosomes.']]) },
+  ents: (f, add) => {
+    add({ id: 'cellv', x: 14, y: 10, spr: 'blob', pal: f.gloomDone ? blobPal('#f0a0c8', '#ffe0f0') : blobPal(...GRAY), talk: () => say([['cell', f.gloomDone ? 'Everything is working together again. Thank you, Captain.' : 'So… tired… Can’t get… fuel… or make… anything…']]) });
+  },
+  onArrive: () => say([['sign', 'The center of the cell. A huge clanking machine squats in the middle, wired into everything.'], ['gloom', 'WELCOME, CAPTAIN. TO THE GLOOM MACHINE.'], ['mom', 'This is it. Rest at the campfire if you need to, then take it on.']], () => updateObjective()),
+  objectives: f => f.gloomDone ? ['The cell is saved! Use any campfire to travel, or head home to the station garden.'] : ['Restore the cell: take on the Gloom Machine in the middle.'],
+  hints: f => !f.gloomDone ? ['The Gloom Machine is the big machine in the middle.', 'Face the machine and press A. Fix systems in the order they depend on each other.', 'Glucose carriers and oxygen → mitochondria (ATP) → copy the gene → BUILD repair proteins → power the pumps.']
+    : ['The cell is safe.', 'Talk to Dad at the campfire to travel.', 'Pick the Station Garden from the travel list.'],
+});
+derive('act3Done', f => f.gloomDone);
+
+/* ===================== EXPEDITIONS (after the story) ===================== */
+function plantCompare() {
+  if (S.flags.plantSortDone) return say([['sign', 'CELL COMPARISON BOARD. Plant and animal cells: lots alike, a few big differences.']]);
+  sortPuzzle({ eyebrow: 'Plant cell expedition', title: 'Plant cell or both?', prompt: 'You’ve been inside an animal cell. Which parts does a plant cell share with it, and which are plant-only?',
+    bins: [{ id: 'both', label: 'Both animal and plant cells' }, { id: 'plant', label: 'Plant cells only', sub: '(of these two)' }],
+    items: [{ id: 'a', label: 'Cell membrane', bin: 'both' }, { id: 'b', label: 'Nucleus', bin: 'both' }, { id: 'c', label: 'Mitochondria', bin: 'both' }, { id: 'd', label: 'Ribosomes', bin: 'both' },
+      { id: 'e', label: 'Chloroplasts', bin: 'plant' }, { id: 'f', label: 'Cell wall', bin: 'plant' }, { id: 'g', label: 'Large central vacuole', bin: 'plant' }],
+    hints: ['Plants need energy from food too.', 'Plant cells have mitochondria, just like animal cells. Chloroplasts, a cell wall and a big central vacuole are the plant extras.', 'Both: membrane, nucleus, mitochondria, ribosomes. Plant only: chloroplasts, cell wall, large central vacuole.'],
+    explain: it => it.id === 'c' ? 'Plant cells have mitochondria too: they break down sugar for ATP, just like animal cells.' : it.bin === 'both' ? `Animal and plant cells both have this: ${it.label.toLowerCase()}.` : `The earthworm cell had no ${it.label.toLowerCase()}. That’s a plant extra.`,
+    success: 'Plants have mitochondria AND chloroplasts!',
+    onDone: () => { const first = learn('cells'); grant({ flags: { plantSortDone: true }, tokens: first ? 10 : 0, once: 'plantSortReward' }, expeditionCheck); } });
+}
+function photoConsole() {
+  if (S.flags.photoDone) return say([['sign', 'CHLOROPLAST CONTROL. Light energy in, sugar stored.']]);
+  say([['mom', 'Chloroplasts capture light energy and store it in sugar. Overall, photosynthesis looks like respiration running the other way. Balance it.']], () => balancer({ eyebrow: 'Chloroplast control', title: 'Photosynthesis (overall)', left: ['CO2', 'H2O'], right: ['C6H12O6', 'O2'], prompt: 'Carbon dioxide + water → glucose + oxygen, powered by light energy. (Really many small steps; this is the total.)',
+    hints: ['Glucose has 6 carbons, so you need 6 CO₂.', '12 hydrogens in glucose means 6 H₂O. Then count oxygens.', '6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.'], success: 'Balanced! The energy came from light, and now it’s stored in the sugar.',
+    onDone: () => grant({ flags: { photoDone: true }, tokens: 10, once: 'photoReward' }, expeditionCheck) }));
+}
+function tuExhibit() {
+  const lines = [['sign', 'A pot of feathery sweet wormwood, next to an old book of remedies.'], ['mom', 'Plants make an amazing range of chemicals. Tu Youyou’s team found a malaria medicine, artemisinin, in this plant, with help from a very old recipe.']];
+  if (S.lums.includes('tu')) return say(lines);
+  say(lines, () => grant({ lums: ['tu'] }));
+}
+function turingExhibit() {
+  const lines = [['sign', 'A screen showing spots and stripes slowly forming from two “chemicals” spreading at different speeds.'], ['mom', 'Alan Turing worked out, with math, how patterns like these could form. Biologists have found this kind of mechanism behind some patterns in living things, though not all of them.']];
+  if (S.lums.includes('turing')) return say(lines);
+  say(lines, () => grant({ lums: ['turing'] }));
+}
+function bactCheck() {
+  if (S.flags.bactSortDone) return say([['sign', 'BACTERIUM CHECKLIST. Ribosomes: yes. Nucleus: no. Mitochondria: no.']]);
+  sortPuzzle({ eyebrow: 'Bacterium expedition', title: 'What does a bacterium have?', prompt: 'Look around this soil bacterium. Sort each part.',
+    bins: [{ id: 'yes', label: 'This bacterium has it' }, { id: 'no', label: 'Bacteria don’t have it' }],
+    items: [{ id: 'a', label: 'Ribosomes', bin: 'yes' }, { id: 'b', label: 'DNA', sub: 'loose in a region called the nucleoid', bin: 'yes' }, { id: 'c', label: 'Cell membrane', bin: 'yes' }, { id: 'd', label: 'Cell wall', sub: 'most bacteria have one', bin: 'yes' },
+      { id: 'e', label: 'A nucleus', bin: 'no' }, { id: 'f', label: 'Mitochondria', bin: 'no' }],
+    hints: ['Look for a nuclear envelope around the DNA. Is there one?', 'Bacteria have DNA, ribosomes, a membrane and usually a wall. They have no nucleus and no mitochondria.', 'Has it: ribosomes, DNA, membrane, cell wall. Doesn’t: nucleus, mitochondria.'],
+    explain: it => ({ a: 'Bacteria have ribosomes: every living cell needs them to build proteins.', b: 'Bacteria do have DNA. It just isn’t inside a nucleus.', c: 'Every cell, bacteria included, has a cell membrane.', d: 'Most bacteria have a cell wall outside the membrane.', e: 'There’s no envelope around this DNA: no nucleus.', f: 'Bacteria have no mitochondria. They make ATP using their own cell membrane.' })[it.id],
+    success: 'Ribosomes everywhere! But no nucleus and no mitochondria.',
+    onDone: () => { const first = learn('cells'); grant({ flags: { bactSortDone: true }, tokens: first ? 10 : 5, once: 'bactSortReward' }, expeditionCheck); } });
+}
+function bactRibosome() {
+  if (S.flags.bactRiboDone) return say([['sign', 'A ribosome at work, building a protein right next to the DNA.']]);
+  choicePanel({ eyebrow: 'Bacterium expedition', title: 'No nucleus. Can it still make proteins?', prompt: '<p>This bacterium has no nucleus. Can it still copy its genes and build proteins?</p>',
+    choices: [{ label: 'No: without a nucleus it can’t make proteins', why: 'It can! The nucleus isn’t what builds proteins. Ribosomes are.' },
+      { label: 'Yes: it copies DNA into RNA and its ribosomes build the proteins', ok: true, why: 'Right. In bacteria, ribosomes can even start reading a message while it’s still being copied.' }],
+    hints: ['What part of a cell actually builds proteins?', 'Ribosomes build proteins, and bacteria have ribosomes.', 'Yes: it copies DNA into RNA and its ribosomes build the proteins.'],
+    onDone: () => grant({ flags: { bactRiboDone: true }, tokens: 5, once: 'bactRiboReward' }, expeditionCheck) });
+}
+function expeditionCheck() {
+  const f = S.flags; buildEnts(); updateObjective();
+  if (f.plantSortDone && f.photoDone && f.bactSortDone && f.bactRiboDone && !S.cos.includes('explorer')) grant({ cos: ['explorer'], tokens: 25, once: 'explorerReward' }, () => say([['mom', 'Animal cell, plant cell, bacterium. You’ve seen how different living cells can be, and how much they share. Nice exploring, Captain.']]));
+}
+defArea('plant', {
+  act: 'Expedition', name: 'Plant Cell Expedition', theme: 'plant', arrive: 'plantArrive', need: 'gloomDone', camp: { x: 3, y: 11, dir: 'right' },
+  rows: ['WWWWWWWWWWWWWWWWWWWWWWWWWWWW', 'W..........................W', 'W..OOO....eeeeeeeeee...OOO.W', 'W..OOO....eeeeeeeeee...OOO.W', 'W.........eeeeeeeeee.......W', 'W..........................W', 'W....m.......s.......m.....W', '>..........................W', 'W..........................W', 'W..OOO...hh.....nnn....OOO.W', 'W..OOO...hh.....nmn....OOO.W', 'W.c........m...............W', 'W..........................W', 'WWWWWWWWWWWWWWWWWWWWWWWWWWWW'],
+  start: { x: 1, y: 7 },
+  exits: [{ x: 0, y: 7, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
+  signs: { '13,6': 'A LEAF CELL from the station garden. Everything here is green and busy.' },
+  use: { '5,6': plantCompare, '21,6': photoConsole, '11,11': tuExhibit, '17,10': turingExhibit },
+  tiles: { W: () => say([['sign', 'The cell wall: a tough outer layer made mostly of cellulose. Just inside it is a cell membrane, like the earthworm cell’s.']]), O: () => say([['sign', 'A chloroplast. It captures light energy and stores it in sugar.']]), e: () => say([['sign', 'The large central vacuole: a big water-filled sac that helps keep the plant cell firm.']]), h: () => say([['sign', 'Mitochondria! Plant cells have them too. They release energy from sugar into ATP, just like in animal cells.']]), n: () => say([['sign', 'The nucleus, with its own double envelope. Plant DNA lives here.']]) },
+  ents: (f, add) => { add({ id: 'leafres', x: 14, y: 12, spr: 'blob', pal: blobPal('#5ac87a', '#d0ffd8'), talk: () => say([['res', 'Welcome to the leaf! We make our own food from light. You animals have to EAT. Weird.']]) }); add(wildSpot('plant', 8, 8)); add(wildSpot('plant', 24, 12)); },
+  onArrive: () => say([['sign', 'Green everywhere. Fat green chloroplasts, a giant water sac in the middle, and stiff walls all around.'], ['mom', 'A plant cell, from a leaf in the station garden. Look for what’s the same as the earthworm cell, and what’s different.']], () => updateObjective()),
+  objectives: f => { const o = []; if (!f.plantSortDone) o.push('Compare cells at the board (west).'); if (!f.photoDone) o.push('Run the chloroplast console (east).'); if (!o.length) o.push('Find the exhibits, or head back to the Carbon Gate.'); return o; },
+  hints: f => !f.plantSortDone ? ['The comparison board is on the left.', 'Plant cells still have mitochondria.', 'Both: membrane, nucleus, mitochondria, ribosomes. Plant only: chloroplasts, cell wall, large central vacuole.'] : !f.photoDone ? ['The chloroplast console is on the right.', 'Start with carbon: glucose has 6.', '6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.'] : ['Two exhibits hide in the bottom half of the cell.', 'Look near the nucleus and near the campfire.', 'Face the consoles at the bottom middle and press A.'],
+});
+defArea('bact', {
+  act: 'Expedition', name: 'Bacterium Expedition', theme: 'bact', arrive: 'bactArrive', need: 'gloomDone', camp: { x: 3, y: 9, dir: 'right' },
+  rows: ['WWWWWWWWWWWWWWWWWWWWWWWW', 'W......................W', 'W..R.R....iiii....R.R..W', 'W.........iiii.........W', 'W....m....iiii....m....W', 'W......................W', '>..........s...........W', 'W......................W', 'W..R.R...........R.R...W', 'W.c.......m............W', 'W......................W', 'WWWWWWWWWWWWWWWWWWWWWWWW'],
+  start: { x: 1, y: 6 },
+  exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
+  signs: { '11,6': 'A SOIL BACTERIUM. About 1 to 2 micrometers long: you could line up 10 or more across the earthworm cell.' },
+  use: { '5,4': bactCheck, '18,4': bactRibosome, '10,9': () => say([['sign', 'Many soil bacteria help gardens: they break down dead leaves and recycle nutrients for plants.']]) },
+  tiles: { W: () => say([['sign', 'The bacterium’s cell wall, outside its cell membrane.']]), i: () => say([['sign', 'The bacterium’s DNA, in a region called the nucleoid. There’s no envelope around it: no nucleus.']]), R: () => say([['sign', 'Ribosomes. Bacteria have them too: every living cell needs them to build proteins.']]) },
+  ents: (f, add) => { add({ id: 'bres', x: 14, y: 7, spr: 'blob', pal: blobPal('#3ab8a8', '#a0f0e8'), talk: () => say([['res', 'Small? Sure. Simple? Ha! We’ve been around for billions of years.']]) }); add(wildSpot('bact', 7, 6)); add(wildSpot('bact', 16, 2)); },
+  onArrive: () => say([['sign', 'A tiny, crowded space. No nucleus anywhere: the DNA just loops around in the middle.'], ['mom', 'A soil bacterium. Single-celled, and much smaller than the earthworm cell. What does it have? What doesn’t it?']], () => updateObjective()),
+  objectives: f => { const o = []; if (!f.bactSortDone) o.push('Fill in the bacterium checklist (west).'); if (!f.bactRiboDone) o.push('Check the ribosome console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
+  hints: f => !f.bactSortDone ? ['The checklist console is on the left.', 'Is there a nucleus around the DNA? Are there mitochondria?', 'Has it: ribosomes, DNA, membrane, cell wall. Doesn’t: nucleus, mitochondria.'] : !f.bactRiboDone ? ['The ribosome console is on the right.', 'What builds proteins?', 'Yes: it copies DNA into RNA and its ribosomes build the proteins.'] : ['You’ve seen it all.', 'Walk back out the left side.', 'Take the exit on the left.'],
+});
+
+Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });
+Object.assign(LESSON_REVIEW, {
+  life: ['<p>Carbon is in living and nonliving things: diamonds, graphite and carbon dioxide have it too. Being carbon doesn’t make something alive. Living things are made of cells, built from carbohydrates, lipids, proteins and nucleic acids, plus water and ions, all working together.</p>'],
+  transport: ['<p>Small, uncharged molecules like O₂ and CO₂ slip through the membrane. Ions and molecules like glucose use protein channels or carriers when moving from more to less. Moving something toward where there’s already more takes a pump powered by ATP.</p>'],
+  genes: ['<p>DNA stays in the nucleus. A gene is copied into messenger RNA (DNA A→U, T→A, C→G, G→C). Ribosomes read the RNA three bases at a time, from the start codon AUG to a stop codon, linking amino acids into a protein.</p><p>The protein folds, goes to the Golgi to be tagged and sorted, and is shipped in a vesicle to where it’s needed.</p>'],
+  respiration: ['<p>Glucose breakdown starts in the cytoplasm (glycolysis) and finishes in the mitochondria. Overall: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O. The energy released from glucose is captured in ATP (the rest becomes heat). Energy is transferred, not created.</p>'],
+  cells: ['<p>Animal and plant cells both have a membrane, nucleus, mitochondria and ribosomes. Plant cells add chloroplasts, a cell wall and a large central vacuole. Bacteria have DNA, ribosomes, a membrane and usually a wall, but no nucleus and no mitochondria.</p>'],
+});

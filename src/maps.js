@@ -1,0 +1,54 @@
+/* ===================== ATOM UNDERGROUND — MAP TILES FOR LATER AREAS ===================== */
+/* Areas themselves are declared with defArea() in act1.js–act3.js; this file only teaches the renderer new tiles. */
+Object.assign(THEMES, {
+  cavern: { floor: '#2f4f6e', floor2: '#365a7a', wall: '#111c2e', wallFace: '#22385a', line: '#46709a' },
+  mine: { floor: '#4a3a34', floor2: '#53423a', wall: '#1c1412', wallFace: '#3a2a24', line: '#7a5a48' },
+  market: { floor: '#5a3f6e', floor2: '#634677', wall: '#1d1230', wallFace: '#3a2556', line: '#7a5a96' },
+  factory: { floor: '#55555e', floor2: '#5d5d66', wall: '#1e1e24', wallFace: '#3a3a44', line: '#6e6e7a' },
+  marsh: { floor: '#4d5a3a', floor2: '#556340', wall: '#1d2414', wallFace: '#34402a', line: '#6f7f52' },
+  works: { floor: '#5c4a3a', floor2: '#654f3e', wall: '#21160f', wallFace: '#3e2c20', line: '#86684e' },
+  springs: { floor: '#5d6a3e', floor2: '#667445', wall: '#202612', wallFace: '#3c4626', line: '#8a9a58' },
+  refinery: { floor: '#4a4448', floor2: '#524b50', wall: '#181416', wallFace: '#332c30', line: '#6a6066' },
+  cell: { floor: '#7a3f5e', floor2: '#844666', wall: '#2a0f20', wallFace: '#4e1c3a', line: '#a8618a' },
+  nucleus: { floor: '#4f3f86', floor2: '#584690', wall: '#1a1236', wallFace: '#33266a', line: '#7c68c0' },
+  mito: { floor: '#7a4a2e', floor2: '#845235', wall: '#2a160a', wallFace: '#4a2a16', line: '#b07a4e' },
+  plant: { floor: '#3f6e3a', floor2: '#467842', wall: '#123014', wallFace: '#285a26', line: '#6aa55e' },
+  bact: { floor: '#2f6a6e', floor2: '#357478', wall: '#0f2a2c', wallFace: '#1f4c50', line: '#5aa6aa' },
+  garden: { floor: '#2c3266', floor2: '#343b78', wall: '#141838', wallFace: '#232a5c', line: '#3e4688' },
+  gate: { floor: '#3a3a48', floor2: '#424252', wall: '#121218', wallFace: '#2a2a36', line: '#5a5a70' },
+});
+'mZXprvyORnaL~CVDtWQhei'.split('').forEach(ch => SOLID.add(ch));
+/* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
+const CELLISH = ['cell', 'nucleus', 'mito'];
+const recovered = th => (['marsh', 'works', 'springs', 'refinery'].includes(th) && S.flags.smogDone) || (['cell', 'nucleus', 'mito'].includes(th) && S.flags.gloomDone) || (th === 'factory' && S.flags.drabDone);
+
+const TILE_EXT = {
+  '>': (c, R, floor, h, t) => { floor(); R('#0b0820', 3, 1, 10, 15); R('#78f0c6', 3, 1, 10, 1); R('#78f0c6', 3, 1, 1, 15); R('#78f0c6', 12, 1, 1, 15); if ((t / 300 | 0) % 2) R('#c9fff0', 7, 6 + ((t / 150 | 0) % 6), 2, 2); },
+  'm': (c, R, floor, h, t, th) => { floor(); const on = recovered(th) || ((t / 500 | 0) % 2); R('#3d4a7a', 1, 2, 14, 13); R(th === 'factory' && !S.flags.drabDone ? '#8a8a92' : '#6fe8ff', 3, 4, 10, 5); R('#1a1f40', 3, 11, 10, 2); if (on) R('#ffffff', 4 + (h * 6 | 0), 6, 2, 1); R('#ffd23f', 12, 11, 2, 2); },
+  'Z': (c, R, floor, h, t, th) => { if (CELLISH.includes(th)) { floor(); R('#4a4a58', 1, 3, 14, 11); R('#6a6a7a', 3, 1, 9, 5); R('#2a2a34', 4, 7, 2, 2); R('#2a2a34', 10, 7, 2, 2); R('#2a2a34', 6, 11, 4, 1); return; } R('#4b4b55', 0, 0, 16, 16); for (let i = 0; i < 4; i++) R(i % 2 ? '#c0182a' : '#e8e8ee', 0, 2 + i * 3, 16, 2); R('#2a2a30', 7, 0, 2, 16); },
+  'X': (c, R, floor, h, t) => { R('#05030f', 0, 0, 16, 16); R('#120b30', 0, 0, 16, 3); if (h > .7) R('#2a1f5e', (h * 13 | 0), 8, 2, 1); },
+  'r': (c, R, floor, h) => { floor(); R('#5a4a40', 2, 4, 12, 10); R('#7a6656', 3, 4, 8, 4); R('#3a2e28', 2, 12, 12, 2); },
+  'j': (c, R, floor, h, t, th) => { floor(); if (th === 'factory') { R('#3a3a44', 0, 3, 16, 10); for (let i = 0; i < 4; i++) R('#6e6e7a', ((i * 4 + (S.set.reduced ? 0 : (t / 120 | 0))) % 16), 5, 2, 6); } else { R('#6a4a30', 2, 0, 2, 16); R('#6a4a30', 12, 0, 2, 16); for (let i = 0; i < 4; i++) R('#8a6a48', 1, i * 4 + 1, 14, 2); } },
+  'C': (c, R, floor) => { floor(); R('#3a3a44', 2, 5, 12, 8); R('#8a8a92', 2, 5, 12, 2); R('#1a1a20', 3, 13, 3, 3); R('#1a1a20', 10, 13, 3, 3); R('#ffcf6a', 4, 7, 8, 3); },
+  'L': (c, R, floor, h, t) => { R('#4a5a8a', 0, 0, 16, 16); R('#2a3560', 0, 7, 16, 1); R('#9fe8ff', 3, 2, 4, 3); R('#9fe8ff', 9, 2, 4, 3); if ((t / 600 | 0) % 2) R('#ffffff', 4, 3, 1, 1); },
+  'D': (c, R) => { const open = S.flags.drabDone; R('#2a2a30', 0, 0, 16, 16); R(open ? '#ffcf6a' : '#5d5d68', 2, 2, 12, 14); R('#1a1a20', 7, 2, 2, 14); },
+  'p': (c, R, floor, h, t, th) => { floor(); R(recovered(th) ? '#6a8a9a' : '#5b514b', 4, 0, 8, 16); R(recovered(th) ? '#8ab0c0' : '#786a60', 5, 0, 2, 16); R('#3e3632', 3, 6, 10, 3); },
+  'v': (c, R, floor, h, t, th) => { floor(); R('#5b514b', 3, 2, 10, 14); R('#3e3632', 2, 2, 12, 3); if (!recovered(th) && !S.set.reduced) { const k = (t / 200 | 0) % 3; R('rgba(160,150,140,.8)', 4 + k, 0, 6, 2); } },
+  '~': (c, R, floor, h, t, th) => { const ok = recovered(th); R(ok ? '#2a6cc4' : '#4a4a2a', 0, 0, 16, 16); const o = (t / 300 | 0) % 4; R(ok ? '#5aa0f0' : '#6a6a3a', (o * 4 + (h * 8 | 0)) % 14, 4, 3, 1); R(ok ? '#5aa0f0' : '#7a5a8a', (o * 3 + 6) % 14, 11, 3, 1); },
+  'a': (c, R, floor, h, t, th) => { const ok = S.flags.springsDone; R(ok ? '#2a8a8a' : '#9aaa2a', 0, 0, 16, 16); if ((t / 400 | 0) % 2) R(ok ? '#6ad0d0' : '#d8e85a', (h * 12 | 0), 5, 2, 2); },
+  'y': (c, R, floor, h, t, th) => { floor(); const ok = recovered(th) || th === 'plant' || th === 'garden'; R(ok ? '#3a9a5a' : '#6a6a50', 7, 4, 2, 12); R(ok ? '#5ac87a' : '#8a8a68', 3, 2, 5, 4); R(ok ? '#5ac87a' : '#8a8a68', 8, 5, 5, 4); },
+  'O': (c, R, floor, h, t, th) => { floor(); const col = { mito: ['#ff8a4a', '#ffc49c'], plant: ['#3aa84a', '#9ae8a0'], cell: ['#c86ad0', '#f0c0f4'], nucleus: ['#8a6af0', '#d0c4ff'], bact: ['#3ab8a8', '#a0f0e8'] }[th] || ['#c86ad0', '#f0c0f4']; R(col[0], 1, 3, 14, 10); R(col[1], 3, 5, 10, 1); R(col[1], 3, 8, 10, 1); R(col[1], 3, 11, 10, 1); },
+  'R': (c, R, floor, h) => { floor(); R('#4a2a6a', 3, 5, 6, 6); R('#6a4a9a', 7, 3, 7, 7); R('#ffffff', 9, 5, 2, 1); },
+  'n': (c, R, floor, h, t, th) => { const lit = S.flags.gloomDone || th === 'plant' || th === 'bact'; R(th === 'plant' ? '#1e5a20' : th === 'bact' ? '#1f5a5a' : '#5a1c4a', 0, 0, 16, 16); R(lit ? '#ffd76a' : '#a06a90', 0, 3, 16, 2); R(lit ? '#ffd76a' : '#a06a90', 0, 11, 16, 2); for (let i = 0; i < 4; i++) R('#2a0f20', i * 4 + 1, 6, 2, 4); },
+  'V': (c, R, floor) => { floor(); R('#5b514b', 6, 6, 4, 10); R(S.flags.smogDone ? '#4ac87a' : '#c0182a', 2, 2, 12, 4); R('#2a221e', 7, 3, 2, 2); },
+  't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
+  'W': (c, R, floor, h, t, th) => { R(th === 'plant' ? '#6a8a3a' : '#2a6a5a', 0, 0, 16, 16); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 0, 16, 2); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 8, 16, 2); },
+  'Q': (c, R, floor, h, t) => { floor(); R('#1a3c6e', 1, 1, 14, 14); R('#5ae8ff', 3, 3, 10, 10); if (!S.set.reduced) R('#ffffff', 4 + ((t / 200 | 0) % 8), 7, 2, 2); },
+  /* a mitochondrion (orange, folded inner membrane) in any cell */
+  'h': (c, R, floor, h, t, th) => { floor(); R('#ff8a4a', 1, 2, 14, 12); R('#ffc49c', 3, 5, 3, 6); R('#ffc49c', 7, 4, 2, 8); R('#ffc49c', 10, 5, 3, 6); if (S.flags.gloomDone || th !== 'mito') R('#fff2c0', 13, 3, 1, 1); },
+  /* a plant cell's large central vacuole */
+  'e': (c, R, floor, h, t) => { R('#3a86c8', 0, 0, 16, 16); R('#6ab4f0', (h * 10 | 0) + 1, 3, 3, 1); if (!S.set.reduced && (t / 500 | 0) % 2) R('#a8dcff', (h * 7 | 0) + 4, 10, 2, 1); },
+  /* a bacterium's DNA in its nucleoid: no nucleus around it */
+  'i': (c, R, floor, h, t) => { floor(); R('#ffd76a', 2, 3 + (h * 3 | 0), 12, 2); R('#ff9ad0', 3, 8, 10, 2); R('#ffd76a', 5, 12 - (h * 3 | 0), 8, 2); R('#ff9ad0', 2, 3, 2, 9); },
+  'u': (c, R, floor, h, t, th) => { const T = THEMES[th]; R(h < .5 ? T.floor2 : T.floor, 0, 0, 16, 16); if (h > .6) R(T.line, (h * 9 | 0) + 2, (h * 13 | 0) % 12 + 2, 3, 3); },
+};
