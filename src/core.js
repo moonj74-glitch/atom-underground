@@ -130,6 +130,30 @@ function makeSaveCode() {
   const json = JSON.stringify(S);
   return 'AU1-' + checksum(json) + '-' + btoa(unescape(encodeURIComponent(json)));
 }
+function downloadSaveBackup() {
+  try {
+    const code = makeSaveCode(), checked = readSaveCode(code);
+    if (checked.err || checked.kind !== 'au') throw new Error('Invalid backup');
+    const url = URL.createObjectURL(new Blob([code + '\n'], { type: 'text/plain;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url;
+    a.download = 'Atom-Underground-save-' + new Date().toISOString().slice(0, 10) + '.txt';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast('Backup download requested. Keep the file outside the browser. Back up each player separately.', 5000);
+  } catch (e) { toast('A restorable backup could not be created. Your saved progress has not changed.', 5000); }
+}
+async function readBackupFile(file, box, fromTitle) {
+  if (!file) return;
+  if (file.size > 400001) { toast('That backup is too large. Nothing has changed.', 4000); return; }
+  try {
+    const code = await file.text();
+    if (code.length > 400001) throw new Error('Too large');
+    const result = readSaveCode(code);
+    if (result.err || result.kind !== 'au') { toast(result.err || 'Choose an Atom Underground backup file.', 5000); return; }
+    const input = $('.paste', box), preview = $('.preview', box);
+    if (!input || !preview || !box.isConnected) return;
+    input.value = code.trim(); importFlow(code, preview, fromTitle);
+  } catch (e) { toast('That backup could not be read. Nothing has changed.', 4000); }
+}
 function readSaveCode(code) {
   code = (code || '').trim().replace(/\s+/g, '');
   if (code.length > 400000) return { err: 'That code is too long to be an Atom Underground Save Code.' };
