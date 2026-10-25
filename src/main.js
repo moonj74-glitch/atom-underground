@@ -10,16 +10,17 @@ function toTitle() {
     <p class="tag">The villains got small. Time to follow them all the way down.</p>
     ${STORAGE_OK ? '' : '<p class="bad">This browser isn’t letting the game save (private browsing?). You can still play and use a Save Code to keep progress.</p>'}
     <div class="players">${list.map(p => `<div class="pl"><button class="btn big plb" data-id="${p.id}">${esc(p.name)}${p.pin || p.lock ? ' 🔒' : ''}</button><button class="btn ghost tiny del" data-id="${p.id}" aria-label="Delete ${esc(p.name)}">Delete</button></div>`).join('')}</div>
-    <div class="row c"><button class="btn big" data-k="new">${list.length ? 'New player' : 'Start a new game'}</button><button class="btn ghost" data-k="code">Load a Save Code</button></div>
+    <div class="row c"><button class="btn big" data-k="new">${list.length ? 'New player' : 'Start a new game'}</button><button class="btn ghost" data-k="code">Restore backup / Save Code</button></div>
     <p class="tiny muted">Free to play. A standalone sequel to Squish Cosmos. Music: public-domain classical. Full campaign • build ${esc(BUILD_ID)}.</p></div>`;
   $$('.plb', t).forEach(b => b.onclick = () => pickPlayer(b.dataset.id));
   $$('.del', t).forEach(b => b.onclick = () => { const p = plist().find(x => x.id === b.dataset.id); if (p && confirm(`Delete ${p.name}’s game? This can’t be undone.`)) { deletePlayer(p.id); toTitle(); } });
   $('[data-k=new]', t).onclick = newPlayer;
   $('[data-k=code]', t).onclick = () => {
     const box = document.createElement('div'); box.className = 'card';
-    box.innerHTML = `<label class="sl block">Paste a Save Code<textarea class="paste"></textarea></label><div class="row"><button class="btn" data-k="chk">Check code</button></div><div class="preview" aria-live="polite"></div>`;
+    box.innerHTML = `<label class="sl block">Choose a downloaded backup<input class="backup-file" type="file" accept=".txt,.save,text/plain"></label><label class="sl block">Or paste a Save Code<textarea class="paste"></textarea></label><div class="row"><button class="btn" data-k="chk">Check code</button></div><div class="preview" aria-live="polite"></div>`;
     $('[data-k=code]', t).replaceWith(box);
     $('[data-k=chk]', box).onclick = () => importFlow($('.paste', box).value, $('.preview', box), true);
+    $('.backup-file', box).onchange = e => readBackupFile(e.target.files[0], box, true);
   };
 }
 function deletePlayer(id) { psave(plist().filter(x => x.id !== id)); lsDel(SKEY(id)); lsDel(BKEY(id)); }
