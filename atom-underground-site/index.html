@@ -319,7 +319,7 @@ body.reduced .tr-ring{animation:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-10-25-security-backup';
+<script>const BUILD_ID = "2026-10-26-security-2";
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -1427,6 +1427,7 @@ function loadProfile(id) {
 }
 
 /* ---------- Save Codes ---------- */
+const MAX_SAVE_CODE_LENGTH = 400000, MAX_RAW_SAVE_CODE_LENGTH = 500000;
 function checksum(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 function makeSaveCode() {
   const json = JSON.stringify(S);
@@ -1457,8 +1458,11 @@ async function readBackupFile(file, box, fromTitle) {
   } catch (e) { toast('That backup could not be read. Nothing has changed.', 4000); }
 }
 function readSaveCode(code) {
-  code = (code || '').trim().replace(/\s+/g, '');
-  if (code.length > 400000) return { err: 'That code is too long to be an Atom Underground Save Code.' };
+  // Bound raw input before trimming or copying it; allow ordinary wrapped codes.
+  if (typeof code !== 'string') return { err: 'That doesn’t look like a Save Code from Atom Underground or Squish Cosmos.' };
+  if (code.length > MAX_RAW_SAVE_CODE_LENGTH) return { err: 'That code is too long to be an Atom Underground Save Code.' };
+  code = code.trim().replace(/\s+/g, '');
+  if (code.length > MAX_SAVE_CODE_LENGTH) return { err: 'That code is too long to be an Atom Underground Save Code.' };
   const m = /^AU1-([0-9a-z]+)-([A-Za-z0-9+/=]+)$/.exec(code);
   if (m) {
     let json;
@@ -2634,7 +2638,7 @@ function tabSave(tb) {
     <div class="row"><button class="btn" data-k="download">Download save backup</button></div>
     <div class="row"><button class="btn ghost" data-k="show">Show my Save Code</button><button class="btn ghost" data-k="copy" hidden>Copy</button></div><textarea class="code" readonly hidden aria-label="Your Save Code"></textarea>
     <h3>Load a code</h3><p class="tiny muted">Paste an Atom Underground Save Code to load it, or a Squish Cosmos Save Code to unlock a crew bonus. Squish Cosmos codes don’t change this game’s progress or your Squish Cosmos game.</p>
-    <textarea class="paste" aria-label="Paste a Save Code" placeholder="Paste a code here"></textarea><div class="row"><button class="btn ghost" data-k="check">Check code</button></div><div class="preview" aria-live="polite"></div>
+    <textarea class="paste" maxlength="${MAX_RAW_SAVE_CODE_LENGTH}" aria-label="Paste a Save Code" placeholder="Paste a code here"></textarea><div class="row"><button class="btn ghost" data-k="check">Check code</button></div><div class="preview" aria-live="polite"></div>
     <label class="sl block">Choose a downloaded backup<input class="backup-file" type="file" accept=".txt,.save,text/plain"></label>
     <h3>Player</h3><div class="row"><button class="btn ghost" data-k="title">Switch player</button></div>`;
   $('#saveWhen').textContent = S.saved ? 'Last saved ' + new Date(S.saved).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + '.' : 'Not saved yet.';
@@ -5490,7 +5494,7 @@ function toTitle() {
   $('[data-k=new]', t).onclick = newPlayer;
   $('[data-k=code]', t).onclick = () => {
     const box = document.createElement('div'); box.className = 'card';
-    box.innerHTML = `<label class="sl block">Choose a downloaded backup<input class="backup-file" type="file" accept=".txt,.save,text/plain"></label><label class="sl block">Or paste a Save Code<textarea class="paste"></textarea></label><div class="row"><button class="btn" data-k="chk">Check code</button></div><div class="preview" aria-live="polite"></div>`;
+    box.innerHTML = `<label class="sl block">Choose a downloaded backup<input class="backup-file" type="file" accept=".txt,.save,text/plain"></label><label class="sl block">Or paste a Save Code<textarea class="paste" maxlength="${MAX_RAW_SAVE_CODE_LENGTH}"></textarea></label><div class="row"><button class="btn" data-k="chk">Check code</button></div><div class="preview" aria-live="polite"></div>`;
     $('[data-k=code]', t).replaceWith(box);
     $('[data-k=chk]', box).onclick = () => importFlow($('.paste', box).value, $('.preview', box), true);
     $('.backup-file', box).onchange = e => readBackupFile(e.target.files[0], box, true);

@@ -499,7 +499,7 @@ function tabSave(tb) {
     <div class="row"><button class="btn" data-k="download">Download save backup</button></div>
     <div class="row"><button class="btn ghost" data-k="show">Show my Save Code</button><button class="btn ghost" data-k="copy" hidden>Copy</button></div><textarea class="code" readonly hidden aria-label="Your Save Code"></textarea>
     <h3>Load a code</h3><p class="tiny muted">Paste an Atom Underground Save Code to load it, or a Squish Cosmos Save Code to unlock a crew bonus. Squish Cosmos codes don’t change this game’s progress or your Squish Cosmos game.</p>
-    <textarea class="paste" aria-label="Paste a Save Code" placeholder="Paste a code here"></textarea><div class="row"><button class="btn ghost" data-k="check">Check code</button></div><div class="preview" aria-live="polite"></div>
+    <textarea class="paste" maxlength="${MAX_RAW_SAVE_CODE_LENGTH}" aria-label="Paste a Save Code" placeholder="Paste a code here"></textarea><div class="row"><button class="btn ghost" data-k="check">Check code</button></div><div class="preview" aria-live="polite"></div>
     <label class="sl block">Choose a downloaded backup<input class="backup-file" type="file" accept=".txt,.save,text/plain"></label>
     <h3>Player</h3><div class="row"><button class="btn ghost" data-k="title">Switch player</button></div>`;
   $('#saveWhen').textContent = S.saved ? 'Last saved ' + new Date(S.saved).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + '.' : 'Not saved yet.';

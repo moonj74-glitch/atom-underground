@@ -17,7 +17,7 @@ function toTitle() {
   $('[data-k=new]', t).onclick = newPlayer;
   $('[data-k=code]', t).onclick = () => {
     const box = document.createElement('div'); box.className = 'card';
-    box.innerHTML = `<label class="sl block">Choose a downloaded backup<input class="backup-file" type="file" accept=".txt,.save,text/plain"></label><label class="sl block">Or paste a Save Code<textarea class="paste"></textarea></label><div class="row"><button class="btn" data-k="chk">Check code</button></div><div class="preview" aria-live="polite"></div>`;
+    box.innerHTML = `<label class="sl block">Choose a downloaded backup<input class="backup-file" type="file" accept=".txt,.save,text/plain"></label><label class="sl block">Or paste a Save Code<textarea class="paste" maxlength="${MAX_RAW_SAVE_CODE_LENGTH}"></textarea></label><div class="row"><button class="btn" data-k="chk">Check code</button></div><div class="preview" aria-live="polite"></div>`;
     $('[data-k=code]', t).replaceWith(box);
     $('[data-k=chk]', box).onclick = () => importFlow($('.paste', box).value, $('.preview', box), true);
     $('.backup-file', box).onchange = e => readBackupFile(e.target.files[0], box, true);
