@@ -125,6 +125,7 @@ function loadProfile(id) {
 }
 
 /* ---------- Save Codes ---------- */
+const MAX_SAVE_CODE_LENGTH = 400000, MAX_RAW_SAVE_CODE_LENGTH = 500000;
 function checksum(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 function makeSaveCode() {
   const json = JSON.stringify(S);
@@ -155,8 +156,11 @@ async function readBackupFile(file, box, fromTitle) {
   } catch (e) { toast('That backup could not be read. Nothing has changed.', 4000); }
 }
 function readSaveCode(code) {
-  code = (code || '').trim().replace(/\s+/g, '');
-  if (code.length > 400000) return { err: 'That code is too long to be an Atom Underground Save Code.' };
+  // Bound raw input before trimming or copying it; allow ordinary wrapped codes.
+  if (typeof code !== 'string') return { err: 'That doesn’t look like a Save Code from Atom Underground or Squish Cosmos.' };
+  if (code.length > MAX_RAW_SAVE_CODE_LENGTH) return { err: 'That code is too long to be an Atom Underground Save Code.' };
+  code = code.trim().replace(/\s+/g, '');
+  if (code.length > MAX_SAVE_CODE_LENGTH) return { err: 'That code is too long to be an Atom Underground Save Code.' };
   const m = /^AU1-([0-9a-z]+)-([A-Za-z0-9+/=]+)$/.exec(code);
   if (m) {
     let json;
