@@ -480,9 +480,26 @@ const ATLAS = [
   { flag: 'plantSortDone', name: 'Cell wall and central vacuole', desc: 'A tough outer wall and a big water-filled sac that keep a plant cell firm.', where: 'Plant cells (bacteria have their own kind of wall)' },
   { flag: 'bactSortDone', name: 'Nucleoid', desc: 'The region where a bacterium’s DNA sits, with no envelope around it.', where: 'Bacteria' },
 ];
+/* the Adventure log: every story mission in order, with the next one marked */
+const ADVENTURE = [
+  ['Phase Zero: Tag Town', [['hydrogen', 'Meet Hydrogen at the station'], ['naDone', 'Unmask the fake tag in Tag Square'], ['theaterDone', 'Light up Neon’s theater'], ['clDone', 'Identify the “calm” resident'], ['bossDone', 'Shut down Drab’s outpost']]],
+  ['Act I: the Element Underground', [['famDone', 'Family Reunion at the Job Board'], ['passDone', 'Hall of Predictions'], ['twinsDone', 'Meet the carbon twins'], ['cartsDone', 'Sort the mine carts'], ['minesDone', 'Switch off the Scan Falsifier'], ['jobsDone', 'Give materials the right jobs'], ['modelsDone', 'Fill the Bond Bench orders'], ['crossDone', 'Grow the salt-crystal bridge'], ['eraserDone', 'Beat the Grayout Eraser'], ['drabDone', 'Defeat Director Drab']]],
+  ['Act II: the Reaction Wastes', [['muckDone', 'Separate the Muck Monster'], ['changeDone', 'Fix the Change Checker'], ['balanceDone', 'Balance the Reactor Log'], ['energyDone', 'Fix the Energy Ledger'], ['catalystDone', 'Run the catalyst test'], ['indicatorDone', 'Test the spring samples'], ['neutralDone', 'Neutralize the runoff'], ['monitorDone', 'Read the air monitor'], ['smogDone', 'Defeat Baron Von Smog']]],
+  ['Act III: the Living Layer', [['gateDone', 'Is carbon alive? (Carbon Gate)'], ['transportDone', 'Fix the Membrane Gate'], ['fogDone', 'Clear out Fog'], ['copyDone', 'Copy the gene'], ['staticDone', 'Get past Static'], ['proteinDone', 'Build the protein'], ['deliverDone', 'Ship it from the Golgi'], ['junkDone', 'Recycle Junk’s piles'], ['glycoDone', 'Start the Splitter'], ['atpDone', 'Restart the mitochondria'], ['gloomDone', 'Stop the Gloom Machine']]],
+  ['Expeditions (after the story)', [['plantSortDone', 'Compare a plant cell'], ['photoDone', 'Run the chloroplast console'], ['bactSortDone', 'Check a bacterium'], ['bactRiboDone', 'Ribosomes without a nucleus']]],
+];
+function adventureLog() {
+  const acts = ADVENTURE.filter((x, i) => i < ADVENTURE.length - 1 || S.flags.gloomDone);
+  const hereAct = acts.findIndex(([, ms]) => ms.some(([f]) => !S.flags[f]));
+  return acts.map(([act, ms], ai) => {
+    const done = ms.filter(([f]) => S.flags[f]).length, here = ai === hereAct ? ms.find(([f]) => !S.flags[f]) : null;
+    const rows = ms.map(m => { const ok = !!S.flags[m[0]], cur = m === here; return `<li class="${ok ? 'done' : cur ? 'here' : ''}">${ok ? '✓' : cur ? '➜' : '·'} ${esc(m[1])}${cur ? ' <span class="tiny">(next)</span>' : ''}</li>`; }).join('');
+    return `<details ${ai === hereAct ? 'open' : ''}><summary>${esc(act)} • ${done} of ${ms.length}</summary><ul class="plain advlog">${rows}</ul></details>`;
+  }).join('');
+}
 function tabJournal(tb) {
   const L = S.lessons.map(id => `<li><b>${esc(LESSONS[id].title)}</b> ✓</li>`).join('') || '<li class="muted">No lessons yet.</li>';
-  tb.innerHTML = `<h2>Journal</h2><h3>Lessons</h3><ul class="plain">${L}</ul>
+  tb.innerHTML = `<h2>Journal</h2><h3>Adventure log</h3>${adventureLog()}<h3>Lessons</h3><ul class="plain">${L}</ul>
     ${S.lessons.length ? `<div class="row"><select class="relearn">${S.lessons.map(id => `<option value="${id}">${esc(LESSONS[id].title)}</option>`).join('')}</select><button class="btn ghost" data-k="again">Replay lesson</button></div>` : ''}
     <h3>Kit</h3><ul class="plain">${S.items.map(i => `<li><b>${ITEMS[i].name}</b>: ${esc(ITEMS[i].desc)}${S.tested[i] !== undefined ? ` <em>Tested: ${S.tested[i] ? 'conducts' : 'insulator'}.</em>` : ''}</li>`).join('')}</ul>
     <h3>Cell Atlas</h3><p class="tiny muted">Cell parts you’ve repaired or explored.</p><div class="atlas">${ATLAS.map(a => { const got = S.flags[a.flag]; return `<div class="card ${got ? '' : 'no'}"><b>${got ? esc(a.name) : '???'}</b><p class="tiny">${got ? esc(a.desc) : 'Not found yet.'}</p>${got ? `<p class="tiny muted">${esc(a.where)}</p>` : ''}</div>`; }).join('')}</div>
