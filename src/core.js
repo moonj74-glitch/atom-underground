@@ -22,8 +22,10 @@ let S = defaultState();
 let PID = null, STORAGE_OK = true, LAST_SAVE_OK = true;
 
 /* ---------- storage ---------- */
-function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { STORAGE_OK = false; return null; } }
-function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { STORAGE_OK = false; return false; } }
+// lsRead keeps "nothing stored" (ok, value null) apart from "couldn't read" (not ok): a read error is never taken as absence
+function lsRead(k) { try { return { ok: true, value: localStorage.getItem(k) }; } catch (e) { STORAGE_OK = false; return { ok: false, value: null }; } }
+function lsGet(k) { return lsRead(k).value; }
+function lsSet(k, v) { try { localStorage.setItem(k, v); STORAGE_OK = true; return true; } catch (e) { STORAGE_OK = false; return false; } }
 function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { } }
 function plist() { try { const a = JSON.parse(lsGet(PKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function psave(list) { return lsSet(PKEY, JSON.stringify(list)); }
@@ -101,18 +103,42 @@ function stateError(p) {
 function validState(p) { return !stateError(p); }
 function pinHash(pin) { return checksum('au-pin:' + pin); }
 
+/* Saving never touches either slot unless the whole game is valid and serializable. Only a readable, valid primary save is
+   rotated into the backup slot, so a damaged primary can't replace a usable backup. A failed write keeps the previous
+   "last saved" time; whatever progress is in memory stays in memory either way. */
+let LAST_JSON = null;
 function saveGame(reason) {
   if (!PID) return false;
+  const prevSaved = S.saved;
   S.saved = Date.now();
-  const bad = stateError(S); if (bad) console.error('Atom Underground: this save would not reload (' + bad + ')'); // caught by the tests
-  const cur = lsGet(SKEY(PID));
-  if (cur) lsSet(BKEY(PID), cur); // keep the previous good save
-  const ok = lsSet(SKEY(PID), JSON.stringify(S));
-  LAST_SAVE_OK = ok;
-  updateSaveChip();
-  if (!ok) toast('Saving isn’t working in this browser. Open Menu → Save to copy a Save Code.', 5200);
-  return ok;
+  const bad = stateError(S);
+  let json = null;
+  if (!bad) { try { json = JSON.stringify(S); } catch (e) { json = null; } }
+  if (bad || typeof json !== 'string') {
+    S.saved = prevSaved;
+    console.error('Atom Underground: save refused (' + (bad || 'could not be written out') + ')'); // caught by the tests
+    return saveFailed('This game couldn’t be saved just now. Your last save is unchanged.');
+  }
+  const cur = lsRead(SKEY(PID));
+  if (cur.ok && cur.value) { let p = null; try { p = JSON.parse(cur.value); } catch (e) { p = null; } if (validState(p)) lsSet(BKEY(PID), cur.value); }
+  if (!lsSet(SKEY(PID), json)) { S.saved = prevSaved; return saveFailed('Saving isn’t working in this browser. Open Menu → Save to copy a Save Code.'); }
+  LAST_JSON = json; LAST_SAVE_OK = true; updateSaveChip();
+  return true;
 }
+function saveFailed(msg) { LAST_SAVE_OK = false; updateSaveChip(); toast(msg, 5200); return false; }
+/* a save that was written and then read back unchanged. 'unknown' when it can't be confirmed (read-back failed or differs) */
+function saveVerified() {
+  if (!saveGame()) return 'failed';
+  const r = lsRead(SKEY(PID));
+  if (r.ok && r.value === LAST_JSON) return 'ok';
+  LAST_SAVE_OK = false; updateSaveChip();
+  return 'unknown';
+}
+/* Transient guards for delayed work (notices, clipboard, rewards). A callback acts only if the same player, the same
+   loaded game and, where it matters, the same screen are still active. Nothing here is saved; a reload discards it. */
+let ACT_GEN = 0, VIEW_GEN = 0;
+function activationScope() { const id = PID, st = S, g = ACT_GEN; return () => PID === id && S === st && ACT_GEN === g; }
+function viewScope() { const live = activationScope(), v = VIEW_GEN; return () => live() && VIEW_GEN === v; }
 function loadProfile(id) {
   let raw = lsGet(SKEY(id)), p = null;
   try { p = JSON.parse(raw); } catch (e) { p = null; }

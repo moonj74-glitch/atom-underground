@@ -92,9 +92,9 @@ function startEventVisitor(ev) {
 function hologramLab() {
   const first = !S.lums.includes('meitner');
   const intro = first ? [
-    ['sign', 'The Hologram Lab. Glowing records line the walls: elements that scientists made by smashing nuclei together.'],
+    ['sign', 'The Hologram Lab. Glowing records line the walls: elements that scientists made with nuclear reactions, in reactors and particle accelerators.'],
     ['mom', 'Changing a nucleus takes a nuclear process, like a particle accelerator or a reactor. Chemistry and the Bond Bench can’t do it.'],
-    ['mom', 'Most of these elements last only seconds or less, so the lab keeps holograms of them instead. Some of their properties are only predictions.']] : [];
+    ['mom', 'Each isotope has its own half-life. For the very heaviest elements, even the longest-lasting known isotopes break down within minutes or less, and only a few atoms have been made, so the lab keeps holograms. Some of their properties are only predictions.']] : [];
   const open = () => {
     const have = LAB_RECORDS.filter(s => S.friends[s]).length;
     const p = openPanel(`${X}<div class="eyebrow">Hologram Lab</div><h2>Lab record printer</h2>

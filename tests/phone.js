@@ -55,4 +55,5 @@ const URL = 'file://' + require('path').resolve(__dirname, '../atom-underground-
   check(await ev(() => !!document.querySelector('link[rel=manifest]') && !!document.querySelector('link[rel=apple-touch-icon]')), 'home-screen icon and manifest linked');
   console.log('\n' + (errs.join('\n') || 'NO ERRORS'));
   await b.close();
+  if (errs.length) process.exitCode = 1;
 })().catch(e => { console.log('CRASH', e.message); process.exit(1); });

@@ -135,4 +135,5 @@ const SE = { ...devices['iPhone SE (3rd gen)'], viewport: { width: 375, height: 
   }
   console.log('\n' + (errs.join('\n') || 'NO ERRORS'));
   await b.close();
+  if (errs.length) process.exitCode = 1;
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });

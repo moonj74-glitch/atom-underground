@@ -134,4 +134,5 @@ let step = 0;
   check(await ev(() => __au.S.flags.bossDone && __au.S.pos.map === 'town' && Object.keys(__au.S.friends).length === 6), 'resume after reload');
   console.log('\n' + (errs.join('\n') || 'NO ERRORS'));
   await b.close();
+  if (errs.length) process.exitCode = 1;
 })().catch(e => { console.log('CRASH', e.message); process.exit(1); });

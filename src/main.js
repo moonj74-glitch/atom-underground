@@ -1,5 +1,6 @@
 /* ===================== ATOM UNDERGROUND — TITLE, PLAYERS, BOOT ===================== */
 function toTitle() {
+  ACT_GEN++; VIEW_GEN++;
   musicStop(); speakStop(); PID = null; MODE = 'title'; document.body.dataset.mode = 'title';
   $('#enc').classList.remove('on'); $('#dlg').classList.remove('on'); $('#panel').className = '';
   const list = plist();
@@ -26,7 +27,7 @@ function deletePlayer(id) { psave(plist().filter(x => x.id !== id)); lsDel(SKEY(
 function pickPlayer(id) {
   const p = plist().find(x => x.id === id); if (!p) return;
   const st = loadProfile(id);
-  if (!st) { toast('That save couldn\u2019t be read. Try loading a Save Code.', 4000); return; }
+  if (!st) { toast(STORAGE_OK ? 'That save couldn\u2019t be read. Try loading a Save Code.' : 'This browser isn\u2019t letting the game read its saves right now. Nothing has been deleted.', 4500); return; }
   const lock = p.lock || (p.pin ? pinHash(p.pin) : null) || st.lock || null;
   const go = () => {
     PID = id; S = st; S.id = id;
@@ -92,6 +93,7 @@ function newPlayer() {
 }
 
 function startGame() {
+  ACT_GEN++; VIEW_GEN++;
   $('#title').hidden = true;
   foxSeek = null; for (const k in HINTSTEP) delete HINTSTEP[k]; // don't carry the last player's fox chase or hint level over
   applySettings(); ac();
@@ -121,6 +123,7 @@ function boot() {
 }
 function exposeTest() {
   window.__au = { get S() { return S; }, get MODE() { return MODE; }, get ENC() { return ENC; }, get P() { return P; }, get DLG() { return DLG; },
+    saveVerified, activationScope, viewScope, explorerStatus, explorerCandidate, explorerCheck, explorerNeedsProof, EXPLORER, toTitle, startGame, pickPlayer,
     AREAS, POOLS, LAB_RECORDS, STORY_FRIENDS, EVENTS, LUMS, LESSONS, ITEMS, rollWild, wildDef, grant, deriveFlags, travel, areaRows, posReachable, stateError, travelSpots,
     seed: n => { RSEED = n == null ? null : n >>> 0; },
     MAPS, FRIENDS, TABLE, loadMap, buildEnts, interact, startEncounter, encCommand, identifyResult, bossIdentify, bossCircuit, openBuild, openTester, openCircuit, theaterSuccess, recruit, dlgAdvance, closePanel, openMenu, saveGame, makeSaveCode, readSaveCode, passable, cell, objectives, setMode, say, AR, startDodge, endDodge, openLesson, finishLesson, wishPool, restAtCamp, stepPad, toTitle, pickPlayer, plist };

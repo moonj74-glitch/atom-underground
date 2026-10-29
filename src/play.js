@@ -472,8 +472,15 @@ function repairState() {
   const fixed = [];
   for (const [flag, ks] of Object.entries(FLAG_FRIENDS)) if (S.flags[flag]) ks.forEach(k => { if (grantFriend(k)) fixed.push(FRIENDS[k].name); });
   for (const [flag, is] of Object.entries(FLAG_ITEMS)) if (S.flags[flag]) is.forEach(i => { if (!S.items.includes(i)) { S.items.push(i); fixed.push(ITEMS[i].name); } });
-  if ((S.flags.naDone || S.flags.clDone) && !S.lums.includes('mendeleev')) S.lums.push('mendeleev');
-  if (fixed.length) { saveGame(); setTimeout(() => toast(`Recovered: ${fixed.join(', ')}.`, 3500), 600); }
+  const ex = explorerCheck('load'); if (ex.applied && ex.label) fixed.push(ex.label);
+  let changed = fixed.length > 0;
+  if ((S.flags.naDone || S.flags.clDone) && !S.lums.includes('mendeleev')) { S.lums.push('mendeleev'); changed = true; }
+  if (!changed) return;
+  /* "Recovered" is only said after the repaired game was saved and read back; if not, the repair stays in memory and
+     the player is told it isn't saved yet. The notice is dropped if a different game or player is active by then. */
+  const live = activationScope(), res = saveVerified(), what = fixed.join(', ');
+  if (!what) return;
+  setTimeout(() => { if (!live()) return; toast(res === 'ok' ? `Recovered: ${what}.` : `Found ${what} for this game, but couldn’t confirm it saved. Copy a Save Code from Menu → Save.`, res === 'ok' ? 3500 : 5200); }, 600);
 }
 
 /* ---------- shrink transition ---------- */

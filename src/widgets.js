@@ -8,6 +8,14 @@ function hintButton(hints) {
   return { html: '<button class="btn ghost" data-k="hint">Ask Mom</button>', wire: (root, fb) => { const b = $('[data-k=hint]', root); if (b) b.onclick = () => { const i = Math.min(lv++, hints.length - 1), lab = ['A little nudge', 'Show me what to try', 'Walk me through it'][Math.min(i, 2)]; fb.innerHTML = `<b>Mom • ${lab}:</b> ${esc(hints[i])}`; SFX.blip(); if (S.set.narr) speakText(hints[i]); }; } };
 }
 
+/* a solved activity shows its success message, then closes and passes the result on. Every button (the close button too)
+   is disabled meanwhile, so the success can't be dismissed halfway and the timer only ever closes its own panel. */
+function finishSolved(p, ms, done) {
+  const node = p.firstElementChild;
+  $$('button', p).forEach(b => b.disabled = true);
+  setTimeout(() => { if (p.firstElementChild === node && $('#panel').classList.contains('on')) closePanel(true); done(); }, ms);
+}
+
 /* "Show me" plays a few short demonstration cards, then the activity; "Let me try" goes straight to it */
 function missionIntro(o) {
   const p = openPanel(`${X}<div class="eyebrow">${esc(o.eyebrow || 'Field puzzle')}</div><h2>${esc(o.title)}</h2><div class="lbody">${o.intro}</div>
@@ -51,7 +59,7 @@ function sortPuzzle(o) {
     const missing = o.items.filter(it => !place[it.id]);
     if (missing.length) { SFX.no(); fb.textContent = `Place every card first (${missing.length} left).`; return; }
     const wrong = o.items.filter(it => place[it.id] !== it.bin);
-    if (!wrong.length) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success || 'All sorted!'}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; }); setTimeout(() => { closePanel(true); o.onDone(); }, 1300); return; }
+    if (!wrong.length) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success || 'All sorted!'}</span>`; finishSolved(p, 1300, () => o.onDone()); return; }
     SFX.no();
     const w = wrong[0];
     fb.innerHTML = `${wrong.length} card${wrong.length > 1 ? 's don’t' : ' doesn’t'} fit yet. ${o.explain ? o.explain(w, place[w.id]) : ''}`;
@@ -85,7 +93,7 @@ function tableSlots(o) {
     const placed = Object.values(place);
     if (o.cards.some(s => !placed.includes(s))) { SFX.no(); fb.textContent = 'Place every card first.'; return; }
     const wrong = Object.entries(place).filter(([n, s]) => BYSYM[s].n !== +n);
-    if (!wrong.length) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; }); setTimeout(() => { closePanel(true); o.onDone(); }, 1400); return; }
+    if (!wrong.length) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; finishSolved(p, 1400, () => o.onDone()); return; }
     SFX.no(); const [n, s] = wrong[0];
     fb.textContent = `${BYSYM[s].name} is atomic number ${BYSYM[s].n}, but that spot is number ${n}. Count along the rows: numbers go left to right, then wrap to the next row.`;
     wrong.forEach(([n]) => delete place[n]); draw();
@@ -128,8 +136,7 @@ function balancer(o) {
     if (off.length) { SFX.no(); fb.textContent = `Not balanced yet: ${off.map(e => `${e} has ${tl[e] || 0} on the left and ${tr[e] || 0} on the right`).join('; ')}. Atoms aren’t created or destroyed, so every count must match.`; return; }
     const g = co.reduce((a, b) => gcd(a, b));
     if (g > 1) { SFX.no(); fb.textContent = `That balances! Chemists use the smallest whole numbers, though. Every number here can be divided by ${g}.`; return; }
-    SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; });
-    setTimeout(() => { closePanel(true); o.onDone(); }, 1600);
+    SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; finishSolved(p, 1600, () => o.onDone());
   };
   draw();
 }
@@ -151,8 +158,7 @@ function latticeBuilder(o) {
     if (grid.some(v => !v)) { SFX.no(); fb.textContent = 'Fill every spot first.'; return; }
     for (let i = 0; i < N * N; i++) { const r = (i / N) | 0, c = i % N;
       if ((c < N - 1 && grid[i] === grid[i + 1]) || (r < N - 1 && grid[i] === grid[i + N])) { SFX.no(); fb.textContent = `Two ${grid[i] === '+' ? 'sodium' : 'chloride'} ions are side by side in row ${r + 1}. Ions with the same charge push apart; opposite charges attract. Alternate them.`; return; } }
-    SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; });
-    setTimeout(() => { closePanel(true); o.onDone(); }, 1600);
+    SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; finishSolved(p, 1600, () => o.onDone());
   };
   draw();
 }
@@ -193,8 +199,7 @@ function modelBuilder(o) {
     if (!slots.M && !outer.length) { SFX.no(); fb.textContent = 'Place some atoms first.'; return; }
     if (slots.M && slots.M.t === M.center && outer.join() === want.join()) {
       SFX.ok(); fb.innerHTML = `<span class="good">That’s ${M.name}, ${pretty(M.formula)}! ${M.note}</span>`;
-      $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; });
-      setTimeout(() => { closePanel(true); o.onDone(); }, 1600); return;
+      finishSolved(p, 1600, () => o.onDone()); return;
     }
     SFX.no();
     const all = (slots.M ? [slots.M.t] : []).concat(outer), cnt = t => all.filter(x => x === t).length;
@@ -215,7 +220,7 @@ function choicePanel(o) {
   const fb = $('.fb', p); hb.wire(p, fb);
   $$('.opt', p).forEach(b => b.onclick = () => {
     const c = o.choices[+b.dataset.i];
-    if (c.ok) { SFX.ok(); b.classList.add('right'); fb.innerHTML = `<span class="good">${c.why || 'Yes!'}</span>`; $$('.opt', p).forEach(x => x.disabled = true); setTimeout(() => { closePanel(true); o.onDone(); }, 1500); }
+    if (c.ok) { SFX.ok(); b.classList.add('right'); fb.innerHTML = `<span class="good">${c.why || 'Yes!'}</span>`; finishSolved(p, 1500, () => o.onDone()); }
     else { SFX.no(); b.classList.add('wrong'); fb.textContent = c.why || 'Not quite. Try another.'; }
   });
 }
@@ -234,7 +239,7 @@ function orderPuzzle(o) {
   $('[data-k=check]', p).onclick = () => {
     if (order.length < o.steps.length) { SFX.no(); fb.textContent = 'Put every step in order first.'; return; }
     const bad = order.findIndex((v, k) => v !== k);
-    if (bad < 0) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; }); setTimeout(() => { closePanel(true); o.onDone(); }, 1500); return; }
+    if (bad < 0) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; finishSolved(p, 1500, () => o.onDone()); return; }
     SFX.no(); fb.textContent = `Step ${bad + 1} isn’t right yet. ${o.explain ? o.explain(bad) : ''}`; order.length = bad; draw();
   };
   draw();
@@ -247,7 +252,7 @@ function pairPuzzle(o) {
   const hb = hintButton(o.hints);
   const p = openPanel(`${X}<div class="eyebrow">${esc(o.eyebrow || 'Nucleus Library')}</div><h2>${esc(o.title)}</h2><p>${o.prompt}</p>
     <div class="strands" role="group" aria-label="DNA strand, with the RNA copy below it">${Array.from({ length: Math.ceil(dna.length / 3) }, (_, g) => `<div class="cdb"><div class="strand dna">${dna.slice(g * 3, g * 3 + 3).map(b => `<span class="bs b${b}">${b}</span>`).join('')}</div><div class="strand rna">${dna.slice(g * 3, g * 3 + 3).map((b, j) => `<button class="bs slotb" data-i="${g * 3 + j}" aria-label="RNA spot ${g * 3 + j + 1}, across from DNA ${b}">?</button>`).join('')}</div></div>`).join('')}</div>
-    <p class="tiny muted">Top row: the DNA being copied. Bottom row: your RNA copy.</p>
+    <p class="tiny muted">${esc(o.legend || 'Top row: the DNA being copied. Bottom row: your RNA copy.')}</p>
     <div class="row c basepick">${['A', 'U', 'G', 'C'].map(b => `<button class="btn bsb b${b}" data-b="${b}">${b}</button>`).join('')}</div>
     <p class="tiny muted">DNA uses A, T, G and C. RNA uses A, U, G and C: U (uracil) takes the place of T.</p>
     <p class="fb" aria-live="polite"></p><div class="row">${hb.html}<button class="btn ghost" data-k="clear">Clear</button><span class="sp"></span><button class="btn" data-k="check">Check copy</button></div>`, 'lesson', null);
@@ -259,7 +264,7 @@ function pairPuzzle(o) {
   $('[data-k=check]', p).onclick = () => {
     if (rna.some(v => !v)) { SFX.no(); fb.textContent = 'Fill every spot first.'; return; }
     const bad = rna.findIndex((v, i) => v !== RNA_PAIR[dna[i]]);
-    if (bad < 0) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; }); setTimeout(() => { closePanel(true); o.onDone(rna.join('')); }, 1600); return; }
+    if (bad < 0) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; finishSolved(p, 1600, () => o.onDone(rna.join(''))); return; }
     SFX.no(); const d = dna[bad];
     fb.textContent = `Spot ${bad + 1}: DNA ${d} pairs with RNA ${RNA_PAIR[d]}${d === 'A' ? ' (RNA has U instead of T)' : ''}, not ${rna[bad]}.`;
     cur = bad; draw();
@@ -287,8 +292,12 @@ function codonPuzzle(o) {
     SFX.blip(); fb.textContent = '';
     const a = o.chart[want];
     if (/stop/i.test(a)) {
-      draw(); SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(x => { if (!x.classList.contains('close')) x.disabled = true; });
-      setTimeout(() => { closePanel(true); o.onDone(chain.slice()); }, 1700); chain.push('stop'); $$('.cdn', p).forEach(c => c.classList.add('done')); return;
+      // STOP isn't an amino acid: it ends translation, so it shows as the end of the chain but is never returned in it
+      const peptide = chain.slice();
+      $$('.cdn', p).forEach(c => c.classList.add('done'));
+      $('.chain', p).insertAdjacentHTML('beforeend', '<i>|</i><span class="tiny muted">STOP: the ribosome lets go</span>');
+      SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`;
+      finishSolved(p, 1700, () => o.onDone(peptide)); return;
     }
     chain.push(a.split(':')[0]); draw();
   });

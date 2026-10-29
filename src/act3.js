@@ -186,12 +186,12 @@ const GENE = 'TACCCGAAAATT';
 const CODON_CHART = { AUG: 'Met: methionine (start)', GGC: 'Gly: glycine', UUU: 'Phe: phenylalanine', UAA: 'STOP', UUA: 'Leu: leucine', GCC: 'Ala: alanine', AAA: 'Lys: lysine', UGG: 'Trp: tryptophan' };
 function libraryCopy() {
   const f = S.flags;
-  if (f.copyDone) return say([['sign', 'THE NUCLEUS LIBRARY. The DNA stays here, safe. Copies go out as messenger RNA.']]);
-  say([['sign', 'THE NUCLEUS LIBRARY: long strands of DNA, coiled up and labeled. One gene is flashing: “MEMBRANE CHANNEL • NEEDED.”'], ['P', 'Hi! I’m Phosphorus. I hold the backbone of every DNA strand together. Very important job. Very sticky.'], ['mom', 'The DNA never leaves the nucleus. The cell makes a copy of one gene in RNA, called messenger RNA, and sends the copy out.']], () => missionIntro({
+  if (f.copyDone) return say([['sign', 'THE NUCLEUS LIBRARY. The nucleus’s DNA stays here, safe. Copies go out as messenger RNA.']]);
+  say([['sign', 'THE NUCLEUS LIBRARY: long strands of DNA, coiled up and labeled. One gene is flashing: “MEMBRANE CHANNEL • NEEDED.”'], ['P', 'Hi! I’m Phosphorus. I hold the backbone of every DNA strand together. Very important job. Very sticky.'], ['mom', 'This gene’s DNA stays in the nucleus. The cell copies the gene into RNA, called messenger RNA, and sends the copy out. (Mitochondria keep a little DNA of their own, but this gene is here.)']], () => missionIntro({
     eyebrow: 'Nucleus Library', title: 'Copy the gene',
-    intro: '<p>A gene is a stretch of DNA that holds instructions for making something, often a protein.</p><p>To copy it, the cell builds a matching strand of <b>RNA</b>, base by base. The pairing rules: DNA <b>A</b> → RNA <b>U</b>, DNA <b>T</b> → RNA <b>A</b>, DNA <b>C</b> → RNA <b>G</b>, DNA <b>G</b> → RNA <b>C</b>.</p><p class="tiny muted">Real genes are hundreds or thousands of bases long. This one is shortened to 12.</p>',
+    intro: '<p>A gene is a stretch of DNA that holds instructions for making something, often a protein.</p><p>To copy it, the cell builds a matching strand of <b>RNA</b>, base by base. The pairing rules: DNA <b>A</b> → RNA <b>U</b>, DNA <b>T</b> → RNA <b>A</b>, DNA <b>C</b> → RNA <b>G</b>, DNA <b>G</b> → RNA <b>C</b>.</p><p class="tiny muted">This is a short teaching fragment: real genes are hundreds or thousands of bases long. The DNA shown is the gene’s template strand, read 3′ → 5′; the RNA copy is built 5′ → 3′.</p>',
     demo: ['<p>DNA strand: <b>T A C</b></p><p>T pairs with A, A pairs with U (RNA has no T), C pairs with G.</p><p>RNA copy: <b>A U G</b>. That happens to be the “start” signal.</p>'],
-    run: () => pairPuzzle({ title: 'Copy the gene into RNA', dna: GENE, prompt: 'Build the RNA copy. Tap a spot (or let it move along), then tap the RNA base that pairs with the DNA above it.',
+    run: () => pairPuzzle({ title: 'Copy the gene into RNA', dna: GENE, legend: 'Top row: a 12-base teaching fragment of the DNA template strand, read 3′ → 5′. Bottom row: your RNA copy, 5′ → 3′.', prompt: 'Build the RNA copy. Tap a spot (or let it move along), then tap the RNA base that pairs with the DNA above it.',
       hints: ['Look at each DNA base and use the pairing rules.', 'T→A, A→U, C→G, G→C. Groups of three are just there to make reading easier.', 'TAC CCG AAA ATT copies to AUG GGC UUU UAA.'],
       success: 'The RNA message is ready: AUG GGC UUU UAA.',
       onDone: () => grant({ flags: { copyDone: true }, friends: ['P'], lums: ['franklin'] }, () => say([['P', 'A perfect copy! I’m coming with you. Every ATP has phosphate groups in it too, so I’m kind of a big deal.'], ['mom', 'Now the message has to get out through a nuclear pore… and Static is sitting in it.']], () => { buildEnts(); updateObjective(); })) }),
@@ -199,7 +199,7 @@ function libraryCopy() {
 }
 function franklinExhibit() { say([['sign', 'An X-ray picture of DNA fibers: an X-shaped pattern of smudges, labeled “Photo 51.”'], ['mom', 'Rosalind Franklin’s X-ray measurements showed DNA is a helix and gave key numbers for its shape. Watson and Crick used her data, along with other evidence, to build their model.']]); }
 const STATIC_STEPS = [
-  { id: 'what', q: 'Static is grabbing at everything near the pore. What should leave the nucleus?', opts: [['The messenger RNA copy', true, 'Right: the copy goes out; the DNA stays protected.'], ['The DNA itself', false, 'DNA stays in the nucleus, safe. Only copies go out. If the DNA got damaged out there, the cell would lose the original.'], ['Both, to be safe', false, 'The DNA stays home. The copy is what travels.']] },
+  { id: 'what', q: 'Static is grabbing at everything near the pore. What should leave the nucleus?', opts: [['The messenger RNA copy', true, 'Right: the copy goes out; the nucleus’s DNA stays protected.'], ['The DNA itself', false, 'The gene’s DNA stays in the nucleus, safe. Only copies go out. If the original got damaged out there, the cell would lose it.'], ['Both, to be safe', false, 'The gene’s DNA stays home. The copy is what travels.']] },
   { id: 'start', q: 'Static scrambled where the message starts. Where does the ribosome begin reading?', opts: [['At the start codon, AUG', true, 'Yes. Reading starts at AUG and goes three bases at a time.'], ['At any letter at all', false, 'Starting one letter off would make every codon after it wrong.'], ['From the end, backward', false, 'Ribosomes read in one direction, from the start codon.']] },
   { id: 'stop', q: 'Static wants the protein to go on forever. What ends it?', opts: [['A stop codon, like UAA', true, 'Exactly. Stop codons don’t code for an amino acid: they end the chain.'], ['Nothing: proteins never end', false, 'Every protein has an end. A stop codon tells the ribosome to let go.'], ['The ribosome runs out of energy', false, 'The stop codon ends it, not tiredness.']] },
 ];
@@ -217,7 +217,7 @@ function staticEncounter() {
       pattern: () => ['flicker', 'beams', 'flicker'][STATIC_STEPS.filter(s => ENC.data[s.id]).length] || 'flicker',
       command: c => {
         const D = ENC.data, s = STATIC_STEPS.find(x => !D[x.id]);
-        if (c === 'mom') return encHint(['The DNA stays home; messages are read from a start to a stop.', 'Send out the RNA copy. Start at AUG. A stop codon ends the protein.', 'ACT → the messenger RNA copy; then the start codon AUG; then a stop codon like UAA.']);
+        if (c === 'mom') return encHint(['The gene’s DNA stays home; messages are read from a start to a stop.', 'Send out the RNA copy. Start at AUG. A stop codon ends the protein.', 'ACT → the messenger RNA copy; then the start codon AUG; then a stop codon like UAA.']);
         if (c === 'scan') { SFX.scan(); return encResult('<b>SCAN • Static</b><br>A crackling cloud of noise stuck in the nuclear pore. Your RNA message, AUG GGC UUU UAA, is tangled up in it.', 'dodge'); }
         if (c === 'act') return encSub(s.opts.map(([label, ok, why]) => ({ label, fn: () => {
           if (!ok) { SFX.no(); return encResult(why, 'dodge'); }
@@ -274,10 +274,10 @@ defArea('nucleus', {
     add({ id: 'chap', x: 16, y: 11, spr: 'blob', pal: blobPal('#ffb86b', '#ffe9cf'), talk: () => say([['res', f.deliverDone ? 'Shipped and delivered. I love a good vesicle.' : 'I help new proteins fold. Proteins have to be the right SHAPE to work.']]) });
     add(wildSpot('nucleus', 24, 12)); add(wildSpot('nucleus', 10, 15));
   },
-  onArrive: () => say([['sign', 'A huge round chamber with a double wall: the nucleus. Long coiled strands glow inside.'], ['mom', 'The nucleus stores the cell’s DNA: its instructions. The membrane needs a new channel protein. Let’s get the instructions for one.'], ['static', 'KSSHHH. Instructions? I’ll make them… interesting.']], () => updateObjective()),
+  onArrive: () => say([['sign', 'A huge round chamber with a double wall: the nucleus. Long coiled strands glow inside.'], ['mom', 'The nucleus stores most of the cell’s DNA: its instructions. The membrane needs a new channel protein. Let’s get the instructions for one.'], ['static', 'KSSHHH. Instructions? I’ll make them… interesting.']], () => updateObjective()),
   objectives: f => !f.copyDone ? ['Copy the gene in the Nucleus Library (inside the nucleus).'] : !f.staticDone ? ['Get past Static in the nuclear pore.'] : !f.proteinDone ? ['Build the protein at Ribosome Row.'] : !f.deliverDone ? ['Ship the protein at the Golgi (east).'] : ['On to the mitochondria (bottom right).'],
   hints: f => !f.copyDone ? ['The library consoles are inside the nucleus, near the top. Enter through the pore in the bottom wall.', 'Pair each DNA base with its RNA partner: T→A, A→U, C→G, G→C.', 'TAC CCG AAA ATT copies to AUG GGC UUU UAA.']
-    : !f.staticDone ? ['Static is stuck in the pore on the nucleus’s east wall.', 'Talk to Static from inside or outside the nucleus. DNA stays in; messages start at AUG and end at a stop codon.', 'ACT → the messenger RNA copy; the start codon AUG; a stop codon like UAA.']
+    : !f.staticDone ? ['Static is stuck in the pore on the nucleus’s east wall.', 'Talk to Static from inside or outside the nucleus. the gene’s DNA stays in; messages start at AUG and end at a stop codon.', 'ACT → the messenger RNA copy; the start codon AUG; a stop codon like UAA.']
       : !f.proteinDone ? ['Ribosome Row is the console right of the rough ER.', 'Find each codon on the chart in order.', 'AUG = Met, GGC = Gly, UUU = Phe, UAA = STOP.']
         : !f.deliverDone ? ['The Golgi console is southeast of Ribosome Row.', 'Build, fold, ship to the Golgi, tag and sort, ship to the membrane.', 'Build → fold → vesicle to Golgi → Golgi tags and sorts → vesicle to membrane.']
           : ['The way to the mitochondria is open.', 'Head to the bottom right.', 'Walk out through the opening at the bottom right.'],
@@ -478,7 +478,7 @@ derive('act3Done', f => f.gloomDone);
 
 /* ===================== EXPEDITIONS (after the story) ===================== */
 function plantCompare() {
-  if (S.flags.plantSortDone) return say([['sign', 'CELL COMPARISON BOARD. Plant and animal cells: lots alike, a few big differences.']]);
+  if (S.flags.plantSortDone && !explorerNeedsProof()) return say([['sign', 'CELL COMPARISON BOARD. Plant and animal cells: lots alike, a few big differences.']]);
   sortPuzzle({ eyebrow: 'Plant cell expedition', title: 'Plant cell or both?', prompt: 'You’ve been inside an animal cell. Which parts does a plant cell share with it, and which are plant-only?',
     bins: [{ id: 'both', label: 'Both animal and plant cells' }, { id: 'plant', label: 'Plant cells only', sub: '(of these two)' }],
     items: [{ id: 'a', label: 'Cell membrane', bin: 'both' }, { id: 'b', label: 'Nucleus', bin: 'both' }, { id: 'c', label: 'Mitochondria', bin: 'both' }, { id: 'd', label: 'Ribosomes', bin: 'both' },
@@ -486,13 +486,13 @@ function plantCompare() {
     hints: ['Plants need energy from food too.', 'Plant cells have mitochondria, just like animal cells. Chloroplasts, a cell wall and a big central vacuole are the plant extras.', 'Both: membrane, nucleus, mitochondria, ribosomes. Plant only: chloroplasts, cell wall, large central vacuole.'],
     explain: it => it.id === 'c' ? 'Plant cells have mitochondria too: they break down sugar for ATP, just like animal cells.' : it.bin === 'both' ? `Animal and plant cells both have this: ${it.label.toLowerCase()}.` : `The earthworm cell had no ${it.label.toLowerCase()}. That’s a plant extra.`,
     success: 'Plants have mitochondria AND chloroplasts!',
-    onDone: () => { const first = learn('cells'); grant({ flags: { plantSortDone: true }, tokens: first ? 10 : 0, once: 'plantSortReward' }, expeditionCheck); } });
+    onDone: () => { const first = learn('cells'); grant({ flags: { plantSortDone: true }, tokens: first ? 10 : 0, once: 'plantSortReward' }, () => expeditionCheck('plantSortDone')); } });
 }
 function photoConsole() {
-  if (S.flags.photoDone) return say([['sign', 'CHLOROPLAST CONTROL. Light energy in, sugar stored.']]);
+  if (S.flags.photoDone && !explorerNeedsProof()) return say([['sign', 'CHLOROPLAST CONTROL. Light energy in, sugar stored.']]);
   say([['mom', 'Chloroplasts capture light energy and store it in sugar. Overall, photosynthesis looks like respiration running the other way. Balance it.']], () => balancer({ eyebrow: 'Chloroplast control', title: 'Photosynthesis (overall)', left: ['CO2', 'H2O'], right: ['C6H12O6', 'O2'], prompt: 'Carbon dioxide + water → glucose + oxygen, powered by light energy. (Really many small steps; this is the total.)',
     hints: ['Glucose has 6 carbons, so you need 6 CO₂.', '12 hydrogens in glucose means 6 H₂O. Then count oxygens.', '6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.'], success: 'Balanced! The energy came from light, and now it’s stored in the sugar.',
-    onDone: () => grant({ flags: { photoDone: true }, tokens: 10, once: 'photoReward' }, expeditionCheck) }));
+    onDone: () => grant({ flags: { photoDone: true }, tokens: 10, once: 'photoReward' }, () => expeditionCheck('photoDone')) }));
 }
 function tuExhibit() {
   const lines = [['sign', 'A pot of feathery sweet wormwood, next to an old book of remedies.'], ['mom', 'Plants make an amazing range of chemicals. Tu Youyou’s team found a malaria medicine, artemisinin, in this plant, with help from a very old recipe.']];
@@ -505,7 +505,7 @@ function turingExhibit() {
   say(lines, () => grant({ lums: ['turing'] }));
 }
 function bactCheck() {
-  if (S.flags.bactSortDone) return say([['sign', 'BACTERIUM CHECKLIST. Ribosomes: yes. Nucleus: no. Mitochondria: no.']]);
+  if (S.flags.bactSortDone && !explorerNeedsProof()) return say([['sign', 'BACTERIUM CHECKLIST. Ribosomes: yes. Nucleus: no. Mitochondria: no.']]);
   sortPuzzle({ eyebrow: 'Bacterium expedition', title: 'What does a bacterium have?', prompt: 'Look around this soil bacterium. Sort each part.',
     bins: [{ id: 'yes', label: 'This bacterium has it' }, { id: 'no', label: 'Bacteria don’t have it' }],
     items: [{ id: 'a', label: 'Ribosomes', bin: 'yes' }, { id: 'b', label: 'DNA', sub: 'loose in a region called the nucleoid', bin: 'yes' }, { id: 'c', label: 'Cell membrane', bin: 'yes' }, { id: 'd', label: 'Cell wall', sub: 'most bacteria have one', bin: 'yes' },
@@ -513,20 +513,70 @@ function bactCheck() {
     hints: ['Look for a nuclear envelope around the DNA. Is there one?', 'Bacteria have DNA, ribosomes, a membrane and usually a wall. They have no nucleus and no mitochondria.', 'Has it: ribosomes, DNA, membrane, cell wall. Doesn’t: nucleus, mitochondria.'],
     explain: it => ({ a: 'Bacteria have ribosomes: every living cell needs them to build proteins.', b: 'Bacteria do have DNA. It just isn’t inside a nucleus.', c: 'Every cell, bacteria included, has a cell membrane.', d: 'Most bacteria have a cell wall outside the membrane.', e: 'There’s no envelope around this DNA: no nucleus.', f: 'Bacteria have no mitochondria. They make ATP using their own cell membrane.' })[it.id],
     success: 'Ribosomes everywhere! But no nucleus and no mitochondria.',
-    onDone: () => { const first = learn('cells'); grant({ flags: { bactSortDone: true }, tokens: first ? 10 : 5, once: 'bactSortReward' }, expeditionCheck); } });
+    onDone: () => { const first = learn('cells'); grant({ flags: { bactSortDone: true }, tokens: first ? 10 : 5, once: 'bactSortReward' }, () => expeditionCheck('bactSortDone')); } });
 }
 function bactRibosome() {
-  if (S.flags.bactRiboDone) return say([['sign', 'A ribosome at work, building a protein right next to the DNA.']]);
+  if (S.flags.bactRiboDone && !explorerNeedsProof()) return say([['sign', 'A ribosome at work, building a protein right next to the DNA.']]);
   choicePanel({ eyebrow: 'Bacterium expedition', title: 'No nucleus. Can it still make proteins?', prompt: '<p>This bacterium has no nucleus. Can it still copy its genes and build proteins?</p>',
     choices: [{ label: 'No: without a nucleus it can’t make proteins', why: 'It can! The nucleus isn’t what builds proteins. Ribosomes are.' },
       { label: 'Yes: it copies DNA into RNA and its ribosomes build the proteins', ok: true, why: 'Right. In bacteria, ribosomes can even start reading a message while it’s still being copied.' }],
     hints: ['What part of a cell actually builds proteins?', 'Ribosomes build proteins, and bacteria have ribosomes.', 'Yes: it copies DNA into RNA and its ribosomes build the proteins.'],
-    onDone: () => grant({ flags: { bactRiboDone: true }, tokens: 5, once: 'bactRiboReward' }, expeditionCheck) });
+    onDone: () => grant({ flags: { bactRiboDone: true }, tokens: 5, once: 'bactRiboReward' }, () => expeditionCheck('bactRiboDone')) });
 }
-function expeditionCheck() {
-  const f = S.flags; buildEnts(); updateObjective();
-  if (f.plantSortDone && f.photoDone && f.bactSortDone && f.bactRiboDone && !S.cos.includes('explorer')) grant({ cos: ['explorer'], tokens: 25, once: 'explorerReward' }, () => say([['mom', 'Animal cell, plant cell, bacterium. You’ve seen how different living cells can be, and how much they share. Nice exploring, Captain.']]));
+/* ---------- the Cell explorer reward: one set of rules for a completion made now and for a game loaded from storage ----------
+   Existing identities only: the four expedition flags, the "explorer" badge, the "explorerReward" receipt, 25 tokens. */
+const EXPLORER = { flags: ['plantSortDone', 'photoDone', 'bactSortDone', 'bactRiboDone'], badge: 'explorer', receipt: 'explorerReward', tokens: 25 };
+/* pure: what a game record says about the reward.
+   ambiguous: a completion flag or the receipt holds something other than true/false (left exactly as it is)
+   incomplete: not all four done • paid: badge and receipt • badge-repair: receipt but no badge (badge only, no tokens)
+   badge-unproven: badge but no receipt (left as it is: no credit is invented) • unpaid: neither */
+function explorerStatus(st) {
+  const f = (st && st.flags) || {}, vals = EXPLORER.flags.map(k => f[k]);
+  if (vals.some(v => v !== undefined && typeof v !== 'boolean')) return 'ambiguous';
+  if (!vals.every(v => v === true)) return 'incomplete';
+  const r = f[EXPLORER.receipt];
+  if (r !== undefined && typeof r !== 'boolean') return 'ambiguous';
+  const badge = Array.isArray(st.cos) && st.cos.includes(EXPLORER.badge);
+  if (r === true) return badge ? 'paid' : 'badge-repair';
+  return badge ? 'badge-unproven' : 'unpaid';
 }
+/* pure: the complete next game state, or null. An "unpaid" record found when a game is loaded is not paid: where it came
+   from can't be proven (it could be an interrupted save, or an imported or edited one). A completion made in this
+   session is paid once. Completion flags are never created here. */
+function explorerCandidate(st, via) {
+  const kind = explorerStatus(st), copy = () => JSON.parse(JSON.stringify(st));
+  if (kind === 'badge-repair') { const c = copy(); c.cos.push(EXPLORER.badge); return { kind, next: c }; }
+  if (kind === 'unpaid' && via === 'session') { const c = copy(); c.cos.push(EXPLORER.badge); c.flags[EXPLORER.receipt] = true; c.tokens += EXPLORER.tokens; return { kind, next: c }; }
+  return { kind, next: null };
+}
+/* an already-finished expedition console can be played again to confirm a badge that a failed save lost */
+function explorerNeedsProof() { return explorerStatus(S) === 'unpaid'; }
+/* via 'session' (with the flag just completed) or 'load'. Builds and validates the whole candidate from the current game in
+   memory (bounds included), applies it once, then: 'session' saves and confirms it; 'load' leaves saving to repairState.
+   If saving fails, the reward stays in memory with everything else, and checking again changes nothing. */
+function explorerCheck(via, flag) {
+  if (via === 'session' && (!flag || S.flags[flag] !== true)) via = 'load';
+  const live = activationScope();
+  const { kind, next } = explorerCandidate(S, via);
+  if (!next) {
+    if (via === 'load' && kind === 'unpaid') setTimeout(() => { if (live()) toast('Your Cell explorer badge wasn’t saved last time. Play any expedition console again to confirm it.', 5200); }, 4300);
+    return { kind, applied: false };
+  }
+  const bad = stateError(next);
+  if (bad) { console.warn('Atom Underground: explorer reward not applied (' + bad + ')'); return { kind, applied: false, refused: bad }; }
+  if (!live()) return { kind, applied: false };
+  if (!S.cos.includes(EXPLORER.badge)) S.cos.push(EXPLORER.badge);
+  if (next.flags[EXPLORER.receipt] === true && S.flags[EXPLORER.receipt] !== true) { S.flags[EXPLORER.receipt] = true; S.tokens = next.tokens; }
+  updateHud();
+  if (via === 'load') return { kind, applied: true, label: 'the Cell explorer badge' };
+  const res = live() ? saveVerified() : 'unknown';
+  showNews([{ k: 'badge', id: EXPLORER.badge }].concat(kind === 'unpaid' ? [{ k: 'tokens', n: EXPLORER.tokens }] : []), () => {
+    if (!live()) return;
+    say([['mom', 'Animal cell, plant cell, bacterium. You’ve seen how different living cells can be, and how much they share. Nice exploring, Captain.']].concat(res === 'ok' ? [] : [['mom', 'One thing: the game couldn’t confirm it saved your badge. Copy a Save Code from Menu → Save to be safe.']]));
+  });
+  return { kind, applied: true, saved: res };
+}
+function expeditionCheck(flag) { buildEnts(); updateObjective(); explorerCheck('session', flag); }
 defArea('plant', {
   act: 'Expedition', name: 'Plant Cell Expedition', theme: 'plant', arrive: 'plantArrive', need: 'gloomDone', camp: { x: 3, y: 11, dir: 'right' },
   rows: ['WWWWWWWWWWWWWWWWWWWWWWWWWWWW', 'W..........................W', 'W..OOO....eeeeeeeeee...OOO.W', 'W..OOO....eeeeeeeeee...OOO.W', 'W.........eeeeeeeeee.......W', 'W..........................W', 'W....m.......s.......m.....W', '>..........................W', 'W..........................W', 'W..OOO...hh.....nnn....OOO.W', 'W..OOO...hh.....nmn....OOO.W', 'W.c........m...............W', 'W..........................W', 'WWWWWWWWWWWWWWWWWWWWWWWWWWWW'],
@@ -534,7 +584,7 @@ defArea('plant', {
   exits: [{ x: 0, y: 7, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
   signs: { '13,6': 'A LEAF CELL from the station garden. Everything here is green and busy.' },
   use: { '5,6': plantCompare, '21,6': photoConsole, '11,11': tuExhibit, '17,10': turingExhibit },
-  tiles: { W: () => say([['sign', 'The cell wall: a tough outer layer made mostly of cellulose. Just inside it is a cell membrane, like the earthworm cell’s.']]), O: () => say([['sign', 'A chloroplast. It captures light energy and stores it in sugar.']]), e: () => say([['sign', 'The large central vacuole: a big water-filled sac that helps keep the plant cell firm.']]), h: () => say([['sign', 'Mitochondria! Plant cells have them too. They release energy from sugar into ATP, just like in animal cells.']]), n: () => say([['sign', 'The nucleus, with its own double envelope. Plant DNA lives here.']]) },
+  tiles: { W: () => say([['sign', 'The cell wall: a tough outer layer made mostly of cellulose. Just inside it is a cell membrane, like the earthworm cell’s.']]), O: () => say([['sign', 'A chloroplast. It captures light energy and stores it in sugar.']]), e: () => say([['sign', 'The large central vacuole: a big water-filled sac that helps keep the plant cell firm.']]), h: () => say([['sign', 'Mitochondria! Plant cells have them too. They release energy from sugar into ATP, just like in animal cells.']]), n: () => say([['sign', 'The nucleus, with its own double envelope. Most of the plant cell’s DNA lives here; chloroplasts and mitochondria keep a little of their own.']]) },
   ents: (f, add) => { add({ id: 'leafres', x: 14, y: 12, spr: 'blob', pal: blobPal('#5ac87a', '#d0ffd8'), talk: () => say([['res', 'Welcome to the leaf! We make our own food from light. You animals have to EAT. Weird.']]) }); add(wildSpot('plant', 8, 8)); add(wildSpot('plant', 24, 12)); },
   onArrive: () => say([['sign', 'Green everywhere. Fat green chloroplasts, a giant water sac in the middle, and stiff walls all around.'], ['mom', 'A plant cell, from a leaf in the station garden. Look for what’s the same as the earthworm cell, and what’s different.']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.plantSortDone) o.push('Compare cells at the board (west).'); if (!f.photoDone) o.push('Run the chloroplast console (east).'); if (!o.length) o.push('Find the exhibits, or head back to the Carbon Gate.'); return o; },
@@ -558,7 +608,7 @@ Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });
 Object.assign(LESSON_REVIEW, {
   life: ['<p>Carbon is in living and nonliving things: diamonds, graphite and carbon dioxide have it too. Being carbon doesn’t make something alive. Living things are made of cells, built from carbohydrates, lipids, proteins and nucleic acids, plus water and ions, all working together.</p>'],
   transport: ['<p>Small, uncharged molecules like O₂ and CO₂ slip through the membrane. Ions and molecules like glucose use protein channels or carriers when moving from more to less. Moving something toward where there’s already more takes a pump powered by ATP.</p>'],
-  genes: ['<p>DNA stays in the nucleus. A gene is copied into messenger RNA (DNA A→U, T→A, C→G, G→C). Ribosomes read the RNA three bases at a time, from the start codon AUG to a stop codon, linking amino acids into a protein.</p><p>The protein folds, goes to the Golgi to be tagged and sorted, and is shipped in a vesicle to where it’s needed.</p>'],
+  genes: ['<p>A gene in the nucleus stays there; it is copied into messenger RNA (DNA A→U, T→A, C→G, G→C). Mitochondria keep a small amount of DNA of their own. Ribosomes read the RNA three bases at a time, from the start codon AUG to a stop codon, linking amino acids into a protein.</p><p>The protein folds, goes to the Golgi to be tagged and sorted, and is shipped in a vesicle to where it’s needed.</p>'],
   respiration: ['<p>Glucose breakdown starts in the cytoplasm (glycolysis) and finishes in the mitochondria. Overall: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O. The energy released from glucose is captured in ATP (the rest becomes heat). Energy is transferred, not created.</p>'],
   cells: ['<p>Animal and plant cells both have a membrane, nucleus, mitochondria and ribosomes. Plant cells add chloroplasts, a cell wall and a large central vacuole. Bacteria have DNA, ribosomes, a membrane and usually a wall, but no nucleus and no mitochondria.</p>'],
 });

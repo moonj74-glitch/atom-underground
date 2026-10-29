@@ -113,6 +113,7 @@ function updateHud() {
 /* ---------- panels ---------- */
 let panelClose = null;
 function openPanel(html, cls, onClose) {
+  VIEW_GEN++;
   const p = $('#panel'); p.className = 'on ' + (cls || '');
   p.innerHTML = `<div class="pin">${html}</div>`;
   PREV_MODE = MODE === 'panel' ? PREV_MODE : MODE;
@@ -124,6 +125,7 @@ function openPanel(html, cls, onClose) {
   return p;
 }
 function closePanel(silent) {
+  VIEW_GEN++;
   const p = $('#panel'); p.className = ''; p.innerHTML = ''; speakStop();
   const cb = panelClose; panelClose = null;
   setMode(PREV_MODE === 'panel' ? 'world' : PREV_MODE);
@@ -304,7 +306,7 @@ function openCircuit(kind, onResult) {
   $$('.samp', p).forEach(b => b.onclick = () => {
     const s = b.dataset.s, ok = ITEMS[s].conducts;
     $('.demo', p).innerHTML = circuitSVG(s, ok, neon ? 'neon' : null);
-    if (ok) { SFX.ok(); $('.fb', p).textContent = neon ? 'The circuit is complete. The sign is warming up…' : 'The shutdown light comes on!'; $$('.samp', p).forEach(x => x.disabled = true); setTimeout(() => { closePanel(true); if (neon) theaterSuccess(); else onResult(true); }, 1300); }
+    if (ok) { SFX.ok(); $('.fb', p).textContent = neon ? 'The circuit is complete. The sign is warming up…' : 'The shutdown light comes on!'; finishSolved(p, 1300, () => { if (neon) theaterSuccess(); else onResult(true); }); }
     else { SFX.no(); $('.fb', p).textContent = `Nothing. ${ITEMS[s].name} doesn’t let electricity through: it’s an insulator.`; if (!neon) { b.disabled = true; } }
   });
   p.querySelector('.close').onclick = () => { closePanel(true); if (!neon && onResult) onResult(false); };
@@ -368,6 +370,7 @@ function openBuild(after) {
     if (M === 'O' && L === 'H' && R === 'H') {
       SFX.ok(); fb.textContent = 'That\u2019s water! Two hydrogens, with oxygen in the middle. H\u2082O.';
       S.flags.benchDone = true; saveGame(); updateObjective();
+      $$('button', p).forEach(b => b.disabled = true); // the success can't be closed halfway
       setTimeout(() => { if (!S.lessons.includes('water')) finishLesson('water', after); else { closePanel(true); if (after) after(); } }, 1200);
       return;
     }
@@ -416,6 +419,7 @@ function openMenu(tab) {
   renderTab(p);
 }
 function renderTab(p) {
+  VIEW_GEN++;
   const tb = $('.tabbody', p);
   ({ dex: tabDex, journal: tabJournal, lums: tabLums, save: tabSave, settings: tabSettings, notes: tabNotes })[MENU_TAB](tb);
 }
@@ -471,7 +475,7 @@ function showFriend(tb, k) {
 const ATLAS = [
   { flag: 'transportDone', name: 'Cell membrane', desc: 'A thin, oily double layer with protein channels, carriers and pumps. It decides what gets in and out.', where: 'Animal, plant and bacterial cells' },
   { flag: 'fogDone', name: 'Cytoplasm', desc: 'The jelly-like inside of a cell, where many jobs happen, including the first steps of breaking down glucose.', where: 'Animal, plant and bacterial cells' },
-  { flag: 'copyDone', name: 'Nucleus', desc: 'Holds the cell’s DNA behind a double envelope with pores.', where: 'Animal and plant cells (not bacteria)' },
+  { flag: 'copyDone', name: 'Nucleus', desc: 'Holds most of the cell’s DNA behind a double envelope with pores. (Mitochondria keep a little DNA of their own.)', where: 'Animal and plant cells (not bacteria)' },
   { flag: 'proteinDone', name: 'Ribosomes and rough ER', desc: 'Ribosomes read RNA and build proteins. Many sit on the rough endoplasmic reticulum.', where: 'Ribosomes: every kind of cell' },
   { flag: 'deliverDone', name: 'Golgi and vesicles', desc: 'The Golgi tags and sorts proteins; vesicles carry them where they’re needed.', where: 'Animal and plant cells' },
   { flag: 'junkDone', name: 'Lysosome', desc: 'A recycling center that breaks worn-out parts into reusable building blocks.', where: 'Animal cells (plants use their vacuole for some of this)' },
@@ -493,6 +497,7 @@ function tabLums(tb) {
   tb.innerHTML = `<h2>Luminary cards</h2><p class="muted">Real scientists connected to what you’re discovering. ${S.lums.length} of ${LUMS.length} found. Cards are optional discoveries; tap a locked card to see where to look.</p>${LUMS.map(L => lumCard(L, !S.lums.includes(L.id))).join('')}`;
 }
 function tabSave(tb) {
+  VIEW_GEN++;
   tb.innerHTML = `<h2>Save</h2><p>Your game saves itself after big moments and every time you rest at the campfire. <b id="saveWhen"></b></p>
     <div class="row"><button class="btn" data-k="now">Save now</button></div>
     <h3>Save Code</h3><p class="tiny muted">A Save Code moves your game to another device or browser. Saves live in this browser only, and clearing website data or private browsing can erase them, so keeping a code is a good backup.</p>
@@ -503,9 +508,20 @@ function tabSave(tb) {
   $('#saveWhen').textContent = S.saved ? 'Last saved ' + new Date(S.saved).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + '.' : 'Not saved yet.';
   $('[data-k=now]', tb).onclick = () => { if (saveGame()) { toast('Saved!'); tabSave(tb); } };
   $('[data-k=show]', tb).onclick = () => { const ta = $('.code', tb); ta.hidden = false; ta.value = makeSaveCode(); ta.select(); $('[data-k=copy]', tb).hidden = false; };
-  $('[data-k=copy]', tb).onclick = async () => { const ta = $('.code', tb); try { await navigator.clipboard.writeText(ta.value); toast('Save Code copied.'); } catch (e) { ta.select(); document.execCommand('copy'); toast('Save Code copied.'); } };
+  /* the copy finishes later: it only selects, falls back or reports if this screen, this player and these controls are still current */
+  $('[data-k=copy]', tb).onclick = async () => {
+    const ta = $('.code', tb), btn = $('[data-k=copy]', tb), code = ta.value, live = viewScope();
+    const still = () => live() && ta.isConnected && btn.isConnected && ta.value === code;
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(code); ok = true; } } catch (e) { ok = false; }
+    if (!still()) return;
+    if (!ok) { try { ta.focus(); ta.select(); ok = document.execCommand('copy') === true; } catch (e) { ok = false; } }
+    if (!still()) return;
+    if (ok) toast('Save Code copied.');
+    else { try { ta.select(); } catch (e) { } toast('Couldn’t copy it automatically. The code is selected: copy it by hand (press and hold, then Copy).', 5200); }
+  };
   $('[data-k=check]', tb).onclick = () => importFlow($('.paste', tb).value, $('.preview', tb), false);
-  $('[data-k=title]', tb).onclick = () => { saveGame(); closePanel(true); toTitle(); };
+  $('[data-k=title]', tb).onclick = () => { if (!saveGame()) { toast('Couldn’t save, so this game stays open. Copy a Save Code here before switching players.', 5200); return; } closePanel(true); toTitle(); };
 }
 function importFlow(code, out, fromTitle) {
   const r = readSaveCode(code);

@@ -91,7 +91,7 @@ async function start(devName = 'iPhone 13', opts = {}) {
   };
   t.finish = async () => { for (let i = 0; i < 8; i++) { await t.talkThrough(); await t.closeCards(); await p.waitForTimeout(120); const m = await t.mode(); if (m === 'world' || m === 'enc') return m; if (m === 'dialog' && await t.ev(() => !!(__au.DLG.cur && __au.DLG.cur.choices))) return m; } return t.mode(); };
   t.reloadPick = async (nth = -1) => { await p.reload(); await p.waitForSelector('.plb', { timeout: 10000 }); await p.waitForTimeout(200); await p.click(`.plb >> nth=${nth}`); await t.waitMode('world', 6000); await p.waitForTimeout(300); await t.talkThrough(); };
-  t.done = async () => { console.log('\n' + (errs.join('\n') || 'NO ERRORS')); await b.close(); };
+  t.done = async () => { console.log('\n' + (errs.join('\n') || 'NO ERRORS')); await b.close(); if (errs.length) process.exitCode = 1; };
   return t;
 }
 async function waitEncChoose(t) { for (let i = 0; i < 200; i++) { const s = await t.ev(() => ({ m: __au.MODE, st: __au.ENC.state })); if (s.m === 'enc' && (s.st === 'choose' || s.st === 'sub')) return; if (s.m === 'dialog') await t.talkThrough(); else if (s.m === 'enc' && s.st === 'result') { await t.p.click('#encCont'); } await t.p.waitForTimeout(120); } }

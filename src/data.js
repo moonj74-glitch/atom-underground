@@ -141,7 +141,7 @@ const MODEL_NOTES = [
   ['Shiny squishes', 'A shiny is a rare color variant for collecting. It is not an isotope and says nothing about neutrons.'],
   ['The Underground is a model', 'Real atoms are tiny, roughly a tenth of a nanometer across, and they don’t have towns. The Underground is a map of ideas you can walk around in.'],
   ['Rarity is a game setting', 'How rare a squish is in this game is a game choice. It is not a measurement of how common the element is in nature.'],
-  ['Lab records', 'Elements past uranium are made in laboratories, often only a few atoms at a time. The game keeps holograms of them. Some of their properties are predictions, and the Dex says which.'],
+  ['Lab records', 'Elements past uranium are made by nuclear reactions in reactors and particle accelerators (neptunium and plutonium also occur in tiny natural traces). Some, like plutonium, are made in large amounts; the heaviest only a few atoms at a time. The game keeps holograms of them. Some of their properties are predictions, and the Dex says which.'],
   ['Villains and pollution', 'Smog’s refinery mixes several real kinds of pollution into one place so you can compare them. Real cleanup depends on testing what is actually there.'],
   ['The Living Layer is a model too', 'Real cells are packed tight with molecules and always moving. The game spreads things out so you can walk between them, and it shows only a few of each part.'],
   ['Talking cells', 'Cells, proteins and molecules don’t talk or think. When they speak in the game, it is a way to show what their job is.'],

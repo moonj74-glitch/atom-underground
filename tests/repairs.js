@@ -112,4 +112,5 @@ const OUT = require('path').resolve(__dirname, 'shots') + '/';
   check(await ev(() => __au.S.cos.includes('cosmos') && __au.S.tokens === 10), 'Squish Cosmos bonus gives the badge, no tokens');
   console.log('\n' + (errs.join('\n') || 'NO ERRORS'));
   await b.close();
+  if (errs.length) process.exitCode = 1;
 })().catch(e => { console.log('CRASH', e.message); process.exit(1); });

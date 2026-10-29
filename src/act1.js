@@ -141,7 +141,7 @@ function hallOfPredictions() {
         { label: 'About 6 g/cm³', ok: true, why: 'Between its neighbors. Mendeleev predicted 5.9 g/cm³ for this missing element.' },
         { label: 'About 20 g/cm³', why: 'That’s heavier than the element below it. Look for a value in between.' }],
       hints: ['Look at the neighbors above and below the gap.', 'The answer should fall between 2.7 and 7.3.', 'About 6 is between aluminium (2.7) and indium (7.3). Pick that one.'],
-      onDone: () => say([['Ga', 'Did someone predict me? Hi! I’m gallium. Found in 1875!'], ['Ga', 'My finder’s first density measurement came out low. He purified me, measured again, and got 5.9. Just like the prediction!'], ['mom', 'That’s how science works: predictions get tested, and careful measurements win.']], () => sortPuzzle({
+      onDone: () => say([['Ga', 'Did someone predict me? Hi! I’m gallium. Found in 1875!'], ['Ga', 'My measured density is about 5.9 g/cm³. Just like the prediction!'], ['mom', 'That’s how science works: a prediction is tested against careful measurements.']], () => sortPuzzle({
         eyebrow: 'Hall of Predictions', title: 'Measured or predicted?',
         prompt: 'Sort each statement. Measured means it has been tested. Predicted means it was worked out from patterns or calculations but not yet tested.',
         bins: [{ id: 'meas', label: 'Measured', sub: 'Tested in a lab' }, { id: 'pred', label: 'Predicted', sub: 'From patterns or calculations' }],
@@ -151,7 +151,7 @@ function hallOfPredictions() {
           { id: 'c', label: 'Gallium melts at about 30 °C', bin: 'meas' },
           { id: 'd', label: 'Oganesson (element 118) might be a solid at room temperature', bin: 'pred' },
           { id: 'e', label: 'Only a few atoms of oganesson have ever been made', bin: 'meas' }],
-        hints: ['Ask: has someone actually tested this?', 'Gallium has been studied for 150 years. Oganesson atoms last less than a thousandth of a second.', 'Mendeleev’s guess and oganesson being solid are predictions. The rest were measured or observed.'],
+        hints: ['Ask: has someone actually tested this?', 'Gallium has been studied for 150 years. The few oganesson atoms ever made broke apart in under a thousandth of a second.', 'Mendeleev’s guess and oganesson being solid are predictions. The rest were measured or observed.'],
         explain: () => 'Has anyone actually tested it? Oganesson atoms vanish far too quickly to test their bulk properties.',
         success: 'Predictions and measurements, each in their place.',
         onDone: () => grant({ flags: { gapDone: true }, friends: ['Ga'] }, afterPassStep),

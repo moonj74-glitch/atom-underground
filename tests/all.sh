@@ -1,19 +1,31 @@
 #!/bin/sh
-# Every test, one after another, continuing past failures. Prints one line per suite at the end.
-# Usage (repo root, after python3 build.py): sh tests/all.sh     About 30 minutes.
+# Every test, one after another. A failing suite doesn't stop the run: the summary lists every suite, and the script
+# exits nonzero if any of them failed. Usage (repo root, after python3 build.py): sh tests/all.sh   About 35 minutes.
+# AU_SUITES="tests/a.js tests/b.js" runs only those files (used by tests/runner.sh to prove failures propagate).
 export NODE_PATH="${NODE_PATH:-$(npm root -g)}"
-R=""
-run() { name="$1"; shift; echo "===== $name"; if "$@"; then R="$R\n  pass  $name"; else R="$R\n  FAIL  $name"; fi; }
-run areas node tests/areas.js
-run regress node tests/regress.js
-run "campaign from a new game" sh tests/campaign.sh
-run "Act I from a real Oct 16 save" node tests/act1.js
-run "Act II (continuing it)" node tests/act2.js
-run "Act III + ending + expeditions (continuing it)" node tests/act3.js
-run devices node tests/devices.js
-run storage node tests/storage.js
-run "Phase Zero playthrough (older suite)" node tests/playthrough.js
-run "Oct 11 repairs (older suite)" node tests/repairs.js
-run "phone controls (older suite)" node tests/phone.js
-run "Oct 16 fixes (older suite)" node tests/fixes.js
+R=""; FAILED=0
+run() { name="$1"; shift; echo "===== $name"; if "$@"; then R="$R\n  pass  $name"; else R="$R\n  FAIL  $name"; FAILED=1; fi; }
+if [ -n "$AU_SUITES" ]; then
+  for f in $AU_SUITES; do run "$f" node "$f"; done
+else
+  run "build refuses missing modules; failures propagate" sh tests/runner.sh
+  run areas node tests/areas.js
+  run "saves and handlers" node tests/saves.js
+  run "explorer reward" node tests/explorer.js
+  run "content logic" node tests/content.js
+  run regress node tests/regress.js
+  run inputs node tests/inputs.js
+  run "campaign from a new game" sh tests/campaign.sh
+  run "Act I from a real Oct 16 save" node tests/act1.js
+  run "Act II (continuing it)" node tests/act2.js
+  run "Act III + ending + expeditions (continuing it)" node tests/act3.js
+  run devices node tests/devices.js
+  run storage node tests/storage.js
+  run "Phase Zero playthrough (older suite)" node tests/playthrough.js
+  run "Oct 11 repairs (older suite)" node tests/repairs.js
+  run "phone controls (older suite)" node tests/phone.js
+  run "Oct 16 fixes (older suite)" node tests/fixes.js
+fi
 printf "\nSUMMARY$R\n"
+if [ "$FAILED" -ne 0 ]; then echo "RESULT: SOME SUITES FAILED"; else echo "RESULT: ALL SUITES PASSED"; fi
+exit $FAILED

@@ -212,13 +212,13 @@ function indicatorStation() {
   if (S.flags.indicatorDone) return say([['sign', 'THE TESTING STATION. Every sample is labeled acidic, neutral or basic.']]);
   say([['res', 'I run the testing station. Smog swapped all my labels! Can you test the samples again?'], ['mom', 'Red cabbage juice is a natural pH indicator. It changes color in acids and bases.']], () => missionIntro({
     eyebrow: 'Acid Springs', title: 'The pH test',
-    intro: '<p>The <b>pH scale</b> tells how acidic or basic a water solution is. Below 7 is <b>acidic</b>, 7 is <b>neutral</b>, above 7 is <b>basic</b>. Each step of 1 means about 10 times more (or less) acidic.</p><p>Red cabbage indicator turns pink-red in acids, stays purple near neutral, and turns blue-green to yellow in bases. (Colors are a rough guide, not an exact measurement.)</p>',
+    intro: '<p>The <b>pH scale</b> tells how acidic or basic a water solution is. For water solutions at about 25 °C (room temperature), below 7 is <b>acidic</b>, 7 is <b>neutral</b>, above 7 is <b>basic</b>. Each step of 1 means about 10 times more (or less) acidic.</p><p>Red cabbage indicator turns pink-red in acids, stays purple near neutral, and turns blue-green to yellow in bases. (Colors are a rough guide, not an exact measurement.)</p>',
     demo: ['<p>Lemon juice turns the indicator pink-red: acidic, about pH 2.</p><p>Baking soda dissolved in water turns it blue-green: basic, about pH 8 to 9.</p>'],
     run: () => grant({ items: ['indicator'] }, () => sortPuzzle({ eyebrow: 'Acid Springs', title: 'Test the samples', prompt: 'Each card shows what the indicator did and the pH meter reading. Sort them.',
       bins: [{ id: 'acid', label: 'Acidic', sub: 'pH below 7' }, { id: 'neu', label: 'Neutral', sub: 'pH 7' }, { id: 'base', label: 'Basic', sub: 'pH above 7' }],
       items: [{ id: 'a', label: 'Lemon juice', sub: 'pink-red • pH 2', bin: 'acid' }, { id: 'b', label: 'Smog’s runoff', sub: 'red • pH 3', bin: 'acid' }, { id: 'c', label: 'Rain near the stacks', sub: 'pink • pH 4.5', bin: 'acid' },
         { id: 'd', label: 'Pure water', sub: 'purple • pH 7', bin: 'neu' }, { id: 'e', label: 'Baking soda water', sub: 'blue-green • pH 8.5', bin: 'base' }, { id: 'f', label: 'Soapy water', sub: 'green • pH 10', bin: 'base' }],
-      hints: ['Look at the pH number on each card.', 'Below 7 is acidic, exactly 7 is neutral, above 7 is basic.', 'Lemon, runoff and the rain are acidic. Pure water is neutral. Baking soda water and soapy water are basic.'],
+      hints: ['Look at the pH number on each card.', 'At about 25 °C: below 7 is acidic, exactly 7 is neutral, above 7 is basic.', 'Lemon, runoff and the rain are acidic. Pure water is neutral. Baking soda water and soapy water are basic.'],
       explain: it => `${it.label} reads ${it.sub.split('• ')[1]}.`,
       success: 'All tested! And the rain near Smog’s stacks is acidic. That’s acid rain.',
       onDone: () => { const first = learn('acids'); grant({ flags: { indicatorDone: true }, tokens: first ? 5 : 0, once: 'indicatorReward' }, afterSpringsStep); } })),
@@ -240,8 +240,7 @@ function phDoser(o) {
     const ph = steps[i];
     if (ph < 6.5) { SFX.no(); fb.textContent = `pH ${ph.toFixed(1)} is still acidic. Add more limestone.`; return; }
     if (ph > 7.5) { SFX.no(); fb.textContent = `pH ${ph.toFixed(1)} is slightly basic now. Start over and stop closer to 7.`; return; }
-    SFX.ok(); fb.innerHTML = '<span class="good">pH 7.0: neutral!</span>'; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; });
-    setTimeout(() => { closePanel(true); o.onDone(); }, 1300);
+    SFX.ok(); fb.innerHTML = '<span class="good">pH 7.0: neutral (for water at about 25 °C)!</span>'; finishSolved(p, 1300, () => o.onDone());
   };
   draw();
 }
@@ -420,7 +419,7 @@ Object.assign(LESSON_REVIEW, {
   mixtures: ['<p>A <b>mixture</b> is substances mixed together but not chemically joined. Each part keeps its own properties, so you can separate them: skim oil (it floats), pull iron with a magnet, filter out sand, and evaporate water to leave dissolved salt.</p><p>A filter can’t catch something dissolved: dissolved salt’s ions are spread among the water molecules.</p>'],
   changes: ['<p><b>Physical changes</b> keep the same substance: melting, boiling, dissolving. <b>Chemical changes</b> make new substances: burning, rusting, cooking. The real test is: is there a new substance?</p>'],
   balancing: ['<p>Reactions rearrange atoms; none are created or destroyed. Balance an equation by changing how many of each molecule (the big numbers), never the formulas.</p><p>2 H₂ + O₂ → 2 H₂O. CH₄ + 2 O₂ → CO₂ + 2 H₂O.</p>', '<p>Breaking bonds takes energy; forming bonds releases energy. A <b>catalyst</b> speeds up a reaction and comes out unchanged.</p>'],
-  acids: ['<p>pH below 7 is acidic, 7 is neutral, above 7 is basic. Indicators like red cabbage juice change color with pH.</p><p>Limestone can neutralize acidic water, but <b>neutral doesn’t mean safe to drink</b>: metals, other chemicals or germs can still be there.</p>'],
+  acids: ['<p>For water at about 25 °C, pH below 7 is acidic, 7 is neutral, above 7 is basic. Indicators like red cabbage juice change color with pH.</p><p>Limestone can neutralize acidic water, but <b>neutral doesn’t mean safe to drink</b>: metals, other chemicals or germs can still be there.</p>'],
   pollution: ['<p>Ground-level ozone smog forms when NOx and VOCs react in sunlight. Soot is particle pollution. Acid rain comes mainly from sulfur dioxide and nitrogen oxides. Each needs its own fix, and the best fix is stopping pollution at its source.</p>'],
 });
 Object.assign(FLAG_FRIENDS, { marshDone: ['S'], catalystDone: ['Pt'], neutralDone: ['Ca'] });
