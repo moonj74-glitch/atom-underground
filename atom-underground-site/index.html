@@ -150,8 +150,8 @@ details{background:var(--panel);border-radius:12px;padding:8px 12px;margin:.4em 
 fieldset{border:2px solid var(--line);border-radius:14px;margin:.8em 0;padding:8px 12px}legend{font:800 1rem var(--display);padding:0 6px}
 .tog{display:flex;gap:10px;align-items:center;min-height:44px}.tog input{width:22px;height:22px}
 .sl{display:flex;flex-direction:column;gap:4px;margin:.4em 0;font-weight:700}.sl.block{display:block}.sl input[type=range]{width:100%}
-select,input.nm,input.pin,textarea{font:inherit;color:var(--ink);background:var(--deep);border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
-textarea{min-height:90px;font-family:var(--mono);font-size:16px}
+select,input.nm,input.pin,textarea{font:inherit;font-size:max(16px,1rem);color:var(--ink);background:var(--deep);border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+textarea{min-height:90px;font-family:var(--mono)}
 .note{font-family:var(--body)}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin:.4em 0}
 .seg button{display:flex;flex-direction:column;align-items:center;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--deep);min-height:54px}
@@ -318,7 +318,7 @@ body.reduced .tr-ring{animation:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-10-18-a092908';
+<script>const BUILD_ID = '2026-10-29-cae8570';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -739,7 +739,7 @@ const MODEL_NOTES = [
   ['Shiny squishes', 'A shiny is a rare color variant for collecting. It is not an isotope and says nothing about neutrons.'],
   ['The Underground is a model', 'Real atoms are tiny, roughly a tenth of a nanometer across, and they don’t have towns. The Underground is a map of ideas you can walk around in.'],
   ['Rarity is a game setting', 'How rare a squish is in this game is a game choice. It is not a measurement of how common the element is in nature.'],
-  ['Lab records', 'Elements past uranium are made in laboratories, often only a few atoms at a time. The game keeps holograms of them. Some of their properties are predictions, and the Dex says which.'],
+  ['Lab records', 'Elements past uranium are made by nuclear reactions in reactors and particle accelerators (neptunium and plutonium also occur in tiny natural traces). Some, like plutonium, are made in large amounts; the heaviest only a few atoms at a time. The game keeps holograms of them. Some of their properties are predictions, and the Dex says which.'],
   ['Villains and pollution', 'Smog’s refinery mixes several real kinds of pollution into one place so you can compare them. Real cleanup depends on testing what is actually there.'],
   ['The Living Layer is a model too', 'Real cells are packed tight with molecules and always moving. The game spreads things out so you can walk between them, and it shows only a few of each part.'],
   ['Talking cells', 'Cells, proteins and molecules don’t talk or think. When they speak in the game, it is a way to show what their job is.'],
@@ -871,7 +871,7 @@ const ELFACTS = {
   C: { fact: 'Graphite and diamond are both pure carbon. Their atoms are arranged differently, so graphite conducts electricity and diamond does not.' },
   N: { fact: 'Nitrogen gas makes up about 78 percent of the air. Nitrogen atoms are part of every protein and every strand of DNA in living things.' },
   O: { fact: 'Oxygen is about 21 percent of the air you breathe, and it is the most common element in Earth’s crust by mass.' },
-  F: { fact: 'Fluorine is the most reactive of all the elements. Fluoride compounds in toothpaste help protect teeth.' },
+  F: { fact: 'Fluorine is a highly reactive nonmetal. Fluoride compounds in toothpaste help protect teeth.' },
   Ne: { fact: 'Neon is a noble gas, generally unreactive under ordinary conditions. In a sign tube, neon gas glows red-orange when electricity passes through it.' },
   Na: { fact: 'Sodium is a soft, silvery metal that reacts quickly with air and water, so it is stored under oil. In table salt, sodium is there as sodium ions, not as the metal.' },
   Mg: { fact: 'Magnesium is a light metal that burns with a dazzling white light. A magnesium ion sits at the center of chlorophyll, the green pigment plants use to capture light.' },
@@ -911,7 +911,7 @@ const ELFACTS = {
   Pd: { fact: 'Palladium is a platinum-group metal used in catalytic converters. It can soak up large amounts of hydrogen gas.' },
   Ag: { fact: 'Silver conducts electricity and heat better than any other metal. Its symbol, Ag, comes from argentum, the Latin word for silver.' },
   Cd: { fact: 'Cadmium was used in rechargeable nickel–cadmium batteries and bright yellow paints. It’s toxic, so its use is now limited.' },
-  In: { fact: 'Indium is soft enough to scratch with a fingernail. A compound of indium and tin makes the clear, conductive coating on touch screens.' },
+  In: { fact: 'Indium is soft enough to scratch with a fingernail. Indium tin oxide makes the clear, electrically conductive coating on many touch screens.' },
   Sn: { fact: 'Mixed with copper, tin makes bronze, used for thousands of years. Tin cans are actually steel coated with a thin layer of tin.' },
   Sb: { fact: 'Antimony is a metalloid. Its mineral stibnite was used in ancient eye makeup, and antimony compounds help some materials resist fire.' },
   Te: { fact: 'Tellurium is a rare metalloid used in some solar panels. Its name comes from tellus, Latin for Earth.' },
@@ -922,7 +922,7 @@ const ELFACTS = {
   La: { fact: 'Lanthanum gives its name to the lanthanides. It is used in some camera lenses and in batteries for some hybrid cars.' },
   Ce: { fact: 'Cerium is the most common of the lanthanides. It is in the “flint” of lighters and in powders used to polish glass.' },
   Pr: { fact: 'Praseodymium is used in strong magnets and in yellow-tinted glass. Its name means “green twin” in Greek.' },
-  Nd: { fact: 'Neodymium makes the strongest permanent magnets, used in headphones, electric motors and wind turbines.' },
+  Nd: { fact: 'Magnets made of neodymium, iron and boron are the strongest permanent magnets, used in headphones, electric motors and wind turbines.' },
   Pm: { fact: 'Promethium has no stable isotopes, so it’s extremely rare in nature. It was first identified in 1945 in material from a nuclear reactor, and it’s named after Prometheus.' },
   Sm: { fact: 'Samarium is used in magnets that keep working when hot. Named after the mineral samarskite, it was the first element named (indirectly) after a person.' },
   Eu: { fact: 'Europium compounds glow red or blue and were used to make colors in TV screens. It’s named after Europe.' },
@@ -958,7 +958,7 @@ const ELFACTS = {
   Np: { fact: 'Neptunium, made in 1940, was the first element heavier than uranium to be made. It’s named after the planet Neptune. Tiny traces also occur in uranium ores.' },
   Pu: { fact: 'Plutonium was first made in 1940. A form of it, plutonium-238, has powered spacecraft such as the Voyager probes. Tiny traces also occur in nature.' },
   Am: { fact: 'Americium is used in many household smoke detectors, in a tiny sealed amount.' },
-  Cm: { fact: 'Curium is named after Marie and Pierre Curie. It has powered instruments that analyze rocks on space missions.' },
+  Cm: { fact: 'Curium is named after Marie and Pierre Curie. Some instruments that analyze rocks on Mars use curium-244 as their source of alpha particles.' },
   Bk: { fact: 'Berkelium was first made in 1949 at the University of California, Berkeley, and is named after the city.' },
   Cf: { fact: 'Californium gives off neutrons, which makes it useful for starting up some nuclear reactors. It’s named after the state of California.' },
   Es: { fact: 'Einsteinium was first found in 1952 in the debris of the first hydrogen bomb test. It’s named after Albert Einstein.' },
@@ -1263,7 +1263,7 @@ Object.assign(THEMES, {
   garden: { floor: '#2c3266', floor2: '#343b78', wall: '#141838', wallFace: '#232a5c', line: '#3e4688' },
   gate: { floor: '#3a3a48', floor2: '#424252', wall: '#121218', wallFace: '#2a2a36', line: '#5a5a70' },
 });
-'mZXprvyORnaL~CVDtWQhei'.split('').forEach(ch => SOLID.add(ch));
+'mZXprvyORnaL~CVDtWQheiM'.split('').forEach(ch => SOLID.add(ch));
 /* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
 const CELLISH = ['cell', 'nucleus', 'mito'];
 const recovered = th => (['marsh', 'works', 'springs', 'refinery'].includes(th) && S.flags.smogDone) || (['cell', 'nucleus', 'mito'].includes(th) && S.flags.gloomDone) || (th === 'factory' && S.flags.drabDone);
@@ -1290,6 +1290,8 @@ const TILE_EXT = {
   't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
   'W': (c, R, floor, h, t, th) => { R(th === 'plant' ? '#6a8a3a' : '#2a6a5a', 0, 0, 16, 16); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 0, 16, 2); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 8, 16, 2); },
   'Q': (c, R, floor, h, t) => { floor(); R('#1a3c6e', 1, 1, 14, 14); R('#5ae8ff', 3, 3, 10, 10); if (!S.set.reduced) R('#ffffff', 4 + ((t / 200 | 0) % 8), 7, 2, 2); },
+  /* the Gloom Machine: riveted gray hulk with blinking red lights; after its defeat it cools down to one green light */
+  'M': (c, R, floor, h, t, th) => { const on = !S.flags.gloomDone, k = S.set.reduced ? 0 : (t / 280 | 0) % 3; R('#2a2a34', 0, 0, 16, 16); R('#4a4a58', 1, 1, 14, 14); R('#6a6a7a', 1, 1, 14, 2); R('#1a1a24', 1, 13, 14, 2); R('#8a8a96', 2, 4, 1, 1); R('#8a8a96', 13, 4, 1, 1); R('#8a8a96', 2, 11, 1, 1); R('#8a8a96', 13, 11, 1, 1); R('#3a3a46', 4, 6, 8, 5); if (on) { R(k === (h * 3 | 0) ? '#ff4d4d' : '#7a2020', 5, 7, 2, 2); R(k === ((h * 3 | 0) + 1) % 3 ? '#ffd23f' : '#6a5a20', 9, 7, 2, 2); if (!S.set.reduced && h > .6) R('rgba(160,160,180,.7)', 6 + k, 0, 4, 1); } else R('#4ac87a', 7, 8, 2, 2); },
   /* a mitochondrion (orange, folded inner membrane) in any cell */
   'h': (c, R, floor, h, t, th) => { floor(); R('#ff8a4a', 1, 2, 14, 12); R('#ffc49c', 3, 5, 3, 6); R('#ffc49c', 7, 4, 2, 8); R('#ffc49c', 10, 5, 3, 6); if (S.flags.gloomDone || th !== 'mito') R('#fff2c0', 13, 3, 1, 1); },
   /* a plant cell's large central vacuole */
@@ -1323,8 +1325,10 @@ let S = defaultState();
 let PID = null, STORAGE_OK = true, LAST_SAVE_OK = true;
 
 /* ---------- storage ---------- */
-function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { STORAGE_OK = false; return null; } }
-function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { STORAGE_OK = false; return false; } }
+// lsRead keeps "nothing stored" (ok, value null) apart from "couldn't read" (not ok): a read error is never taken as absence
+function lsRead(k) { try { return { ok: true, value: localStorage.getItem(k) }; } catch (e) { STORAGE_OK = false; return { ok: false, value: null }; } }
+function lsGet(k) { return lsRead(k).value; }
+function lsSet(k, v) { try { localStorage.setItem(k, v); STORAGE_OK = true; return true; } catch (e) { STORAGE_OK = false; return false; } }
 function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { } }
 function plist() { try { const a = JSON.parse(lsGet(PKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function psave(list) { return lsSet(PKEY, JSON.stringify(list)); }
@@ -1402,18 +1406,42 @@ function stateError(p) {
 function validState(p) { return !stateError(p); }
 function pinHash(pin) { return checksum('au-pin:' + pin); }
 
+/* Saving never touches either slot unless the whole game is valid and serializable. Only a readable, valid primary save is
+   rotated into the backup slot, so a damaged primary can't replace a usable backup. A failed write keeps the previous
+   "last saved" time; whatever progress is in memory stays in memory either way. */
+let LAST_JSON = null;
 function saveGame(reason) {
   if (!PID) return false;
+  const prevSaved = S.saved;
   S.saved = Date.now();
-  const bad = stateError(S); if (bad) console.error('Atom Underground: this save would not reload (' + bad + ')'); // caught by the tests
-  const cur = lsGet(SKEY(PID));
-  if (cur) lsSet(BKEY(PID), cur); // keep the previous good save
-  const ok = lsSet(SKEY(PID), JSON.stringify(S));
-  LAST_SAVE_OK = ok;
-  updateSaveChip();
-  if (!ok) toast('Saving isn’t working in this browser. Open Menu → Save to copy a Save Code.', 5200);
-  return ok;
+  const bad = stateError(S);
+  let json = null;
+  if (!bad) { try { json = JSON.stringify(S); } catch (e) { json = null; } }
+  if (bad || typeof json !== 'string') {
+    S.saved = prevSaved;
+    console.error('Atom Underground: save refused (' + (bad || 'could not be written out') + ')'); // caught by the tests
+    return saveFailed('This game couldn’t be saved just now. Your last save is unchanged.');
+  }
+  const cur = lsRead(SKEY(PID));
+  if (cur.ok && cur.value) { let p = null; try { p = JSON.parse(cur.value); } catch (e) { p = null; } if (validState(p)) lsSet(BKEY(PID), cur.value); }
+  if (!lsSet(SKEY(PID), json)) { S.saved = prevSaved; return saveFailed('Saving isn’t working in this browser. Open Menu → Save to copy a Save Code.'); }
+  LAST_JSON = json; LAST_SAVE_OK = true; updateSaveChip();
+  return true;
 }
+function saveFailed(msg) { LAST_SAVE_OK = false; updateSaveChip(); toast(msg, 5200); return false; }
+/* a save that was written and then read back unchanged. 'unknown' when it can't be confirmed (read-back failed or differs) */
+function saveVerified() {
+  if (!saveGame()) return 'failed';
+  const r = lsRead(SKEY(PID));
+  if (r.ok && r.value === LAST_JSON) return 'ok';
+  LAST_SAVE_OK = false; updateSaveChip();
+  return 'unknown';
+}
+/* Transient guards for delayed work (notices, clipboard, rewards). A callback acts only if the same player, the same
+   loaded game and, where it matters, the same screen are still active. Nothing here is saved; a reload discards it. */
+let ACT_GEN = 0, VIEW_GEN = 0;
+function activationScope() { const id = PID, st = S, g = ACT_GEN; return () => PID === id && S === st && ACT_GEN === g; }
+function viewScope() { const live = activationScope(), v = VIEW_GEN; return () => live() && VIEW_GEN === v; }
 function loadProfile(id) {
   let raw = lsGet(SKEY(id)), p = null;
   try { p = JSON.parse(raw); } catch (e) { p = null; }
@@ -2090,8 +2118,15 @@ function repairState() {
   const fixed = [];
   for (const [flag, ks] of Object.entries(FLAG_FRIENDS)) if (S.flags[flag]) ks.forEach(k => { if (grantFriend(k)) fixed.push(FRIENDS[k].name); });
   for (const [flag, is] of Object.entries(FLAG_ITEMS)) if (S.flags[flag]) is.forEach(i => { if (!S.items.includes(i)) { S.items.push(i); fixed.push(ITEMS[i].name); } });
-  if ((S.flags.naDone || S.flags.clDone) && !S.lums.includes('mendeleev')) S.lums.push('mendeleev');
-  if (fixed.length) { saveGame(); setTimeout(() => toast(`Recovered: ${fixed.join(', ')}.`, 3500), 600); }
+  const ex = explorerCheck('load'); if (ex.applied && ex.label) fixed.push(ex.label);
+  let changed = fixed.length > 0;
+  if ((S.flags.naDone || S.flags.clDone) && !S.lums.includes('mendeleev')) { S.lums.push('mendeleev'); changed = true; }
+  if (!changed) return;
+  /* "Recovered" is only said after the repaired game was saved and read back; if not, the repair stays in memory and
+     the player is told it isn't saved yet. The notice is dropped if a different game or player is active by then. */
+  const live = activationScope(), res = saveVerified(), what = fixed.join(', ');
+  if (!what) return;
+  setTimeout(() => { if (!live()) return; toast(res === 'ok' ? `Recovered: ${what}.` : `Found ${what} for this game, but couldn’t confirm it saved. Copy a Save Code from Menu → Save.`, res === 'ok' ? 3500 : 5200); }, 600);
 }
 
 /* ---------- shrink transition ---------- */
@@ -2223,6 +2258,7 @@ function updateHud() {
 /* ---------- panels ---------- */
 let panelClose = null;
 function openPanel(html, cls, onClose) {
+  VIEW_GEN++;
   const p = $('#panel'); p.className = 'on ' + (cls || '');
   p.innerHTML = `<div class="pin">${html}</div>`;
   PREV_MODE = MODE === 'panel' ? PREV_MODE : MODE;
@@ -2234,6 +2270,7 @@ function openPanel(html, cls, onClose) {
   return p;
 }
 function closePanel(silent) {
+  VIEW_GEN++;
   const p = $('#panel'); p.className = ''; p.innerHTML = ''; speakStop();
   const cb = panelClose; panelClose = null;
   setMode(PREV_MODE === 'panel' ? 'world' : PREV_MODE);
@@ -2414,7 +2451,7 @@ function openCircuit(kind, onResult) {
   $$('.samp', p).forEach(b => b.onclick = () => {
     const s = b.dataset.s, ok = ITEMS[s].conducts;
     $('.demo', p).innerHTML = circuitSVG(s, ok, neon ? 'neon' : null);
-    if (ok) { SFX.ok(); $('.fb', p).textContent = neon ? 'The circuit is complete. The sign is warming up…' : 'The shutdown light comes on!'; $$('.samp', p).forEach(x => x.disabled = true); setTimeout(() => { closePanel(true); if (neon) theaterSuccess(); else onResult(true); }, 1300); }
+    if (ok) { SFX.ok(); $('.fb', p).textContent = neon ? 'The circuit is complete. The sign is warming up…' : 'The shutdown light comes on!'; finishSolved(p, 1300, () => { if (neon) theaterSuccess(); else onResult(true); }); }
     else { SFX.no(); $('.fb', p).textContent = `Nothing. ${ITEMS[s].name} doesn’t let electricity through: it’s an insulator.`; if (!neon) { b.disabled = true; } }
   });
   p.querySelector('.close').onclick = () => { closePanel(true); if (!neon && onResult) onResult(false); };
@@ -2478,6 +2515,7 @@ function openBuild(after) {
     if (M === 'O' && L === 'H' && R === 'H') {
       SFX.ok(); fb.textContent = 'That\u2019s water! Two hydrogens, with oxygen in the middle. H\u2082O.';
       S.flags.benchDone = true; saveGame(); updateObjective();
+      $$('button', p).forEach(b => b.disabled = true); // the success can't be closed halfway
       setTimeout(() => { if (!S.lessons.includes('water')) finishLesson('water', after); else { closePanel(true); if (after) after(); } }, 1200);
       return;
     }
@@ -2526,6 +2564,7 @@ function openMenu(tab) {
   renderTab(p);
 }
 function renderTab(p) {
+  VIEW_GEN++;
   const tb = $('.tabbody', p);
   ({ dex: tabDex, journal: tabJournal, lums: tabLums, save: tabSave, settings: tabSettings, notes: tabNotes })[MENU_TAB](tb);
 }
@@ -2581,7 +2620,7 @@ function showFriend(tb, k) {
 const ATLAS = [
   { flag: 'transportDone', name: 'Cell membrane', desc: 'A thin, oily double layer with protein channels, carriers and pumps. It decides what gets in and out.', where: 'Animal, plant and bacterial cells' },
   { flag: 'fogDone', name: 'Cytoplasm', desc: 'The jelly-like inside of a cell, where many jobs happen, including the first steps of breaking down glucose.', where: 'Animal, plant and bacterial cells' },
-  { flag: 'copyDone', name: 'Nucleus', desc: 'Holds the cell’s DNA behind a double envelope with pores.', where: 'Animal and plant cells (not bacteria)' },
+  { flag: 'copyDone', name: 'Nucleus', desc: 'Holds most of the cell’s DNA behind a double envelope with pores. (Mitochondria keep a little DNA of their own.)', where: 'Animal and plant cells (not bacteria)' },
   { flag: 'proteinDone', name: 'Ribosomes and rough ER', desc: 'Ribosomes read RNA and build proteins. Many sit on the rough endoplasmic reticulum.', where: 'Ribosomes: every kind of cell' },
   { flag: 'deliverDone', name: 'Golgi and vesicles', desc: 'The Golgi tags and sorts proteins; vesicles carry them where they’re needed.', where: 'Animal and plant cells' },
   { flag: 'junkDone', name: 'Lysosome', desc: 'A recycling center that breaks worn-out parts into reusable building blocks.', where: 'Animal cells (plants use their vacuole for some of this)' },
@@ -2603,6 +2642,7 @@ function tabLums(tb) {
   tb.innerHTML = `<h2>Luminary cards</h2><p class="muted">Real scientists connected to what you’re discovering. ${S.lums.length} of ${LUMS.length} found. Cards are optional discoveries; tap a locked card to see where to look.</p>${LUMS.map(L => lumCard(L, !S.lums.includes(L.id))).join('')}`;
 }
 function tabSave(tb) {
+  VIEW_GEN++;
   tb.innerHTML = `<h2>Save</h2><p>Your game saves itself after big moments and every time you rest at the campfire. <b id="saveWhen"></b></p>
     <div class="row"><button class="btn" data-k="now">Save now</button></div>
     <h3>Save Code</h3><p class="tiny muted">A Save Code moves your game to another device or browser. Saves live in this browser only, and clearing website data or private browsing can erase them, so keeping a code is a good backup.</p>
@@ -2613,9 +2653,20 @@ function tabSave(tb) {
   $('#saveWhen').textContent = S.saved ? 'Last saved ' + new Date(S.saved).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + '.' : 'Not saved yet.';
   $('[data-k=now]', tb).onclick = () => { if (saveGame()) { toast('Saved!'); tabSave(tb); } };
   $('[data-k=show]', tb).onclick = () => { const ta = $('.code', tb); ta.hidden = false; ta.value = makeSaveCode(); ta.select(); $('[data-k=copy]', tb).hidden = false; };
-  $('[data-k=copy]', tb).onclick = async () => { const ta = $('.code', tb); try { await navigator.clipboard.writeText(ta.value); toast('Save Code copied.'); } catch (e) { ta.select(); document.execCommand('copy'); toast('Save Code copied.'); } };
+  /* the copy finishes later: it only selects, falls back or reports if this screen, this player and these controls are still current */
+  $('[data-k=copy]', tb).onclick = async () => {
+    const ta = $('.code', tb), btn = $('[data-k=copy]', tb), code = ta.value, live = viewScope();
+    const still = () => live() && ta.isConnected && btn.isConnected && ta.value === code;
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(code); ok = true; } } catch (e) { ok = false; }
+    if (!still()) return;
+    if (!ok) { try { ta.focus(); ta.select(); ok = document.execCommand('copy') === true; } catch (e) { ok = false; } }
+    if (!still()) return;
+    if (ok) toast('Save Code copied.');
+    else { try { ta.select(); } catch (e) { } toast('Couldn’t copy it automatically. The code is selected: copy it by hand (press and hold, then Copy).', 5200); }
+  };
   $('[data-k=check]', tb).onclick = () => importFlow($('.paste', tb).value, $('.preview', tb), false);
-  $('[data-k=title]', tb).onclick = () => { saveGame(); closePanel(true); toTitle(); };
+  $('[data-k=title]', tb).onclick = () => { if (!saveGame()) { toast('Couldn’t save, so this game stays open. Copy a Save Code here before switching players.', 5200); return; } closePanel(true); toTitle(); };
 }
 function importFlow(code, out, fromTitle) {
   const r = readSaveCode(code);
@@ -2874,6 +2925,14 @@ function hintButton(hints) {
   return { html: '<button class="btn ghost" data-k="hint">Ask Mom</button>', wire: (root, fb) => { const b = $('[data-k=hint]', root); if (b) b.onclick = () => { const i = Math.min(lv++, hints.length - 1), lab = ['A little nudge', 'Show me what to try', 'Walk me through it'][Math.min(i, 2)]; fb.innerHTML = `<b>Mom • ${lab}:</b> ${esc(hints[i])}`; SFX.blip(); if (S.set.narr) speakText(hints[i]); }; } };
 }
 
+/* a solved activity shows its success message, then closes and passes the result on. Every button (the close button too)
+   is disabled meanwhile, so the success can't be dismissed halfway and the timer only ever closes its own panel. */
+function finishSolved(p, ms, done) {
+  const node = p.firstElementChild;
+  $$('button', p).forEach(b => b.disabled = true);
+  setTimeout(() => { if (p.firstElementChild === node && $('#panel').classList.contains('on')) closePanel(true); done(); }, ms);
+}
+
 /* "Show me" plays a few short demonstration cards, then the activity; "Let me try" goes straight to it */
 function missionIntro(o) {
   const p = openPanel(`${X}<div class="eyebrow">${esc(o.eyebrow || 'Field puzzle')}</div><h2>${esc(o.title)}</h2><div class="lbody">${o.intro}</div>
@@ -2917,7 +2976,7 @@ function sortPuzzle(o) {
     const missing = o.items.filter(it => !place[it.id]);
     if (missing.length) { SFX.no(); fb.textContent = `Place every card first (${missing.length} left).`; return; }
     const wrong = o.items.filter(it => place[it.id] !== it.bin);
-    if (!wrong.length) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success || 'All sorted!'}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; }); setTimeout(() => { closePanel(true); o.onDone(); }, 1300); return; }
+    if (!wrong.length) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success || 'All sorted!'}</span>`; finishSolved(p, 1300, () => o.onDone()); return; }
     SFX.no();
     const w = wrong[0];
     fb.innerHTML = `${wrong.length} card${wrong.length > 1 ? 's don’t' : ' doesn’t'} fit yet. ${o.explain ? o.explain(w, place[w.id]) : ''}`;
@@ -2951,7 +3010,7 @@ function tableSlots(o) {
     const placed = Object.values(place);
     if (o.cards.some(s => !placed.includes(s))) { SFX.no(); fb.textContent = 'Place every card first.'; return; }
     const wrong = Object.entries(place).filter(([n, s]) => BYSYM[s].n !== +n);
-    if (!wrong.length) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; }); setTimeout(() => { closePanel(true); o.onDone(); }, 1400); return; }
+    if (!wrong.length) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; finishSolved(p, 1400, () => o.onDone()); return; }
     SFX.no(); const [n, s] = wrong[0];
     fb.textContent = `${BYSYM[s].name} is atomic number ${BYSYM[s].n}, but that spot is number ${n}. Count along the rows: numbers go left to right, then wrap to the next row.`;
     wrong.forEach(([n]) => delete place[n]); draw();
@@ -2994,8 +3053,7 @@ function balancer(o) {
     if (off.length) { SFX.no(); fb.textContent = `Not balanced yet: ${off.map(e => `${e} has ${tl[e] || 0} on the left and ${tr[e] || 0} on the right`).join('; ')}. Atoms aren’t created or destroyed, so every count must match.`; return; }
     const g = co.reduce((a, b) => gcd(a, b));
     if (g > 1) { SFX.no(); fb.textContent = `That balances! Chemists use the smallest whole numbers, though. Every number here can be divided by ${g}.`; return; }
-    SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; });
-    setTimeout(() => { closePanel(true); o.onDone(); }, 1600);
+    SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; finishSolved(p, 1600, () => o.onDone());
   };
   draw();
 }
@@ -3017,8 +3075,7 @@ function latticeBuilder(o) {
     if (grid.some(v => !v)) { SFX.no(); fb.textContent = 'Fill every spot first.'; return; }
     for (let i = 0; i < N * N; i++) { const r = (i / N) | 0, c = i % N;
       if ((c < N - 1 && grid[i] === grid[i + 1]) || (r < N - 1 && grid[i] === grid[i + N])) { SFX.no(); fb.textContent = `Two ${grid[i] === '+' ? 'sodium' : 'chloride'} ions are side by side in row ${r + 1}. Ions with the same charge push apart; opposite charges attract. Alternate them.`; return; } }
-    SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; });
-    setTimeout(() => { closePanel(true); o.onDone(); }, 1600);
+    SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; finishSolved(p, 1600, () => o.onDone());
   };
   draw();
 }
@@ -3059,8 +3116,7 @@ function modelBuilder(o) {
     if (!slots.M && !outer.length) { SFX.no(); fb.textContent = 'Place some atoms first.'; return; }
     if (slots.M && slots.M.t === M.center && outer.join() === want.join()) {
       SFX.ok(); fb.innerHTML = `<span class="good">That’s ${M.name}, ${pretty(M.formula)}! ${M.note}</span>`;
-      $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; });
-      setTimeout(() => { closePanel(true); o.onDone(); }, 1600); return;
+      finishSolved(p, 1600, () => o.onDone()); return;
     }
     SFX.no();
     const all = (slots.M ? [slots.M.t] : []).concat(outer), cnt = t => all.filter(x => x === t).length;
@@ -3081,7 +3137,7 @@ function choicePanel(o) {
   const fb = $('.fb', p); hb.wire(p, fb);
   $$('.opt', p).forEach(b => b.onclick = () => {
     const c = o.choices[+b.dataset.i];
-    if (c.ok) { SFX.ok(); b.classList.add('right'); fb.innerHTML = `<span class="good">${c.why || 'Yes!'}</span>`; $$('.opt', p).forEach(x => x.disabled = true); setTimeout(() => { closePanel(true); o.onDone(); }, 1500); }
+    if (c.ok) { SFX.ok(); b.classList.add('right'); fb.innerHTML = `<span class="good">${c.why || 'Yes!'}</span>`; finishSolved(p, 1500, () => o.onDone()); }
     else { SFX.no(); b.classList.add('wrong'); fb.textContent = c.why || 'Not quite. Try another.'; }
   });
 }
@@ -3100,7 +3156,7 @@ function orderPuzzle(o) {
   $('[data-k=check]', p).onclick = () => {
     if (order.length < o.steps.length) { SFX.no(); fb.textContent = 'Put every step in order first.'; return; }
     const bad = order.findIndex((v, k) => v !== k);
-    if (bad < 0) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; }); setTimeout(() => { closePanel(true); o.onDone(); }, 1500); return; }
+    if (bad < 0) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; finishSolved(p, 1500, () => o.onDone()); return; }
     SFX.no(); fb.textContent = `Step ${bad + 1} isn’t right yet. ${o.explain ? o.explain(bad) : ''}`; order.length = bad; draw();
   };
   draw();
@@ -3113,7 +3169,7 @@ function pairPuzzle(o) {
   const hb = hintButton(o.hints);
   const p = openPanel(`${X}<div class="eyebrow">${esc(o.eyebrow || 'Nucleus Library')}</div><h2>${esc(o.title)}</h2><p>${o.prompt}</p>
     <div class="strands" role="group" aria-label="DNA strand, with the RNA copy below it">${Array.from({ length: Math.ceil(dna.length / 3) }, (_, g) => `<div class="cdb"><div class="strand dna">${dna.slice(g * 3, g * 3 + 3).map(b => `<span class="bs b${b}">${b}</span>`).join('')}</div><div class="strand rna">${dna.slice(g * 3, g * 3 + 3).map((b, j) => `<button class="bs slotb" data-i="${g * 3 + j}" aria-label="RNA spot ${g * 3 + j + 1}, across from DNA ${b}">?</button>`).join('')}</div></div>`).join('')}</div>
-    <p class="tiny muted">Top row: the DNA being copied. Bottom row: your RNA copy.</p>
+    <p class="tiny muted">${esc(o.legend || 'Top row: the DNA being copied. Bottom row: your RNA copy.')}</p>
     <div class="row c basepick">${['A', 'U', 'G', 'C'].map(b => `<button class="btn bsb b${b}" data-b="${b}">${b}</button>`).join('')}</div>
     <p class="tiny muted">DNA uses A, T, G and C. RNA uses A, U, G and C: U (uracil) takes the place of T.</p>
     <p class="fb" aria-live="polite"></p><div class="row">${hb.html}<button class="btn ghost" data-k="clear">Clear</button><span class="sp"></span><button class="btn" data-k="check">Check copy</button></div>`, 'lesson', null);
@@ -3125,7 +3181,7 @@ function pairPuzzle(o) {
   $('[data-k=check]', p).onclick = () => {
     if (rna.some(v => !v)) { SFX.no(); fb.textContent = 'Fill every spot first.'; return; }
     const bad = rna.findIndex((v, i) => v !== RNA_PAIR[dna[i]]);
-    if (bad < 0) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; }); setTimeout(() => { closePanel(true); o.onDone(rna.join('')); }, 1600); return; }
+    if (bad < 0) { SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; finishSolved(p, 1600, () => o.onDone(rna.join(''))); return; }
     SFX.no(); const d = dna[bad];
     fb.textContent = `Spot ${bad + 1}: DNA ${d} pairs with RNA ${RNA_PAIR[d]}${d === 'A' ? ' (RNA has U instead of T)' : ''}, not ${rna[bad]}.`;
     cur = bad; draw();
@@ -3153,8 +3209,12 @@ function codonPuzzle(o) {
     SFX.blip(); fb.textContent = '';
     const a = o.chart[want];
     if (/stop/i.test(a)) {
-      draw(); SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`; $$('button', p).forEach(x => { if (!x.classList.contains('close')) x.disabled = true; });
-      setTimeout(() => { closePanel(true); o.onDone(chain.slice()); }, 1700); chain.push('stop'); $$('.cdn', p).forEach(c => c.classList.add('done')); return;
+      // STOP isn't an amino acid: it ends translation, so it shows as the end of the chain but is never returned in it
+      const peptide = chain.slice();
+      $$('.cdn', p).forEach(c => c.classList.add('done'));
+      $('.chain', p).insertAdjacentHTML('beforeend', '<i>|</i><span class="tiny muted">STOP: the ribosome lets go</span>');
+      SFX.ok(); fb.innerHTML = `<span class="good">${o.success}</span>`;
+      finishSolved(p, 1700, () => o.onDone(peptide)); return;
     }
     chain.push(a.split(':')[0]); draw();
   });
@@ -3256,9 +3316,9 @@ function startEventVisitor(ev) {
 function hologramLab() {
   const first = !S.lums.includes('meitner');
   const intro = first ? [
-    ['sign', 'The Hologram Lab. Glowing records line the walls: elements that scientists made by smashing nuclei together.'],
+    ['sign', 'The Hologram Lab. Glowing records line the walls: elements that scientists made with nuclear reactions, in reactors and particle accelerators.'],
     ['mom', 'Changing a nucleus takes a nuclear process, like a particle accelerator or a reactor. Chemistry and the Bond Bench can’t do it.'],
-    ['mom', 'Most of these elements last only seconds or less, so the lab keeps holograms of them instead. Some of their properties are only predictions.']] : [];
+    ['mom', 'Each isotope has its own half-life. For the very heaviest elements, even the longest-lasting known isotopes break down within minutes or less, and only a few atoms have been made, so the lab keeps holograms. Some of their properties are only predictions.']] : [];
   const open = () => {
     const have = LAB_RECORDS.filter(s => S.friends[s]).length;
     const p = openPanel(`${X}<div class="eyebrow">Hologram Lab</div><h2>Lab record printer</h2>
@@ -3878,7 +3938,7 @@ function hallOfPredictions() {
         { label: 'About 6 g/cm³', ok: true, why: 'Between its neighbors. Mendeleev predicted 5.9 g/cm³ for this missing element.' },
         { label: 'About 20 g/cm³', why: 'That’s heavier than the element below it. Look for a value in between.' }],
       hints: ['Look at the neighbors above and below the gap.', 'The answer should fall between 2.7 and 7.3.', 'About 6 is between aluminium (2.7) and indium (7.3). Pick that one.'],
-      onDone: () => say([['Ga', 'Did someone predict me? Hi! I’m gallium. Found in 1875!'], ['Ga', 'My finder’s first density measurement came out low. He purified me, measured again, and got 5.9. Just like the prediction!'], ['mom', 'That’s how science works: predictions get tested, and careful measurements win.']], () => sortPuzzle({
+      onDone: () => say([['Ga', 'Did someone predict me? Hi! I’m gallium. Found in 1875!'], ['Ga', 'My measured density is about 5.9 g/cm³. Just like the prediction!'], ['mom', 'That’s how science works: a prediction is tested against careful measurements.']], () => sortPuzzle({
         eyebrow: 'Hall of Predictions', title: 'Measured or predicted?',
         prompt: 'Sort each statement. Measured means it has been tested. Predicted means it was worked out from patterns or calculations but not yet tested.',
         bins: [{ id: 'meas', label: 'Measured', sub: 'Tested in a lab' }, { id: 'pred', label: 'Predicted', sub: 'From patterns or calculations' }],
@@ -3888,7 +3948,7 @@ function hallOfPredictions() {
           { id: 'c', label: 'Gallium melts at about 30 °C', bin: 'meas' },
           { id: 'd', label: 'Oganesson (element 118) might be a solid at room temperature', bin: 'pred' },
           { id: 'e', label: 'Only a few atoms of oganesson have ever been made', bin: 'meas' }],
-        hints: ['Ask: has someone actually tested this?', 'Gallium has been studied for 150 years. Oganesson atoms last less than a thousandth of a second.', 'Mendeleev’s guess and oganesson being solid are predictions. The rest were measured or observed.'],
+        hints: ['Ask: has someone actually tested this?', 'Gallium has been studied for 150 years. The few oganesson atoms ever made broke apart in under a thousandth of a second.', 'Mendeleev’s guess and oganesson being solid are predictions. The rest were measured or observed.'],
         explain: () => 'Has anyone actually tested it? Oganesson atoms vanish far too quickly to test their bulk properties.',
         success: 'Predictions and measurements, each in their place.',
         onDone: () => grant({ flags: { gapDone: true }, friends: ['Ga'] }, afterPassStep),
@@ -4597,13 +4657,13 @@ function indicatorStation() {
   if (S.flags.indicatorDone) return say([['sign', 'THE TESTING STATION. Every sample is labeled acidic, neutral or basic.']]);
   say([['res', 'I run the testing station. Smog swapped all my labels! Can you test the samples again?'], ['mom', 'Red cabbage juice is a natural pH indicator. It changes color in acids and bases.']], () => missionIntro({
     eyebrow: 'Acid Springs', title: 'The pH test',
-    intro: '<p>The <b>pH scale</b> tells how acidic or basic a water solution is. Below 7 is <b>acidic</b>, 7 is <b>neutral</b>, above 7 is <b>basic</b>. Each step of 1 means about 10 times more (or less) acidic.</p><p>Red cabbage indicator turns pink-red in acids, stays purple near neutral, and turns blue-green to yellow in bases. (Colors are a rough guide, not an exact measurement.)</p>',
+    intro: '<p>The <b>pH scale</b> tells how acidic or basic a water solution is. For water solutions at about 25 °C (room temperature), below 7 is <b>acidic</b>, 7 is <b>neutral</b>, above 7 is <b>basic</b>. Each step of 1 means about 10 times more (or less) acidic.</p><p>Red cabbage indicator turns pink-red in acids, stays purple near neutral, and turns blue-green to yellow in bases. (Colors are a rough guide, not an exact measurement.)</p>',
     demo: ['<p>Lemon juice turns the indicator pink-red: acidic, about pH 2.</p><p>Baking soda dissolved in water turns it blue-green: basic, about pH 8 to 9.</p>'],
     run: () => grant({ items: ['indicator'] }, () => sortPuzzle({ eyebrow: 'Acid Springs', title: 'Test the samples', prompt: 'Each card shows what the indicator did and the pH meter reading. Sort them.',
       bins: [{ id: 'acid', label: 'Acidic', sub: 'pH below 7' }, { id: 'neu', label: 'Neutral', sub: 'pH 7' }, { id: 'base', label: 'Basic', sub: 'pH above 7' }],
       items: [{ id: 'a', label: 'Lemon juice', sub: 'pink-red • pH 2', bin: 'acid' }, { id: 'b', label: 'Smog’s runoff', sub: 'red • pH 3', bin: 'acid' }, { id: 'c', label: 'Rain near the stacks', sub: 'pink • pH 4.5', bin: 'acid' },
         { id: 'd', label: 'Pure water', sub: 'purple • pH 7', bin: 'neu' }, { id: 'e', label: 'Baking soda water', sub: 'blue-green • pH 8.5', bin: 'base' }, { id: 'f', label: 'Soapy water', sub: 'green • pH 10', bin: 'base' }],
-      hints: ['Look at the pH number on each card.', 'Below 7 is acidic, exactly 7 is neutral, above 7 is basic.', 'Lemon, runoff and the rain are acidic. Pure water is neutral. Baking soda water and soapy water are basic.'],
+      hints: ['Look at the pH number on each card.', 'At about 25 °C: below 7 is acidic, exactly 7 is neutral, above 7 is basic.', 'Lemon, runoff and the rain are acidic. Pure water is neutral. Baking soda water and soapy water are basic.'],
       explain: it => `${it.label} reads ${it.sub.split('• ')[1]}.`,
       success: 'All tested! And the rain near Smog’s stacks is acidic. That’s acid rain.',
       onDone: () => { const first = learn('acids'); grant({ flags: { indicatorDone: true }, tokens: first ? 5 : 0, once: 'indicatorReward' }, afterSpringsStep); } })),
@@ -4625,8 +4685,7 @@ function phDoser(o) {
     const ph = steps[i];
     if (ph < 6.5) { SFX.no(); fb.textContent = `pH ${ph.toFixed(1)} is still acidic. Add more limestone.`; return; }
     if (ph > 7.5) { SFX.no(); fb.textContent = `pH ${ph.toFixed(1)} is slightly basic now. Start over and stop closer to 7.`; return; }
-    SFX.ok(); fb.innerHTML = '<span class="good">pH 7.0: neutral!</span>'; $$('button', p).forEach(b => { if (!b.classList.contains('close')) b.disabled = true; });
-    setTimeout(() => { closePanel(true); o.onDone(); }, 1300);
+    SFX.ok(); fb.innerHTML = '<span class="good">pH 7.0: neutral (for water at about 25 °C)!</span>'; finishSolved(p, 1300, () => o.onDone());
   };
   draw();
 }
@@ -4805,7 +4864,7 @@ Object.assign(LESSON_REVIEW, {
   mixtures: ['<p>A <b>mixture</b> is substances mixed together but not chemically joined. Each part keeps its own properties, so you can separate them: skim oil (it floats), pull iron with a magnet, filter out sand, and evaporate water to leave dissolved salt.</p><p>A filter can’t catch something dissolved: dissolved salt’s ions are spread among the water molecules.</p>'],
   changes: ['<p><b>Physical changes</b> keep the same substance: melting, boiling, dissolving. <b>Chemical changes</b> make new substances: burning, rusting, cooking. The real test is: is there a new substance?</p>'],
   balancing: ['<p>Reactions rearrange atoms; none are created or destroyed. Balance an equation by changing how many of each molecule (the big numbers), never the formulas.</p><p>2 H₂ + O₂ → 2 H₂O. CH₄ + 2 O₂ → CO₂ + 2 H₂O.</p>', '<p>Breaking bonds takes energy; forming bonds releases energy. A <b>catalyst</b> speeds up a reaction and comes out unchanged.</p>'],
-  acids: ['<p>pH below 7 is acidic, 7 is neutral, above 7 is basic. Indicators like red cabbage juice change color with pH.</p><p>Limestone can neutralize acidic water, but <b>neutral doesn’t mean safe to drink</b>: metals, other chemicals or germs can still be there.</p>'],
+  acids: ['<p>For water at about 25 °C, pH below 7 is acidic, 7 is neutral, above 7 is basic. Indicators like red cabbage juice change color with pH.</p><p>Limestone can neutralize acidic water, but <b>neutral doesn’t mean safe to drink</b>: metals, other chemicals or germs can still be there.</p>'],
   pollution: ['<p>Ground-level ozone smog forms when NOx and VOCs react in sunlight. Soot is particle pollution. Acid rain comes mainly from sulfur dioxide and nitrogen oxides. Each needs its own fix, and the best fix is stopping pollution at its source.</p>'],
 });
 Object.assign(FLAG_FRIENDS, { marshDone: ['S'], catalystDone: ['Pt'], neutralDone: ['Ca'] });
@@ -4896,7 +4955,7 @@ function expeditionConsole() {
 }
 defArea('gate', {
   act: 2, name: 'The Carbon Gate', theme: 'gate', arrive: 'gateArrive', need: 'act2Done', camp: { x: 4, y: 10, dir: 'left' },
-  rows: ['##############################', '#............................#', '#...*....*....*....*....*....#', '#............................#', '#......OOO..........OOO......#', '#......OmO..........OmO......#', '#......O.O....s.....O.O......#', '#........................PP..#', '>........................PP..#', '#............................#', '#..c.........................#', '#..........................m.#', '#...*....*....*....*....*....#', '#............................#', '##############################'],
+  rows: ['##############################', '#............................#', '#...*....*....*....*....*....#', '#............................#', '#......OOO..........OOO......#', '#......OmO..........OmO.****.#', '#......O.O....s.....O.O.*..*.#', '#........................PP..#', '>........................PP..#', '#.......................*..*.#', '#..c.........................#', '#..........................m.#', '#...*....*....*....*....*....#', '#............................#', '##############################'],
   start: { x: 1, y: 8 },
   exits: [{ x: 0, y: 8, to: 'refinery', tx: 28, ty: 13, dir: 'left', note: 'Back to Smog’s Refinery' }],
   signs: { '14,6': () => S.flags.gloomDone ? 'THE CARBON GATE. Living Layer: saved! Expedition beacons: online (east).' : 'THE CARBON GATE. Beyond: the Living Layer. Carbon inside. Life? That takes a whole cell.' },
@@ -4906,7 +4965,7 @@ defArea('gate', {
   ents: (f, add) => {
     add(Object.assign({ id: 'C', x: 11, y: 7, talk: carbonCheck, mark: () => !f.gateDone }, friendly('C')));
     add({ id: 'bro', x: 23, y: 10, spr: 'person', pal: PALS.bro, dir: 'left', name: 'Bro', talk: () => f.gateDone ? gatePad() : say([['bro', 'I’m tuning the grow pad. Carbon wants to talk to you first.']]) });
-    add(wildSpot('gate', 25, 7)); add(wildSpot('gate', 6, 13));
+    add(wildSpot('gate', 18, 10)); add(wildSpot('gate', 6, 13));
   },
   onArrive: () => say([['sign', 'A towering gate of diamond and graphite. Past it, something pulses, slow and warm.'], ['mom', 'The Carbon Gate. Beyond it is the Living Layer: a real, living cell.'], ['bro', 'Specifically, one cell of an earthworm in our station garden. Earthworms keep garden soil loose and healthy. If the Gloom Alliance shuts this cell down…'], ['dad', '…the garden keeps fading. Got it. Let’s go save a worm.']], () => updateObjective()),
   objectives: f => f.gloomDone ? ['Expedition beacons are online (east console).'] : !f.gateDone ? ['Talk to Carbon at the gate.'] : ['Step on the grow pad (east side of the gate).'],
@@ -4999,12 +5058,12 @@ const GENE = 'TACCCGAAAATT';
 const CODON_CHART = { AUG: 'Met: methionine (start)', GGC: 'Gly: glycine', UUU: 'Phe: phenylalanine', UAA: 'STOP', UUA: 'Leu: leucine', GCC: 'Ala: alanine', AAA: 'Lys: lysine', UGG: 'Trp: tryptophan' };
 function libraryCopy() {
   const f = S.flags;
-  if (f.copyDone) return say([['sign', 'THE NUCLEUS LIBRARY. The DNA stays here, safe. Copies go out as messenger RNA.']]);
-  say([['sign', 'THE NUCLEUS LIBRARY: long strands of DNA, coiled up and labeled. One gene is flashing: “MEMBRANE CHANNEL • NEEDED.”'], ['P', 'Hi! I’m Phosphorus. I hold the backbone of every DNA strand together. Very important job. Very sticky.'], ['mom', 'The DNA never leaves the nucleus. The cell makes a copy of one gene in RNA, called messenger RNA, and sends the copy out.']], () => missionIntro({
+  if (f.copyDone) return say([['sign', 'THE NUCLEUS LIBRARY. The nucleus’s DNA stays here, safe. Copies go out as messenger RNA.']]);
+  say([['sign', 'THE NUCLEUS LIBRARY: long strands of DNA, coiled up and labeled. One gene is flashing: “MEMBRANE CHANNEL • NEEDED.”'], ['P', 'Hi! I’m Phosphorus. I hold the backbone of every DNA strand together. Very important job. Very sticky.'], ['mom', 'This gene’s DNA stays in the nucleus. The cell copies the gene into RNA, called messenger RNA, and sends the copy out. (Mitochondria keep a little DNA of their own, but this gene is here.)']], () => missionIntro({
     eyebrow: 'Nucleus Library', title: 'Copy the gene',
-    intro: '<p>A gene is a stretch of DNA that holds instructions for making something, often a protein.</p><p>To copy it, the cell builds a matching strand of <b>RNA</b>, base by base. The pairing rules: DNA <b>A</b> → RNA <b>U</b>, DNA <b>T</b> → RNA <b>A</b>, DNA <b>C</b> → RNA <b>G</b>, DNA <b>G</b> → RNA <b>C</b>.</p><p class="tiny muted">Real genes are hundreds or thousands of bases long. This one is shortened to 12.</p>',
+    intro: '<p>A gene is a stretch of DNA that holds instructions for making something, often a protein.</p><p>To copy it, the cell builds a matching strand of <b>RNA</b>, base by base. The pairing rules: DNA <b>A</b> → RNA <b>U</b>, DNA <b>T</b> → RNA <b>A</b>, DNA <b>C</b> → RNA <b>G</b>, DNA <b>G</b> → RNA <b>C</b>.</p><p class="tiny muted">This is a short teaching fragment: real genes are hundreds or thousands of bases long. The DNA shown is the gene’s template strand, read 3′ → 5′; the RNA copy is built 5′ → 3′.</p>',
     demo: ['<p>DNA strand: <b>T A C</b></p><p>T pairs with A, A pairs with U (RNA has no T), C pairs with G.</p><p>RNA copy: <b>A U G</b>. That happens to be the “start” signal.</p>'],
-    run: () => pairPuzzle({ title: 'Copy the gene into RNA', dna: GENE, prompt: 'Build the RNA copy. Tap a spot (or let it move along), then tap the RNA base that pairs with the DNA above it.',
+    run: () => pairPuzzle({ title: 'Copy the gene into RNA', dna: GENE, legend: 'Top row: a 12-base teaching fragment of the DNA template strand, read 3′ → 5′. Bottom row: your RNA copy, 5′ → 3′.', prompt: 'Build the RNA copy. Tap a spot (or let it move along), then tap the RNA base that pairs with the DNA above it.',
       hints: ['Look at each DNA base and use the pairing rules.', 'T→A, A→U, C→G, G→C. Groups of three are just there to make reading easier.', 'TAC CCG AAA ATT copies to AUG GGC UUU UAA.'],
       success: 'The RNA message is ready: AUG GGC UUU UAA.',
       onDone: () => grant({ flags: { copyDone: true }, friends: ['P'], lums: ['franklin'] }, () => say([['P', 'A perfect copy! I’m coming with you. Every ATP has phosphate groups in it too, so I’m kind of a big deal.'], ['mom', 'Now the message has to get out through a nuclear pore… and Static is sitting in it.']], () => { buildEnts(); updateObjective(); })) }),
@@ -5012,7 +5071,7 @@ function libraryCopy() {
 }
 function franklinExhibit() { say([['sign', 'An X-ray picture of DNA fibers: an X-shaped pattern of smudges, labeled “Photo 51.”'], ['mom', 'Rosalind Franklin’s X-ray measurements showed DNA is a helix and gave key numbers for its shape. Watson and Crick used her data, along with other evidence, to build their model.']]); }
 const STATIC_STEPS = [
-  { id: 'what', q: 'Static is grabbing at everything near the pore. What should leave the nucleus?', opts: [['The messenger RNA copy', true, 'Right: the copy goes out; the DNA stays protected.'], ['The DNA itself', false, 'DNA stays in the nucleus, safe. Only copies go out. If the DNA got damaged out there, the cell would lose the original.'], ['Both, to be safe', false, 'The DNA stays home. The copy is what travels.']] },
+  { id: 'what', q: 'Static is grabbing at everything near the pore. What should leave the nucleus?', opts: [['The messenger RNA copy', true, 'Right: the copy goes out; the nucleus’s DNA stays protected.'], ['The DNA itself', false, 'The gene’s DNA stays in the nucleus, safe. Only copies go out. If the original got damaged out there, the cell would lose it.'], ['Both, to be safe', false, 'The gene’s DNA stays home. The copy is what travels.']] },
   { id: 'start', q: 'Static scrambled where the message starts. Where does the ribosome begin reading?', opts: [['At the start codon, AUG', true, 'Yes. Reading starts at AUG and goes three bases at a time.'], ['At any letter at all', false, 'Starting one letter off would make every codon after it wrong.'], ['From the end, backward', false, 'Ribosomes read in one direction, from the start codon.']] },
   { id: 'stop', q: 'Static wants the protein to go on forever. What ends it?', opts: [['A stop codon, like UAA', true, 'Exactly. Stop codons don’t code for an amino acid: they end the chain.'], ['Nothing: proteins never end', false, 'Every protein has an end. A stop codon tells the ribosome to let go.'], ['The ribosome runs out of energy', false, 'The stop codon ends it, not tiredness.']] },
 ];
@@ -5030,7 +5089,7 @@ function staticEncounter() {
       pattern: () => ['flicker', 'beams', 'flicker'][STATIC_STEPS.filter(s => ENC.data[s.id]).length] || 'flicker',
       command: c => {
         const D = ENC.data, s = STATIC_STEPS.find(x => !D[x.id]);
-        if (c === 'mom') return encHint(['The DNA stays home; messages are read from a start to a stop.', 'Send out the RNA copy. Start at AUG. A stop codon ends the protein.', 'ACT → the messenger RNA copy; then the start codon AUG; then a stop codon like UAA.']);
+        if (c === 'mom') return encHint(['The gene’s DNA stays home; messages are read from a start to a stop.', 'Send out the RNA copy. Start at AUG. A stop codon ends the protein.', 'ACT → the messenger RNA copy; then the start codon AUG; then a stop codon like UAA.']);
         if (c === 'scan') { SFX.scan(); return encResult('<b>SCAN • Static</b><br>A crackling cloud of noise stuck in the nuclear pore. Your RNA message, AUG GGC UUU UAA, is tangled up in it.', 'dodge'); }
         if (c === 'act') return encSub(s.opts.map(([label, ok, why]) => ({ label, fn: () => {
           if (!ok) { SFX.no(); return encResult(why, 'dodge'); }
@@ -5073,13 +5132,13 @@ function golgiShipping() {
 }
 defArea('nucleus', {
   act: 3, name: 'The Nucleus', theme: 'nucleus', arrive: 'nucArrive', need: 'membraneDone', camp: { x: 4, y: 11, dir: 'right' },
-  rows: ['##############################', '#nnnnnnnnnnnn................#', '#n....t.....n..RRRR......OOO.#', '#n..........n..R..R......O.O.#', '#n...mm.....n..RRRR......OOO.#', '#n..........n................#', '#n..........u......m.........#', '#n..........n................#', '#n..........n.......s...m....#', '#nnnnnunnnnnn................#', '>............................#', '#..c.........................#', '#.....................O......#', '#....................OOO.....#', '#...........................Z>', '#............................#', '##############################'],
+  rows: ['##############################', '#nnnnnnnnnnnn................#', '#n....t..ii.n..RRRR......OOO.#', '#n.........in..R..R......O.O.#', '#n...mm.....n..RRRR......OOO.#', '#n..........n................#', '#n..........u......m.........#', '#n..........n................#', '#n.ii.......n.......s...m....#', '#nnnnnunnnnnn................#', '>............................#', '#..c.........................#', '#.....................O......#', '#....................OOO.....#', '#...........................Z>', '#............................#', '##############################'],
   start: { x: 1, y: 10 },
   opens: [{ x: 28, y: 14, flag: 'nucleusDone' }],
   exits: [{ x: 0, y: 10, to: 'membrane', tx: 28, ty: 14, dir: 'left', note: 'Back to the membrane' }, { x: 29, y: 14, to: 'mito', tx: 1, ty: 7, dir: 'right', note: 'On to the mitochondria' }],
   signs: { '20,8': 'RIBOSOME ROW ↖. THE GOLGI →.' },
   use: { '5,4': libraryCopy, '6,4': libraryCopy, '6,2': franklinExhibit, '19,6': ribosomeRow, '24,8': golgiShipping },
-  tiles: { n: (x, y) => say([['sign', y === 9 || x === 12 ? 'The nuclear envelope: a double membrane around the nucleus, with pores to let messages out.' : 'The nuclear envelope.']]), R: () => say([['sign', 'The rough ER: folded membranes covered in ribosomes.']]), O: (x, y) => say([['sign', y < 6 ? 'The Golgi: stacks of flattened membrane sacs that sort and ship proteins.' : 'A transport vesicle, waiting for cargo.']]) },
+  tiles: { i: () => say([['sign', 'Chromatin: the cell’s DNA, wound around proteins so it fits inside the nucleus.']]), n: (x, y) => say([['sign', y === 9 || x === 12 ? 'The nuclear envelope: a double membrane around the nucleus, with pores to let messages out.' : 'The nuclear envelope.']]), R: () => say([['sign', 'The rough ER: folded membranes covered in ribosomes.']]), O: (x, y) => say([['sign', y < 6 ? 'The Golgi: stacks of flattened membrane sacs that sort and ship proteins.' : 'A transport vesicle, waiting for cargo.']]) },
   ents: (f, add) => {
     if (!f.staticDone) add({ id: 'static', x: 12, y: 6, spr: 'villain', pal: PAL_GLOOM, talk: staticEncounter, mark: () => f.copyDone });
     if (!f.copyDone) add(Object.assign({ id: 'P', x: 3, y: 6, talk: libraryCopy, mark: () => true }, friendly('P')));
@@ -5087,10 +5146,10 @@ defArea('nucleus', {
     add({ id: 'chap', x: 16, y: 11, spr: 'blob', pal: blobPal('#ffb86b', '#ffe9cf'), talk: () => say([['res', f.deliverDone ? 'Shipped and delivered. I love a good vesicle.' : 'I help new proteins fold. Proteins have to be the right SHAPE to work.']]) });
     add(wildSpot('nucleus', 24, 12)); add(wildSpot('nucleus', 10, 15));
   },
-  onArrive: () => say([['sign', 'A huge round chamber with a double wall: the nucleus. Long coiled strands glow inside.'], ['mom', 'The nucleus stores the cell’s DNA: its instructions. The membrane needs a new channel protein. Let’s get the instructions for one.'], ['static', 'KSSHHH. Instructions? I’ll make them… interesting.']], () => updateObjective()),
+  onArrive: () => say([['sign', 'A huge round chamber with a double wall: the nucleus. Long coiled strands glow inside.'], ['mom', 'The nucleus stores most of the cell’s DNA: its instructions. The membrane needs a new channel protein. Let’s get the instructions for one.'], ['static', 'KSSHHH. Instructions? I’ll make them… interesting.']], () => updateObjective()),
   objectives: f => !f.copyDone ? ['Copy the gene in the Nucleus Library (inside the nucleus).'] : !f.staticDone ? ['Get past Static in the nuclear pore.'] : !f.proteinDone ? ['Build the protein at Ribosome Row.'] : !f.deliverDone ? ['Ship the protein at the Golgi (east).'] : ['On to the mitochondria (bottom right).'],
   hints: f => !f.copyDone ? ['The library consoles are inside the nucleus, near the top. Enter through the pore in the bottom wall.', 'Pair each DNA base with its RNA partner: T→A, A→U, C→G, G→C.', 'TAC CCG AAA ATT copies to AUG GGC UUU UAA.']
-    : !f.staticDone ? ['Static is stuck in the pore on the nucleus’s east wall.', 'Talk to Static from inside or outside the nucleus. DNA stays in; messages start at AUG and end at a stop codon.', 'ACT → the messenger RNA copy; the start codon AUG; a stop codon like UAA.']
+    : !f.staticDone ? ['Static is stuck in the pore on the nucleus’s east wall.', 'Talk to Static from inside or outside the nucleus. the gene’s DNA stays in; messages start at AUG and end at a stop codon.', 'ACT → the messenger RNA copy; the start codon AUG; a stop codon like UAA.']
       : !f.proteinDone ? ['Ribosome Row is the console right of the rough ER.', 'Find each codon on the chart in order.', 'AUG = Met, GGC = Gly, UUU = Phe, UAA = STOP.']
         : !f.deliverDone ? ['The Golgi console is southeast of Ribosome Row.', 'Build, fold, ship to the Golgi, tag and sort, ship to the membrane.', 'Build → fold → vesicle to Golgi → Golgi tags and sorts → vesicle to membrane.']
           : ['The way to the mitochondria is open.', 'Head to the bottom right.', 'Walk out through the opening at the bottom right.'],
@@ -5273,12 +5332,12 @@ function gloomWin() {
 }
 defArea('core', {
   act: 3, name: 'The Cell Center', theme: 'cell', arrive: 'coreArrive', need: 'mitoDone', camp: { x: 4, y: 9, dir: 'right' },
-  rows: ['##############################', '#RR.......................RR.#', '#R.....OOO.........OOO.....R.#', '#......OOO.........OOO.......#', '#............................#', '#..........mmmmmm............#', '#..........mmmmmm............#', '#............................#', '>............................#', '#..c......................s..#', '#............................#', '#......OOO.........OOO.......#', '#......OOO.........OOO.......#', '#R..........................R#', '##############################'],
+  rows: ['##############################', '#RR.......................RR.#', '#R.....OOO.........OOO.....R.#', '#......OOO.........OOO.......#', '#............................#', '#..........MMMMMM............#', '#..........MMMMMM............#', '#............................#', '>............................#', '#..c......................s..#', '#............................#', '#......OOO.........OOO.......#', '#......OOO.........OOO.......#', '#R..........................R#', '##############################'],
   start: { x: 1, y: 8 },
   exits: [{ x: 0, y: 8, to: 'mito', tx: 28, ty: 13, dir: 'left', note: 'Back to the Powerhouse' }],
   signs: { '26,9': () => S.flags.gloomDone ? 'THE CELL CENTER. All systems: go.' : 'THE CELL CENTER. Warning: Gloom Machine.' },
   use: Object.fromEntries([11, 12, 13, 14, 15, 16].flatMap(x => [[x + ',5', gloomBoss], [x + ',6', gloomBoss]])),
-  tiles: { O: (x, y) => say([['sign', y < 6 ? 'Smooth ER: tubes of membrane that make lipids for new membranes.' : 'A lysosome: one of the cell’s recycling centers.']]), R: () => say([['sign', 'Free ribosomes.']]) },
+  tiles: { O: (x, y) => say([['sign', y < 6 ? 'Smooth ER: tubes of membrane that make lipids for new membranes.' : 'A lysosome: one of the cell’s recycling centers.']]), R: () => say([['sign', 'Free ribosomes.']]), M: () => gloomBoss() },
   ents: (f, add) => {
     add({ id: 'cellv', x: 14, y: 10, spr: 'blob', pal: f.gloomDone ? blobPal('#f0a0c8', '#ffe0f0') : blobPal(...GRAY), talk: () => say([['cell', f.gloomDone ? 'Everything is working together again. Thank you, Captain.' : 'So… tired… Can’t get… fuel… or make… anything…']]) });
   },
@@ -5291,7 +5350,7 @@ derive('act3Done', f => f.gloomDone);
 
 /* ===================== EXPEDITIONS (after the story) ===================== */
 function plantCompare() {
-  if (S.flags.plantSortDone) return say([['sign', 'CELL COMPARISON BOARD. Plant and animal cells: lots alike, a few big differences.']]);
+  if (S.flags.plantSortDone && !explorerNeedsProof()) return say([['sign', 'CELL COMPARISON BOARD. Plant and animal cells: lots alike, a few big differences.']]);
   sortPuzzle({ eyebrow: 'Plant cell expedition', title: 'Plant cell or both?', prompt: 'You’ve been inside an animal cell. Which parts does a plant cell share with it, and which are plant-only?',
     bins: [{ id: 'both', label: 'Both animal and plant cells' }, { id: 'plant', label: 'Plant cells only', sub: '(of these two)' }],
     items: [{ id: 'a', label: 'Cell membrane', bin: 'both' }, { id: 'b', label: 'Nucleus', bin: 'both' }, { id: 'c', label: 'Mitochondria', bin: 'both' }, { id: 'd', label: 'Ribosomes', bin: 'both' },
@@ -5299,13 +5358,13 @@ function plantCompare() {
     hints: ['Plants need energy from food too.', 'Plant cells have mitochondria, just like animal cells. Chloroplasts, a cell wall and a big central vacuole are the plant extras.', 'Both: membrane, nucleus, mitochondria, ribosomes. Plant only: chloroplasts, cell wall, large central vacuole.'],
     explain: it => it.id === 'c' ? 'Plant cells have mitochondria too: they break down sugar for ATP, just like animal cells.' : it.bin === 'both' ? `Animal and plant cells both have this: ${it.label.toLowerCase()}.` : `The earthworm cell had no ${it.label.toLowerCase()}. That’s a plant extra.`,
     success: 'Plants have mitochondria AND chloroplasts!',
-    onDone: () => { const first = learn('cells'); grant({ flags: { plantSortDone: true }, tokens: first ? 10 : 0, once: 'plantSortReward' }, expeditionCheck); } });
+    onDone: () => { const first = learn('cells'); grant({ flags: { plantSortDone: true }, tokens: first ? 10 : 0, once: 'plantSortReward' }, () => expeditionCheck('plantSortDone')); } });
 }
 function photoConsole() {
-  if (S.flags.photoDone) return say([['sign', 'CHLOROPLAST CONTROL. Light energy in, sugar stored.']]);
+  if (S.flags.photoDone && !explorerNeedsProof()) return say([['sign', 'CHLOROPLAST CONTROL. Light energy in, sugar stored.']]);
   say([['mom', 'Chloroplasts capture light energy and store it in sugar. Overall, photosynthesis looks like respiration running the other way. Balance it.']], () => balancer({ eyebrow: 'Chloroplast control', title: 'Photosynthesis (overall)', left: ['CO2', 'H2O'], right: ['C6H12O6', 'O2'], prompt: 'Carbon dioxide + water → glucose + oxygen, powered by light energy. (Really many small steps; this is the total.)',
     hints: ['Glucose has 6 carbons, so you need 6 CO₂.', '12 hydrogens in glucose means 6 H₂O. Then count oxygens.', '6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.'], success: 'Balanced! The energy came from light, and now it’s stored in the sugar.',
-    onDone: () => grant({ flags: { photoDone: true }, tokens: 10, once: 'photoReward' }, expeditionCheck) }));
+    onDone: () => grant({ flags: { photoDone: true }, tokens: 10, once: 'photoReward' }, () => expeditionCheck('photoDone')) }));
 }
 function tuExhibit() {
   const lines = [['sign', 'A pot of feathery sweet wormwood, next to an old book of remedies.'], ['mom', 'Plants make an amazing range of chemicals. Tu Youyou’s team found a malaria medicine, artemisinin, in this plant, with help from a very old recipe.']];
@@ -5318,7 +5377,7 @@ function turingExhibit() {
   say(lines, () => grant({ lums: ['turing'] }));
 }
 function bactCheck() {
-  if (S.flags.bactSortDone) return say([['sign', 'BACTERIUM CHECKLIST. Ribosomes: yes. Nucleus: no. Mitochondria: no.']]);
+  if (S.flags.bactSortDone && !explorerNeedsProof()) return say([['sign', 'BACTERIUM CHECKLIST. Ribosomes: yes. Nucleus: no. Mitochondria: no.']]);
   sortPuzzle({ eyebrow: 'Bacterium expedition', title: 'What does a bacterium have?', prompt: 'Look around this soil bacterium. Sort each part.',
     bins: [{ id: 'yes', label: 'This bacterium has it' }, { id: 'no', label: 'Bacteria don’t have it' }],
     items: [{ id: 'a', label: 'Ribosomes', bin: 'yes' }, { id: 'b', label: 'DNA', sub: 'loose in a region called the nucleoid', bin: 'yes' }, { id: 'c', label: 'Cell membrane', bin: 'yes' }, { id: 'd', label: 'Cell wall', sub: 'most bacteria have one', bin: 'yes' },
@@ -5326,20 +5385,70 @@ function bactCheck() {
     hints: ['Look for a nuclear envelope around the DNA. Is there one?', 'Bacteria have DNA, ribosomes, a membrane and usually a wall. They have no nucleus and no mitochondria.', 'Has it: ribosomes, DNA, membrane, cell wall. Doesn’t: nucleus, mitochondria.'],
     explain: it => ({ a: 'Bacteria have ribosomes: every living cell needs them to build proteins.', b: 'Bacteria do have DNA. It just isn’t inside a nucleus.', c: 'Every cell, bacteria included, has a cell membrane.', d: 'Most bacteria have a cell wall outside the membrane.', e: 'There’s no envelope around this DNA: no nucleus.', f: 'Bacteria have no mitochondria. They make ATP using their own cell membrane.' })[it.id],
     success: 'Ribosomes everywhere! But no nucleus and no mitochondria.',
-    onDone: () => { const first = learn('cells'); grant({ flags: { bactSortDone: true }, tokens: first ? 10 : 5, once: 'bactSortReward' }, expeditionCheck); } });
+    onDone: () => { const first = learn('cells'); grant({ flags: { bactSortDone: true }, tokens: first ? 10 : 5, once: 'bactSortReward' }, () => expeditionCheck('bactSortDone')); } });
 }
 function bactRibosome() {
-  if (S.flags.bactRiboDone) return say([['sign', 'A ribosome at work, building a protein right next to the DNA.']]);
+  if (S.flags.bactRiboDone && !explorerNeedsProof()) return say([['sign', 'A ribosome at work, building a protein right next to the DNA.']]);
   choicePanel({ eyebrow: 'Bacterium expedition', title: 'No nucleus. Can it still make proteins?', prompt: '<p>This bacterium has no nucleus. Can it still copy its genes and build proteins?</p>',
     choices: [{ label: 'No: without a nucleus it can’t make proteins', why: 'It can! The nucleus isn’t what builds proteins. Ribosomes are.' },
       { label: 'Yes: it copies DNA into RNA and its ribosomes build the proteins', ok: true, why: 'Right. In bacteria, ribosomes can even start reading a message while it’s still being copied.' }],
     hints: ['What part of a cell actually builds proteins?', 'Ribosomes build proteins, and bacteria have ribosomes.', 'Yes: it copies DNA into RNA and its ribosomes build the proteins.'],
-    onDone: () => grant({ flags: { bactRiboDone: true }, tokens: 5, once: 'bactRiboReward' }, expeditionCheck) });
+    onDone: () => grant({ flags: { bactRiboDone: true }, tokens: 5, once: 'bactRiboReward' }, () => expeditionCheck('bactRiboDone')) });
 }
-function expeditionCheck() {
-  const f = S.flags; buildEnts(); updateObjective();
-  if (f.plantSortDone && f.photoDone && f.bactSortDone && f.bactRiboDone && !S.cos.includes('explorer')) grant({ cos: ['explorer'], tokens: 25, once: 'explorerReward' }, () => say([['mom', 'Animal cell, plant cell, bacterium. You’ve seen how different living cells can be, and how much they share. Nice exploring, Captain.']]));
+/* ---------- the Cell explorer reward: one set of rules for a completion made now and for a game loaded from storage ----------
+   Existing identities only: the four expedition flags, the "explorer" badge, the "explorerReward" receipt, 25 tokens. */
+const EXPLORER = { flags: ['plantSortDone', 'photoDone', 'bactSortDone', 'bactRiboDone'], badge: 'explorer', receipt: 'explorerReward', tokens: 25 };
+/* pure: what a game record says about the reward.
+   ambiguous: a completion flag or the receipt holds something other than true/false (left exactly as it is)
+   incomplete: not all four done • paid: badge and receipt • badge-repair: receipt but no badge (badge only, no tokens)
+   badge-unproven: badge but no receipt (left as it is: no credit is invented) • unpaid: neither */
+function explorerStatus(st) {
+  const f = (st && st.flags) || {}, vals = EXPLORER.flags.map(k => f[k]);
+  if (vals.some(v => v !== undefined && typeof v !== 'boolean')) return 'ambiguous';
+  if (!vals.every(v => v === true)) return 'incomplete';
+  const r = f[EXPLORER.receipt];
+  if (r !== undefined && typeof r !== 'boolean') return 'ambiguous';
+  const badge = Array.isArray(st.cos) && st.cos.includes(EXPLORER.badge);
+  if (r === true) return badge ? 'paid' : 'badge-repair';
+  return badge ? 'badge-unproven' : 'unpaid';
 }
+/* pure: the complete next game state, or null. An "unpaid" record found when a game is loaded is not paid: where it came
+   from can't be proven (it could be an interrupted save, or an imported or edited one). A completion made in this
+   session is paid once. Completion flags are never created here. */
+function explorerCandidate(st, via) {
+  const kind = explorerStatus(st), copy = () => JSON.parse(JSON.stringify(st));
+  if (kind === 'badge-repair') { const c = copy(); c.cos.push(EXPLORER.badge); return { kind, next: c }; }
+  if (kind === 'unpaid' && via === 'session') { const c = copy(); c.cos.push(EXPLORER.badge); c.flags[EXPLORER.receipt] = true; c.tokens += EXPLORER.tokens; return { kind, next: c }; }
+  return { kind, next: null };
+}
+/* an already-finished expedition console can be played again to confirm a badge that a failed save lost */
+function explorerNeedsProof() { return explorerStatus(S) === 'unpaid'; }
+/* via 'session' (with the flag just completed) or 'load'. Builds and validates the whole candidate from the current game in
+   memory (bounds included), applies it once, then: 'session' saves and confirms it; 'load' leaves saving to repairState.
+   If saving fails, the reward stays in memory with everything else, and checking again changes nothing. */
+function explorerCheck(via, flag) {
+  if (via === 'session' && (!flag || S.flags[flag] !== true)) via = 'load';
+  const live = activationScope();
+  const { kind, next } = explorerCandidate(S, via);
+  if (!next) {
+    if (via === 'load' && kind === 'unpaid') setTimeout(() => { if (live()) toast('Your Cell explorer badge wasn’t saved last time. Play any expedition console again to confirm it.', 5200); }, 4300);
+    return { kind, applied: false };
+  }
+  const bad = stateError(next);
+  if (bad) { console.warn('Atom Underground: explorer reward not applied (' + bad + ')'); return { kind, applied: false, refused: bad }; }
+  if (!live()) return { kind, applied: false };
+  if (!S.cos.includes(EXPLORER.badge)) S.cos.push(EXPLORER.badge);
+  if (next.flags[EXPLORER.receipt] === true && S.flags[EXPLORER.receipt] !== true) { S.flags[EXPLORER.receipt] = true; S.tokens = next.tokens; }
+  updateHud();
+  if (via === 'load') return { kind, applied: true, label: 'the Cell explorer badge' };
+  const res = live() ? saveVerified() : 'unknown';
+  showNews([{ k: 'badge', id: EXPLORER.badge }].concat(kind === 'unpaid' ? [{ k: 'tokens', n: EXPLORER.tokens }] : []), () => {
+    if (!live()) return;
+    say([['mom', 'Animal cell, plant cell, bacterium. You’ve seen how different living cells can be, and how much they share. Nice exploring, Captain.']].concat(res === 'ok' ? [] : [['mom', 'One thing: the game couldn’t confirm it saved your badge. Copy a Save Code from Menu → Save to be safe.']]));
+  });
+  return { kind, applied: true, saved: res };
+}
+function expeditionCheck(flag) { buildEnts(); updateObjective(); explorerCheck('session', flag); }
 defArea('plant', {
   act: 'Expedition', name: 'Plant Cell Expedition', theme: 'plant', arrive: 'plantArrive', need: 'gloomDone', camp: { x: 3, y: 11, dir: 'right' },
   rows: ['WWWWWWWWWWWWWWWWWWWWWWWWWWWW', 'W..........................W', 'W..OOO....eeeeeeeeee...OOO.W', 'W..OOO....eeeeeeeeee...OOO.W', 'W.........eeeeeeeeee.......W', 'W..........................W', 'W....m.......s.......m.....W', '>..........................W', 'W..........................W', 'W..OOO...hh.....nnn....OOO.W', 'W..OOO...hh.....nmn....OOO.W', 'W.c........m...............W', 'W..........................W', 'WWWWWWWWWWWWWWWWWWWWWWWWWWWW'],
@@ -5347,7 +5456,7 @@ defArea('plant', {
   exits: [{ x: 0, y: 7, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
   signs: { '13,6': 'A LEAF CELL from the station garden. Everything here is green and busy.' },
   use: { '5,6': plantCompare, '21,6': photoConsole, '11,11': tuExhibit, '17,10': turingExhibit },
-  tiles: { W: () => say([['sign', 'The cell wall: a tough outer layer made mostly of cellulose. Just inside it is a cell membrane, like the earthworm cell’s.']]), O: () => say([['sign', 'A chloroplast. It captures light energy and stores it in sugar.']]), e: () => say([['sign', 'The large central vacuole: a big water-filled sac that helps keep the plant cell firm.']]), h: () => say([['sign', 'Mitochondria! Plant cells have them too. They release energy from sugar into ATP, just like in animal cells.']]), n: () => say([['sign', 'The nucleus, with its own double envelope. Plant DNA lives here.']]) },
+  tiles: { W: () => say([['sign', 'The cell wall: a tough outer layer made mostly of cellulose. Just inside it is a cell membrane, like the earthworm cell’s.']]), O: () => say([['sign', 'A chloroplast. It captures light energy and stores it in sugar.']]), e: () => say([['sign', 'The large central vacuole: a big water-filled sac that helps keep the plant cell firm.']]), h: () => say([['sign', 'Mitochondria! Plant cells have them too. They release energy from sugar into ATP, just like in animal cells.']]), n: () => say([['sign', 'The nucleus, with its own double envelope. Most of the plant cell’s DNA lives here; chloroplasts and mitochondria keep a little of their own.']]) },
   ents: (f, add) => { add({ id: 'leafres', x: 14, y: 12, spr: 'blob', pal: blobPal('#5ac87a', '#d0ffd8'), talk: () => say([['res', 'Welcome to the leaf! We make our own food from light. You animals have to EAT. Weird.']]) }); add(wildSpot('plant', 8, 8)); add(wildSpot('plant', 24, 12)); },
   onArrive: () => say([['sign', 'Green everywhere. Fat green chloroplasts, a giant water sac in the middle, and stiff walls all around.'], ['mom', 'A plant cell, from a leaf in the station garden. Look for what’s the same as the earthworm cell, and what’s different.']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.plantSortDone) o.push('Compare cells at the board (west).'); if (!f.photoDone) o.push('Run the chloroplast console (east).'); if (!o.length) o.push('Find the exhibits, or head back to the Carbon Gate.'); return o; },
@@ -5371,7 +5480,7 @@ Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });
 Object.assign(LESSON_REVIEW, {
   life: ['<p>Carbon is in living and nonliving things: diamonds, graphite and carbon dioxide have it too. Being carbon doesn’t make something alive. Living things are made of cells, built from carbohydrates, lipids, proteins and nucleic acids, plus water and ions, all working together.</p>'],
   transport: ['<p>Small, uncharged molecules like O₂ and CO₂ slip through the membrane. Ions and molecules like glucose use protein channels or carriers when moving from more to less. Moving something toward where there’s already more takes a pump powered by ATP.</p>'],
-  genes: ['<p>DNA stays in the nucleus. A gene is copied into messenger RNA (DNA A→U, T→A, C→G, G→C). Ribosomes read the RNA three bases at a time, from the start codon AUG to a stop codon, linking amino acids into a protein.</p><p>The protein folds, goes to the Golgi to be tagged and sorted, and is shipped in a vesicle to where it’s needed.</p>'],
+  genes: ['<p>A gene in the nucleus stays there; it is copied into messenger RNA (DNA A→U, T→A, C→G, G→C). Mitochondria keep a small amount of DNA of their own. Ribosomes read the RNA three bases at a time, from the start codon AUG to a stop codon, linking amino acids into a protein.</p><p>The protein folds, goes to the Golgi to be tagged and sorted, and is shipped in a vesicle to where it’s needed.</p>'],
   respiration: ['<p>Glucose breakdown starts in the cytoplasm (glycolysis) and finishes in the mitochondria. Overall: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O. The energy released from glucose is captured in ATP (the rest becomes heat). Energy is transferred, not created.</p>'],
   cells: ['<p>Animal and plant cells both have a membrane, nucleus, mitochondria and ribosomes. Plant cells add chloroplasts, a cell wall and a large central vacuole. Bacteria have DNA, ribosomes, a membrane and usually a wall, but no nucleus and no mitochondria.</p>'],
 });
@@ -5444,6 +5553,7 @@ function stationTravel() {
 
 /* ===================== ATOM UNDERGROUND — TITLE, PLAYERS, BOOT ===================== */
 function toTitle() {
+  ACT_GEN++; VIEW_GEN++;
   musicStop(); speakStop(); PID = null; MODE = 'title'; document.body.dataset.mode = 'title';
   $('#enc').classList.remove('on'); $('#dlg').classList.remove('on'); $('#panel').className = '';
   const list = plist();
@@ -5470,7 +5580,7 @@ function deletePlayer(id) { psave(plist().filter(x => x.id !== id)); lsDel(SKEY(
 function pickPlayer(id) {
   const p = plist().find(x => x.id === id); if (!p) return;
   const st = loadProfile(id);
-  if (!st) { toast('That save couldn\u2019t be read. Try loading a Save Code.', 4000); return; }
+  if (!st) { toast(STORAGE_OK ? 'That save couldn\u2019t be read. Try loading a Save Code.' : 'This browser isn\u2019t letting the game read its saves right now. Nothing has been deleted.', 4500); return; }
   const lock = p.lock || (p.pin ? pinHash(p.pin) : null) || st.lock || null;
   const go = () => {
     PID = id; S = st; S.id = id;
@@ -5536,6 +5646,7 @@ function newPlayer() {
 }
 
 function startGame() {
+  ACT_GEN++; VIEW_GEN++;
   $('#title').hidden = true;
   foxSeek = null; for (const k in HINTSTEP) delete HINTSTEP[k]; // don't carry the last player's fox chase or hint level over
   applySettings(); ac();
@@ -5565,6 +5676,7 @@ function boot() {
 }
 function exposeTest() {
   window.__au = { get S() { return S; }, get MODE() { return MODE; }, get ENC() { return ENC; }, get P() { return P; }, get DLG() { return DLG; },
+    saveVerified, activationScope, viewScope, explorerStatus, explorerCandidate, explorerCheck, explorerNeedsProof, EXPLORER, toTitle, startGame, pickPlayer,
     AREAS, POOLS, LAB_RECORDS, STORY_FRIENDS, EVENTS, LUMS, LESSONS, ITEMS, rollWild, wildDef, grant, deriveFlags, travel, areaRows, posReachable, stateError, travelSpots,
     seed: n => { RSEED = n == null ? null : n >>> 0; },
     MAPS, FRIENDS, TABLE, loadMap, buildEnts, interact, startEncounter, encCommand, identifyResult, bossIdentify, bossCircuit, openBuild, openTester, openCircuit, theaterSuccess, recruit, dlgAdvance, closePanel, openMenu, saveGame, makeSaveCode, readSaveCode, passable, cell, objectives, setMode, say, AR, startDodge, endDodge, openLesson, finishLesson, wishPool, restAtCamp, stepPad, toTitle, pickPlayer, plist };
