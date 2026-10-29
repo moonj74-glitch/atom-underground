@@ -267,4 +267,3 @@ body.reduced .tr-ring{animation:none}
 .pt.lab{border:2px solid #6fe8ff;color:#6fe8ff;background:#10183a}
 .friends{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
 .fr span{font-size:.72rem;text-align:center;line-height:1.15}
-.advlog{list-style:none;padding-left:4px;margin:.3em 0}.advlog li{padding:2px 0}.advlog li.done{color:var(--mint)}.advlog li.here{font-weight:700;color:var(--butter)}
