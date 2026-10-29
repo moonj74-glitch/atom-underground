@@ -1,18 +1,117 @@
-# Test results — build 2026-10-18-a092908
+# Test results — build 2026-10-29-cae8570
+
+**Status: integrated browser-tested candidate.** It is not "ready for public release": that still needs Penny's
+playtest on a real iPhone/iPad and an independent science review (see the end of this page).
+
+Run on 29 October 2026 in a cloud container: headless Chromium (Playwright 1.56.1, Node 22) with iPhone 13,
+iPhone SE and iPad device emulation (screen size, touch, user agent). **This is browser emulation, not a real
+iPhone or iPad.**
+
+## The build
+
+* Source commit `cae8570` on `master`; deploy output `atom-underground-site/` committed as `4ec85ac`
+  ("Build 2026-10-29-cae8570"). The title screen shows `build 2026-10-29-cae8570`.
+* `index.html` SHA-256 `0834283956c832556332010127f555ed9e28bc63959a1b5792f9b78afed2eb18`.
+* Reproduced byte for byte twice: rebuilding in place, and from a fresh checkout of `cae8570`
+  (`AU_BUILD_ID=2026-10-29-cae8570 python3 build.py`; without it the id carries the day's date).
+* The Adventure log is not in this build (held; kept in commit `0457a95` and on branch `adventure-log`).
+
+## Commands
+
+    python3 build.py                 # prints the build id
+    sh tests/all.sh                  # every suite below, about 30 minutes; exits nonzero if any suite failed
+    sh tests/runner.sh               # proves the safety nets: build refuses missing modules, failures propagate
+    sh tests/campaign.sh             # just the new-game campaign, about 13 minutes
+    AU_SITE=<old index.html> NODE_PATH=$(npm root -g) node tests/regress.js   # regression checks on another build
+
+## Final-build run: 17 suites, 574 checks passed, 0 failed (about 29 min, `tests/all.sh` exit 0)
+
+| Suite | Checks | What it establishes |
+|---|---|---|
+| build refuses missing modules; failures propagate (`runner.sh`) | 6 | `build.py` stops on a missing or unregistered module; a failed check exits 1 (a passing test exits 0); `all.sh` runs every suite after a failure, lists it and exits 1 |
+| areas | 1 (15 areas) | Every exit, console, sign and character in every area is reachable; no dead ends |
+| saves and handlers (`saves.js`) | 26 | Save validation and slot safety under the injected failures below; truthful "Not saved"; Switch player stays put when saving fails; "Recovered" only after a confirmed save; late notices dropped after leaving, A→B→A; honest clipboard results |
+| explorer reward (`explorer.js`) | 24 | The Cell explorer rules (see `docs/CHANGES.md` item 28) through the real console and through loading: paid once, failed reward write → reload → no automatic payment → replay pays once, receipt-only repair, badge without receipt kept, numeric values ambiguous, overflow refused, imported save not paid, guards |
+| content logic (`content.js`) | 14 | STOP is not in the finished protein; success pauses can't be closed or double-finished; the corrected science text is in the built game; the Daly hedge is kept |
+| regress | 8 | The Oct 16 save/progression problems stay fixed (malformed codes, PIN-locked codes, reloads during wins) |
+| inputs | 1 | Every editable control is at least 16px at every text size and grows with larger text |
+| campaign from a new game (phase0 → act1 → act2 → act3 → collection) | 21 + 45 + 53 + 69 + 17 = 205 | A brand-new player finishes Phase Zero, all three acts, the ending and both expeditions with real controls (the explorer badge is paid at the end); then the collection checks |
+| Act I from a real Oct 16 save → Act II → Act III | 45 + 53 + 69 | An existing Phase Zero player continues the whole campaign with nothing lost |
+| devices | 8 | 14 new screens + the largest encounter menu on iPhone SE (375×548), iPhone 13, iPad, at normal and extra-large text; keyboard-only puzzle; app switch pauses a dodge round |
+| storage | 9 | Backup recovery, storage failing mid-game, storage blocked, bad codes refused, replace preview/confirm, exact round trip |
+| older suites: playthrough, repairs, phone, fixes | 29 + 34 + 14 + 28 | Phase Zero and the Oct 11 / Oct 16 repairs still hold |
+
+No unexpected page or console errors: every Node suite printed `NO ERRORS` (`saves.js` provokes two "save refused"
+console messages on purpose and checks that they appear). Reloads covered: mid-act, during each boss
+victory scene, mid-ending, after a sparkle find, after a failed reward write, and after each explorer load case.
+
+## Genuine UI and set-up fixtures
+
+* **Genuine UI** (real key presses, taps and clicks on the game's own controls): the whole campaign
+  (`campaign.sh`, `act1.js`–`act3.js`: walking with arrow keys, talking with A, answering puzzles and encounters
+  with their buttons); the title screen, new player, PIN pad (`regress.js` R8), Save Code import and replace
+  (`storage.js`, `explorer.js`); Menu → Save → Copy and Switch player (`saves.js`); walking to and answering the
+  bacterium's ribosome console (`explorer.js`); the Settings text-size control (`inputs.js`); the codon chart and a
+  choice panel (`content.js`); Tab and Enter only (`devices.js`); real page reloads in every reload check.
+* **Fixtures and the `#autest` hook**: focused suites use `window.__au` to set up a starting situation (write a
+  save record, set flags or tokens, open a screen directly) and to read state. Campaign suites use it only to read
+  state, plus one travel shortcut to the Hologram Lab. The Act I-from-old-save run starts from a real save made by
+  the Oct 16 build (`fixtures/phase0-complete.txt`); the other fixtures are real saves made by the previous stage.
+* **Visuals** (Gloom Machine lights before and after its defeat, the diamond arch around the Carbon Gate grow pad
+  with the pad clear, chromatin in the nucleus) were checked by screenshots of this build and by eye; that check is
+  not an automated test.
+
+## Storage failures injected (exactly)
+
+Each is injected in the page by replacing a browser method for the length of one check, then restoring it.
+
+* `saves.js`: (a) an invalid game in memory (tokens = −5); (b) `JSON.stringify` throwing once; (c) a damaged primary
+  save (`{"broken":`) and an invalid-but-parseable primary; (d) `localStorage.getItem` throwing `SecurityError` for
+  the primary key; (e) `localStorage.setItem` throwing `QuotaExceededError` for the primary key; (f) `getItem`
+  throwing on the read-back after a successful write; (g) `setItem` throwing for every key while Switch player and
+  the recovery save run; (h) `navigator.clipboard.writeText` rejecting with `document.execCommand('copy')` returning
+  false, throwing, or returning true; (i) `writeText` held pending while the Save tab, the tab A→B→A, or the player
+  changes.
+* `explorer.js`: `setItem` throwing `QuotaExceededError` for any write containing `"explorerReward":true` (the
+  reward save fails, the step before it saved), followed by a real reload.
+* `storage.js`: a damaged primary (`{"broken":`) with a good backup; `setItem` throwing `QuotaExceededError` for
+  every key mid-game; `setItem` throwing `SecurityError` from page load (storage blocked).
+* `runner.sh` (not storage): a deleted source module and an unregistered `.js` module in throwaway copies of the
+  repo; a throwaway test with one failing check; a deliberately failing suite inside `all.sh`. All three nets held.
+  Separately, a temporary failing check in the legacy `phone.js` made it exit 1, and it exited 0 once removed.
+
+## The one intermittent failure, and what was done
+
+The keyboard-only check in `devices.js` (sort two cards into bins with only Tab and Enter) failed in the first full
+run on this build (`devices` was then the only failing suite) and once more in a separate `devices.js` run, where
+it reported that focus never reached the second card, its bin or Check. It passed in two other standalone runs.
+It could not be reproduced afterwards: 24 runs of that check eight at a time, six full `devices.js` runs and the
+final full run all passed. **Its cause was not confirmed.** The game code was not changed for it. The test was
+changed: it waits for the result (up to 6 s) instead of a fixed 1.6 s pause, it marks the station intro as seen so
+the intro's start-up timer can't open over the puzzle on a slow run, and on a miss it now prints where focus went
+and what was on screen. Treat a recurrence as unexplained until that printout shows the cause.
+
+## Not established by these tests
+
+* Real iPhone/iPad play, Safari audio after a phone call or lock screen, read-aloud voices, home-screen mode, and
+  the 16px input fix on real Safari (emulation measures the size; it can't show Safari's zoom behavior).
+* Whether a 12-year-old finds it fun, clear and not too wordy (Penny's playtest).
+* The accuracy of the science beyond what docs/SCIENCE.md records; the 118 Dex one-line facts are not individually
+  verified.
+* Saves made by an unknown earlier build that already hold all four expedition steps but no explorer reward: the
+  game doesn't pay these on load (their history is unknown); the player is told to play any expedition console
+  again, which pays once.
+
+# Historical: build 2026-10-18-a092908 (18 October 2026)
+
+The results below are for the earlier build and are kept as a record. They are not evidence for the build above.
 
 Run on 18 October 2026 in a cloud container: headless Chromium (Playwright 1.56) with iPhone 13, iPhone SE and
 iPad device emulation (screen size, touch, user agent). **This is browser emulation, not a real iPhone or iPad.**
 Nothing here shows real-device audio behavior (phone calls, the silent switch, Safari's speech voices) or how
 the game feels in a child's hands.
 
-## Commands
-
-    python3 build.py                 # prints the build id
-    sh tests/all.sh                  # every suite below, about 30 minutes
-    sh tests/campaign.sh             # just the new-game campaign, about 13 minutes
-    AU_SITE=<old index.html> NODE_PATH=$(npm root -g) node tests/regress.js   # regression checks on another build
-
-## Final-build run: 12 suites, 503 checks passed, 0 failed (27 min)
+## Oct 18 run: 12 suites, 503 checks passed, 0 failed (27 min)
 
 | Suite | Checks | What it establishes |
 |---|---|---|
@@ -31,7 +130,7 @@ without duplicating them.
 Focused tests (regress, devices, storage, parts of collection) use the `#autest` hook to set up a situation; the
 campaign tests use it only to read state, plus one travel shortcut in collection.js to reach the Hologram Lab.
 
-## Regression checks: Oct 16 build vs this build
+## Regression checks: Oct 16 build vs the Oct 18 build
 
 On the **Oct 16 build** (the version delivered before this work):
 
@@ -51,7 +150,7 @@ ok: R7 the retry screen offers Chill and No-damage
 ok: R8 a PIN-locked code loaded as a new player keeps its PIN
 ```
 
-On **this build**:
+On **the Oct 18 build** (the same eight checks pass again on 2026-10-29-cae8570, above):
 
 ```
 ok: R1 malformed Save Codes with a valid checksum are refused (8 of 8)
@@ -65,9 +164,3 @@ ok: R8 a PIN-locked code loaded as a new player keeps its PIN
 ```
 
 R1–R5 fail before and pass after. R6–R8 (fixed on Oct 11) pass on both.
-
-## Not established by these tests
-
-* Real iPhone/iPad play, Safari audio after a phone call or lock screen, read-aloud voices, home-screen mode.
-* Whether a 12-year-old finds it fun, clear and not too wordy (Penny's playtest).
-* The accuracy of the science beyond what docs/SCIENCE.md records.

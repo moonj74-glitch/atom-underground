@@ -57,3 +57,41 @@ real Oct 16 save; tests/regress.js covers the save repairs).
 21. **Percy Julian's card** unlocks at the soybean notebook (its old unlock text named the catalyst lab).
 22. **Ernest Everett Just's card** unlocks when Fog is cleared from the membrane; Tu Youyou's and Alan Turing's
     unlock at their own exhibits on the plant expedition. Unlock texts were updated to match.
+
+# October 29 integrated build (2026-10-29-cae8570)
+
+New implementation of requirements accepted in review (AUv34). It is not a byte copy of any earlier repaired package.
+
+## Saving and recovery
+23. **Saving checks the whole game first.** An invalid or unserializable game is refused before either save slot is
+    touched. Only a readable, valid primary save is copied into the backup slot, so a damaged primary can't replace a
+    usable backup, and a read error is never treated as "no save". A failed write keeps the previous "last saved" time;
+    progress in memory is never rolled back.
+24. **"Recovered" is only said after the repaired game was saved and read back.** Otherwise the player is told it isn't
+    confirmed yet. Late notices are dropped if the player, the loaded game or (for copying) the screen has changed.
+25. **Switch player stays put when the save fails**, so nothing unsaved is lost by leaving.
+26. **Copying a Save Code is honest**: a refused copy (including `execCommand` returning false or throwing) shows
+    manual-copy guidance instead of "copied", and a copy that finishes after the screen or player changed does nothing.
+27. **A solved activity can't be closed halfway through its success message**, so its timer never closes a different screen.
+
+## Cell explorer badge (25 Discovery Tokens)
+28. The direct completion and loading a game use the same rules. A completion made in this session is paid once.
+    A receipt without the badge gets the badge back (no tokens). A badge without a receipt, or any odd non-true/false
+    value, is left as it is. An unpaid record found when a game is loaded is **not** paid automatically (it could be an
+    interrupted save or an imported or edited one); the player is told to play any expedition console again, and that
+    new completion pays once.
+
+## Science text
+29. STOP ends translation and is not part of the protein; the gene activity is labelled a teaching fragment of the
+    template strand (3′→5′); no text says all DNA stays in the nucleus; pH 7 is "neutral for water at about 25 °C";
+    lab-made elements come from nuclear reactions and half-life belongs to each isotope; indium tin oxide,
+    neodymium-iron-boron magnets, curium-244 as an alpha-particle source, fluorine "a highly reactive nonmetal";
+    the disputed gallium re-measure story was removed.
+
+## Build and tests
+30. `build.py` stops if a source module is missing or not registered. Every test exits nonzero on a failed check, and
+    `tests/all.sh` finishes its summary and exits nonzero if any suite failed (`tests/runner.sh` proves both).
+
+## Held
+31. **The Adventure log is not in this build.** Its work is kept in commit `0457a95` and on branch `adventure-log`,
+    pending a decision.

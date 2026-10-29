@@ -111,6 +111,9 @@ tests/areas.js checks every area's exits lead to real areas and every console, s
 * 17 Luminary cards / 18 people, all found along the story and expeditions (act3.js counts 17).
 * Event-only visitors on Mole Day, Periodic Table Day, Women and Girls in Science Day, Earth Day (device date).
 * Shinies (1 in 40 on a new friend; the wish pool) are cosmetic.
+* Cell explorer badge (+25 tokens) after all four expedition steps: paid once for a completion made in the current
+  session; on loading a game, a receipt without the badge gets the badge back, and an unpaid record is not paid
+  automatically (play any expedition console again to confirm it). Tested in tests/explorer.js.
 * No story step checks tokens, sparkle finds or lab records. Tokens are spent only at the wish pool, the lab
   printer and the outfit shop, all optional. (The Act I test prints one optional lab record along the way; the
   story steps don't depend on it.)

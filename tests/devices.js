@@ -69,12 +69,20 @@ const SCREENS = {
     const t = await start('Desktop Chrome');
     const { p, ev, check } = t;
     await p.click('[data-k=new]'); await p.fill('.nm', 'Keys'); await p.click('[data-k=go]'); await p.waitForTimeout(500);
-    await ev(() => { __au.DLG.q = []; __au.setMode('world'); __au.closePanel(true); sortPuzzle({ title: 'Living or nonliving?', prompt: 'Sort.', bins: [{ id: 'live', label: 'Living' }, { id: 'non', label: 'Nonliving' }], items: [{ id: 'a', label: 'A diamond', bin: 'non' }, { id: 'e', label: 'An earthworm', bin: 'live' }], hints: ['a', 'b', 'c'], success: 'Sorted', onDone: () => { window.__kbDone = true; } }); });
-    const focusOn = async sel => { for (let i = 0; i < 40; i++) { if (await ev(s => document.activeElement && document.activeElement.matches(s), sel)) return true; await p.keyboard.press('Tab'); } return false; };
-    let ok = true;
-    for (const [card, bin] of [['a', 'non'], ['e', 'live']]) { ok = ok && await focusOn(`.card2[data-id=${card}]`); await p.keyboard.press('Enter'); ok = ok && await focusOn(`.binh[data-b=${bin}]`); await p.keyboard.press('Enter'); }
-    ok = ok && await focusOn('[data-k=check]'); await p.keyboard.press('Enter'); await p.waitForTimeout(1600);
-    check(ok && await ev(() => !!window.__kbDone), 'keyboard only: a sorting puzzle can be finished with Tab and Enter');
+    // intro marked seen so the station intro's start-up timer can't open over the puzzle on a slow run
+    await ev(() => { __au.S.flags.intro = true; __au.DLG.q = []; __au.setMode('world'); __au.closePanel(true); sortPuzzle({ title: 'Living or nonliving?', prompt: 'Sort.', bins: [{ id: 'live', label: 'Living' }, { id: 'non', label: 'Nonliving' }], items: [{ id: 'a', label: 'A diamond', bin: 'non' }, { id: 'e', label: 'An earthworm', bin: 'live' }], hints: ['a', 'b', 'c'], success: 'Sorted', onDone: () => { window.__kbDone = true; } }); });
+    // on a miss, record where focus went and what was on screen, so a failure explains itself
+    const where = () => ev(() => { const a = document.activeElement; return a ? a.tagName + (a.id ? '#' + a.id : '') + (a.className ? '.' + String(a.className).split(' ')[0] : '') + (a.dataset.id || a.dataset.b || a.dataset.k ? '[' + (a.dataset.id || a.dataset.b || a.dataset.k) + ']' : '') : 'none'; });
+    const trail = [];
+    const focusOn = async sel => { const seen = []; for (let i = 0; i < 40; i++) { if (await ev(s => document.activeElement && document.activeElement.matches(s), sel)) return true; await p.keyboard.press('Tab'); seen.push(await where()); }
+      const st = await ev(() => ({ mode: __au.MODE, panel: document.querySelector('#panel').classList.contains('on'), dialog: document.querySelector('#dlg').classList.contains('on'), cards: document.querySelectorAll('#panel .card2').length }));
+      trail.push(`${sel}: mode ${st.mode}, panel ${st.panel ? 'open' : 'closed'}, dialog ${st.dialog ? 'on' : 'off'}, ${st.cards} cards; Tab went ${seen.slice(0, 24).join(' > ')}`); return false; };
+    const missed = [];
+    for (const [card, bin] of [['a', 'non'], ['e', 'live']]) { if (!await focusOn(`.card2[data-id=${card}]`)) missed.push('card ' + card); await p.keyboard.press('Enter'); if (!await focusOn(`.binh[data-b=${bin}]`)) missed.push('bin ' + bin); await p.keyboard.press('Enter'); }
+    if (!await focusOn('[data-k=check]')) missed.push('Check button'); await p.keyboard.press('Enter');
+    // wait for the result instead of a fixed pause: the success message itself lasts 1.3 s, and a busy machine can be slower
+    let done = false; for (let i = 0; i < 60 && !done; i++) { await p.waitForTimeout(100); done = await ev(() => !!window.__kbDone); }
+    check(!missed.length && done, 'keyboard only: a sorting puzzle can be finished with Tab and Enter' + (missed.length ? ' (could not reach: ' + missed.join(', ') + ')' : '') + (done ? '' : ' (not finished after 6 s)') + (trail.length ? '\n    ' + trail.join('\n    ') : ''));
     // app switch during a dodge round pauses it
     await ev(() => { __au.closePanel(true); __au.S.set.nodmg = false; __au.startEncounter('fog', { music: 'battle', pattern: 'clouds', custom: { name: () => 'x', art: () => '', start: () => encChoose('x'), command: () => { } } }); __au.startDodge(); __au.AR.ready = 0; });
     await p.waitForTimeout(300);

@@ -53,7 +53,7 @@ Chemistry periodic table (one page per element, linked from every Dex entry); **
 | Nearly all hydrogen formed in the first few minutes after the Big Bang; stars are mostly H and He (Payne) | Stardust lesson; H Dex; Payne card; finale | OS-C; NASA (pitch ref [1]) | SC (Payne thesis 1925; Russell urged her to qualify it, then agreed in 1929) |
 | Neutron-star mergers are *a* source of gold | Stardust lesson | NASA (pitch ref [1]) | TB; wording avoids "only" |
 | Elements arranged by atomic number; families share properties (groups 1, 2, 17, 18) | Family Reunion | OS-C ch. 2.5; IUPAC | TB |
-| Mendeleev predicted gallium (1871); found 1875; predicted density 5.9 g/cm³, re-measured 5.9 | Hall of Predictions; Ga Dex; Mendeleev card | RSC (Ga) | SC. **OPEN:** the first measurement value (4.7) is reported differently in sources; the game says only "measured again, and got 5.9". |
+| Mendeleev predicted gallium (1871); found 1875; predicted density 5.9 g/cm³; measured density about 5.9 g/cm³ | Hall of Predictions; Ga Dex; Mendeleev card | RSC (Ga) | SC. The earlier story about the discoverer's first, low measurement and a re-measurement was **removed** (Oct 29): its details are disputed between sources. |
 | Moseley (1913) showed the table is ordered by atomic number | Mendeleev card | — | TB |
 | Carbon-12 and carbon-14: same 6 protons, different neutrons; C-14 radioactive over thousands of years | Carbon twins | RSC (C) | SC (C-14 half-life about 5,700 years) |
 | Mg ion: 12 protons, 10 electrons is still magnesium | Sorting carts; Mg card | OS-C | TB |
@@ -63,7 +63,7 @@ Chemistry periodic table (one page per element, linked from every Dex entry); **
 | Electron moves Na → Cl; ions attract; salt is a repeating lattice | Crystal Crossing; Drab boss BUILD | pitch ref [2] (UT Austin) | TB |
 | Curie: polonium and radium (1898); Nobel 1903 (shared) and 1911 | Curie card | nobelprize.org | SC |
 | Meitner and Frisch explained fission (1938–39); Hahn and Strassmann found barium | Meitner card | — | SC |
-| Elements 93–118 are made in labs (Np, Pu also in tiny natural traces); many last fractions of a second | Hologram Lab; Dex | RSC; IUPAC | TB |
+| Elements past uranium are made by nuclear reactions in reactors and particle accelerators (Np, Pu also in tiny natural traces); some (e.g. Pu) in large amounts, the heaviest a few atoms at a time; each isotope has its own half-life, and for the very heaviest elements even the longest-lasting known isotopes break down within minutes or less | Hologram Lab; model note; Dex | RSC; IUPAC | TB. Wording corrected Oct 29 (was "made by smashing nuclei together" and "most of these elements last only seconds or less"). |
 | Tc first artificially made element (1937); Pm has no stable isotopes | Tc/Pm Dex | RSC | TB |
 | Drab falsifies labels and readings; he never changes nuclei | Whole act; Scan Falsifier; boss "His stamps change the tags, not the atoms" | design rule | checked in text |
 
@@ -79,7 +79,7 @@ Chemistry periodic table (one page per element, linked from every Dex entry); **
 | Breaking bonds takes energy; forming releases it; net heat from burning methane | Energy Ledger | OS-C ch. 7 | TB |
 | A catalyst speeds a reaction and is not used up; platinum in catalytic converters | Catalyst Lab; Pt Dex | OS-C ch. 12 | SC |
 | Julian: physostigmine (1935); soybean sterols to hormones; NAS 1973 | Julian card | — | SC |
-| pH below 7 acidic, 7 neutral, above 7 basic; each unit ×10 | Testing station | OS-C ch. 14 | TB |
+| For water at about 25 °C: pH below 7 acidic, 7 neutral, above 7 basic; each unit ×10 | Testing station; Neutralizer; lesson review | OS-C ch. 14 | TB. Temperature qualifier added Oct 29 (neutral pH depends on temperature). |
 | Red cabbage indicator: red/pink in acid, purple near neutral, blue-green to yellow in base | Testing station; item | ACS-MS | SC. SIM: "colors are a rough guide, not an exact measurement" |
 | Rain near the stacks pH 4.5 is acid rain | Testing station | EPA-AR | SC (EPA: normal rain about 5.6; acid rain lower) |
 | Limestone neutralizes acid; liming lakes and fields | Neutralizer; Ca | EPA-AR | SC |
@@ -106,8 +106,8 @@ appear there; plant and bacterial cells appear only on the post-story expedition
 | Sodium–potassium pump: Na⁺ out, K⁺ in, both against gradients, uses ATP | Membrane Gate; Gloom Machine | OS-B ch. 5.4 | TB |
 | Endocytosis: membrane folds around cargo into a vesicle | Entering the cell | OS-B ch. 5.4 | TB; SIM (the crew rides in a vesicle) |
 | Some cells (white blood cells) engulf bacteria; this one keeps it out | Fog | OS-B | TB |
-| DNA stays in the nucleus; a gene is copied into mRNA; pairing DNA A→U, T→A, C→G, G→C | Nucleus Library; Static | OS-B ch. 15 | TB. SIM: "This one is shortened to 12" bases |
-| Codons: AUG = Met (start), GGC = Gly, UUU = Phe, UAA = stop; distractors UUA Leu, GCC Ala, AAA Lys, UGG Trp | Ribosome Row | standard genetic code | SC (codon table) |
+| A nuclear gene's DNA stays in the nucleus while an mRNA copy goes out (mitochondria keep a little DNA of their own; so do chloroplasts in plants); pairing DNA A→U, T→A, C→G, G→C; the strand shown is the template strand, read 3′→5′, the RNA built 5′→3′ | Nucleus Library; Static; Cell Atlas; plant nucleus | OS-B ch. 15 | TB. SIM: labelled a 12-base "teaching fragment". Wording corrected Oct 29 (no longer says all DNA stays in the nucleus). |
+| Codons: AUG = Met (start), GGC = Gly, UUU = Phe, UAA = stop; distractors UUA Leu, GCC Ala, AAA Lys, UGG Trp; STOP ends translation and is not an amino acid | Ribosome Row | standard genetic code | SC (codon table). Since Oct 29 the puzzle returns the protein without STOP (tests/content.js). |
 | Ribosomes start at AUG and read three bases at a time to a stop codon | Static; Ribosome Row | OS-B ch. 15 | TB |
 | Protein path: rough ER ribosome → folds in ER → vesicle → Golgi tags/sorts → vesicle to membrane | Golgi; Gloom BUILD | OS-B ch. 4.4 | TB. SIM: "A real channel protein is hundreds of amino acids long" |
 | Lysosomes recycle worn-out proteins and old mitochondria | Junk | OS-B ch. 4 | TB (autophagy/mitophagy) |
@@ -145,7 +145,10 @@ appear there; plant and bacterial cells appear only on the post-story expedition
 * Names, symbols and atomic numbers come from the game's 118-element table (`src/data.js`), which matches the IUPAC
   table as of 2026 (118 named elements; nihonium, moscovium, tennessine, oganesson named 2016). TB.
 * Every entry links its RSC page (`srcFor()` in `src/elements.js`). Those pages could not be opened from this
-  environment, so **the 118 one-line facts in `ELFACTS` are not individually verified**. Facts for Li, C, Ga, Sm, Re, Fr, Ac and At were search-corroborated in this session; the rest are TB at best.
+  environment, so **the 118 one-line facts in `ELFACTS` are not individually verified**. Four were corrected on Oct 29 to
+  narrower accepted wording: fluorine "a highly reactive nonmetal" (not "the most reactive of all the elements"); indium
+  tin oxide on touch screens; neodymium-iron-boron magnets; curium-244 as the alpha-particle source of rock-analyzing
+  instruments on Mars (not their power source). Facts for Li, C, Ga, Sm, Re, Fr, Ac and At were search-corroborated in this session; the rest are TB at best.
 * Elements 104–118 carry `pred: true`; their Dex entries say some properties are predictions.
 * Gameplay rarity (common / rare / ultra-rare) is a game setting and is labeled that way on every wild find and in
   the Dex. It is not abundance.
@@ -163,6 +166,9 @@ appear there; plant and bacterial cells appear only on the post-story expedition
 ## Luminary cards: open editorial items
 
 * Cards carry no portraits and no quotations, so there is no image or quote to source yet.
+* Daly: an earlier review (gpt1) recorded a "Marie Maynard Daly correction" whose exact wording is not available in this
+  session. The card's current sentences each have search-level support (Columbia University pages), and the identity
+  sentence is hedged. If the reviewer's correction concerns a different sentence, that sentence alone should be held.
 * Daly's card now says she "is believed to be the first Black American woman" to earn a chemistry PhD, matching
   Columbia's own wording (SC). Her cholesterol and nuclear-protein work: SC.
 * Identity statements ( Julian's NAS first; Barres's transgender identity and NAS membership;

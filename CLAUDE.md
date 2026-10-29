@@ -2,12 +2,11 @@
 
 A free, browser-based chemistry adventure for Jason's daughter Penny (ages 12+). Undertale-inspired (original art and text only, nothing copied). Standalone sequel to Squish Cosmos (live at https://squishcosmos.netlify.app, game at /play/). Design source: `docs/Atom Underground - Game Pitch v4.docx`.
 
-## Status (Oct 18, 2026)
-- **The whole campaign is built**: Phase Zero (unchanged), Act I (Element Underground → Drab's Gray Factory), Act II (Reaction Wastes → Baron Von Smog), the Carbon Gate, Act III (the Living Layer: one earthworm cell from the station garden → the Gloom Machine), the ending (zoom-out, credits, recovered garden), free travel afterwards, and two post-story expeditions (a plant cell, a soil bacterium). Jason authorized this in October after lifting the Phase Zero-only hold.
-- Collection: Dex for all 118 elements (18 story friends, 75 at discovery sparkles with common/rare/ultra-rare tiers, 26 lab records printed at the Hologram Lab), 17 Luminary cards / 18 people, event visitors, shinies, outfits, Cell Atlas in the Journal.
-- Played end to end in **browser emulation only** (Chromium at iPhone/iPad sizes). Not yet played on a real iPhone or iPad, and not yet independently reviewed. Penny's playtest is still the main release check.
-- Mission-by-mission record: `docs/COMPLETION.md`. Science sources and how far each claim was checked: `docs/SCIENCE.md` (nothing is "fact-checked" yet; most claims are search-corroborated or textbook-level).
-- Oct 16 repairs are all preserved (small-phone layout, encounter choices in the message box, picker reading, rotation pause, audio recovery, read-aloud unlock, follower placement, per-player session state).
+## Status (Oct 29, 2026)
+- **Integrated browser-tested candidate: build `2026-10-29-cae8570`** (branch `master`). The whole campaign as of Oct 18, plus: the Gloom Machine / Carbon Gate arch / nucleus DNA visuals, the 16px-minimum input fix, the save and handler repairs, the Cell explorer reward rules and the science corrections listed in `docs/CHANGES.md` (items 23–31).
+- **Not ready for public release** until Penny's real iPhone/iPad playtest (sound interruption and recovery, narration, touch, home-screen use, saving) and an independent science review. Everything so far was tested in Chromium emulation only.
+- **Adventure log: held.** Not in the release candidate; kept in commit `0457a95` and on branch `adventure-log`.
+- Mission-by-mission record: `docs/COMPLETION.md`. Science sources and how far each claim was checked: `docs/SCIENCE.md`. Test results: `docs/TEST-RESULTS.md`.
 
 ## Layout
 - `src/` — the game, edited here (build order is the `FILES` list in `build.py`):
@@ -26,14 +25,15 @@ A free, browser-based chemistry adventure for Jason's daughter Penny (ages 12+).
   - `main.js` — title (shows the build id), profiles, PIN pad, boot, `#autest` test hook (`window.__au`).
   - `shell.html`, `style.css` — page skeleton and styles.
 - `src/static/` — home-screen icons and `manifest.json`, copied into the deploy folder by the build.
-- `build.py` — run `python3 build.py`; inlines everything into `atom-underground-site/index.html` and stamps a build id (date + source commit, `+` if uncommitted changes).
+- `build.py` — run `python3 build.py`; inlines everything into `atom-underground-site/index.html` and stamps a build id (date + source commit, `+` if uncommitted changes). It stops if a module in `FILES` is missing or a `.js` in `src/` isn't listed. `AU_BUILD_ID=<id> python3 build.py` reproduces a given build byte for byte.
 - `atom-underground-site/` — the deploy folder (built output). Commit it after each build.
 - `tests/` — Playwright, run with `NODE_PATH=$(npm root -g) node tests/<name>.js` after building; each must print `NO ERRORS`:
   - `campaign.sh` — the whole game from a new player with real controls: `phase0.js` → `act1.js` → `act2.js` → `act3.js` → `collection.js`, each handing its real save to the next through `tests/fixtures/` (about 15 minutes).
   - `act1.js` alone continues a genuine Oct 16 Phase Zero save (`fixtures/phase0-complete.txt`); `AU_FIXTURE=phase0-fresh.txt` continues the new-game one instead.
   - `regress.js` — the save/progression problems found in the Oct 16 build. `AU_SITE=<old index.html>` runs it against an older build (R1–R5 fail on Oct 16, pass now).
   - `areas.js` (every area's exits, consoles, signs and characters reachable), `devices.js` (new screens on iPhone SE/13/iPad at normal and extra-large text, keyboard-only, app switch), `storage.js` (backup recovery, storage failing or blocked, bad codes, replace preview, round trip).
-  - Older suites still run: `playthrough.js`, `repairs.js`, `phone.js`, `fixes.js`.
+  - `runner.sh` (the build refuses missing/unregistered modules; a failed check fails its process; `all.sh` keeps going, then exits nonzero), `saves.js` (save safety and Switch player / recovery notice / clipboard, with injected storage failures and stale callbacks), `explorer.js` (Cell explorer reward rules, failed reward write → reload → recovery), `content.js` (codon result, corrected science text, success pauses), `inputs.js` (16px minimum).
+  - Older suites still run: `playthrough.js`, `repairs.js`, `phone.js`, `fixes.js`. Every suite exits nonzero on a failed check; `tests/all.sh` exits nonzero if any suite failed.
   - Screenshots go to `tests/shots/` (ignored).
 - `docs/` — the pitch, `COMPLETION.md`, `SCIENCE.md`.
 
