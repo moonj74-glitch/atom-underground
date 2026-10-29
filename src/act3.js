@@ -83,7 +83,7 @@ function expeditionConsole() {
 }
 defArea('gate', {
   act: 2, name: 'The Carbon Gate', theme: 'gate', arrive: 'gateArrive', need: 'act2Done', camp: { x: 4, y: 10, dir: 'left' },
-  rows: ['##############################', '#............................#', '#...*....*....*....*....*....#', '#............................#', '#......OOO..........OOO......#', '#......OmO..........OmO......#', '#......O.O....s.....O.O......#', '#........................PP..#', '>........................PP..#', '#............................#', '#..c.........................#', '#..........................m.#', '#...*....*....*....*....*....#', '#............................#', '##############################'],
+  rows: ['##############################', '#............................#', '#...*....*....*....*....*....#', '#............................#', '#......OOO..........OOO......#', '#......OmO..........OmO.****.#', '#......O.O....s.....O.O.*..*.#', '#........................PP..#', '>........................PP..#', '#.......................*..*.#', '#..c.........................#', '#..........................m.#', '#...*....*....*....*....*....#', '#............................#', '##############################'],
   start: { x: 1, y: 8 },
   exits: [{ x: 0, y: 8, to: 'refinery', tx: 28, ty: 13, dir: 'left', note: 'Back to Smog’s Refinery' }],
   signs: { '14,6': () => S.flags.gloomDone ? 'THE CARBON GATE. Living Layer: saved! Expedition beacons: online (east).' : 'THE CARBON GATE. Beyond: the Living Layer. Carbon inside. Life? That takes a whole cell.' },
@@ -93,7 +93,7 @@ defArea('gate', {
   ents: (f, add) => {
     add(Object.assign({ id: 'C', x: 11, y: 7, talk: carbonCheck, mark: () => !f.gateDone }, friendly('C')));
     add({ id: 'bro', x: 23, y: 10, spr: 'person', pal: PALS.bro, dir: 'left', name: 'Bro', talk: () => f.gateDone ? gatePad() : say([['bro', 'I’m tuning the grow pad. Carbon wants to talk to you first.']]) });
-    add(wildSpot('gate', 25, 7)); add(wildSpot('gate', 6, 13));
+    add(wildSpot('gate', 18, 10)); add(wildSpot('gate', 6, 13));
   },
   onArrive: () => say([['sign', 'A towering gate of diamond and graphite. Past it, something pulses, slow and warm.'], ['mom', 'The Carbon Gate. Beyond it is the Living Layer: a real, living cell.'], ['bro', 'Specifically, one cell of an earthworm in our station garden. Earthworms keep garden soil loose and healthy. If the Gloom Alliance shuts this cell down…'], ['dad', '…the garden keeps fading. Got it. Let’s go save a worm.']], () => updateObjective()),
   objectives: f => f.gloomDone ? ['Expedition beacons are online (east console).'] : !f.gateDone ? ['Talk to Carbon at the gate.'] : ['Step on the grow pad (east side of the gate).'],
@@ -260,13 +260,13 @@ function golgiShipping() {
 }
 defArea('nucleus', {
   act: 3, name: 'The Nucleus', theme: 'nucleus', arrive: 'nucArrive', need: 'membraneDone', camp: { x: 4, y: 11, dir: 'right' },
-  rows: ['##############################', '#nnnnnnnnnnnn................#', '#n....t.....n..RRRR......OOO.#', '#n..........n..R..R......O.O.#', '#n...mm.....n..RRRR......OOO.#', '#n..........n................#', '#n..........u......m.........#', '#n..........n................#', '#n..........n.......s...m....#', '#nnnnnunnnnnn................#', '>............................#', '#..c.........................#', '#.....................O......#', '#....................OOO.....#', '#...........................Z>', '#............................#', '##############################'],
+  rows: ['##############################', '#nnnnnnnnnnnn................#', '#n....t..ii.n..RRRR......OOO.#', '#n.........in..R..R......O.O.#', '#n...mm.....n..RRRR......OOO.#', '#n..........n................#', '#n..........u......m.........#', '#n..........n................#', '#n.ii.......n.......s...m....#', '#nnnnnunnnnnn................#', '>............................#', '#..c.........................#', '#.....................O......#', '#....................OOO.....#', '#...........................Z>', '#............................#', '##############################'],
   start: { x: 1, y: 10 },
   opens: [{ x: 28, y: 14, flag: 'nucleusDone' }],
   exits: [{ x: 0, y: 10, to: 'membrane', tx: 28, ty: 14, dir: 'left', note: 'Back to the membrane' }, { x: 29, y: 14, to: 'mito', tx: 1, ty: 7, dir: 'right', note: 'On to the mitochondria' }],
   signs: { '20,8': 'RIBOSOME ROW ↖. THE GOLGI →.' },
   use: { '5,4': libraryCopy, '6,4': libraryCopy, '6,2': franklinExhibit, '19,6': ribosomeRow, '24,8': golgiShipping },
-  tiles: { n: (x, y) => say([['sign', y === 9 || x === 12 ? 'The nuclear envelope: a double membrane around the nucleus, with pores to let messages out.' : 'The nuclear envelope.']]), R: () => say([['sign', 'The rough ER: folded membranes covered in ribosomes.']]), O: (x, y) => say([['sign', y < 6 ? 'The Golgi: stacks of flattened membrane sacs that sort and ship proteins.' : 'A transport vesicle, waiting for cargo.']]) },
+  tiles: { i: () => say([['sign', 'Chromatin: the cell’s DNA, wound around proteins so it fits inside the nucleus.']]), n: (x, y) => say([['sign', y === 9 || x === 12 ? 'The nuclear envelope: a double membrane around the nucleus, with pores to let messages out.' : 'The nuclear envelope.']]), R: () => say([['sign', 'The rough ER: folded membranes covered in ribosomes.']]), O: (x, y) => say([['sign', y < 6 ? 'The Golgi: stacks of flattened membrane sacs that sort and ship proteins.' : 'A transport vesicle, waiting for cargo.']]) },
   ents: (f, add) => {
     if (!f.staticDone) add({ id: 'static', x: 12, y: 6, spr: 'villain', pal: PAL_GLOOM, talk: staticEncounter, mark: () => f.copyDone });
     if (!f.copyDone) add(Object.assign({ id: 'P', x: 3, y: 6, talk: libraryCopy, mark: () => true }, friendly('P')));
@@ -460,12 +460,12 @@ function gloomWin() {
 }
 defArea('core', {
   act: 3, name: 'The Cell Center', theme: 'cell', arrive: 'coreArrive', need: 'mitoDone', camp: { x: 4, y: 9, dir: 'right' },
-  rows: ['##############################', '#RR.......................RR.#', '#R.....OOO.........OOO.....R.#', '#......OOO.........OOO.......#', '#............................#', '#..........mmmmmm............#', '#..........mmmmmm............#', '#............................#', '>............................#', '#..c......................s..#', '#............................#', '#......OOO.........OOO.......#', '#......OOO.........OOO.......#', '#R..........................R#', '##############################'],
+  rows: ['##############################', '#RR.......................RR.#', '#R.....OOO.........OOO.....R.#', '#......OOO.........OOO.......#', '#............................#', '#..........MMMMMM............#', '#..........MMMMMM............#', '#............................#', '>............................#', '#..c......................s..#', '#............................#', '#......OOO.........OOO.......#', '#......OOO.........OOO.......#', '#R..........................R#', '##############################'],
   start: { x: 1, y: 8 },
   exits: [{ x: 0, y: 8, to: 'mito', tx: 28, ty: 13, dir: 'left', note: 'Back to the Powerhouse' }],
   signs: { '26,9': () => S.flags.gloomDone ? 'THE CELL CENTER. All systems: go.' : 'THE CELL CENTER. Warning: Gloom Machine.' },
   use: Object.fromEntries([11, 12, 13, 14, 15, 16].flatMap(x => [[x + ',5', gloomBoss], [x + ',6', gloomBoss]])),
-  tiles: { O: (x, y) => say([['sign', y < 6 ? 'Smooth ER: tubes of membrane that make lipids for new membranes.' : 'A lysosome: one of the cell’s recycling centers.']]), R: () => say([['sign', 'Free ribosomes.']]) },
+  tiles: { O: (x, y) => say([['sign', y < 6 ? 'Smooth ER: tubes of membrane that make lipids for new membranes.' : 'A lysosome: one of the cell’s recycling centers.']]), R: () => say([['sign', 'Free ribosomes.']]), M: () => gloomBoss() },
   ents: (f, add) => {
     add({ id: 'cellv', x: 14, y: 10, spr: 'blob', pal: f.gloomDone ? blobPal('#f0a0c8', '#ffe0f0') : blobPal(...GRAY), talk: () => say([['cell', f.gloomDone ? 'Everything is working together again. Thank you, Captain.' : 'So… tired… Can’t get… fuel… or make… anything…']]) });
   },

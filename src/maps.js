@@ -17,7 +17,7 @@ Object.assign(THEMES, {
   garden: { floor: '#2c3266', floor2: '#343b78', wall: '#141838', wallFace: '#232a5c', line: '#3e4688' },
   gate: { floor: '#3a3a48', floor2: '#424252', wall: '#121218', wallFace: '#2a2a36', line: '#5a5a70' },
 });
-'mZXprvyORnaL~CVDtWQhei'.split('').forEach(ch => SOLID.add(ch));
+'mZXprvyORnaL~CVDtWQheiM'.split('').forEach(ch => SOLID.add(ch));
 /* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
 const CELLISH = ['cell', 'nucleus', 'mito'];
 const recovered = th => (['marsh', 'works', 'springs', 'refinery'].includes(th) && S.flags.smogDone) || (['cell', 'nucleus', 'mito'].includes(th) && S.flags.gloomDone) || (th === 'factory' && S.flags.drabDone);
@@ -44,6 +44,8 @@ const TILE_EXT = {
   't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
   'W': (c, R, floor, h, t, th) => { R(th === 'plant' ? '#6a8a3a' : '#2a6a5a', 0, 0, 16, 16); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 0, 16, 2); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 8, 16, 2); },
   'Q': (c, R, floor, h, t) => { floor(); R('#1a3c6e', 1, 1, 14, 14); R('#5ae8ff', 3, 3, 10, 10); if (!S.set.reduced) R('#ffffff', 4 + ((t / 200 | 0) % 8), 7, 2, 2); },
+  /* the Gloom Machine: riveted gray hulk with blinking red lights; after its defeat it cools down to one green light */
+  'M': (c, R, floor, h, t, th) => { const on = !S.flags.gloomDone, k = S.set.reduced ? 0 : (t / 280 | 0) % 3; R('#2a2a34', 0, 0, 16, 16); R('#4a4a58', 1, 1, 14, 14); R('#6a6a7a', 1, 1, 14, 2); R('#1a1a24', 1, 13, 14, 2); R('#8a8a96', 2, 4, 1, 1); R('#8a8a96', 13, 4, 1, 1); R('#8a8a96', 2, 11, 1, 1); R('#8a8a96', 13, 11, 1, 1); R('#3a3a46', 4, 6, 8, 5); if (on) { R(k === (h * 3 | 0) ? '#ff4d4d' : '#7a2020', 5, 7, 2, 2); R(k === ((h * 3 | 0) + 1) % 3 ? '#ffd23f' : '#6a5a20', 9, 7, 2, 2); if (!S.set.reduced && h > .6) R('rgba(160,160,180,.7)', 6 + k, 0, 4, 1); } else R('#4ac87a', 7, 8, 2, 2); },
   /* a mitochondrion (orange, folded inner membrane) in any cell */
   'h': (c, R, floor, h, t, th) => { floor(); R('#ff8a4a', 1, 2, 14, 12); R('#ffc49c', 3, 5, 3, 6); R('#ffc49c', 7, 4, 2, 8); R('#ffc49c', 10, 5, 3, 6); if (S.flags.gloomDone || th !== 'mito') R('#fff2c0', 13, 3, 1, 1); },
   /* a plant cell's large central vacuole */
