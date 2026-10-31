@@ -119,6 +119,8 @@ function boot() {
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { }
   toTitle();
   requestAnimationFrame(loop);
+  // offline support (static/sw.js): only on the real site or a local test server, never from a file
+  try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { }
   if (location.hash === '#autest') exposeTest();
 }
 function exposeTest() {

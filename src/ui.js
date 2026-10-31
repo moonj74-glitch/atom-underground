@@ -501,6 +501,7 @@ function tabSave(tb) {
   VIEW_GEN++;
   tb.innerHTML = `<h2>Save</h2><p>Your game saves itself after big moments and every time you rest at the campfire. <b id="saveWhen"></b></p>
     <div class="row"><button class="btn" data-k="now">Save now</button></div>
+    <p class="tiny muted">No internet? After you’ve opened the game once online, it opens without internet on this device too.</p>
     <h3>Save Code</h3><p class="tiny muted">A Save Code moves your game to another device or browser. Saves live in this browser only, and clearing website data or private browsing can erase them, so keeping a code is a good backup.</p>
     <div class="row"><button class="btn ghost" data-k="show">Show my Save Code</button><button class="btn ghost" data-k="copy" hidden>Copy</button></div><textarea class="code" readonly hidden aria-label="Your Save Code"></textarea>
     <h3>Load a code</h3><p class="tiny muted">Paste an Atom Underground Save Code to load it, or a Squish Cosmos Save Code to unlock a crew bonus. Squish Cosmos codes don’t change this game’s progress or your Squish Cosmos game.</p>
