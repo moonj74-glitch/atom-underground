@@ -1,0 +1,232 @@
+/* ===================== ATOM UNDERGROUND — OVERWORLD EFFECTS ===================== */
+/* Purely visual: floor texture, shading where floor meets wall, shadows under people, ambient particles, and light
+   (glows around fires, consoles and crystals, darker edges in caves). Nothing here reads or changes progress beyond the
+   same story flags the tiles already show. Reduce motion turns every moving effect off. Uses Math.random, never the
+   game's seeded rnd(), so effects can't change the luck of anything. */
+
+const FXA = a => `rgba(255,255,255,${a})`, FXD = a => `rgba(0,0,0,${a})`;
+/* each theme's floor texture, drawn over the plain floor; h and h2 are two stable random numbers for the tile */
+const FLOOR_DECOR = {
+  station: (R, h, h2) => { if (h2 > .72) { R(FXA(.1), 2, 2, 1, 1); R(FXA(.1), 13, 2, 1, 1); R(FXA(.1), 2, 13, 1, 1); R(FXA(.1), 13, 13, 1, 1); } },
+  under: (R, h, h2) => {
+    const a = 1 + (h2 * 20 | 0) % 5, b = 8 + (h * 10 | 0) % 3;
+    if (h2 < .6) { R(FXA(.06), a, 3, 5, 3); R(FXD(.14), a, 6, 5, 1); }
+    if (h2 > .4) { R(FXA(.05), b, 9, 6, 3); R(FXD(.14), b, 12, 6, 1); }
+  },
+  cavern: (R, h, h2) => {
+    const x = 2 + (h2 * 97 | 0) % 11, y = 3 + (h * 53 | 0) % 9;
+    if (h2 < .14) { R('#6fe8ff', x, y, 1, 3); R('#5ab8d8', x + 1, y + 1, 1, 2); R('#e9fbff', x, y, 1, 1); }
+    else if (h2 < .5) { R(FXD(.18), x, y + 1, 3, 2); R(FXA(.08), x, y, 2, 1); }
+  },
+  mine: (R, h, h2) => {
+    const x = 1 + (h2 * 89 | 0) % 11, y = 2 + (h * 71 | 0) % 11;
+    if (h2 < .35) { R(FXD(.22), x, y, 4, 1); R(FXD(.22), x + 3, y + 1, 3, 1); }
+    if (h2 > .55) { R(FXD(.2), x, y, 2, 2); R(FXA(.1), x, y, 1, 1); R(FXD(.18), (x + 7) % 14, (y + 5) % 14, 2, 1); }
+  },
+  market: (R, h, h2) => { R(FXA(.035), 0, 0, 8, 8); R(FXA(.035), 8, 8, 8, 8); if (h2 > .8) R('rgba(255,200,120,.18)', 7, 7, 2, 2); },
+  factory: (R, h, h2) => { R(FXD(.16), 0, 0, 16, 1); R(FXD(.16), 0, 0, 1, 16); if (h2 > .5) { R(FXA(.14), 2, 2, 1, 1); R(FXA(.14), 13, 2, 1, 1); R(FXA(.14), 2, 13, 1, 1); R(FXA(.14), 13, 13, 1, 1); } },
+  marsh: (R, h, h2) => {
+    const ok = S.flags.smogDone, g = ok ? '#7ab84a' : '#7a7a52', x = 2 + (h2 * 83 | 0) % 10, y = 4 + (h * 37 | 0) % 8;
+    if (h2 < .12) { R(ok ? 'rgba(80,150,220,.35)' : 'rgba(40,40,20,.4)', 3, 9, 9, 3); R(ok ? 'rgba(160,210,255,.3)' : 'rgba(90,90,50,.3)', 4, 9, 4, 1); }
+    else if (h2 < .55) { R(g, x, y, 1, 3); R(g, x + 2, y + 1, 1, 2); R(g, x - 1, y + 1, 1, 2); }
+  },
+  works: (R, h, h2) => { for (let i = 0; i < 3; i++) { const k = hash(i * 31 + (h * 1e3 | 0), (h2 * 1e3 | 0)); R(i % 2 ? FXA(.08) : FXD(.2), 1 + (k * 13 | 0), 1 + (k * 131 | 0) % 14, 2, 1); } },
+  springs: (R, h, h2) => { const x = 1 + (h2 * 67 | 0) % 11, y = 2 + (h * 43 | 0) % 12; if (h2 < .45) { R(S.flags.smogDone ? 'rgba(90,200,120,.28)' : 'rgba(216,232,90,.26)', x, y, 4, 1); R(S.flags.smogDone ? 'rgba(90,200,120,.2)' : 'rgba(216,232,90,.18)', x + 1, y + 1, 3, 1); } },
+  refinery: (R, h, h2) => {
+    if (!S.flags.smogDone) { if (h2 < .22) { R('rgba(10,8,12,.35)', 3, 6, 8, 4); R('rgba(10,8,12,.3)', 5, 5, 4, 6); R('rgba(120,90,160,.18)', 5, 7, 2, 1); } }
+    else if (h2 < .1) { R('#4ac87a', 7, 9, 1, 3); R('#4ac87a', 8, 8, 2, 1); }
+  },
+  gate: (R, h, h2) => { const x = 2 + (h2 * 79 | 0) % 11, y = 3 + (h * 59 | 0) % 10; if (h2 < .3) { R(FXD(.25), x, y, 3, 1); R(FXD(.25), x + 2, y + 1, 1, 2); } else if (h2 > .9) { R('#c39bff', x, y, 1, 2); R('#e9dcff', x, y, 1, 1); } },
+  cell: (R, h, h2) => fxGranules(R, h, h2, S.flags.gloomDone ? .2 : .1),
+  mito: (R, h, h2) => fxGranules(R, h, h2, S.flags.gloomDone ? .18 : .09),
+  nucleus: (R, h, h2) => { const x = 2 + (h2 * 61 | 0) % 9, y = 3 + (h * 47 | 0) % 10, c = `rgba(210,190,255,${S.flags.gloomDone ? .22 : .12})`; if (h2 < .4) { R(c, x, y, 3, 1); R(c, x + 2, y + 1, 3, 1); R(c, x + 4, y, 2, 1); } },
+  plant: (R, h, h2) => fxGranules(R, h, h2, .14),
+  bact: (R, h, h2) => fxGranules(R, h, h2, .14),
+};
+FLOOR_DECOR.garden = FLOOR_DECOR.station;
+/* small round specks in a cell's cytoplasm (texture only; not meant as any particular structure) */
+function fxGranules(R, h, h2, a) {
+  const c = FXA(a);
+  for (let i = 0; i < 2; i++) { const k = hash((h * 977 | 0) + i * 17, (h2 * 619 | 0)); if (k > .55) continue; const x = 1 + (k * 23 | 0) % 12, y = 1 + (k * 151 | 0) % 12; R(c, x + 1, y, 1, 3); R(c, x, y + 1, 3, 1); }
+}
+function fxFloor(R, theme, h, tx, ty) { const f = FLOOR_DECOR[theme]; if (f) f(R, h, hash(tx * 7 + 3, ty * 13 + 11)); }
+
+/* shading where floor meets wall, and a bright edge where water meets land; worked out once per map, not every frame */
+const FX_WALL = new Set(['#', 'X']), FX_WATER = new Set(['w', '~', 'e', 'a']);
+const FXE = { grid: null, key: '', top: [], left: [], right: [], water: [] };
+const FX_STYLE = { w1: FXA(.32), w2: FXA(.12), t1: FXD(.26), t2: FXD(.12), l: FXD(.16), r: FXD(.1) };
+function fxEdgeCache() {
+  const key = MAPW + 'x' + MAPH + (S.flags.secretOpen ? 's' : '');
+  if (FXE.grid === GRID && FXE.key === key) return FXE;
+  Object.assign(FXE, { grid: GRID, key, top: [], left: [], right: [], water: [] });
+  for (let y = 0; y < MAPH; y++) for (let x = 0; x < MAPW; x++) {
+    const ch = GRID[y][x], px = x * TS, py = y * TS;
+    if (FX_WATER.has(ch)) { const up = cell(x, y - 1); if (!FX_WATER.has(up) && !FX_WALL.has(up)) FXE.water.push(px, py); continue; }
+    if (SOLID.has(ch)) continue;
+    if (FX_WALL.has(cell(x, y - 1))) FXE.top.push(px, py);
+    if (FX_WALL.has(cell(x - 1, y))) FXE.left.push(px, py);
+    if (FX_WALL.has(cell(x + 1, y))) FXE.right.push(px, py);
+  }
+  return FXE;
+}
+function fxEdges(ctx, x0, y0, cx, cy, ox, oy) {
+  const E = fxEdgeCache(), dx = ox - cx, dy = oy - cy, V = VIEW * TS;
+  const draw = (list, style, x, y, w, h) => { ctx.fillStyle = style; for (let i = 0; i < list.length; i += 2) { const px = list[i] + dx, py = list[i + 1] + dy; if (px > -16 && py > -16 && px < V && py < V) ctx.fillRect(px + x, py + y, w, h); } };
+  draw(E.water, FX_STYLE.w1, 0, 0, 16, 1); draw(E.water, FX_STYLE.w2, 0, 1, 16, 1);
+  draw(E.top, FX_STYLE.t1, 0, 0, 16, 2); draw(E.top, FX_STYLE.t2, 0, 2, 16, 2);
+  draw(E.left, FX_STYLE.l, 0, 0, 2, 16); draw(E.right, FX_STYLE.r, 14, 0, 2, 16);
+}
+
+/* a soft oval shadow under someone standing at (x, y) in low-res pixels */
+function fxShadow(ctx, x, y, w) {
+  w = w || 12; const l = x + (16 - w) / 2;
+  ctx.fillStyle = FXD(.24); ctx.fillRect(l + 1, y + 14, w - 2, 1); ctx.fillRect(l, y + 15, w, 1); ctx.fillStyle = FXD(.14); ctx.fillRect(l + 2, y + 16, w - 4, 1);
+}
+
+/* ---------- ambient particles ---------- */
+const FX = { parts: [], key: '', last: 0 }, FX_RGBA = {};
+function fxRGBA(rgb, a) { const k = rgb + (a * 10 | 0); return FX_RGBA[k] || (FX_RGBA[k] = `rgba(${rgb},${(a * 10 | 0) / 10})`); }
+function fxKind(theme) {
+  const f = S.flags;
+  switch (theme) {
+    case 'station': case 'garden': return f.finaleDone ? 'petal' : null;
+    case 'under': return 'mote:255,233,168';
+    case 'cavern': return 'mote:150,235,255';
+    case 'mine': return 'mote:255,214,170';
+    case 'market': return 'mote:255,190,235';
+    case 'gate': return 'mote:200,170,255';
+    case 'factory': return f.drabDone ? 'mote:255,214,140' : 'ash';
+    case 'marsh': case 'works': case 'springs': case 'refinery': return f.smogDone ? 'firefly' : 'smog';
+    case 'cell': case 'nucleus': case 'mito': return f.gloomDone ? 'vesicle:255,225,245' : 'vesicle:180,160,175';
+    case 'plant': return 'mote:200,255,170';
+    case 'bact': return 'bubble';
+  }
+  return null;
+}
+function fxSpawn(kind, w, h, anywhere) {
+  const [k, rgb] = kind.split(':'), r = Math.random;
+  const p = { k, rgb: rgb || '', x: r() * w, y: anywhere ? r() * h : (k === 'petal' || k === 'ash' ? -4 : k === 'smog' ? r() * h : h + 4), ph: r() * 6.28, s: .6 + r() * .8 };
+  if (k === 'smog') { p.x = anywhere ? r() * w : -8; p.vx = 4 + r() * 5; p.vy = (r() - .5) * 2; }
+  else if (k === 'petal') { p.vx = (r() - .5) * 4; p.vy = 5 + r() * 4; }
+  else if (k === 'ash') { p.vx = (r() - .5) * 3; p.vy = 4 + r() * 3; }
+  else if (k === 'firefly') { p.vx = (r() - .5) * 6; p.vy = (r() - .5) * 6; }
+  else { p.vx = (r() - .5) * 3; p.vy = -(2 + r() * 4); }
+  return p;
+}
+function fxParticles(ctx, t, theme, cx, cy, ox, oy) {
+  if (S.set.reduced) { FX.parts.length = 0; FX.key = ''; return; }
+  const kind = fxKind(theme), W = MAPW * TS, H = MAPH * TS;
+  const key = S.pos.map + '|' + kind;
+  if (key !== FX.key) { FX.key = key; FX.parts = []; if (kind) { const n = Math.min(36, Math.round(MAPW * MAPH / 12)); for (let i = 0; i < n; i++) FX.parts.push(fxSpawn(kind, W, H, true)); } FX.last = t; }
+  const dt = Math.min(.05, Math.max(0, (t - FX.last) / 1000)); FX.last = t;
+  FX.parts.forEach((p, i) => {
+    p.ph += dt * p.s * 2;
+    p.x += (p.vx + Math.sin(p.ph) * (p.k === 'petal' ? 6 : p.k === 'firefly' ? 4 : 1.5)) * dt; p.y += p.vy * dt;
+    if (p.k === 'firefly' && Math.random() < dt * .5) { p.vx = (Math.random() - .5) * 6; p.vy = (Math.random() - .5) * 6; }
+    if (p.y < -6 || p.y > H + 6 || p.x < -10 || p.x > W + 10) FX.parts[i] = fxSpawn(kind, W, H, false);
+    const sx = Math.round(p.x - cx + ox), sy = Math.round(p.y - cy + oy);
+    if (sx < -6 || sy < -6 || sx > VIEW * TS + 6 || sy > VIEW * TS + 6) return;
+    const tw = .5 + .5 * Math.sin(p.ph * 1.7);
+    switch (p.k) {
+      case 'mote': ctx.fillStyle = fxRGBA(p.rgb, .25 + .5 * tw); ctx.fillRect(sx, sy, 1, 1); break;
+      case 'ash': ctx.fillStyle = 'rgba(170,170,178,.55)'; ctx.fillRect(sx, sy, 1, 1); break;
+      case 'smog': ctx.fillStyle = 'rgba(150,140,130,.22)'; ctx.fillRect(sx, sy, 5, 2); ctx.fillRect(sx + 1, sy - 1, 3, 1); break;
+      case 'firefly': ctx.fillStyle = fxRGBA('232,255,138', .15 + .75 * tw); ctx.fillRect(sx, sy, 1, 1); if (tw > .8) { ctx.fillStyle = 'rgba(232,255,138,.2)'; ctx.fillRect(sx - 1, sy, 3, 1); ctx.fillRect(sx, sy - 1, 1, 3); } break;
+      case 'petal': ctx.fillStyle = (i % 3) ? 'rgba(255,127,191,.8)' : 'rgba(255,210,63,.8)'; ctx.fillRect(sx, sy, 2, 1); break;
+      case 'vesicle': ctx.fillStyle = fxRGBA(p.rgb, .18 + .2 * tw); ctx.fillRect(sx + 1, sy, 2, 1); ctx.fillRect(sx + 1, sy + 3, 2, 1); ctx.fillRect(sx, sy + 1, 1, 2); ctx.fillRect(sx + 3, sy + 1, 1, 2); break;
+      case 'bubble': ctx.fillStyle = 'rgba(170,240,240,.35)'; ctx.fillRect(sx, sy, 2, 1); ctx.fillRect(sx, sy + 2, 2, 1); ctx.fillRect(sx - 1, sy + 1, 1, 1); ctx.fillRect(sx + 2, sy + 1, 1, 1); break;
+    }
+  });
+}
+
+/* ---------- light: darker edges in caves, glows around fires, consoles, crystals and sparkles ---------- */
+const FX_DARK = { cavern: .32, mine: .4, under: .2, gate: .28, factory: .3, refinery: .3, station: .14, garden: .14 };
+const FX_GLOW = {
+  c: ['255,170,80', 2.4, 1], '*': ['120,230,255', 1.5], '%': ['255,160,230', 1.5], x: ['120,220,255', 1.8], P: ['120,240,200', 1.6], '>': ['120,240,200', 1.2],
+  b: ['110,230,255', 1.3], K: ['255,215,106', 1.3], B: ['110,230,255', 1.3], m: ['110,230,255', 1.2], Q: ['90,230,255', 1.4],
+};
+/* light is drawn from small pictures made once (a soft glow per color, one edge-darkening ring), scaled into place:
+   much cheaper each frame than painting gradients across the whole screen */
+const FX_SPR = {};
+function fxSprite(id, paint) { if (!FX_SPR[id]) { const cv = document.createElement('canvas'); cv.width = cv.height = 128; paint(cv.getContext('2d'), 128); FX_SPR[id] = cv; } return FX_SPR[id]; }
+const fxGlowSpr = rgb => fxSprite('g' + rgb, (c, n) => { const g = c.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(0, 0, n, n); });
+const fxEdgeSpr = () => fxSprite('edge', (c, n) => { const g = c.createRadialGradient(n / 2, n / 2, n * .14, n / 2, n / 2, n / 2); g.addColorStop(0, 'rgba(8,4,24,0)'); g.addColorStop(1, 'rgba(8,4,24,1)'); c.fillStyle = g; c.fillRect(0, 0, n, n); });
+/* drawn on the small pixel canvas before it is enlarged, so light costs almost nothing and keeps the pixel look */
+function fxLight(c, t, theme, cx, cy, ox, oy) {
+  const V = VIEW * TS;
+  let dark = FX_DARK[theme] || .12;
+  if ((theme === 'factory' && S.flags.drabDone) || (theme === 'refinery' && S.flags.smogDone)) dark *= .5;
+  c.save(); c.imageSmoothingEnabled = true;
+  // darker toward the edges, centered on the Captain (the ring picture covers twice the view, so it never shows a seam)
+  const px = P.fx + 8 - cx + ox, py = P.fy + 8 - cy + oy;
+  c.globalAlpha = dark; c.drawImage(fxEdgeSpr(), px - V * 1.1, py - V * 1.1, V * 2.2, V * 2.2);
+  // glows
+  c.globalCompositeOperation = 'lighter';
+  const x0 = Math.floor(cx / TS), y0 = Math.floor(cy / TS), still = S.set.reduced;
+  const glow = (wx, wy, rgb, rad, flick, a) => {
+    const sx = wx - cx + ox, sy = wy - cy + oy, r = rad * TS * (flick && !still ? .92 + .08 * Math.sin(t / 90 + wx) : 1);
+    if (sx < -r || sy < -r || sx > V + r || sy > V + r) return;
+    c.globalAlpha = a || .2; c.drawImage(fxGlowSpr(rgb), sx - r, sy - r, r * 2, r * 2);
+  };
+  for (let y = y0 - 2; y <= y0 + VIEW + 2; y++) for (let x = x0 - 2; x <= x0 + VIEW + 2; x++) {
+    if (y < 0 || x < 0 || y >= MAPH || x >= MAPW) continue;
+    const ch = GRID[y][x];
+    if (ch === 'M' && !S.flags.gloomDone) { glow(x * TS + 8, y * TS + 8, '255,70,70', 1.2, true, .16); continue; }
+    const L = FX_GLOW[ch]; if (L) glow(x * TS + 8, y * TS + 8, L[0], L[1], L[2]);
+  }
+  ENTS.forEach(e => { if (!e.hidden && e.spr === 'spark') glow(e.x * TS + 8, e.y * TS + 8, e.event ? '255,210,63' : '200,255,240', 1.3, true, .24); });
+  c.restore();
+}
+
+/* squishes blink now and then (each on its own rhythm) */
+function fxBlink(t, seed) { return !S.set.reduced && ((t + seed) % 3700) < 140; }
+
+/* two walking poses for people: the last three rows (legs and feet) change, the rest of the sprite stays */
+const FX_LEGS = {
+  front: { A: ['....ppp..ppp....', '....ppp..ooo....', '....ooo.........'], B: ['....ppp..ppp....', '....ooo..ppp....', '.........ooo....'] },
+  side: { A: ['.....pp..pp.....', '....pp....pp....', '....oo....ooo...'], B: ['.....pp..pp.....', '......pppp......', '......oooo......'] },
+};
+const FX_WALK = new Map();
+function fxWalk(rows, pose) {
+  if (!pose || rows.length !== 16) return rows;
+  let m = FX_WALK.get(rows); if (!m) { m = {}; FX_WALK.set(rows, m); }
+  if (!m[pose]) { const legs = FX_LEGS[rows === SPR.personSide ? 'side' : 'front'][pose]; m[pose] = rows.slice(0, 13).concat(legs); }
+  return m[pose];
+}
+function fxPose() { return !S.set.reduced && P.moving && P.prog < .6 ? (P.frame ? 'A' : 'B') : null; }
+
+/* ---------- the map's still picture, drawn once; only tiles that actually move are redrawn each frame ---------- */
+/* Which tiles move is measured, not listed: in the background, two map rows per timer tick, each tile is drawn at a few
+   clock times and any tile whose pixels change is marked. Until that finishes every tile is redrawn each frame, as
+   before. The picture is redrawn when the map, its story flags (barriers, recovered areas) or Reduce motion change;
+   the measurement is remembered for the rest of the session. */
+const FXS = { key: '', grid: null, cv: null, anim: null, job: 0 }, FX_ANIM = new Map();
+function fxFlagSig() { let s = 0; for (const k in S.flags) if (S.flags[k]) s = (s * 31 + k.length * 7 + k.charCodeAt(0) * 3 + k.charCodeAt(k.length - 1)) | 0; return s; }
+function fxStatic(theme) {
+  const key = S.pos.map + '|' + theme + '|' + MAPW + 'x' + MAPH + '|' + fxFlagSig() + '|' + (S.set.reduced ? 1 : 0);
+  if (FXS.key === key && FXS.grid === GRID) return FXS;
+  const W = MAPW * TS, H = MAPH * TS, grid = GRID, job = ++FXS.job;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c0 = cv.getContext('2d');
+  for (let y = 0; y < MAPH; y++) for (let x = 0; x < MAPW; x++) drawTile(c0, GRID[y][x], x, y, x * TS, y * TS, theme, 0, cell(x, y + 1));
+  Object.assign(FXS, { key, grid, cv, anim: S.set.reduced ? new Uint8Array(MAPW * MAPH) : FX_ANIM.get(key) || null });
+  if (FXS.anim) return FXS;
+  const BAND = 2, sc = document.createElement('canvas'); sc.width = W; sc.height = BAND * TS; const c = sc.getContext('2d', { willReadFrequently: true });
+  const anim = new Uint8Array(MAPW * MAPH); let y0 = 0;
+  const step = () => {
+    if (FXS.job !== job || GRID !== grid) return;
+    const rows = Math.min(BAND, MAPH - y0);
+    const shot = t => { c.clearRect(0, 0, W, BAND * TS); for (let y = y0; y < y0 + rows; y++) for (let x = 0; x < MAPW; x++) drawTile(c, GRID[y][x], x, y, x * TS, (y - y0) * TS, theme, t, cell(x, y + 1)); return c.getImageData(0, 0, W, rows * TS).data; };
+    const d0 = shot(0);
+    for (const t of [411, 950, 1733]) {
+      const d = shot(t);
+      for (let y = 0; y < rows; y++) for (let x = 0; x < MAPW; x++) {
+        const n = (y0 + y) * MAPW + x; if (anim[n]) continue;
+        for (let py = 0; py < TS && !anim[n]; py++) { const o = ((y * TS + py) * W + x * TS) * 4; for (let k = 0; k < TS * 4; k++) if (d[o + k] !== d0[o + k]) { anim[n] = 1; break; } }
+      }
+    }
+    y0 += rows;
+    if (y0 < MAPH) setTimeout(step, 20); else { FXS.anim = anim; FX_ANIM.set(key, anim); }
+  };
+  setTimeout(step, 80);
+  return FXS;
+}

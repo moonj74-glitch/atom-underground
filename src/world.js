@@ -190,12 +190,15 @@ const THEMES = {
 function drawTile(ctx, ch, tx, ty, px, py, theme, t, below) {
   const T = THEMES[theme], h = hash(tx, ty);
   const R = (c, x, y, w, hh) => { ctx.fillStyle = c; ctx.fillRect(px + x, py + y, w, hh); };
-  const floor = () => { R(h < .5 ? T.floor : T.floor2, 0, 0, 16, 16); if (h > .7) R(T.line, (h * 97 | 0) % 13 + 1, (h * 61 | 0) % 13 + 1, 2, 1); if (theme === 'station' || theme === 'garden') { R(T.line, 0, 15, 16, 1); R(T.line, 15, 0, 1, 16); } };
+  const floor = () => { R(h < .5 ? T.floor : T.floor2, 0, 0, 16, 16); if (h > .7) R(T.line, (h * 97 | 0) % 13 + 1, (h * 61 | 0) % 13 + 1, 2, 1); if (theme === 'station' || theme === 'garden') { R(T.line, 0, 15, 16, 1); R(T.line, 15, 0, 1, 16); } if (typeof fxFloor === 'function') fxFloor(R, theme, h, tx, ty); };
   if (typeof TILE_EXT !== 'undefined' && TILE_EXT[ch]) { TILE_EXT[ch](ctx, R, floor, h, t, theme, tx, ty); return; }
   switch (ch) {
     case '#': {
       R(T.wall, 0, 0, 16, 16);
-      if (below && !SOLID.has(below)) { R(T.wallFace, 0, 8, 16, 8); R('#000000', 0, 15, 16, 1); for (let i = 0; i < 3; i++) R(T.line, ((h * (i + 3) * 50) | 0) % 13, 9 + i * 2, 3, 1); }
+      if (below && !SOLID.has(below)) {
+        R(T.wallFace, 0, 8, 16, 8); R('rgba(255,255,255,.1)', 0, 8, 16, 1); R('#000000', 0, 15, 16, 1);
+        const j = (tx % 2) * 8; R(T.wall, 0, 11, 16, 1); R(T.wall, (j + 4) % 16, 8, 1, 3); R(T.wall, (j + 12) % 16, 12, 1, 3); R(T.line, (j + 1) % 16, 9, 2, 1); if (h > .5) R(T.line, (j + 9) % 16, 13, 3, 1);
+      }
       else { if (h > .6) R(T.wallFace, (h * 9 | 0), (h * 13 | 0) % 12, 3, 2); }
       break;
     }

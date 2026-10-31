@@ -148,16 +148,25 @@ function render(t) {
   lctx.fillStyle = '#0b0820'; lctx.fillRect(0, 0, V, V);
   const theme = MAPS[S.pos.map].theme;
   const x0 = Math.floor(cx / TS), y0 = Math.floor(cy / TS);
-  for (let y = y0; y <= y0 + VIEW; y++) for (let x = x0; x <= x0 + VIEW; x++) {
-    if (y < 0 || x < 0 || y >= MAPH || x >= MAPW) continue;
-    drawTile(lctx, GRID[y][x], x, y, x * TS - cx + ox, y * TS - cy + oy, theme, S.set.reduced ? 0 : t, cell(x, y + 1));
+  const still = fxStatic(theme); // the map's still tiles, drawn once
+  lctx.drawImage(still.cv, ox - cx, oy - cy);
+  if (!S.set.reduced) for (let y = y0; y <= y0 + VIEW; y++) for (let x = x0; x <= x0 + VIEW; x++) {
+    if (y < 0 || x < 0 || y >= MAPH || x >= MAPW || (still.anim && !still.anim[y * MAPW + x])) continue;
+    drawTile(lctx, GRID[y][x], x, y, x * TS - cx + ox, y * TS - cy + oy, theme, t, cell(x, y + 1));
   }
+  fxEdges(lctx, x0, y0, cx, cy, ox, oy);
+  // shadows first, so nobody's shadow falls across someone standing above them
+  ENTS.forEach(e => { if (!e.hidden && (e.spr === 'person' || e.spr === 'villain' || e.spr === 'fox')) fxShadow(lctx, e.x * TS - cx + ox, e.y * TS - cy + oy, e.spr === 'fox' ? 10 : 12); });
+  FOL.forEach(fo => fxShadow(lctx, Math.round(fo.fx - cx + ox), Math.round(fo.fy - cy + oy), fo.kind === 'fox' ? 10 : 12));
+  if (S.style === 'rockstar') fxShadow(lctx, Math.round(P.fx - cx + ox), Math.round(P.fy - cy + oy), 12);
   // actors sorted by y
   const actors = [];
   ENTS.forEach(e => { if (!e.hidden) actors.push({ y: e.y * TS, draw: () => drawEnt(e, t) }); });
   FOL.forEach(fo => actors.push({ y: fo.fy, draw: () => drawFollower(fo, t) }));
   actors.push({ y: P.fy, draw: () => drawPlayer(t) });
   actors.sort((a, b) => a.y - b.y).forEach(a => a.draw());
+  fxParticles(lctx, t, theme, cx, cy, ox, oy);
+  fxLight(lctx, t, theme, cx, cy, ox, oy);
   // upscale
   dctx.imageSmoothingEnabled = false;
   dctx.clearRect(0, 0, DC.width, DC.height);
@@ -170,11 +179,12 @@ function drawPlayer(t) {
   const bob = P.moving ? (P.frame ? -1 : 0) : 0;
   if (S.style === 'rockstar') {
     const rows = P.dir === 'up' ? SPR.personUp : P.dir === 'down' ? SPR.personDown : SPR.personSide;
-    drawSprite(lctx, rows, x, y + bob, capPal(), P.dir === 'left');
+    drawSprite(lctx, fxWalk(rows, fxPose()), x, y + bob, capPal(), P.dir === 'left');
     if (P.dir === 'down') { lctx.fillStyle = '#ff7fbf'; lctx.fillRect(x + 2, y + 5 + bob, 2, 3); lctx.fillRect(x + 12, y + 5 + bob, 2, 3); } // headphones
   } else {
     const [m, l] = CAPTAIN_COLORS[S.color] || CAPTAIN_COLORS.pink;
     drawSprite(lctx, SPR.blob, x, y + 2 + bob, blobPal(m, l), false);
+    if (fxBlink(t, 0)) { lctx.fillStyle = l; lctx.fillRect(x + 4, y + 7 + bob, 2, 1); lctx.fillRect(x + 10, y + 7 + bob, 2, 1); }
     lctx.fillStyle = '#ffffff'; lctx.fillRect(x + 4, y + 1 + bob, 8, 2);
   }
   drawOutfit(x, y, bob);
@@ -192,6 +202,7 @@ function drawEnt(e, t) {
     let dy = 2, dx = 0;
     if (!S.set.reduced) { if (e.float) dy += Math.round(Math.sin(t / 300) * 1.5) - 1; if (e.jitter) dx = ((t / 90 | 0) % 2) ? 1 : 0; }
     drawSprite(lctx, SPR.blob, x + dx, y + dy, e.pal, false);
+    if (fxBlink(t, e.x * 977 + e.y * 331)) { lctx.fillStyle = e.pal.l; lctx.fillRect(x + dx + 4, y + dy + 5, 2, 1); lctx.fillRect(x + dx + 10, y + dy + 5, 2, 1); }
     if (e.holo) { lctx.fillStyle = 'rgba(120,240,255,.35)'; lctx.fillRect(x + 2, y + 4 + ((t / 120 | 0) % 10), 12, 1); }
   }
   else if (e.spr === 'spark') {
