@@ -61,5 +61,42 @@ function homecoming() {
 }
 /* the station after the story: the pad becomes a travel beacon */
 function stationTravel() {
-  say([{ who: 'bro', text: 'Shrink Drive’s warm. Where to, Captain?', choices: [{ label: 'Pick a place', fn: openTravel }, { label: 'Not now', fn: () => { } }] }]);
+  say([{ who: 'bro', text: 'Shrink Drive’s warm. Where to, Captain? Or I can load a hologram sim of a boss you’ve beaten.', choices: [{ label: 'Pick a place', fn: openTravel }, { label: 'Hologram sims', fn: openSims }, { label: 'Not now', fn: () => { } }] }]);
 }
+
+/* ---------- Bro's hologram sims (after the finale) ----------
+   Replay a beaten boss as a hologram, with the same phases, hints and difficulty settings as the real fight. The villains
+   stay defeated: a sim never changes the story. The first win of each sim earns its badge and 20 Discovery Tokens, in one
+   save (grant). While a sim runs, the boss's own victory routine hands over to simWin(); the guard checks the player,
+   the loaded game and the encounter, so a stale sim can never take over a real fight. */
+const SIMS = [
+  { id: 'drab', name: 'Director Drab', where: 'Gray Factory', need: 'drabDone', flag: 'simDrab', def: () => DRAB2_DEF },
+  { id: 'smog', name: 'Baron Von Smog', where: 'Refinery', need: 'smogDone', flag: 'simSmog', def: () => SMOG_DEF },
+  { id: 'gloom', name: 'The Gloom Machine', where: 'Cell Center', need: 'gloomDone', flag: 'simGloom', def: () => GLOOM_DEF },
+];
+SIMS.forEach(s => { BADGES['sim-' + s.id] = { icon: '◈', name: `Hologram sim: ${s.name} beaten again` }; });
+let SIM = null;
+function simActive(id) { return !!(SIM && SIM.id === id && SIM.live() && ENC.def === SIM.def && MODE === 'enc'); }
+function openSims() {
+  const p = openPanel(`${X}<div class="eyebrow">Bro’s hologram sims</div><h2>Replay a boss</h2>
+    <p>A hologram replays the fight exactly as it happened: same phases, same science. The real villains stay defeated.</p>
+    <div class="opts">${SIMS.map(s => { const ok = S.flags[s.need], won = S.cos.includes('sim-' + s.id); return `<button class="opt" data-sim="${s.id}" ${ok ? '' : 'disabled'}>${esc(s.name)} <small>${esc(s.where)} • ${!ok ? 'beat the real one first' : won ? 'beaten in the sim ◈' : 'first win: badge + 20 tokens'}</small></button>`; }).join('')}</div>
+    <p class="tiny muted">Want it tougher? Settings → Challenge → Challenge. Chill, No-damage and Mom’s hints work here too.</p>`, 'lesson', null);
+  $$('[data-sim]', p).forEach(b => b.onclick = () => { const s = SIMS.find(x => x.id === b.dataset.sim); closePanel(true); startSim(s); });
+}
+function startSim(s) {
+  if (!S.flags[s.need] || MODE !== 'world') return;
+  const def = s.def();
+  S.shields = MAX_SHIELDS; updateHud();
+  say([['bro', `Loading the ${s.name} hologram… The real one is still very defeated. This is just practice. Really intense practice.`]], () => {
+    SIM = { id: s.id, def, live: activationScope() };
+    startEncounter('sim-' + s.id, def);
+  });
+}
+function simWin() {
+  const s = SIMS.find(x => x.id === SIM.id); SIM = null;
+  grant({ cos: ['sim-' + s.id], tokens: 20, once: s.flag }, () => endEncounter(() => say([
+    ['bro', `Sim complete! The ${s.name} hologram fizzles out. You still remember every move, Captain.`],
+    ['mom', 'Same science, second time faster. That’s what practice is for.']], () => { buildEnts(); updateObjective(); })));
+}
+function simLeave() { SIM = null; endEncounter(() => say([['bro', 'Sim stopped. The hologram will be here whenever you want another go.']])); }

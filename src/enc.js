@@ -38,6 +38,7 @@ function diffK() { return S.set.diff === 'chill' ? { spd: .62, int: 1.5, dur: 4 
    { name(), art(), start(), command(c), after() (text after a dodge), meter(), onFail() (text), pattern(), canBuild() } */
 function startEncounter(id, def) {
   def = def || ENCS[id];
+  if (typeof SIM !== 'undefined' && SIM && SIM.def !== def) SIM = null;
   const C = def.custom;
   Object.assign(ENC, { def, id, state: 'choose', scanned: false, scanDetail: false, phase: 1, power: 3, resA: false, resB: false, scanA: false, scanB: false, hl: 0, stampN: null, data: {} });
   speakStop();
@@ -290,10 +291,11 @@ function arenaFail() {
   const b = encMsg(`<b>Shields down!</b> Dad pulls you back to regroup. Shields restored.${note}
     <div class="failopts"><span class="tiny">Make dodging easier? Rewards stay the same.</span>
     <div class="seg mini" role="radiogroup" aria-label="Dodge difficulty">${[['chill', 'Chill'], ['normal', 'Normal'], ['challenge', 'Challenge']].map(([v, l]) => `<button role="radio" aria-checked="${S.set.diff === v}" data-fd="${v}">${l}</button>`).join('')}</div>
-    <label class="tog"><input type="checkbox" class="fnd" ${S.set.nodmg ? 'checked' : ''}> No-damage mode</label></div>`, 'Try again');
+    <label class="tog"><input type="checkbox" class="fnd" ${S.set.nodmg ? 'checked' : ''}> No-damage mode</label></div>${typeof SIM !== 'undefined' && SIM ? '<div class="row c"><button class="btn ghost" data-k="leavesim">Leave the sim</button></div>' : ''}`, 'Try again');
   const box = $('#encMsg');
   $$('[data-fd]', box).forEach(x => x.onclick = () => { S.set.diff = x.dataset.fd; $$('[data-fd]', box).forEach(y => y.setAttribute('aria-checked', y === x)); saveGame(); SFX.blip(); });
   $('.fnd', box).onchange = e => { S.set.nodmg = e.target.checked; saveGame(); SFX.blip(); };
+  const ls = $('[data-k=leavesim]', box); if (ls) ls.onclick = () => simLeave();
   b.onclick = () => encChoose(C ? (C.after ? C.after() : 'Let\u2019s try that again.') : ENC.def.boss ? phaseIntro() : 'Let\u2019s try that again.');
 }
 const PAT = {

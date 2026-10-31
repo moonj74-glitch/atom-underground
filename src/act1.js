@@ -581,6 +581,7 @@ function choiceInEnc(q, opts, then) {
   encSub(opts.map(([label, ok, why]) => ({ label, fn: () => { if (ok) { SFX.ok(); then(); } else { SFX.no(); encResult(why || 'Not quite.', 'dodge'); } } })), esc(q));
 }
 function drab2Win() {
+  if (simActive('drab')) return simWin();
   grant({ flags: { drabDone: true }, tokens: 75, once: 'drab2Reward', cos: ['act1'] }, () => endEncounter(() => say([
     ['drab', 'No. NO. My Scan Falsifier, my Job Assigner, my beautiful Stamp Press!'],
     ['drab', 'Fine! I’ll just ship myself out of here in a crate. A crate labeled… “DEFINITELY NOT DIRECTOR DRAB.”'],

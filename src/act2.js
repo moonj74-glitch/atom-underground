@@ -381,6 +381,7 @@ function smogCommand(c) {
   }
 }
 function smogWin() {
+  if (simActive('smog')) return simWin();
   grant({ flags: { smogDone: true }, tokens: 100, once: 'smogReward', cos: ['act2'] }, () => endEncounter(() => say([
     ['smog', 'My valves! My lovely, filthy valves! You can’t just… TURN OFF pollution!'],
     ['mom', 'She just did.'],

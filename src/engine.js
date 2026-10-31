@@ -129,9 +129,10 @@ function openEncSettings() {
   if (MODE !== 'enc') return;
   const wasDodge = ENC.state === 'dodge';
   if (wasDodge) AR.paused = true;
-  const p = openPanel(`${X}<div class="tabbody"></div><div class="row c"><button class="btn" data-k="back">Back to the encounter</button></div>`, 'menu', () => {
+  const p = openPanel(`${X}<div class="tabbody"></div><div class="row c"><button class="btn" data-k="back">Back to the encounter</button>${typeof SIM !== 'undefined' && SIM ? '<button class="btn ghost" data-k="leavesim">Leave the sim</button>' : ''}</div>`, 'menu', () => {
     if (wasDodge && ENC.state === 'dodge' && AR.paused) { AR.paused = false; AR.ready = 3; AR.resume = true; setTimeout(() => AR.resume = false, 3100); }
   });
   tabSettings($('.tabbody', p));
   $('[data-k=back]', p).onclick = () => closePanel();
+  const ls = $('[data-k=leavesim]', p); if (ls) ls.onclick = () => { closePanel(true); simLeave(); };
 }

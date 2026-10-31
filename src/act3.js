@@ -451,6 +451,7 @@ function pumpStep() {
   SFX.ok(); D.pump = true; gloomNext('ATP powers the repaired pumps. Sodium goes out, potassium comes in, and the cell’s balance comes back.');
 }
 function gloomWin() {
+  if (simActive('gloom')) return simWin();
   grant({ flags: { gloomDone: true, finaleDone: true }, tokens: 150, once: 'gloomReward', cos: ['act3'] }, () => endEncounter(() => say([
     ['gloom', 'Systems… restored? All at… once? That’s… not… gloomy…'],
     ['sign', 'The Gloom Machine falls apart. Fog, Static and Junk tumble out of it, along with a very dizzy Director Drab and Baron Von Smog.'],
