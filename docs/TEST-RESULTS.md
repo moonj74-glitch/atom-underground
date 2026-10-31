@@ -1,4 +1,69 @@
-# Test results — build 2026-10-29-cae8570
+# Test results — build 2026-10-31-12f2a4d
+
+**Status: integrated browser-tested candidate.** Not "ready for public release": that still needs Penny's playtest on
+a real iPhone/iPad and an independent science review (including the new friend chats; see docs/SCIENCE.md).
+
+Run on 31 October 2026 in a cloud container: headless Chromium (Playwright 1.56.1, Node 22) with iPhone SE, iPhone 13
+and iPad emulation. **Browser emulation, not a real iPhone or iPad.**
+
+## The build
+
+* Source commit `12f2a4d` on `master`. The title screen shows `build 2026-10-31-12f2a4d`.
+* Deploy folder: `index.html` (SHA-256 `13e7b13c861719b4d00f8a3c0cec5e604cafd9e6932db30a881e51b36285c1e9`), `sw.js`
+  (`b5302f8b797afe3f7690ba743ee4a1a651e3df519e11fe1dd4f6ed2b39c1d0b6`), `manifest.json`, three icons.
+* Reproduced byte for byte from a fresh checkout of `12f2a4d` with `AU_BUILD_ID=2026-10-31-12f2a4d python3 build.py`.
+* What changed since 2026-10-29-cae8570: `docs/CHANGES.md` items 32–42. The Adventure log is still held.
+
+## Full run: 21 suites, 614 checks passed, 0 failed (29 min 46 s, `tests/all.sh` exit 0)
+
+| Suite | Checks | What it establishes |
+|---|---|---|
+| build refuses missing modules; failures propagate (`runner.sh`) | 6 | as on Oct 29 |
+| areas | 1 (15 areas) | every exit, console, sign and character reachable |
+| saves and handlers | 26 | save safety and the three handler repairs, with injected storage failures |
+| explorer reward | 24 | the Cell explorer rules through the real console and through loading |
+| content logic | 14 | codon result, success pauses, corrected science text |
+| **family badges and chats** (`families.js`, new) | 13 | badge saved with the completing friend; card after the friend's card; story waits; Journal progress; a Dex chat; every story friend has a chat; badge added on load once and called new; a notice from another game dropped; Save Codes; confetti hidden with Reduce motion |
+| **hologram boss sims** (`sims.js`, new) | 14 | walk to Bro, pick a sim, play the whole Smog fight with its buttons; badge + 20 tokens saved; no story flag changed; Smog's real defeat scene not replayed; locked sims; Leave the sim from the encounter's settings; guard after leaving the game |
+| **offline play** (`offline.js`, new) | 5 | served over http: the helper takes control; offline the game opens and plays; online a changed build shows at once; offline after that the newer build is kept; the player is still there |
+| **element quiz** (`quiz.js`, new) | 8 | two rounds answered with real clicks (one perfect, one with a deliberate mistake); four distinct choices with one right answer; questions only about met elements; badge and best score saved; never calls `rnd()` |
+| regress | 8 | the Oct 16 save/progression problems stay fixed |
+| inputs | 1 | editable controls at least 16px at every text size |
+| campaign from a new game | 21 + 45 + 53 + 69 + 17 = 205 | Phase Zero → all three acts → ending → both expeditions with real controls, then the collection checks |
+| Act I from a real Oct 16 save → Act II → Act III | 45 + 53 + 69 | an existing player continues the whole campaign |
+| devices | 8 | now **17** screens (adds the family card, the quiz, the sim list) + the 7-button Gloom Machine menu on iPhone SE / 13 / iPad at normal and extra-large text; keyboard-only puzzle; app switch pauses a dodge round |
+| storage | 9 | backup recovery, storage failing or blocked, bad codes, replace preview, round trip |
+| older suites: playthrough, repairs, phone, fixes | 29 + 34 + 14 + 28 | Phase Zero and the Oct 11 / Oct 16 repairs |
+
+No unexpected page or console errors (every Node suite printed `NO ERRORS`). The keyboard-only check passed.
+
+## How the new features were checked
+
+* **Genuine UI** in the new suites: new-friend and family cards answered with their buttons; Menu → Journal / Dex;
+  a Dex chat; walking to Bro and talking; the whole Smog sim fought with the encounter's buttons and real dodge rounds;
+  the encounter's settings button and "Leave the sim"; the title screen, new player and player choice over http; every
+  quiz answer; real reloads. **Set up with the `#autest` hook:** which elements a game has met, the Captain's place at
+  the station (written into the save), starting a recruit, one locked-sim check, and (in `quiz.js`) a counter around `rnd()`.
+* **Offline**: `offline.js` serves a copy of the deploy folder from a local http server (service workers don't run on
+  file pages) and uses the browser's offline switch. Against the Oct 29 build (no `sw.js`) the same test fails, as it
+  should. Real Safari / home-screen behavior is not established by this.
+* **Graphics** (floor texture, light, shadows, particles, walking poses, arena backdrop, confetti) were checked by
+  screenshots of every area and the new screens, by eye; not an automated test. Speed was measured in Chromium with
+  the CPU slowed 4×: per frame about the same as the Oct 29 build after the still-tile cache (the first version was
+  about twice as slow and was reworked); longest pause entering a map close to the Oct 29 build. Not measured on a
+  real phone.
+
+## Not established by these tests
+
+* Real iPhone/iPad play, Safari audio after a call or lock screen, read-aloud voices, home-screen mode, offline on
+  Safari, and how the new effects perform on an older iPhone or iPad.
+* Whether a 12-year-old finds it fun, clear and not too wordy (Penny's playtest).
+* The science: the new friend chats are listed in docs/SCIENCE.md for the independent check; the 118 Dex one-line
+  facts are still not individually verified.
+
+# Previous: build 2026-10-29-cae8570 (29 October 2026)
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate.** It is not "ready for public release": that still needs Penny's
 playtest on a real iPhone/iPad and an independent science review (see the end of this page).

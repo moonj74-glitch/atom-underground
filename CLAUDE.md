@@ -2,8 +2,8 @@
 
 A free, browser-based chemistry adventure for Jason's daughter Penny (ages 12+). Undertale-inspired (original art and text only, nothing copied). Standalone sequel to Squish Cosmos (live at https://squishcosmos.netlify.app, game at /play/). Design source: `docs/Atom Underground - Game Pitch v4.docx`.
 
-## Status (Oct 29, 2026)
-- **Integrated browser-tested candidate: build `2026-10-29-cae8570`** (branch `master`). The whole campaign as of Oct 18, plus: the Gloom Machine / Carbon Gate arch / nucleus DNA visuals, the 16px-minimum input fix, the save and handler repairs, the Cell explorer reward rules and the science corrections listed in `docs/CHANGES.md` (items 23–31).
+## Status (Oct 31, 2026)
+- **Integrated browser-tested candidate: build `2026-10-31-12f2a4d`** (branch `master`). Everything in the Oct 29 build (`2026-10-29-cae8570`: save and handler repairs, explorer reward rules, science corrections, 16px inputs; `docs/CHANGES.md` items 23–31), plus the Oct 31 improvements (items 32–42): new overworld graphics and light, arena backdrop, confetti, family badges, 18 friend chats, Bro's hologram boss sims, the Dex element quiz, and offline play.
 - **Not ready for public release** until Penny's real iPhone/iPad playtest (sound interruption and recovery, narration, touch, home-screen use, saving) and an independent science review. Everything so far was tested in Chromium emulation only.
 - **Adventure log: held.** Not in the release candidate; kept in commit `0457a95` and on branch `adventure-log`.
 - Mission-by-mission record: `docs/COMPLETION.md`. Science sources and how far each claim was checked: `docs/SCIENCE.md`. Test results: `docs/TEST-RESULTS.md`.
@@ -14,17 +14,18 @@ A free, browser-based chemistry adventure for Jason's daughter Penny (ages 12+).
   - `data.js` — 118-element table, the Phase Zero friends, chats, Luminary cards, model notes, lessons, items, extra tracks.
   - `elements.js` — element families, looks for any element, 118 Dex facts (`ELFACTS`), RSC source links.
   - `world.js` — Station Garden and Tag Town maps, base tiles, sprites. `maps.js` — themes and tiles for the later areas.
+  - `fx.js` — purely visual effects: floor texture per theme, wall-edge shading, shadows, walking poses, blinking, ambient particles, light, the arena backdrop, confetti. Also the still-tile cache (`fxStatic`: still tiles drawn once per map; which tiles move is measured in the background). Uses `Math.random`, never `rnd()`.
   - `core.js` — state, strict save validation (`stateError`: whitelisted keys, real elements, reachable positions), saves/backup, Save Codes, PIN hash, audio, music, narration, input, seeded `rnd()` for tests.
   - `play.js` — overworld, Phase Zero story, recruiting, `repairState()` (restores story friends/items owed by finished missions on load).
   - `ui.js` — dialogue, Phase Zero activities, menus (Dex, Journal with Cell Atlas, cards, save/import, settings).
   - `engine.js` — areas (`defArea`), travel, campfire travel, derived flags (`derive`), **`grant()`: every reward is written in one save before any card shows**, Settings inside encounters.
   - `widgets.js` — shared field activities: Show me / Let me try intro, sort, table slots, balancer, lattice, molecule models, choices, ordering, DNA→RNA pairing, codon reading. Mom's three hint levels in each.
-  - `collect.js` — story friend list, discovery-sparkle pools and odds, lab records, events, outfits.
+  - `collect.js` — story friend list, discovery-sparkle pools and odds, lab records, events, outfits, family badges (`familyCheck`, called from `grantFriend`; announced by `famAnnounce` after the friend's card), the Journal badge list, the Dex element quiz.
   - `enc.js` — encounters (custom encounter protocol `def.custom`), dodge rounds, retry screen.
-  - `act1.js`, `act2.js`, `act3.js` — each act's areas, missions, bosses and lesson reviews. `finale.js` — ending, credits, homecoming.
+  - `act1.js`, `act2.js`, `act3.js` — each act's areas, missions, bosses and lesson reviews. `finale.js` — ending, credits, homecoming, and Bro's hologram sims (post-game boss replays: while `SIM` is active, `drab2Win`/`smogWin`/`gloomWin` hand over to `simWin()` so the story is never touched).
   - `main.js` — title (shows the build id), profiles, PIN pad, boot, `#autest` test hook (`window.__au`).
   - `shell.html`, `style.css` — page skeleton and styles.
-- `src/static/` — home-screen icons and `manifest.json`, copied into the deploy folder by the build.
+- `src/static/` — home-screen icons, `manifest.json` and `sw.js` (offline support: network first for the game, cached copy only when offline; registered only on https or localhost), copied into the deploy folder by the build.
 - `build.py` — run `python3 build.py`; inlines everything into `atom-underground-site/index.html` and stamps a build id (date + source commit, `+` if uncommitted changes). It stops if a module in `FILES` is missing or a `.js` in `src/` isn't listed. `AU_BUILD_ID=<id> python3 build.py` reproduces a given build byte for byte.
 - `atom-underground-site/` — the deploy folder (built output). Commit it after each build.
 - `tests/` — Playwright, run with `NODE_PATH=$(npm root -g) node tests/<name>.js` after building; each must print `NO ERRORS`:
@@ -33,12 +34,13 @@ A free, browser-based chemistry adventure for Jason's daughter Penny (ages 12+).
   - `regress.js` — the save/progression problems found in the Oct 16 build. `AU_SITE=<old index.html>` runs it against an older build (R1–R5 fail on Oct 16, pass now).
   - `areas.js` (every area's exits, consoles, signs and characters reachable), `devices.js` (new screens on iPhone SE/13/iPad at normal and extra-large text, keyboard-only, app switch), `storage.js` (backup recovery, storage failing or blocked, bad codes, replace preview, round trip).
   - `runner.sh` (the build refuses missing/unregistered modules; a failed check fails its process; `all.sh` keeps going, then exits nonzero), `saves.js` (save safety and Switch player / recovery notice / clipboard, with injected storage failures and stale callbacks), `explorer.js` (Cell explorer reward rules, failed reward write → reload → recovery), `content.js` (codon result, corrected science text, success pauses), `inputs.js` (16px minimum).
+  - `families.js` (family badges, chats), `sims.js` (plays a whole Smog sim with real buttons), `offline.js` (serves the deploy folder over http, goes offline, checks a new build is never hidden), `quiz.js` (element quiz).
   - Older suites still run: `playthrough.js`, `repairs.js`, `phone.js`, `fixes.js`. Every suite exits nonzero on a failed check; `tests/all.sh` exits nonzero if any suite failed.
   - Screenshots go to `tests/shots/` (ignored).
 - `docs/` — the pitch, `COMPLETION.md`, `SCIENCE.md`.
 
 ## Deploy
-Live at **https://atomunderground.netlify.app** (its own Netlify site, separate from Squish Cosmos). Update it with Netlify drag-and-drop: drag the `atom-underground-site` folder onto that site's Deploys page. Never rename the site: saves are tied to the web address.
+Live at **https://atomunderground.netlify.app** (its own Netlify site, separate from Squish Cosmos). Update it with Netlify drag-and-drop: drag the `atom-underground-site` folder onto that site's Deploys page. Never rename the site: saves are tied to the web address. The folder now includes `sw.js` (offline play); deploy the whole folder so it stays in step with `index.html`.
 
 As of Oct 18 the live site was still the Oct 8 build; the current build is the one in this repo. On iPhone, a home-screen web app keeps its own saves separate from Safari's, so pick one place to play (or move progress with a Save Code).
 

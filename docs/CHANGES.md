@@ -95,3 +95,34 @@ New implementation of requirements accepted in review (AUv34). It is not a byte 
 ## Held
 31. **The Adventure log is not in this build.** Its work is kept in commit `0457a95` and on branch `adventure-log`,
     pending a decision.
+
+# October 31 improvements (build 2026-10-31-12f2a4d)
+
+Asked for on Oct 31: improve the game, its graphics and its content as far as possible. Nothing in the story or the
+rules above changed; the Adventure log is still held (item 31).
+
+## Graphics and feel
+32. **Every area has its own floor texture** (cobbles, crystals, pebbles, metal plates, grass and puddles, oil stains
+    that clear after Smog, cell granules) and **light**: caves darken toward the edges, and fires, consoles, crystals,
+    sparkles and the Gloom Machine glow. Floors darken where they meet a wall, water has a bright edge, wall faces show
+    brick courses, people have soft shadows, squishes blink, and the Captain has two walking poses.
+33. **Ambient particles** per area: dust, drifting smog that turns into fireflies once Smog is beaten, vesicles in the
+    cell, bubbles in the bacterium, petals in the recovered garden. Reduce motion turns all of it off.
+34. **The dodge arena** has a dark backdrop in the current area's colors instead of plain black (hazards read as before).
+35. **Confetti** behind new friends, new Luminary cards and family badges (hidden with Reduce motion).
+36. Speed: still tiles are drawn once per map and only moving tiles are redrawn; light is drawn on the small pixel
+    canvas. Frame cost stays close to the Oct 29 build.
+
+## New things to do
+37. **Family badges**: meet every element of one family (alkali metals, halogens, noble gases, …) for its badge. The
+    Journal shows badges and how far along each family is.
+38. **18 new friend chats** in the Dex, so every story friend has someone to talk to.
+39. **Hologram sims** (after the finale, ask Bro): replay Drab, Smog or the Gloom Machine. The villains stay defeated;
+    first win of each: a badge and 20 Discovery Tokens.
+40. **Element quiz** (Dex): ten questions about elements you've met; a perfect round earns a badge.
+41. **Offline play**: after one visit with internet, the game opens without it on that device (`sw.js` in the deploy
+    folder). When online, the newest build always loads. Saves are untouched.
+
+## Tests
+42. New suites: `families.js`, `sims.js`, `offline.js` (served over http from a local server), `quiz.js`; `devices.js`
+    now also checks the family card, the quiz and the sim list on small and large screens (17 screens).

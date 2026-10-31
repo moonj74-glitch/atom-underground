@@ -153,6 +153,35 @@ appear there; plant and bacterial cells appear only on the post-story expedition
 * Gameplay rarity (common / rare / ultra-rare) is a game setting and is labeled that way on every wild find and in
   the Dex. It is not abundance.
 * Shinies are a color variant. The Dex and the wish pool both say a shiny is not an isotope.
+* **Element quiz (Oct 31):** asks only what the table above and the game's family groups already show: symbol ↔ name,
+  atomic number as the proton count, and family (the game's classroom grouping, `elCat()` in `src/elements.js`, e.g.
+  hydrogen counted with the nonmetals). No new claims. TB.
+* **Family badges (Oct 31):** use the same `elCat()` groups (6 + 6 + 38 + 12 + 6 + 7 + 6 + 7 + 15 + 15 = 118). TB.
+
+## Friend chats added Oct 31 (character dialogue; science in them needs the independent check)
+
+These are jokes between characters, not lessons, but the facts inside them should still be right.
+
+| Chat | Science in it | Status |
+|---|---|---|
+| He + H | hydrogen and helium formed in the Big Bang; heavier elements later | TB (matches the Stardust lesson) |
+| He + Ar | noble gases rarely react ("generally unreactive" per the correction table) | TB |
+| He + Ne | helium is lighter than neon; neon glows | TB |
+| Ar + Ne | argon also glows when electricity passes through it | TB (gas-discharge tubes); **check** |
+| Ga + Na | gallium was predicted before it was found | SC (see Hall of Predictions row) |
+| Mg + Na | losing electrons doesn't change the element; sodium has 11 protons | TB |
+| Mg + Ca | same column (group 2), two outer electrons each | TB |
+| Cu + Fe | copper for wire, iron for a magnet latch (the Material Market jobs) | TB |
+| Cu + C | graphite conducts | TB (Phase Zero circuit) |
+| N + O | most of the air is nitrogen; the oxygen in air is what we breathe to stay alive | TB |
+| S + O | sulfur dioxide contains sulfur and oxygen; burning fuel makes it | TB (Act II) |
+| S + Cl | the smell blamed on sulfur comes from its compounds; chlorine compounds disinfect swimming pools | TB; **check** wording |
+| Ca + Cl | calcium chloride is a compound of the two | TB |
+| Pt + H | a catalyst speeds a reaction and comes out unchanged; reactants are used up | TB (Act II) |
+| P + K | ATP contains phosphate groups; cells pump potassium in | TB (Act III) |
+| P + C | the DNA backbone is phosphates and sugars; sugars contain carbon | TB (Act III) |
+| K + Na | sodium and potassium move across the membrane in opposite directions | TB (the pump in Act III) |
+| Fe + O | iron in blood helps carry oxygen | TB (matches the Fe Dex fact) |
 
 ## Event-only finds
 

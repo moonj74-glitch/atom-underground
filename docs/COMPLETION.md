@@ -100,6 +100,7 @@ the same Shrink Drive used since Phase Zero, run "the other way" (the grow pad).
 | Return to exploration | station pad = travel to any visited area; campfires travel too; sparkles keep giving finds | — | act3.js |
 | Plant cell expedition | compare cells (mitochondria in both); photosynthesis balance; Tu and Turing cards | flags per step | act3.js |
 | Bacterium expedition | has/hasn't checklist; ribosomes without a nucleus | flags per step | act3.js |
+| Hologram sims (Oct 31) | ask Bro at the station → replay Drab, Smog or the Gloom Machine (the real fight); story untouched | first win per boss: badge + 20 tokens (simDrab / simSmog / simGloom) | sims.js |
 
 No required route ends at "coming soon", a placeholder, an inaccessible exit or an unimplemented boss:
 tests/areas.js checks every area's exits lead to real areas and every console, sign and character can be reached.
@@ -114,6 +115,12 @@ tests/areas.js checks every area's exits lead to real areas and every console, s
 * Cell explorer badge (+25 tokens) after all four expedition steps: paid once for a completion made in the current
   session; on loading a game, a receipt without the badge gets the badge back, and an unpaid record is not paid
   automatically (play any expedition console again to confirm it). Tested in tests/explorer.js.
+* Family badges (Oct 31): meet every element of one of the 10 families to earn its cosmetic badge, saved with the
+  friend that completes it and announced after that friend's card; a game that already has a complete family gets
+  it on load. The Journal lists badges and family progress. Tested in tests/families.js.
+* Friend chats: 24 Dex chats (18 added Oct 31), so every story friend has at least one. tests/families.js.
+* Element quiz (Oct 31): Dex → Element quiz, ten questions about elements already met (symbol, name, protons,
+  family). A perfect round earns a badge once; the best score is kept. Tested in tests/quiz.js.
 * No story step checks tokens, sparkle finds or lab records. Tokens are spent only at the wish pool, the lab
   printer and the outfit shop, all optional. (The Act I test prints one optional lab record along the way; the
   story steps don't depend on it.)
