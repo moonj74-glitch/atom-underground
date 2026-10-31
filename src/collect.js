@@ -180,3 +180,58 @@ function badgesHtml() {
   return `<h3>Badges</h3>${mine.length ? `<ul class="plain badges">${mine.map(id => `<li><span class="bi">${BADGES[id].icon}</span> ${esc(BADGES[id].name)}</li>`).join('')}</ul>` : '<p class="muted">No badges yet.</p>'}
     <h3>Element families</h3><p class="tiny muted">Meet every element in a family to earn its badge.</p><ul class="plain fams">${fams}</ul>`;
 }
+
+/* ---------- element quiz: optional practice from the Dex (pitch: "optional quizzes may offer extra practice") ----------
+   Ten questions about elements you've met: symbol ↔ name, proton count, and family. Only facts the game already shows
+   (the table's names, symbols and numbers, and its family groups). A perfect score earns a badge; the best score is kept.
+   Questions are picked with Math.random, not rnd(), so a quiz never shifts the seeded luck the tests rely on. */
+BADGES.quiz = { icon: '✔', name: 'Element quiz: 10 out of 10' };
+function quizQuestions(n) {
+  const R = Math.random, pick = a => a[(R() * a.length) | 0];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = (R() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const met = Object.keys(S.friends).map(k => BYSYM[k]).filter(Boolean), pool = met.length >= 4 ? met : TABLE.slice(0, 20);
+  const wrong = (right, gen) => { const out = new Set(); for (let g = 0; out.size < 3 && g < 200; g++) { const w = gen(); if (w !== right) out.add(w); } return [...out]; };
+  const qs = [], used = new Set();
+  for (let i = 0; i < n; i++) {
+    let e, type, key, g = 0;
+    do { e = pick(pool); type = (i + g) % 4; key = e.sym + type; g++; } while (used.has(key) && g < 40);
+    used.add(key);
+    let q, a, opts;
+    if (type === 0) { q = `Which element has the symbol ${e.sym}?`; a = e.name; opts = wrong(a, () => pick(R() < .6 ? pool : TABLE).name); }
+    else if (type === 1) { q = `How many protons does every ${e.name.toLowerCase()} atom have?`; a = String(e.n); opts = wrong(a, () => String(Math.max(1, Math.min(118, e.n + pick([-6, -4, -2, -1, 1, 2, 4, 6]))))); }
+    else if (type === 2) { q = `Which family is ${e.name} in on the periodic table?`; a = CATS[e.cat].name; opts = wrong(a, () => CATS[pick(Object.keys(CATS))].name); }
+    else { q = `What is the symbol for ${e.name}?`; a = e.sym; const same = TABLE.filter(x => x.sym[0] === e.sym[0] && x.sym !== e.sym); opts = wrong(a, () => pick(same.length >= 3 && R() < .7 ? same : TABLE).sym); }
+    qs.push({ q, a, opts: shuffle([a, ...opts]), type, e });
+  }
+  return qs;
+}
+function openQuiz(back) {
+  const qs = quizQuestions(10); let i = 0, score = 0;
+  const p = openPanel(`${X}<div class="quiz"></div>`, 'lesson', null), box = $('.quiz', p);
+  const show = () => {
+    const Q = qs[i];
+    box.innerHTML = `<div class="eyebrow">Element quiz • ${i + 1} of ${qs.length} • score ${score}</div><h2>${esc(Q.q)}</h2>
+      <div class="opts">${Q.opts.map((o, k) => `<button class="opt" data-o="${k}">${esc(o)}</button>`).join('')}</div>
+      <p class="fb" aria-live="polite"></p><div class="row c"><button class="btn" data-k="next" hidden>${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
+    if (S.set.narr) speakText(Q.q);
+    $$('.opt', box).forEach(b => b.onclick = () => {
+      const pickd = Q.opts[+b.dataset.o], ok = pickd === Q.a;
+      $$('.opt', box).forEach(x => { x.disabled = true; if (Q.opts[+x.dataset.o] === Q.a) x.classList.add('right'); });
+      if (ok) { score++; SFX.ok(); } else { SFX.no(); b.classList.add('wrong'); }
+      $('.fb', box).innerHTML = ok ? '<span class="good">Right!</span>' : `Not quite: ${esc(Q.type === 1 ? `${Q.e.name} has ${Q.a} protons (its atomic number).` : Q.type === 2 ? `${Q.e.name} is ${/^[AEIOU]/.test(Q.a) ? 'an' : 'a'} ${Q.a.toLowerCase()}.` : Q.type === 0 ? `${Q.e.sym} is ${Q.a}.` : `${Q.e.name} is ${Q.a}.`)}`;
+      const nb = $('[data-k=next]', box); nb.hidden = false; nb.focus({ preventScroll: true });
+      nb.onclick = () => { i++; if (i < qs.length) show(); else end(); };
+    });
+  };
+  const end = () => {
+    const best = Math.max(score, +S.flags.quizBest || 0), perfect = score === qs.length;
+    box.innerHTML = `<div class="eyebrow">Element quiz</div><h2>${score} of ${qs.length}${perfect ? '!' : ''}</h2>
+      <p>${perfect ? 'A perfect round!' : score >= 7 ? 'Great work. A few more friends and you’ll know them all.' : 'Every round is practice. The Dex has every answer.'} Your best: ${best} of ${qs.length}.</p>
+      <div class="row c"><button class="btn ghost" data-k="again">Another round</button><button class="btn" data-k="done">Back to the Dex</button></div>`;
+    $('[data-k=again]', box).onclick = () => { closePanel(true); openQuiz(back); };
+    $('[data-k=done]', box).onclick = () => { closePanel(true); if (back) back(); };
+    if (perfect && !S.cos.includes('quiz')) { S.flags.quizBest = best; grant({ cos: ['quiz'] }); }
+    else if (best !== (+S.flags.quizBest || 0)) { S.flags.quizBest = best; saveGame(); }
+  };
+  show();
+}

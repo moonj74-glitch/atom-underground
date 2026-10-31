@@ -1,8 +1,8 @@
 /* ===================== ATOM UNDERGROUND — OVERWORLD EFFECTS ===================== */
 /* Purely visual: floor texture, shading where floor meets wall, shadows under people, ambient particles, and light
    (glows around fires, consoles and crystals, darker edges in caves). Nothing here reads or changes progress beyond the
-   same story flags the tiles already show. Reduce motion turns every moving effect off. Uses Math.random, never the
-   game's seeded rnd(), so effects can't change the luck of anything. */
+   same story flags the tiles already show. Reduce motion turns every moving effect off. Uses Math.random, not rnd(),
+   so effects never shift the seeded luck the tests rely on (in normal play rnd() is plain random anyway). */
 
 const FXA = a => `rgba(255,255,255,${a})`, FXD = a => `rgba(0,0,0,${a})`;
 /* each theme's floor texture, drawn over the plain floor; h and h2 are two stable random numbers for the tile */

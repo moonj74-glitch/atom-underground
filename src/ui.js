@@ -447,6 +447,7 @@ function tabDex(tb, view) {
   const list = view === 'friends' ? STORY_FRIENDS.map(k => BYSYM[k]).sort((a, b) => a.n - b.n) : have;
   tb.innerHTML = `<h2>Element Dex</h2><p class="muted">${have.length} of 118 elements met • ${story} of ${STORY_FRIENDS.length} story friends • ${labs} of ${LAB_RECORDS.length} lab records • ${shinies} shiny</p>
     <div class="seg mini" role="radiogroup" aria-label="Dex view">${[['friends', 'Story friends'], ['all', 'Everyone I’ve met'], ['table', 'Periodic table']].map(([v, l]) => `<button role="radio" aria-checked="${view === v}" data-v="${v}">${l}</button>`).join('')}</div>
+    ${have.length >= 4 ? `<div class="row"><button class="btn ghost" data-k="quiz">Element quiz</button><span class="tiny muted">${S.flags.quizBest ? `Best: ${S.flags.quizBest} of 10` : 'Ten quick questions about elements you’ve met'}</span></div>` : ''}
     <div class="frdetail" aria-live="polite"></div>
     ${view === 'table' ? `<p class="tiny muted">Bright: met. Dashed “?”: a story friend still ahead. Blue-edged: a lab record. Faint: waiting at discovery sparkles. Tap any square to see where to look. Scroll sideways to see it all.</p>
     <div class="ptwrap"><div class="ptable">${TABLE.map(cellHtml).join('')}<div class="ptgap" style="grid-row:6;grid-column:3">57–71</div><div class="ptgap" style="grid-row:7;grid-column:3">89–103</div></div></div>`
@@ -454,6 +455,7 @@ function tabDex(tb, view) {
     ${S.events.length ? `<h3>Event visitors</h3><ul class="plain">${S.events.filter(id => EVENT_FINDS[id]).map(id => `<li>✨ ${esc(EVENT_FINDS[id].name)}</li>`).join('')}</ul>` : ''}
     <p class="tiny muted">How rare a find is in this game is a game setting for fun. It is not how common an element is in nature.</p>`;
   $$('[data-v]', tb).forEach(b => b.onclick = () => tabDex(tb, b.dataset.v));
+  const qz = $('[data-k=quiz]', tb); if (qz) qz.onclick = () => { closePanel(true); openQuiz(() => openMenu('dex')); };
   $$('.fr', tb).forEach(b => b.onclick = () => showFriend(tb, b.dataset.k));
   $$('.pt', tb).forEach(b => b.onclick = () => { showFriend(tb, TABLE[+b.dataset.n - 1].sym); tb.querySelector('.frdetail').scrollIntoView({ block: 'nearest' }); });
 }
