@@ -21,6 +21,9 @@ const SCREENS = {
   'expedition beacons': () => { S.flags.gloomDone = true; expeditionConsole(); },
   'Dex (story friends)': () => openMenu('dex'),
   'Journal (Cell Atlas)': () => { Object.assign(S.flags, { transportDone: true, copyDone: true, respDone: true }); openMenu('journal'); },
+  'family badge card': () => { FAM_NEWS.push({ id: 'fam-transition', gen: ACT_GEN }); if (!S.cos.includes('fam-transition')) S.cos.push('fam-transition'); famAnnounce(() => { }); },
+  'element quiz': () => { ['H', 'He', 'Li', 'Be', 'Na', 'Mg'].forEach(k => S.friends[k] = S.friends[k] || { shiny: false, at: 1 }); openQuiz(() => { }); },
+  'hologram sims': () => { Object.assign(S.flags, { drabDone: true, smogDone: true, gloomDone: true }); openSims(); },
 };
 (async () => {
   const report = [];
