@@ -389,7 +389,7 @@ function openJoin(k, shiny, after) {
   const fr = friendInfo(k);
   SFX[shiny ? 'shiny' : 'join']();
   const sq = squish({ id: 'el', ...fr.spec }, { size: 150 });
-  const p = openPanel(`<div class="join"><div class="eyebrow">New element friend</div><div class="reveal">${shiny ? sq.replace('class="sq', 'class="sq shiny pop') : sq.replace('class="sq', 'class="sq pop')}</div>
+  const p = openPanel(`<div class="join"><div class="eyebrow">New element friend</div><div class="reveal">${fxBurst(shiny ? 24 : 16, shiny ? ['#ffd23f', '#fff6c4', '#ff9ee8', '#9ff3ff'] : null)}${shiny ? sq.replace('class="sq', 'class="sq shiny pop') : sq.replace('class="sq', 'class="sq pop')}</div>
     <h2>${fr.name} joined your crew!${shiny ? ' <span class="shinytag">✨ SHINY</span>' : ''}</h2>
     <div class="stats3"><div><b>${fr.sym}</b><span>symbol</span></div><div><b>${fr.n}</b><span>protons</span></div><div><b>+10</b><span>tokens</span></div></div>
     <p>${esc(fr.fact)}</p>${shiny ? '<p class="tiny muted">A shiny is a rare color variant. Same element, same protons, extra sparkle.</p>' : ''}
@@ -403,7 +403,7 @@ function lumCard(L, locked) {
 }
 function showLum(id, after, extra) {
   const L = LUMS.find(l => l.id === id); SFX.join();
-  const p = openPanel(`<div class="join"><div class="eyebrow">Luminary card unlocked</div>${lumCard(L)}${extra ? `<p class="tiny muted">${esc(extra)}</p>` : ''}${voiceBar()}<div class="row c"><button class="btn" data-k="ok">Collect card</button></div></div>`, 'joincard', null);
+  const p = openPanel(`<div class="join lumjoin">${fxBurst(14, ['#ffd23f', '#ffe9a8', '#ff7fbf'])}<div class="eyebrow">Luminary card unlocked</div>${lumCard(L)}${extra ? `<p class="tiny muted">${esc(extra)}</p>` : ''}${voiceBar()}<div class="row c"><button class="btn" data-k="ok">Collect card</button></div></div>`, 'joincard', null);
   wireVoice(p, () => L.name + '. ' + L.story);
   $('[data-k=ok]', p).onclick = () => { closePanel(true); if (after) after(); };
 }

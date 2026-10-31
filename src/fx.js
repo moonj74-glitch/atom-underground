@@ -230,3 +230,43 @@ function fxStatic(theme) {
   setTimeout(step, 80);
   return FXS;
 }
+
+/* ---------- the encounter arena: a backdrop tinted by the area you're in, instead of plain black ---------- */
+/* Kept dark so every hazard and its warning outline stay as easy to see as before. */
+const FXAR = { key: '', cv: null, motes: [] };
+function fxHex(h) { const n = parseInt(h.slice(1), 16); return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255); }
+function fxArenaBack(c, A, t) {
+  const W = A.cv.width, H = A.cv.height, theme = (MAPS[S.pos.map] || {}).theme, T = THEMES[theme] || THEMES.station;
+  const key = W + 'x' + H + '|' + theme;
+  if (FXAR.key !== key) {
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+    g.fillStyle = '#05030f'; g.fillRect(0, 0, W, H);
+    const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, `rgba(${fxHex(T.wallFace)},.7)`); sky.addColorStop(.7, `rgba(${fxHex(T.wall)},.25)`); sky.addColorStop(1, 'rgba(5,3,15,0)');
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    const step = W / 18; g.fillStyle = 'rgba(255,255,255,.035)';
+    for (let x = step; x < W - 1; x += step) g.fillRect(Math.round(x), 0, 1, H);
+    for (let y = step; y < H - 1; y += step) g.fillRect(0, Math.round(y), W, 1);
+    const fl = g.createLinearGradient(0, H * .7, 0, H); fl.addColorStop(0, 'rgba(0,0,0,0)'); fl.addColorStop(1, `rgba(${fxHex(T.line)},.2)`);
+    g.fillStyle = fl; g.fillRect(0, H * .7, W, H * .3);
+    FXAR.key = key; FXAR.cv = cv;
+    FXAR.motes = Array.from({ length: 22 }, () => ({ x: Math.random() * A.W, y: Math.random() * A.H, v: 2 + Math.random() * 5, p: Math.random() * 6.3 }));
+  }
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(FXAR.cv, 0, 0); c.restore();
+  if (S.set.reduced) return;
+  FXAR.motes.forEach(m => {
+    if (!A.paused) { m.y -= m.v / 60; m.p += 1 / 30; }
+    if (m.y < -2) { m.y = A.H + 2; m.x = Math.random() * A.W; }
+    c.fillStyle = fxRGBA('255,255,255', .1 + .15 * (.5 + .5 * Math.sin(m.p))); c.fillRect(m.x, m.y, 1.2, 1.2);
+  });
+}
+
+/* ---------- a burst of confetti behind a new friend or card (CSS; hidden with Reduce motion) ---------- */
+function fxBurst(n, colors) {
+  colors = colors || ['#ffd23f', '#ff7fbf', '#78f0c6', '#6fe8ff', '#c39bff'];
+  let h = '<div class="burst" aria-hidden="true">';
+  for (let i = 0; i < n; i++) {
+    const a = Math.round(i * 360 / n + Math.random() * 14 - 7), d = 70 + Math.round(Math.random() * 55);
+    h += `<i style="--a:${a}deg;--d:${d}px;--c:${colors[i % colors.length]};--w:${i % 3 ? 6 : 9}px;--dl:${(Math.random() * .15).toFixed(2)}s"></i>`;
+  }
+  return h + '</div>';
+}

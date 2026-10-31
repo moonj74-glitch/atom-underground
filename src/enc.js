@@ -356,7 +356,7 @@ function arenaTick(dt, t) {
 function drawArena(t) {
   const A = AR, c = A.cx, sc = A.cv.width / A.W;
   c.setTransform(sc, 0, 0, sc, 0, 0);
-  c.fillStyle = '#05030f'; c.fillRect(0, 0, A.W, A.H);
+  fxArenaBack(c, A, t);
   const flashOK = !S.set.reduced;
   A.haz.forEach(h => {
     const tele = h.tele > 0;
