@@ -13,6 +13,7 @@ else
   run "saves and handlers" node tests/saves.js
   run "explorer reward" node tests/explorer.js
   run "content logic" node tests/content.js
+  run "family badges and chats" node tests/families.js
   run regress node tests/regress.js
   run inputs node tests/inputs.js
   run "campaign from a new game" sh tests/campaign.sh

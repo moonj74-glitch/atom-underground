@@ -140,3 +140,43 @@ function drawOutfit(x, y, bob) {
   if (w === 'scarf') { c.fillStyle = '#ffd23f'; c.fillRect(x + 4, y + 8 + bob, 8, 2); c.fillRect(x + 10, y + 9 + bob, 2, 3); }
   if (w === 'crown') { c.fillStyle = '#9fe8ff'; c.fillRect(x + 4, y - 1 + bob, 8, 2); c.fillRect(x + 4, y - 3 + bob, 2, 2); c.fillRect(x + 7, y - 4 + bob, 2, 3); c.fillRect(x + 10, y - 3 + bob, 2, 2); }
 }
+
+/* ---------- family badges: every element of one family on the table found (cosmetic; pitch: "finish a family set") ----------
+   A family badge follows from the elements already met, so it is added in the same save as the friend that completes
+   it, and added on load to any game that already has a complete family. */
+const FAM_NAMES = { alkali: 'Alkali metals', alkaline: 'Alkaline earth metals', transition: 'Transition metals', post: 'Post-transition metals', metalloid: 'Metalloids', nonmetal: 'Nonmetals', halogen: 'Halogens', noble: 'Noble gases', lanthanide: 'Lanthanides', actinide: 'Actinides' };
+Object.keys(CATS).forEach(c => { BADGES['fam-' + c] = { icon: '⬢', name: `${FAM_NAMES[c]}: the whole family`, fam: c }; });
+const famMembers = c => TABLE.filter(e => e.cat === c).map(e => e.sym);
+function famProgress(c) { const m = famMembers(c); return { have: m.filter(k => S.friends[k]).length, of: m.length }; }
+/* state only (the caller saves): adds the badge for every family now complete */
+function familyCheck() {
+  const out = [];
+  for (const c of Object.keys(CATS)) { const id = 'fam-' + c, p = famProgress(c); if (p.have === p.of && !S.cos.includes(id)) { S.cos.push(id); out.push(id); } }
+  return out;
+}
+/* badges earned in this game session, shown after the new-friend card that completed them */
+let FAM_NEWS = [];
+function famNote(ids) { if (ids.length) FAM_NEWS.push(...ids.map(id => ({ id, gen: ACT_GEN }))); }
+function famAnnounce(after) {
+  const n = FAM_NEWS.shift();
+  if (!n) { if (after) after(); return; }
+  if (n.gen !== ACT_GEN || !S.cos.includes(n.id)) return famAnnounce(after);
+  const c = BADGES[n.id].fam, els = famMembers(c).map(k => BYSYM[k]);
+  SFX.shiny();
+  const p = openPanel(`<div class="join famjoin"><div class="eyebrow">Family badge</div><div class="reveal">${fxBurst(22)}<span class="fambadge" aria-hidden="true">⬢</span></div>
+    <h2>${esc(FAM_NAMES[c])}: the whole family!</h2>
+    <p>You’ve met every one of the ${els.length} ${esc(FAM_NAMES[c].toLowerCase())} on the periodic table.</p>
+    <div class="famrow">${els.map(e => `<span><b>${e.sym}</b><i>${e.n}</i></span>`).join('')}</div>
+    <p class="tiny muted">A family badge is a collection reward. It doesn’t change the story.</p>
+    <div class="row c"><button class="btn" data-k="ok">Brilliant!</button></div></div>`, 'joincard', null);
+  if (S.set.narr) speakText(`Family badge! ${FAM_NAMES[c]}: the whole family.`);
+  $('[data-k=ok]', p).onclick = () => { closePanel(true); famAnnounce(after); };
+  onA = () => $('[data-k=ok]', p).click();
+}
+/* the Journal's badge list: earned badges, then how far along each family is */
+function badgesHtml() {
+  const mine = S.cos.filter(id => BADGES[id]);
+  const fams = Object.keys(CATS).map(c => { const p = famProgress(c), done = S.cos.includes('fam-' + c); return `<li class="${done ? 'done' : ''}"><b>${done ? '⬢' : '⬡'} ${esc(FAM_NAMES[c])}</b> <span class="muted">${p.have} of ${p.of}</span></li>`; }).join('');
+  return `<h3>Badges</h3>${mine.length ? `<ul class="plain badges">${mine.map(id => `<li><span class="bi">${BADGES[id].icon}</span> ${esc(BADGES[id].name)}</li>`).join('')}</ul>` : '<p class="muted">No badges yet.</p>'}
+    <h3>Element families</h3><p class="tiny muted">Meet every element in a family to earn its badge.</p><ul class="plain fams">${fams}</ul>`;
+}

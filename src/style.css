@@ -276,3 +276,10 @@ body.reduced .tr-ring{animation:none}
 @keyframes burst{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(.5)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(1) rotate(200deg)}}
 body.reduced .burst{display:none}
 @media (prefers-reduced-motion:reduce){.burst{display:none}}
+
+/* family badges (collect.js) */
+.fambadge{position:relative;z-index:1;font-size:84px;line-height:1;color:#ffd23f;text-shadow:0 0 18px rgba(255,210,63,.55)}
+.famrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:.6em 0}
+.famrow span{display:flex;flex-direction:column;align-items:center;min-width:42px;padding:4px 6px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,210,63,.45)}
+.famrow b{font-size:1.05em}.famrow i{font-style:normal;font-size:.72em;opacity:.75}
+.fams li.done b{color:#ffd23f}.badges .bi{display:inline-block;min-width:1.4em;text-align:center}

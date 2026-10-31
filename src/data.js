@@ -71,6 +71,25 @@ const CHATS = [
   ['Na', 'Ne', 'Can I be in your show?! Please please please?', 'I don’t join things, sweetie. Noble gas. But you may sit in the front row.'],
   ['H', 'Ne', 'I’m from the Big Bang, you know.', 'And I was made inside a star. We both have origin stories.'],
   ['C', 'O', 'Want to make carbon dioxide sometime?', 'Only if I bring a friend. It takes two of me for one of you.'],
+  // the story friends met after Phase Zero (Oct 31): character dialogue; any science in them is listed in docs/SCIENCE.md
+  ['He', 'H', 'We’re the oldest ones here, you know.', 'Big Bang buddies! Everyone else showed up later.'],
+  ['He', 'Ar', 'Want to react with something today?', 'No. Calmly, no.'],
+  ['He', 'Ne', 'Race you to the ceiling!', 'You always win, sweetie. You’re lighter. I prefer to glow.'],
+  ['Ar', 'Ne', 'Your theater is very bright.', 'You could glow too, darling. Just add a little electricity.'],
+  ['Ga', 'Na', 'Someone PREDICTED me before anyone found me!', 'Someone predicted you?! Can someone predict ME?'],
+  ['Mg', 'Na', 'Remember: losing electrons doesn’t change who you are.', 'Eleven protons. Still me. Got it!'],
+  ['Mg', 'Ca', 'Hey, neighbor! Same column!', 'Two outer electrons each. Family resemblance.'],
+  ['Cu', 'Fe', 'Back at the market, we finally got the jobs we’re good at.', 'Wire for you. Magnet latch for me. Strong. Steady. Correct.'],
+  ['Cu', 'C', 'Graphite conducts? I thought conducting was MY job.', 'We can share the stage. Ask Neon how that went.'],
+  ['N', 'O', 'Most of the air is me, you know.', 'And the part you breathe in to stay alive? That’s me.'],
+  ['S', 'O', 'Every time fuel burns, they blame me for the smog.', 'I’m in that sulfur dioxide too. Smog framed us both.'],
+  ['S', 'Cl', 'You think I smell bad, don’t you.', 'It’s your compounds, not you. Besides, people know me from swimming pools.'],
+  ['Ca', 'Cl', 'Want to be calcium chloride sometime?', '…Fine. But I’m not sharing the spotlight.'],
+  ['Pt', 'H', 'I speed reactions up and come out exactly the same.', 'Must be nice. I just get used up.'],
+  ['P', 'K', 'Every ATP has my phosphate groups in it.', 'And every cell keeps pumping me back inside. We’re basically celebrities.'],
+  ['P', 'C', 'DNA backbone: phosphates and sugars, holding hands.', 'Sugars have carbon in them, so that’s me too. Partners!'],
+  ['K', 'Na', 'In! Out! In! Out!', 'Hey, that’s my dance too! Just the other direction.'],
+  ['Fe', 'O', 'In your blood, I help carry you around.', 'And I make sure you end up somewhere useful.'],
 ];
 
 /* ---- Luminaries unlocked in this mission ---- */

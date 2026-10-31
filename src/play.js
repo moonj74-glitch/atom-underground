@@ -467,6 +467,7 @@ function grantFriend(k, bonus = 10) { // state only; caller saves
   if (k === 'H') S.flags.hydrogen = true;
   if (k === 'Na') S.flags.naDone = true;
   if (k === 'Cl') S.flags.clDone = true;
+  famNote(familyCheck());
   return true;
 }
 function recruit(k, after) {
@@ -480,16 +481,18 @@ const FLAG_FRIENDS = { hydrogen: ['H'], naDone: ['Na'], clDone: ['Cl'], theaterD
 const FLAG_ITEMS = {};
 function repairState() {
   deriveFlags(S.flags);
-  const fixed = [];
+  const fixed = [], famBefore = FAM_NEWS.length;
   for (const [flag, ks] of Object.entries(FLAG_FRIENDS)) if (S.flags[flag]) ks.forEach(k => { if (grantFriend(k)) fixed.push(FRIENDS[k].name); });
   for (const [flag, is] of Object.entries(FLAG_ITEMS)) if (S.flags[flag]) is.forEach(i => { if (!S.items.includes(i)) { S.items.push(i); fixed.push(ITEMS[i].name); } });
   const ex = explorerCheck('load'); if (ex.applied && ex.label) fixed.push(ex.label);
-  let changed = fixed.length > 0;
+  const fam = FAM_NEWS.splice(famBefore).map(n => n.id).concat(familyCheck()); // badges found while loading are announced here, not after a later card
+  let changed = fixed.length > 0 || fam.length > 0;
   if ((S.flags.naDone || S.flags.clDone) && !S.lums.includes('mendeleev')) { S.lums.push('mendeleev'); changed = true; }
   if (!changed) return;
   /* "Recovered" is only said after the repaired game was saved and read back; if not, the repair stays in memory and
      the player is told it isn't saved yet. The notice is dropped if a different game or player is active by then. */
   const live = activationScope(), res = saveVerified(), what = fixed.join(', ');
+  if (fam.length) setTimeout(() => { if (live()) toast(`New badge${fam.length > 1 ? 's' : ''}: ${fam.map(id => BADGES[id].name).join(', ')}`, 4000); }, what ? 4300 : 900);
   if (!what) return;
   setTimeout(() => { if (!live()) return; toast(res === 'ok' ? `Recovered: ${what}.` : `Found ${what} for this game, but couldn’t confirm it saved. Copy a Save Code from Menu → Save.`, res === 'ok' ? 3500 : 5200); }, 600);
 }
