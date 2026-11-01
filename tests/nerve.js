@@ -23,7 +23,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await t.panelClick('[data-k=nerve]'); await t.waitMode('dialog', 9000);
   const arrive = await heard();
   const where = await t.where(), d0 = await disk();
-  check(where.map === 'nerve' && d0.flags.nerveArrive === true && arrive.some(l => /^bro\|.*Mom’s fingertip/.test(l)) && arrive.some(l => /^mom\|.*imagining it/.test(l)), 'the Shrink Drive arrives in a nerve cell from Mom’s fingertip; saved');
+  check(where.map === 'nerve' && d0.flags.nerveArrive === true && arrive.some(l => /^bro\|.*near her spine/.test(l)) && arrive.some(l => /^mom\|.*imagining it/.test(l)), 'the Shrink Drive arrives in the nerve cell that moves Mom’s radio-button finger (its cell body near her spine); saved');
   const pulse = await ev(() => { const A = __au.AREAS.nerve, xs = []; const c = { set fillStyle(v) { }, get fillStyle() { return ''; }, fillRect(x) { xs.push(Math.round(x)); } }; for (const ph of [0, 700, 1400, 2100]) A.fx(c, 2600 * 10 + ph, CAM.x, CAM.y, CAM.ox, CAM.oy); return new Set(xs.map(x => Math.round(x / 16))).size; });
   check(pulse >= 4, `the signal flashes from gap to gap down the axon (${pulse} different places)`);
   await t.shot('nerve-arrive');
@@ -32,7 +32,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   check(await t.use(7, 9), 'walked to the signal console in the cell body');
   for (const i of [0, 2, 1, 3, 4]) await p.click(`#panel .card2[data-i="${i}"]`);
   await p.click('[data-k=check]'); await p.waitForTimeout(150);
-  check(/Step 2 isn’t right yet\. First the sodium channels open/.test(await p.textContent('#panel .fb')), 'potassium before sodium is corrected: sodium rushes in first');
+  check(/Step 2 isn’t right yet\. First, sodium channels open/.test(await p.textContent('#panel .fb')), 'potassium before sodium is corrected: sodium rushes in first');
   for (const i of [1, 2, 3, 4]) await p.click(`#panel .card2[data-i="${i}"]`);
   await p.click('[data-k=check]'); await p.waitForTimeout(1700); await t.talkThrough(); await t.closeCards();
   const d1 = await disk();
@@ -41,7 +41,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   // ---- down the axon to the gap (a wrong answer first)
   check(await t.use(24, 3), 'walked down the axon to the gap console');
   await p.click('#panel .opt:has-text("joined into one")'); await p.waitForTimeout(150);
-  check(/There is a gap/.test(await p.textContent('#panel .fb')) && !(await disk()).flags.nerveGapDone, 'a wrong answer explains itself and nothing is saved');
+  check(/muscle fiber’s membrane/.test(await p.textContent('#panel .fb')) && !(await disk()).flags.nerveGapDone, 'a wrong answer explains itself and nothing is saved');
   await p.click('#panel .opt:has-text("Chemical messengers are released")'); await p.waitForTimeout(1700);
   const done = await heard(); await t.closeCards();
   const d2 = await disk();

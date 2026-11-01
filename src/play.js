@@ -168,6 +168,7 @@ function render(t) {
   FOL.forEach(fo => { if (fo.kind !== 'buddy') fxShadow(lctx, Math.round(fo.fx - cx + ox), Math.round(fo.fy - cy + oy), fo.kind === 'fox' ? 10 : 12); });
   if (S.style === 'rockstar') fxShadow(lctx, Math.round(P.fx - cx + ox), Math.round(P.fy - cy + oy), 12);
   fxDust(lctx, t, theme, cx, cy, ox, oy);
+  const AF = AREAS[S.pos.map]; if (AF && AF.fx) AF.fx(lctx, t, cx, cy, ox, oy); // an area's own moving picture on the floor (the nerve signal), under everyone
   // actors sorted by y
   const actors = [];
   ENTS.forEach(e => { if (!e.hidden) actors.push({ y: e.y * TS, draw: () => drawEnt(e, t) }); });
@@ -176,7 +177,6 @@ function render(t) {
   actors.sort((a, b) => a.y - b.y).forEach(a => a.draw());
   fxParty(lctx, t, cx, cy, ox, oy); // bunting, lanterns and confetti after the ending (party.js)
   fxEmote(lctx, t, cx, cy, ox, oy);
-  const AF = AREAS[S.pos.map]; if (AF && AF.fx) AF.fx(lctx, t, cx, cy, ox, oy); // an area's own moving picture (the nerve signal)
   fxIdle(lctx, t, cx, cy, ox, oy);
   fxParticles(lctx, t, theme, cx, cy, ox, oy);
   fxLight(lctx, t, theme, cx, cy, ox, oy);
