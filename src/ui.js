@@ -449,7 +449,7 @@ function tabDex(tb, view) {
   const cellHtml = e => {
     const mine = S.friends[e.sym], w = dexWhere(e.sym).k;
     const cls = mine ? 'have' : w === 'story' ? 'mission' : w === 'lab' ? 'lab' : 'future';
-    return `<button class="pt ${cls} ${mine && mine.shiny ? 'shn' : ''}" style="grid-row:${e.row + (e.row >= 9 ? 1 : 0)};grid-column:${e.col}" data-n="${e.n}" aria-label="${e.name}, ${mine ? 'found' : 'not found yet'}"><i>${e.n}</i><b>${mine || w !== 'story' ? e.sym : '?'}</b></button>`;
+    return `<button class="pt ${cls} ${mine && mine.shiny ? 'shn' : ''} ${S.cos.includes('fam-' + e.cat) ? 'famdone' : ''}" style="grid-row:${e.row + (e.row >= 9 ? 1 : 0)};grid-column:${e.col}" data-n="${e.n}" aria-label="${e.name}, ${mine ? 'found' : 'not found yet'}"><i>${e.n}</i><b>${mine || w !== 'story' ? e.sym : '?'}</b></button>`;
   };
   const sq = (k, sil) => { const f = S.friends[k], q = squish({ id: 'el', ...elSpec(k) }, { size: 56, sil }); return f && f.shiny ? q.replace('class="sq', 'class="sq shiny') : q; };
   const list = view === 'friends' ? STORY_FRIENDS.map(k => BYSYM[k]).sort((a, b) => a.n - b.n) : have;
