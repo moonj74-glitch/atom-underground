@@ -342,12 +342,14 @@ function drawPostcards(root) {
     // the crew, posing on the open floor nearest the middle (fox, Captain, Dad side by side)
     const open = (xx, yy) => yy >= 0 && yy < ch && xx >= 0 && xx < cw && !SOLID.has(g[cy + yy][cx + xx]);
     let spot = [5, 3], best = 1e9;
-    for (let yy = 0; yy < ch; yy++) for (let xx = 1; xx < cw - 1; xx++) if (open(xx - 1, yy) && open(xx, yy) && open(xx + 1, yy)) { const d = Math.abs(xx - 5.5) + Math.abs(yy - 3) * 1.5; if (d < best) { best = d; spot = [xx, yy]; } }
+    const bud = buddySym(), need = bud ? 2 : 1; // with a walking friend, room for one more on the right
+    for (let yy = 0; yy < ch; yy++) for (let xx = 1; xx < cw - need; xx++) if (open(xx - 1, yy) && open(xx, yy) && open(xx + 1, yy) && (!bud || open(xx + 2, yy))) { const d = Math.abs(xx - 5.5) + Math.abs(yy - 3) * 1.5; if (d < best) { best = d; spot = [xx, yy]; } }
     const px = spot[0] * TS, py = spot[1] * TS;
     if (S.style === 'rockstar') { drawSprite(x, SPR.personDown, px, py, capPal(), false); x.fillStyle = '#ff7fbf'; x.fillRect(px + 2, py + 5, 2, 3); x.fillRect(px + 12, py + 5, 2, 3); fxCrew(x, 'cap', 'down', px, py, false); }
     else { const [m, l] = CAPTAIN_COLORS[S.color] || CAPTAIN_COLORS.pink; drawSprite(x, SPR.blob, px, py + 2, blobPal(m, l), false); x.fillStyle = '#ffffff'; x.fillRect(px + 4, py + 1, 8, 2); }
     drawSprite(x, SPR.personDown, px + 16, py, PALS.dad, false); fxCrew(x, 'dad', 'down', px + 16, py, false);
     drawSprite(x, SPR.fox, px - 15, py + 4, PALS.fox, false);
+    if (bud) { const F = FRIENDS[bud]; drawSprite(x, SPR.blob, px + 32, py + 2, blobPal(...(F ? F.pix : catPix(bud))), false); fxFamily(x, bud, px + 32, py + 2); }
     const o = cv.getContext('2d'); o.imageSmoothingEnabled = false; o.drawImage(lo, 0, 0, cv.width, cv.height);
   });
 }
