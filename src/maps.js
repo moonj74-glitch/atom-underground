@@ -67,9 +67,9 @@ const TILE_EXT = {
   'V': (c, R, floor) => { floor(); R('#5b514b', 6, 6, 4, 10); R(S.flags.smogDone ? '#4ac87a' : '#c0182a', 2, 2, 12, 4); R('#2a221e', 7, 3, 2, 2); },
   't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
   'W': (c, R, floor, h, t, th, tx, ty) => {
-    if (th === 'pond') { // the outer layer, fringed with cilia that beat in waves along it (still with Reduce motion)
+    if (th === 'pond') { // the outer layer, fringed with cilia (only on the side facing the open cell) that beat in waves along it (still with Reduce motion)
       R('#7ac4b8', 0, 0, 16, 16); R('#a0e0d4', 0, 0, 16, 2); R('#5a9a90', 0, 14, 16, 2);
-      const open = (dx, dy) => { const ch = cell(tx + dx, ty + dy); return !!ch && ch !== '>' && !SOLID.has(ch); }, // hairs only on the side facing the open cell ph = k => S.set.reduced ? 0 : Math.round(Math.sin(t / 160 - (tx + ty) * .8 - k * .7) * 1.4);
+      const open = (dx, dy) => { const ch = cell(tx + dx, ty + dy); return !!ch && ch !== '>' && !SOLID.has(ch); }, ph = k => S.set.reduced ? 0 : Math.round(Math.sin(t / 160 - (tx + ty) * .8 - k * .7) * 1.4);
       for (let k = 0; k < 4; k++) { const p = 2 + k * 4, w = ph(k);
         if (open(0, 1)) { R('#bfeee4', p, 12, 1, 2); R('#e8fffa', p + w, 14, 1, 2); } // each hair: a fixed root and a tip that sways
         if (open(0, -1)) { R('#bfeee4', p, 2, 1, 2); R('#e8fffa', p + w, 0, 1, 2); }
