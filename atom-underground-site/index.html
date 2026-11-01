@@ -347,6 +347,12 @@ body.reduced .ti-sky i,.ti-sky.still i{animation:none;opacity:.22;bottom:auto;to
 .ti-crew{display:flex;justify-content:center;gap:14px;margin:-4px 0 6px}
 .ti-crew span{display:flex;flex-direction:column;align-items:center;gap:2px}
 .ti-crew i{font-style:normal;font-size:.72rem;opacity:.75}
+/* the encounter's portrait floats gently */
+#encArt .sq{animation:encfloat 2.6s ease-in-out infinite}
+@keyframes encfloat{50%{transform:translateY(-4px)}}
+body.reduced #encArt .sq{animation:none}
+@media (prefers-reduced-motion:reduce){#encArt .sq{animation:none}}
+.pt.famdone{box-shadow:inset 0 0 0 2px #ffd23f}
 </style>
 </head>
 <body data-mode="title">
@@ -381,7 +387,7 @@ body.reduced .ti-sky i,.ti-sky.still i{animation:none;opacity:.22;bottom:auto;to
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-01-74600d3';
+<script>const BUILD_ID = '2026-11-01-2f46f87';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -1437,7 +1443,15 @@ function fxGranules(R, h, h2, a) {
   const c = FXA(a);
   for (let i = 0; i < 2; i++) { const k = hash((h * 977 | 0) + i * 17, (h2 * 619 | 0)); if (k > .55) continue; const x = 1 + (k * 23 | 0) % 12, y = 1 + (k * 151 | 0) % 12; R(c, x + 1, y, 1, 3); R(c, x, y + 1, 3, 1); }
 }
-function fxFloor(R, theme, h, tx, ty) { const f = FLOOR_DECOR[theme]; if (f) f(R, h, hash(tx * 7 + 3, ty * 13 + 11)); }
+function fxFloor(R, theme, h, tx, ty) {
+  const f = FLOOR_DECOR[theme]; if (f) f(R, h, hash(tx * 7 + 3, ty * 13 + 11));
+  // inside a cell: faint fibres that run on across the floor (texture only)
+  if (CELLISH.includes(theme) || theme === 'plant' || theme === 'bact') {
+    const a = S.flags.gloomDone || theme === 'plant' || theme === 'bact' ? .1 : .065;
+    if ((tx - ty) % 9 === 0) for (let i = 0; i < 16; i += 2) R(FXA(a), i, i, 2, 1);
+    if ((tx + ty) % 11 === 0) for (let i = 0; i < 16; i += 2) R(FXA(a), 15 - i, i, 1, 2);
+  }
+}
 
 /* shading where floor meets wall, and a bright edge where water meets land; worked out once per map, not every frame */
 const FX_WALL = new Set(['#', 'X']), FX_WATER = new Set(['w', '~', 'e', 'a']);
@@ -1728,7 +1742,13 @@ const FX_SHADOWED = new Set(['person', 'villain', 'fox', 'eraser', 'fog', 'stati
    heart. Only in the world, only while nobody moves; off with Reduce motion. ---------- */
 const FX_HEART = ['.x.x.', 'xxxxx', '.xxx.', '..x..'], FX_NOTE = ['..xx', '..x.', '..x.', 'xxx.', 'xx..'];
 function fxIdle(ctx, t, cx, cy, ox, oy) {
+  if (!S.set.reduced && MUS.want === 'camp' && MODE === 'dialog') { // Dad plays during a campfire rest
+    FOL.forEach((fo, i) => { if (fo.kind !== 'dad') return; const ph = (t % 1600) / 1600, x = Math.round(fo.fx - cx + ox), y = Math.round(fo.fy - cy + oy);
+      ctx.fillStyle = fxRGBA('255,214,120', ph < .8 ? 1 : (1 - ph) * 5); FX_NOTE.forEach((r, j) => { for (let k = 0; k < r.length; k++) if (r[k] === 'x') ctx.fillRect(x + 11 + Math.round(Math.sin(ph * 6) * 2) + k, y - 3 - Math.round(ph * 9) + j, 1, 1); }); });
+    return;
+  }
   if (!FX.idle || P.moving || MODE !== 'world' || Object.values(KEYS).some(Boolean)) { FX.idle = t; return; }
+  momCheckin(t - FX.idle, t);
   if (S.set.reduced || t - FX.idle < 5000) return;
   const ph = ((t - FX.idle - 5000) % 2600) / 2600, rise = Math.round(ph * 7), a = ph < .15 ? ph / .15 : ph > .75 ? (1 - ph) / .25 : 1;
   const pix = (rows, x, y, rgb) => { ctx.fillStyle = `rgba(${rgb},${a.toFixed(2)})`; rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === 'x') ctx.fillRect(x + i, y + j, 1, 1); }); };
@@ -1768,7 +1788,7 @@ function fxVersus(id, def) {
   const C = def.custom, name = $('#encName').textContent, art = $('#encArt').innerHTML;
   const v = document.createElement('div'); v.className = 'vs' + (S.set.reduced ? ' still' : ''); v.setAttribute('aria-hidden', 'true');
   v.innerHTML = `<div class="vs-side vs-cap">${capSquish()}</div><div class="vs-mid"><b>VS</b><span>${esc(name)}</span></div><div class="vs-side vs-foe">${art}</div>`;
-  el.appendChild(v);
+  el.appendChild(v); SFX.stamp();
   setTimeout(() => v.remove(), S.set.reduced ? 900 : 1500);
 }
 /* Drab's crate and Smog's particle filter (crew.js), after their defeats */
@@ -1811,7 +1831,7 @@ function fxBeaten(id) {
   const b = document.createElement('div'); b.id = 'beaten'; b.setAttribute('aria-hidden', 'true');
   b.className = S.set.reduced ? 'still' : '';
   b.innerHTML = `<div class="bt-art">${art}</div>${S.set.reduced ? '' : fxBurst(18, ['#ffffff', '#ffd23f', '#9ff3ff', '#ff9ee8'])}`;
-  document.body.appendChild(b);
+  document.body.appendChild(b); SFX.shiny();
   setTimeout(() => b.remove(), S.set.reduced ? 600 : 1300);
 }
 
@@ -1831,6 +1851,15 @@ function fxBubble(c, t) {
   c.beginPath(); c.moveTo(sx - 2 * sc, y + h); c.lineTo(sx, y + h + 3 * sc); c.lineTo(sx + 2 * sc, y + h); c.closePath(); c.fill();
   c.fillStyle = '#1b1030'; lines.forEach((l, i) => c.fillText(l, x + w / 2, y + pad * .7 + fs * .62 + i * fs * 1.25));
   c.restore();
+}
+
+/* a shiny walking friend twinkles: a small star appears at a few spots around it in turn */
+function fxTwinkle(ctx, x, y, t) {
+  if (S.set.reduced) { ctx.fillStyle = '#fff6c4'; ctx.fillRect(x + 13, y + 1, 1, 1); return; }
+  const spots = [[13, 1], [1, 4], [12, 9], [3, 0]], k = (t / 260 | 0) % (spots.length * 2);
+  if (k % 2) return;
+  const [sx, sy] = spots[k / 2];
+  ctx.fillStyle = '#fff6c4'; ctx.fillRect(x + sx, y + sy - 1, 1, 3); ctx.fillRect(x + sx - 1, y + sy, 3, 1);
 }
 
 /* ===================== ATOM UNDERGROUND — CORE (state, saves, audio, voice, input) ===================== */
@@ -2377,7 +2406,7 @@ function drawPlayer(t) {
 }
 function drawFollower(fo, t) {
   const x = Math.round(fo.fx - CAM.x + CAM.ox), y = Math.round(fo.fy - CAM.y + CAM.oy);
-  if (fo.kind === 'buddy') { const F = FRIENDS[fo.sym], dy = 2 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 260 + 1))); drawSprite(lctx, SPR.blob, x, y + dy, blobPal(...(F ? F.pix : catPix(fo.sym))), false); fxFamily(lctx, fo.sym, x, y + dy); return; }
+  if (fo.kind === 'buddy') { const F = FRIENDS[fo.sym], dy = 2 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 260 + 1))); drawSprite(lctx, SPR.blob, x, y + dy, blobPal(...(F ? F.pix : catPix(fo.sym))), false); fxFamily(lctx, fo.sym, x, y + dy); if (S.friends[fo.sym] && S.friends[fo.sym].shiny) fxTwinkle(lctx, x, y + dy, t); return; }
   if (fo.kind === 'fox') drawSprite(lctx, SPR.fox, x, y + 3 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 200))), PALS.fox, fo.fx > P.fx);
   else { const dir = fo.fx < P.fx - 4 ? 'right' : fo.fy > P.fy ? 'up' : 'down', flip = fo.fx > P.fx + 4; drawSprite(lctx, dir === 'right' ? SPR.personSide : dir === 'up' ? SPR.personUp : SPR.personDown, x, y, PALS.dad, flip); fxCrew(lctx, 'dad', dir, x, y, flip); }
 }
@@ -3156,7 +3185,7 @@ function tabDex(tb, view) {
   const cellHtml = e => {
     const mine = S.friends[e.sym], w = dexWhere(e.sym).k;
     const cls = mine ? 'have' : w === 'story' ? 'mission' : w === 'lab' ? 'lab' : 'future';
-    return `<button class="pt ${cls} ${mine && mine.shiny ? 'shn' : ''}" style="grid-row:${e.row + (e.row >= 9 ? 1 : 0)};grid-column:${e.col}" data-n="${e.n}" aria-label="${e.name}, ${mine ? 'found' : 'not found yet'}"><i>${e.n}</i><b>${mine || w !== 'story' ? e.sym : '?'}</b></button>`;
+    return `<button class="pt ${cls} ${mine && mine.shiny ? 'shn' : ''} ${S.cos.includes('fam-' + e.cat) ? 'famdone' : ''}" style="grid-row:${e.row + (e.row >= 9 ? 1 : 0)};grid-column:${e.col}" data-n="${e.n}" aria-label="${e.name}, ${mine ? 'found' : 'not found yet'}"><i>${e.n}</i><b>${mine || w !== 'story' ? e.sym : '?'}</b></button>`;
   };
   const sq = (k, sil) => { const f = S.friends[k], q = squish({ id: 'el', ...elSpec(k) }, { size: 56, sil }); return f && f.shiny ? q.replace('class="sq', 'class="sq shiny') : q; };
   const list = view === 'friends' ? STORY_FRIENDS.map(k => BYSYM[k]).sort((a, b) => a.n - b.n) : have;
@@ -6415,6 +6444,42 @@ const CAMP_TALKS = [
     ['bro', 'You finished a whole family on the periodic table! That’s going on the slide.'],
     ['dad', 'He’s going to need a second slide.'],
     ['bro', '…I have been thinking about a second slide.']] },
+  // middles of the acts and the expeditions (added later; each still keeps to its part of the story)
+  { id: 'ct18', title: 'Twins', when: f => f.minesArrive && !f.drabDone, lines: [
+    ['mom', 'The carbon twins have the same number of protons and different numbers of neutrons. Both are still carbon.'],
+    ['dad', 'Like me and my brother. Same family, different haircuts.'],
+    ['bro', 'You don’t have a brother.'],
+    ['dad', '…It was a hypothetical brother.']] },
+  { id: 'ct19', title: 'Market day', when: f => f.marketArrive && !f.drabDone, lines: [
+    ['bro', 'For the record, I bought nothing at the Material Market.'],
+    ['dad', 'He bought three things.'],
+    ['bro', 'Two things and a gift. The gift doesn’t count.'],
+    ['fox', '(The Cuddle Fox is wearing the gift. It is a very small hat.)']] },
+  { id: 'ct20', title: 'Never lost', when: f => f.worksArrive && !f.smogDone, lines: [
+    ['mom', 'Smog’s logs say atoms disappear in reactions. They don’t. They rearrange into new substances.'],
+    ['bro', 'Atoms: never lost, just rearranged. Like my socks.'],
+    ['dad', 'Your socks are definitely lost.']] },
+  { id: 'ct21', title: 'Chill', when: f => f.springsArrive && !f.smogDone, lines: [
+    ['mom', 'Neutralizing the acidic water helps. Stopping whatever makes it acidic matters even more.'],
+    ['Ca', 'Limestone, at your service.'],
+    ['dad', 'Calcium: the calming element.'],
+    ['Ca', 'I prefer “chill.”']] },
+  { id: 'ct22', title: 'The library', when: f => f.nucArrive && !f.gloomDone, lines: [
+    ['bro', 'A library inside a nucleus. Do they charge late fees?'],
+    ['mom', 'No borrowing at all. The instructions stay in the library; copies go out to do the work.'],
+    ['bro', 'Honestly, a great system.']] },
+  { id: 'ct23', title: 'The nickname', when: f => f.mitoArrive && !f.gloomDone, lines: [
+    ['dad', 'Everybody calls the mitochondria the powerhouse of the cell.'],
+    ['bro', 'Everybody.'],
+    ['mom', 'It’s a fair nickname. Just remember the rest of the cell is busy too.']] },
+  { id: 'ct24', title: 'Overachievers', when: f => f.plantArrive, lines: [
+    ['mom', 'Plant cells have chloroplasts AND mitochondria. Both, working side by side.'],
+    ['dad', 'Overachievers.'],
+    ['bro', 'I respect it.']] },
+  { id: 'ct25', title: 'Small but mighty', when: f => f.bactArrive, lines: [
+    ['bro', 'No nucleus, but it still has DNA. Respect.'],
+    ['dad', 'Small, and it still gets the job done. Like a good fox.'],
+    ['fox', '(The Cuddle Fox agrees completely.)']] },
 ];
 /* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
 function campTalk() {
@@ -6594,6 +6659,18 @@ function logHtml() {
     ['Shiny friends', shiny], ['Villains beaten', `${bosses} of 4`], ['Campfire rests', +f.rests || 0], ['Campfire talks heard', `${talks} of ${CAMP_TALKS.length}`],
     ['Wishes made', S.wishes || 0], ['Badges', S.cos.filter(c => BADGES[c]).length], ['Discovery Tokens', S.tokens]];
   return `<h3>Captain’s log</h3><dl class="caplog">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>`;
+}
+
+/* ---------- Mom checks in over the radio when the Captain has stood still for a while (a toast; nothing stops) ----------
+   At most once every few minutes, only in the world, never at the station (she's right there). */
+const MOM_CHECKINS = ['📻 Mom: Still there, Captain? Take all the time you need.',
+  '📻 Mom: Bro wants to know if you’ve tried pressing A on everything. He says it’s “being thorough.”',
+  '📻 Mom: Dad says the fox says hi. The fox did not actually say anything.',
+  '📻 Mom: If you’re stuck, the radio button has hints. No rush, though.'];
+const CHECKIN = { last: -Infinity, i: 0 };
+function momCheckin(idleMs, t) {
+  if (idleMs < 90000 || t - CHECKIN.last < 240000 || S.pos.map === 'station' || MODE !== 'world') return;
+  CHECKIN.last = t; toast(MOM_CHECKINS[CHECKIN.i++ % MOM_CHECKINS.length], 5200);
 }
 
 /* ===================== ATOM UNDERGROUND — TITLE, PLAYERS, BOOT ===================== */
