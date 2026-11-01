@@ -203,7 +203,12 @@ function drawTile(ctx, ch, tx, ty, px, py, theme, t, below) {
       break;
     }
     case '.': floor(); break;
-    case ',': R('#2f6e63', 0, 0, 16, 16); for (let i = 0; i < 4; i++) R('#4fa38f', ((h * 131 * (i + 1)) | 0) % 15, ((h * 71 * (i + 2)) | 0) % 15, 1, 2); break;
+    case ',': R('#2f6e63', 0, 0, 16, 16); for (let i = 0; i < 4; i++) R('#4fa38f', ((h * 131 * (i + 1)) | 0) % 15, ((h * 71 * (i + 2)) | 0) % 15, 1, 2);
+      if (theme === 'under' && S.flags.bossDone && h > .45) { // Tag Town's colors came back: flowers in the grass
+        const k = hash(tx * 13 + 5, ty * 7 + 1), fx = 2 + (k * 97 | 0) % 11, fy = 2 + (k * 61 | 0) % 11, col = ['#ff9ee8', '#ffd23f', '#78f0c6', '#c39bff'][(k * 4) | 0];
+        R(col, fx + 1, fy, 1, 1); R(col, fx, fy + 1, 3, 1); R(col, fx + 1, fy + 2, 1, 1); R('#fff6c0', fx + 1, fy + 1, 1, 1); R('#4fa38f', fx + 1, fy + 3, 1, 2);
+      }
+      break;
     case 'g': R(S.flags.bossDone ? (h < .5 ? '#6b5bb0' : '#7a6ac0') : (h < .5 ? '#7d7d86' : '#868690'), 0, 0, 16, 16); R(S.flags.bossDone ? '#8c7ccc' : '#9a9aa3', (h * 11 | 0), (h * 7 | 0) + 4, 2, 1); break;
     case '*': case '%': {
       floor();

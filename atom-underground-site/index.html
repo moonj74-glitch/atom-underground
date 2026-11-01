@@ -417,7 +417,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-01-cebf142+';
+<script>const BUILD_ID = '2026-11-01-f8216e3+';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -1306,7 +1306,12 @@ function drawTile(ctx, ch, tx, ty, px, py, theme, t, below) {
       break;
     }
     case '.': floor(); break;
-    case ',': R('#2f6e63', 0, 0, 16, 16); for (let i = 0; i < 4; i++) R('#4fa38f', ((h * 131 * (i + 1)) | 0) % 15, ((h * 71 * (i + 2)) | 0) % 15, 1, 2); break;
+    case ',': R('#2f6e63', 0, 0, 16, 16); for (let i = 0; i < 4; i++) R('#4fa38f', ((h * 131 * (i + 1)) | 0) % 15, ((h * 71 * (i + 2)) | 0) % 15, 1, 2);
+      if (theme === 'under' && S.flags.bossDone && h > .45) { // Tag Town's colors came back: flowers in the grass
+        const k = hash(tx * 13 + 5, ty * 7 + 1), fx = 2 + (k * 97 | 0) % 11, fy = 2 + (k * 61 | 0) % 11, col = ['#ff9ee8', '#ffd23f', '#78f0c6', '#c39bff'][(k * 4) | 0];
+        R(col, fx + 1, fy, 1, 1); R(col, fx, fy + 1, 3, 1); R(col, fx + 1, fy + 2, 1, 1); R('#fff6c0', fx + 1, fy + 1, 1, 1); R('#4fa38f', fx + 1, fy + 3, 1, 2);
+      }
+      break;
     case 'g': R(S.flags.bossDone ? (h < .5 ? '#6b5bb0' : '#7a6ac0') : (h < .5 ? '#7d7d86' : '#868690'), 0, 0, 16, 16); R(S.flags.bossDone ? '#8c7ccc' : '#9a9aa3', (h * 11 | 0), (h * 7 | 0) + 4, 2, 1); break;
     case '*': case '%': {
       floor();
@@ -1549,7 +1554,29 @@ function fxGranules(R, h, h2, a) {
   const c = FXA(a);
   for (let i = 0; i < 2; i++) { const k = hash((h * 977 | 0) + i * 17, (h2 * 619 | 0)); if (k > .55) continue; const x = 1 + (k * 23 | 0) % 12, y = 1 + (k * 151 | 0) % 12; R(c, x + 1, y, 1, 3); R(c, x, y + 1, 3, 1); }
 }
+/* cobbled paths on a map's plain floor (ground only: nobody is blocked), as runs of tiles [x1, y1, x2, y2]. Tag Town's
+   join the pad to the theater, the market, Tag Square and the bridge. PATH_MAP names the map being drawn when that
+   isn't the one the Captain is on (postcards). */
+const PATHS = { town: [[15, 5, 15, 17], [6, 5, 26, 5], [10, 11, 20, 11], [22, 11, 26, 11]] }, PATH_SET = {};
+let PATH_MAP = null;
+function fxOnPath(tx, ty) {
+  const m = PATH_MAP || S.pos.map; if (!PATHS[m]) return false;
+  const set = PATH_SET[m] || (PATH_SET[m] = new Set(PATHS[m].flatMap(([x1, y1, x2, y2]) => { const out = []; for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) out.push(x + ',' + y); return out; })));
+  return set.has(tx + ',' + ty) && cell(tx, ty) === '.';
+}
+function fxPath(R, h, tx, ty) {
+  R('rgba(40,30,70,.22)', 0, 0, 16, 16); // grout
+  const off = ty % 2 ? 4 : 0;
+  for (const [x, y] of [[off - 7, 1], [off + 1, 1], [off + 9, 1], [-4 + off + 1, 9], [off + 5, 9], [off + 13, 9]]) {
+    const x0 = Math.max(0, x), x1 = Math.min(16, x + 7); if (x1 - x0 < 2) continue;
+    const k = hash(tx * 31 + x + 40, ty * 17 + y), lit = S.flags.bossDone, c = k < .5 ? (lit ? 'rgba(196,184,236,.5)' : 'rgba(178,178,186,.45)') : (lit ? 'rgba(176,164,222,.5)' : 'rgba(160,160,170,.45)'); // gray until Tag Town's colors come back
+    R(c, x0, y + 1, x1 - x0, 5); R(c, Math.max(x0, x + 1), y, Math.min(x1, x + 6) - Math.max(x0, x + 1), 7);
+    if (x + 1 >= 0 && x + 3 <= 16) R('rgba(255,255,255,.22)', x + 1, y + 1, 2, 1);
+    R('rgba(30,20,60,.25)', Math.max(x0, x + 1), y + 6, Math.min(x1, x + 6) - Math.max(x0, x + 1), 1);
+  }
+}
 function fxFloor(R, theme, h, tx, ty) {
+  if (fxOnPath(tx, ty)) return fxPath(R, h, tx, ty);
   const f = FLOOR_DECOR[theme]; if (f) f(R, h, hash(tx * 7 + 3, ty * 13 + 11));
   // inside a cell: faint fibres that run on across the floor (texture only)
   if (CELLISH.includes(theme) || theme === 'plant' || theme === 'bact' || theme === 'cheek' || theme === 'yeast') {
@@ -7390,9 +7417,9 @@ function drawPostcards(root) {
     const g = areaRows(c.map, S.flags), H = g.length, W = g[0].length, cw = 12, ch = 7;
     const cx = c.at ? c.at[0] : Math.max(0, Math.min(W - cw, Math.round(W / 2 - cw / 2))), cy = c.at ? c.at[1] : Math.max(0, Math.min(H - ch, Math.round(H / 2 - ch / 2)));
     const lo = document.createElement('canvas'); lo.width = cw * TS; lo.height = ch * TS; const x = lo.getContext('2d');
-    const keepG = GRID, keepW = MAPW, keepH = MAPH; GRID = g; MAPW = W; MAPH = H; // drawTile reads neighbours through cell()
+    const keepG = GRID, keepW = MAPW, keepH = MAPH; GRID = g; MAPW = W; MAPH = H; PATH_MAP = c.map; // drawTile reads neighbours through cell()
     try { for (let y = 0; y < ch; y++) for (let xx = 0; xx < cw; xx++) drawTile(x, g[cy + y][cx + xx], cx + xx, cy + y, xx * TS, y * TS, M.theme, 0, cell(cx + xx, cy + y + 1)); }
-    finally { GRID = keepG; MAPW = keepW; MAPH = keepH; }
+    finally { GRID = keepG; MAPW = keepW; MAPH = keepH; PATH_MAP = null; }
     // the crew, posing on the open floor nearest the middle (fox, Captain, Dad side by side)
     const open = (xx, yy) => yy >= 0 && yy < ch && xx >= 0 && xx < cw && !SOLID.has(g[cy + yy][cx + xx]);
     let spot = c.spot || [5, 3], best = c.spot ? -1 : 1e9; // a postcard can fix where the crew stand

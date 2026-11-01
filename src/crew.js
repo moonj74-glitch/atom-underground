@@ -463,9 +463,9 @@ function drawPostcards(root) {
     const g = areaRows(c.map, S.flags), H = g.length, W = g[0].length, cw = 12, ch = 7;
     const cx = c.at ? c.at[0] : Math.max(0, Math.min(W - cw, Math.round(W / 2 - cw / 2))), cy = c.at ? c.at[1] : Math.max(0, Math.min(H - ch, Math.round(H / 2 - ch / 2)));
     const lo = document.createElement('canvas'); lo.width = cw * TS; lo.height = ch * TS; const x = lo.getContext('2d');
-    const keepG = GRID, keepW = MAPW, keepH = MAPH; GRID = g; MAPW = W; MAPH = H; // drawTile reads neighbours through cell()
+    const keepG = GRID, keepW = MAPW, keepH = MAPH; GRID = g; MAPW = W; MAPH = H; PATH_MAP = c.map; // drawTile reads neighbours through cell()
     try { for (let y = 0; y < ch; y++) for (let xx = 0; xx < cw; xx++) drawTile(x, g[cy + y][cx + xx], cx + xx, cy + y, xx * TS, y * TS, M.theme, 0, cell(cx + xx, cy + y + 1)); }
-    finally { GRID = keepG; MAPW = keepW; MAPH = keepH; }
+    finally { GRID = keepG; MAPW = keepW; MAPH = keepH; PATH_MAP = null; }
     // the crew, posing on the open floor nearest the middle (fox, Captain, Dad side by side)
     const open = (xx, yy) => yy >= 0 && yy < ch && xx >= 0 && xx < cw && !SOLID.has(g[cy + yy][cx + xx]);
     let spot = c.spot || [5, 3], best = c.spot ? -1 : 1e9; // a postcard can fix where the crew stand

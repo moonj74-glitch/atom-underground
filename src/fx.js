@@ -57,7 +57,29 @@ function fxGranules(R, h, h2, a) {
   const c = FXA(a);
   for (let i = 0; i < 2; i++) { const k = hash((h * 977 | 0) + i * 17, (h2 * 619 | 0)); if (k > .55) continue; const x = 1 + (k * 23 | 0) % 12, y = 1 + (k * 151 | 0) % 12; R(c, x + 1, y, 1, 3); R(c, x, y + 1, 3, 1); }
 }
+/* cobbled paths on a map's plain floor (ground only: nobody is blocked), as runs of tiles [x1, y1, x2, y2]. Tag Town's
+   join the pad to the theater, the market, Tag Square and the bridge. PATH_MAP names the map being drawn when that
+   isn't the one the Captain is on (postcards). */
+const PATHS = { town: [[15, 5, 15, 17], [6, 5, 26, 5], [10, 11, 20, 11], [22, 11, 26, 11]] }, PATH_SET = {};
+let PATH_MAP = null;
+function fxOnPath(tx, ty) {
+  const m = PATH_MAP || S.pos.map; if (!PATHS[m]) return false;
+  const set = PATH_SET[m] || (PATH_SET[m] = new Set(PATHS[m].flatMap(([x1, y1, x2, y2]) => { const out = []; for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) out.push(x + ',' + y); return out; })));
+  return set.has(tx + ',' + ty) && cell(tx, ty) === '.';
+}
+function fxPath(R, h, tx, ty) {
+  R('rgba(40,30,70,.22)', 0, 0, 16, 16); // grout
+  const off = ty % 2 ? 4 : 0;
+  for (const [x, y] of [[off - 7, 1], [off + 1, 1], [off + 9, 1], [-4 + off + 1, 9], [off + 5, 9], [off + 13, 9]]) {
+    const x0 = Math.max(0, x), x1 = Math.min(16, x + 7); if (x1 - x0 < 2) continue;
+    const k = hash(tx * 31 + x + 40, ty * 17 + y), lit = S.flags.bossDone, c = k < .5 ? (lit ? 'rgba(196,184,236,.5)' : 'rgba(178,178,186,.45)') : (lit ? 'rgba(176,164,222,.5)' : 'rgba(160,160,170,.45)'); // gray until Tag Town's colors come back
+    R(c, x0, y + 1, x1 - x0, 5); R(c, Math.max(x0, x + 1), y, Math.min(x1, x + 6) - Math.max(x0, x + 1), 7);
+    if (x + 1 >= 0 && x + 3 <= 16) R('rgba(255,255,255,.22)', x + 1, y + 1, 2, 1);
+    R('rgba(30,20,60,.25)', Math.max(x0, x + 1), y + 6, Math.min(x1, x + 6) - Math.max(x0, x + 1), 1);
+  }
+}
 function fxFloor(R, theme, h, tx, ty) {
+  if (fxOnPath(tx, ty)) return fxPath(R, h, tx, ty);
   const f = FLOOR_DECOR[theme]; if (f) f(R, h, hash(tx * 7 + 3, ty * 13 + 11));
   // inside a cell: faint fibres that run on across the floor (texture only)
   if (CELLISH.includes(theme) || theme === 'plant' || theme === 'bact' || theme === 'cheek' || theme === 'yeast') {
