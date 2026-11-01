@@ -42,8 +42,9 @@ left exit to the Carbon Gate, then rest at Dad's campfire and travel to the Stat
 
 * **The party**: Mom has a "!" at the station. Tag Town, Tag Square, talk to Neon. Afterwards, the theater door
   (Tag Square) offers an encore.
-* **Six expeditions**: step on the station pad → Carbon Gate → the beacons (bottom right). The four new ones are the
-  family trips: Dad's blood, Dad's muscle, Mom's nerve and Bro's cheek. Finishing all four earns the family tour badge.
+* **Nine expeditions**: step on the station pad → Carbon Gate → the beacons (bottom right). Four are the family
+  trips (Dad's blood, Dad's muscle, Mom's nerve and Bro's cheek; finishing all four earns the family tour badge). The
+  newest three are a yeast cell in Mom's bread dough, a paramecium from Dad's rain barrel, and the Captain's own skin.
 * **Hologram sims**: talk to Bro at the station (now including the Grayout Eraser). The same panel has Bro's element
   of the day.
 * **After the ending**: friends hang out where you met them; Drab's old crate (the Gray Factory's Lost and Found) and
@@ -53,7 +54,7 @@ left exit to the Carbon Gate, then rest at Dad's campfire and travel to the Stat
 ## Science review
 
 `docs/SCIENCE.md` marks every claim TB (textbook), SC (search-corroborated) or SIM (a stated simplification). The
-newest sections (the four family trips, the party, friends after the ending) are the ones that most need the
+newest sections (the four family trips, the yeast cell, the paramecium, the Captain's skin, the party, friends after the ending) are the ones that most need the
 independent check. The cheek cell's size (roughly 40–60 µm) rests on weak sources.
 
 ## Reporting a problem

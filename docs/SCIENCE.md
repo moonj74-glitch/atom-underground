@@ -295,6 +295,57 @@ amphibians' and fish's keep it (SC, Nov 2: histology references and physiology n
 restricted to mammals); muscle: skeletal muscle shown, heart and smooth muscle built differently (TB); nerve signals:
 more channel types in reality, and some synapses are electrical (TB); map sizes (no claim).
 
+## Yeast Cell Expedition (Nov 2)
+
+| Claim | Where | Source | Status |
+|---|---|---|---|
+| Yeast is a fungus, like a mushroom, but a single cell | arrival; information console; Cell Atlas | OS-B ch. 24 | TB |
+| A yeast cell is an oval about 5 to 10 micrometers across, close to the size of a red blood cell | Shrink Drive screen; information console; the rise console's wrong answer | | SC (Nov 2): sources vary, roughly 3 to 10 µm (BioNumbers; course notes); baker's and brewing strains run larger than lab strains. Changed from "a few micrometers" after an independent review |
+| Yeast has a nucleus, mitochondria, a vacuole and a cell wall, and no chloroplasts | comparison board; tiles; Cell Atlas | OS-B ch. 24 | TB |
+| Yeast's wall is sugar chains and proteins with a little chitin, not cellulose; mushrooms' walls contain chitin | comparison board's explanation; Cell Atlas | | SC (Nov 2): the wall is mannoproteins, two kinds of β-glucan and chitin (Wiley sample chapter, "four classes of macromolecules"); chitin about 1–2% of the wall. Mushroom chitin is TB |
+| Yeast takes in sugar from around it; plants make food from light | comparison board | | TB |
+| In dough, yeast breaks down sugar and gives off carbon dioxide and about as much alcohol; the carbon dioxide puffs up the bubbles (which start as air from kneading), so the dough rises; most of the alcohol evaporates in the oven | rise console; information console; Carbon's line | | SC (Nov 2): Campden BRI (CO₂ and ethanol in equal molar amounts from glucose), Modernist Cuisine (the gas inflates the dough's bubbles), Mental Floss (ethanol boils near 78 °C and leaves during baking) |
+| Steam and expanding gas puff the bread up more in the oven | model note | | SC (Nov 2): Campden BRI (CO₂ alone does not account for all the oven expansion; steam contributes) |
+| The dough doubles in about an hour | rise console's question | | SIM: a typical recipe's first rise; real times depend on warmth and the amount of yeast |
+| Budding: a bud grows out, gets a nucleus of its own and pinches off; each bud leaves a ring-shaped scar on the mother cell's wall (a new bud has none) | information console; wall tiles; the bud's line | | SC (Nov 2): bud scars are chitin-rich rings on the mother cell, up to about 20 per cell (Chemical Engineering Science study and BioNumbers via search) |
+| Plant cells divide in two instead of budding | comparison board's explanation | OS-B ch. 10 | TB |
+| One gram of dry baker's yeast holds billions of cells | information console | | SC (Nov 2): manufacturers guarantee at least about 5–6 billion live cells per gram (brewing yeast); one measurement found about 20–50 billion. "Billions" is inside both |
+| Each carbon dioxide molecule is one carbon and two oxygens, and the carbon comes from the sugar | Carbon's line | | TB |
+| Fungi are more closely related to animals than to plants | campfire talk ct30 | | SC (Nov 2): animals and fungi form the Opisthokonta, the widely accepted view (a few gene trees disagree) |
+| The yeast is alive until the bread goes in the oven | arrival | | TB (baking temperatures kill yeast) |
+| Nucleus and mitochondria in fungus cells and protists (most protists, for mitochondria); fungi have their own kind of wall | Cell Atlas cards | | TB |
+
+## Paramecium Expedition (Nov 2)
+
+| Claim | Where | Source | Status |
+|---|---|---|---|
+| A paramecium is a single cell about a quarter of a millimeter long | Shrink Drive screen; information console | | SC (Nov 2): *Paramecium caudatum* is usually 0.2–0.3 mm (Wikipedia, EPFL Graph Search, Real Microlife give 170–330 µm) |
+| It's a protist: a nucleus (two), but not a plant, an animal or a fungus | information console; arrival; Cell Atlas | OS-B ch. 23 | TB |
+| Thousands of cilia, on the outside, beat in waves to row it along and sweep food into the oral groove | board; information console; outer layer and pond water tiles; the oral groove tile | | SC (Nov 2): cilia drive swimming and feeding; food is swept down the oral groove into food vacuoles (EPFL; Wikipedia) |
+| It eats bacteria, algae and yeast; food vacuoles digest them as they travel around the cell | board; information console; food-vacuole tiles | | SC (Nov 2): food vacuoles carried around by cytoplasmic streaming while digested (EPFL); diet TB |
+| Two contractile vacuoles, one near each end, collect water through star-shaped canals and squeeze it out | board; pump console; vacuole tiles; model note | | SC (Nov 2): two contractile vacuoles with radial canals expel excess water (EPFL; MicroscopeMaster) |
+| Pond water seeps in by osmosis because the inside has more dissolved stuff; without pumping it would swell and could burst | pump console | | SC (Nov 2): freshwater is hypotonic to its cytoplasm; without contractile vacuoles the cell would burst (course notes) |
+| Oxygen and carbon dioxide pass straight through the membrane | pump console's wrong answer | | TB (matches the membrane mission) |
+| A big macronucleus runs the cell day to day; a small micronucleus keeps a copy of the DNA for passing on | board; nucleus tiles | | SC (Nov 2): macronucleus for everyday functions, micronucleus the germline nucleus (Wikipedia) |
+| It splits across the middle into two, and both nuclei divide | information console | | SC (Nov 2): transverse binary fission; each daughter gets both nuclei (Wikipedia) |
+| No cell wall | edge tile; Cell Atlas | | TB (a pellicle, not a wall) |
+| Rain-barrel water can hold paramecia | arrival; campfire talk | | SIM: plausible for standing rainwater with some leaves in it; stated as Dad's barrel, not a general claim |
+
+## Skin Expedition (Nov 2)
+
+| Claim | Where | Source | Status |
+|---|---|---|---|
+| New skin cells are made when cells in the bottom layer divide; they're pushed up, fill with keratin and flatten, lose their nucleus and die, and the flat dead cells on top flake off | order console; tiles; Cell Atlas | | SC (Nov 2): keratinocytes move from the basal layer to the stratum corneum, making keratin and losing nuclei and organelles; corneocytes are shed (IJMS 2024 review; University of Zagreb review) |
+| The outer layer renews every few weeks | information console; order success line | | SC (Nov 2): reviews give about 14 days from the bottom to the top layer, popular sources 28–40 days to shed; "a few weeks" covers both |
+| The top layer of flat dead cells, with fats sealing the gaps between them, is tough and waterproof | information console; tiles; the dead cell's line | | TB (the fats between the cells do most of the waterproofing; wording fixed after an independent review) |
+| We shed tens of thousands of skin cells every minute | information console; Dad's arrival line | | SC (Nov 2): KidsHealth 30,000–40,000 a minute; UCSD about 50,000 (via Africa Check) |
+| Melanocytes in the bottom layer make melanin and hand it to the skin cells around them | information console; melanocyte tile | | TB |
+| Melanin gathers in a cap over the nucleus and soaks up much of the sun's ultraviolet light before it reaches the DNA; it can't stop all of it | the umbrella console; the granule's line | | TB (supranuclear melanin caps); "can't stop all of it" is TB |
+| Keratin gets some of its toughness from bonds between sulfur atoms; hair and nails have more of them | Sulfur's line | | TB (disulfide bonds; hard keratins in hair and nails are richer in cysteine) |
+| The outer layer is about a tenth of a millimeter thick | Shrink Drive screen | | SC (Nov 2), loosely: commonly about 0.1 mm, from about 0.05 mm (eyelids) to about 1.5 mm (palms and soles); the model note says it varies |
+| Below the outer layer is the dermis, with blood vessels bringing food and oxygen | base tile | | TB |
+| The map's corridors between cells | model note | | SIM: real skin cells are tightly joined |
+
 ## Walking-friend arrival lines (Nov 1; personality lines, for the independent check)
 
 | Line | Fact in it | Status |

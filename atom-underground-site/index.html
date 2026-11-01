@@ -417,7 +417,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-01-a5fddfc+';
+<script>const BUILD_ID = '2026-11-01-03d451a+';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -1323,7 +1323,16 @@ function drawTile(ctx, ch, tx, ty, px, py, theme, t, below) {
       }
       break;
     }
-    case 'w': { R('#244f93', 0, 0, 16, 16); const o = (t / 300 | 0) % 4; R('#3a73c4', (o * 4 + (h * 8 | 0)) % 14, 4, 3, 1); R('#3a73c4', (o * 3 + 6) % 14, 11, 3, 1); break; }
+    case 'w': if (theme === 'pond') { // pond water around the paramecium, with its cilia waving out into it
+        R('#2c5f72', 0, 0, 16, 16); const o = (t / 300 | 0) % 4; R('#3a7a8c', (o * 4 + (h * 8 | 0)) % 14, 6, 3, 1);
+        const wall = (dx, dy) => cell(tx + dx, ty + dy) === 'W' || cell(tx + dx, ty + dy) === 'l', ph = k => S.set.reduced ? 0 : Math.round(Math.sin(t / 160 - (tx + ty) * .8 - k * .7) * 1.5);
+        for (let k = 0; k < 4; k++) { const p = 2 + k * 4, w = ph(k); // each hair: a root on the cell, and a tip that sways
+          if (wall(0, -1)) { R('#bfeee4', p, 0, 1, 3); R('#e8fffa', p + w, 3, 1, 2); }
+          if (wall(0, 1)) { R('#bfeee4', p, 13, 1, 3); R('#e8fffa', p + w, 11, 1, 2); }
+          if (wall(-1, 0)) { R('#bfeee4', 0, p, 3, 1); R('#e8fffa', 3, p + w, 2, 1); }
+          if (wall(1, 0)) { R('#bfeee4', 13, p, 3, 1); R('#e8fffa', 11, p + w, 2, 1); } }
+        break;
+      } { R('#244f93', 0, 0, 16, 16); const o = (t / 300 | 0) % 4; R('#3a73c4', (o * 4 + (h * 8 | 0)) % 14, 4, 3, 1); R('#3a73c4', (o * 3 + 6) % 14, 11, 3, 1); break; }
     case '=': R('#7a4f2e', 0, 0, 16, 16); for (let i = 0; i < 4; i++) R('#5a3a20', 0, i * 4 + 3, 16, 1); R('#244f93', 0, 0, 1, 16); R('#244f93', 15, 0, 1, 16); break;
     case 'H': {
       const theater = theme === 'under' && ty <= 4 && tx >= 3 && tx <= 8;
@@ -1398,7 +1407,7 @@ Object.assign(THEMES, {
   garden: { floor: '#2c3266', floor2: '#343b78', wall: '#141838', wallFace: '#232a5c', line: '#3e4688' },
   gate: { floor: '#3a3a48', floor2: '#424252', wall: '#121218', wallFace: '#2a2a36', line: '#5a5a70' },
 });
-'mZXprvyORnaL~CVDtWQheiMYJNEIUASz12349'.split('').forEach(ch => SOLID.add(ch));
+'mZXprvyORnaL~CVDtWQheiMYJNEIUASz123459l'.split('').forEach(ch => SOLID.add(ch));
 /* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
 const CELLISH = ['cell', 'nucleus', 'mito'];
 /* an organelle tile that joins its neighbours of the same kind into one body: rounded outer corners and a membrane on
@@ -1415,7 +1424,12 @@ function organelle(R, ch, tx, ty, col) {
 }
 function skinCell(R, ch, tx, ty, col, nuc, keratin) {
   const T = THEMES.skin; R(hash(tx, ty) < .5 ? T.floor : T.floor2, 0, 0, 16, 16);
-  const b = organelle(R, ch, tx, ty, col), cx = b.r ? 16 : 0, cy = b.d ? 16 : 0;
+  const O = (dx, dy) => cell(tx + dx, ty + dy) === ch, u = O(0, -1), d = O(0, 1), l = O(-1, 0), r = O(1, 0), flat = keratin ? 3 : 0; // cells on their way up are flatter
+  const b = { l, r, u, d, x0: l ? 0 : 1, x1: r ? 16 : 15, y0: u ? 0 : 2 + flat, y1: d ? 16 : 14 - flat }, cx = r ? 16 : 0, cy = d ? 16 : 0;
+  R(col[0], b.x0, b.y0 + 1, b.x1 - b.x0, b.y1 - b.y0 - 2); R(col[0], b.x0 + (l ? 0 : 1), b.y0, b.x1 - b.x0 - (l ? 0 : 1) - (r ? 0 : 1), b.y1 - b.y0);
+  if (!u) R(col[2], b.x0 + (l ? 0 : 1), b.y0, b.x1 - b.x0 - (l ? 0 : 1) - (r ? 0 : 1), 1); if (!d) R(col[2], b.x0 + (l ? 0 : 1), b.y1 - 1, b.x1 - b.x0 - (l ? 0 : 1) - (r ? 0 : 1), 1);
+  if (!l) R(col[2], b.x0, b.y0 + 1, 1, b.y1 - b.y0 - 2); if (!r) R(col[2], b.x1 - 1, b.y0 + 1, 1, b.y1 - b.y0 - 2);
+  if (!u && !l) R(col[1], b.x0 + 2, b.y0 + 1, 3, 1); // a highlight
   const box = (x0, y0, x1, y1, cl) => { x0 = Math.max(x0, b.l ? 0 : b.x0 + 1); y0 = Math.max(y0, b.u ? 0 : b.y0 + 1); x1 = Math.min(x1, b.r ? 16 : b.x1 - 1); y1 = Math.min(y1, b.d ? 16 : b.y1 - 1); if (x1 > x0 && y1 > y0) R(cl, x0, y0, x1 - x0, y1 - y0); }; // clipped to the cell, seamless across its own tiles
   if (keratin) for (let i = 0; i < 3; i++) box(2 + i * 5, 3 + i * 3, 6 + i * 5, 4 + i * 3, 'rgba(160,90,80,.45)');
   box(cx - 6, cy - 4, cx + 6, cy + 5, nuc); box(cx - 4, cy - 2, cx + 1, cy, 'rgba(255,255,255,.25)'); // the nucleus
@@ -1450,16 +1464,7 @@ const TILE_EXT = {
   'V': (c, R, floor) => { floor(); R('#5b514b', 6, 6, 4, 10); R(S.flags.smogDone ? '#4ac87a' : '#c0182a', 2, 2, 12, 4); R('#2a221e', 7, 3, 2, 2); },
   't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
   'W': (c, R, floor, h, t, th, tx, ty) => {
-    if (th === 'pond') { // the outer layer, fringed with cilia (only on the side facing the open cell) that beat in waves along it (still with Reduce motion)
-      R('#7ac4b8', 0, 0, 16, 16); R('#a0e0d4', 0, 0, 16, 2); R('#5a9a90', 0, 14, 16, 2);
-      const open = (dx, dy) => { const ch = cell(tx + dx, ty + dy); return !!ch && ch !== '>' && !SOLID.has(ch); }, ph = k => S.set.reduced ? 0 : Math.round(Math.sin(t / 160 - (tx + ty) * .8 - k * .7) * 1.4);
-      for (let k = 0; k < 4; k++) { const p = 2 + k * 4, w = ph(k);
-        if (open(0, 1)) { R('#bfeee4', p, 12, 1, 2); R('#e8fffa', p + w, 14, 1, 2); } // each hair: a fixed root and a tip that sways
-        if (open(0, -1)) { R('#bfeee4', p, 2, 1, 2); R('#e8fffa', p + w, 0, 1, 2); }
-        if (open(1, 0)) { R('#bfeee4', 12, p, 2, 1); R('#e8fffa', 14, p + w, 2, 1); }
-        if (open(-1, 0)) { R('#bfeee4', 2, p, 2, 1); R('#e8fffa', 0, p + w, 2, 1); } }
-      return;
-    }
+    if (th === 'pond') { R('#7ac4b8', 0, 0, 16, 16); R('#a0e0d4', 0, 0, 16, 2); R('#5a9a90', 0, 14, 16, 2); return; } // the outer layer (its cilia are drawn out in the water)
     if (th === 'yeast') { // a thick wall, with a ring-shaped bud scar here and there (not on the bud)
       R('#d0a650', 0, 0, 16, 16); R('#ecc878', 0, 0, 16, 3); R('#a87a30', 0, 13, 16, 3); R('#f8e0a0', (h * 12 | 0), 1, 3, 1);
       if (h > .78 && !yeastBudWall(tx, ty)) { const x = 3 + (h * 50 | 0) % 8; R('#8a5e22', x + 1, 5, 3, 1); R('#8a5e22', x + 1, 9, 3, 1); R('#8a5e22', x, 6, 1, 3); R('#8a5e22', x + 4, 6, 1, 3); }
@@ -1497,12 +1502,22 @@ const TILE_EXT = {
   '3': (c, R, floor, h, t, th, tx, ty) => skinCell(R, '3', tx, ty, ['#d8907e', '#f0b8a8', '#9a5a50'], '#5a3a8a', false),
   // a melanocyte: dark, with long arms reaching out to the cells around it
   '4': (c, R, floor, h, t, th, tx, ty) => {
-    floor(); const b = organelle(R, '4', tx, ty, ['#6a4a3a', '#9a7a62', '#3a2418']);
-    if (!b.u) R('#6a4a3a', 7, 0, 2, 2); if (!b.d) R('#6a4a3a', 7, 14, 2, 2); if (!b.l) R('#6a4a3a', 0, 7, 2, 2); if (!b.r) R('#6a4a3a', 14, 7, 2, 2);
-    for (let i = 0; i < 4; i++) { const k = hash(tx * 5 + i, ty * 9 + i); R('#2a1810', 3 + (k * 97 | 0) % 9, 3 + (k * 53 | 0) % 9, 2, 2); }
+    floor(); const O = (dx, dy) => cell(tx + dx, ty + dy) === '4', cx = O(1, 0) ? 16 : 0, cy = O(0, 1) ? 16 : 0, sx = cx ? -1 : 1, sy = cy ? -1 : 1;
+    for (let i = 0; i < 8; i++) { R('#5a3a2a', cx - sx * (i * 2 + 2) - (sx < 0 ? 2 : 0), cy - sy * (i * 2 + 2) - (sy < 0 ? 2 : 0), 2, 2); } // a long arm out to the corner
+    R('#5a3a2a', cx ? 0 : 2, cy ? 10 : 4, 14, 2); R('#5a3a2a', cx ? 10 : 4, cy ? 0 : 2, 2, 14); // and two more along the sides
+    R('#6a4a3a', cx ? 8 : 0, cy ? 8 : 0, 8, 8); R('#3a2418', cx ? 8 : 7, cy ? 8 : 0, 1, 8); R('#3a2418', cx ? 8 : 0, cy ? 8 : 7, 8, 1); // the cell body, round the middle
+    R('#9a7a62', cx ? 9 : 2, cy ? 9 : 2, 2, 1); for (let i = 0; i < 3; i++) { const k = hash(tx * 5 + i, ty * 9 + i); R('#2a1810', (cx ? 8 : 1) + (k * 97 | 0) % 6, (cy ? 8 : 1) + (k * 53 | 0) % 6, 2, 2); } // melanin
   },
+  // the skin carrying on past the edge of the map (each band in its own layer's colors)
+  '5': (c, R, floor, h, t, th, tx, ty) => { R(ty < 5 ? '#d8a898' : ty < 9 ? '#c88878' : '#b87868', 0, 0, 16, 16); R('rgba(255,255,255,.12)', 0, (ty * 5) % 12 + 2, 16, 1); R('rgba(0,0,0,.12)', tx ? 0 : 14, 0, 2, 16); },
   // the bottom of the outer layer, with the dermis below it
   '9': (c, R, floor, h, t, th, tx, ty) => { R('#c86878', 0, 0, 16, 16); R('#e09098', 0, (tx % 2) ? 1 : 2, 16, 2); R('#a84858', 0, 9, 16, 1); if (h > .55) R('#d83848', 3 + (h * 50 | 0) % 9, 12, 4, 2); },
+  // the oral groove: a funnel in the paramecium's side, lined with cilia that sweep food in
+  'l': (c, R, floor, h, t, th, tx, ty) => {
+    R('#7ac4b8', 0, 0, 16, 16); const left = cell(tx - 1, ty) !== 'l', k = S.set.reduced ? 0 : Math.round(Math.sin(t / 160 + tx) * 1.2);
+    for (let y = 0; y < 16; y++) { const d = Math.round((16 - y) * .55); R('#3e7c78', left ? 16 - d : 0, y, d, 1); } // the funnel narrows toward the inside
+    for (let i = 0; i < 4; i++) R('#e8fffa', left ? 13 - i * 2 + k : 2 + i * 2 + k, 4 + i * 3, 1, 2);
+  },
   // a contractile vacuole: water gathers in its star-shaped canals, the middle swells, then it squeezes empty
   'A': (c, R, floor, h, t) => {
     floor(); const p = S.set.reduced ? .6 : ((t / 2600 + h) % 1), fill = p < .85 ? p / .85 : 0, r = 1 + Math.round(fill * 5), canal = fill < .5 ? .8 : .8 - (fill - .5);
@@ -6018,7 +6033,7 @@ function expeditionConsole() {
   const f = S.flags;
   if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell, a cheek cell, a yeast cell, a paramecium and the Captain’s own skin. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
   const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells.</p>
-    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="cheek">A cheek cell<small>a swab from inside Bro’s cheek, on a microscope slide${tripDone('cheek') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="yeast">A yeast cell<small>in Mom’s bread dough, rising on the station counter${tripDone('yeast') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="pond">A paramecium<small>in a drop of water from Dad’s rain barrel${tripDone('pond') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="skin">The Captain’s skin<small>a tiny patch from the back of the Captain’s hand, bottom layer to top${tripDone('skin') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
+    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="cheek">A cheek cell<small>a swab from inside Bro’s cheek, on a microscope slide${tripDone('cheek') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="yeast">A yeast cell<small>in Mom’s bread dough, rising on the station counter${tripDone('yeast') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="pond">A paramecium<small>in a drop of water from Dad’s rain barrel${tripDone('pond') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="skin">The Captain’s skin<small>a tiny patch on the back of the Captain’s hand, bottom layer to top${tripDone('skin') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
   const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6], cheek: ['Cheek cell', 'a flat cell from inside the mouth, roughly 40 to 60 micrometers across', 6], yeast: ['Yeast cell', 'a single-celled fungus, about 5 to 10 micrometers across', 6], pond: ['Paramecium', 'a single cell about a quarter of a millimeter long', 6], skin: ['The Captain’s skin', 'its outer layer, about a tenth of a millimeter thick', 6] };
   $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k, T = TRIP[to]; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[T[0], T[1]]]), () => arriveAt(to, 1, T[2], 'right')); });
 }
@@ -6564,8 +6579,8 @@ const TRIPS = {
   muscle: { flags: ['muscleSortDone', 'muscleGoDone'], badge: 'muscleex', done: [['mom', 'Expedition complete! One long cell, lots of mitochondria, and filaments that pull when calcium says go.'], ['dad', 'My arm and I are very proud.']] },
   nerve: { flags: ['nerveOrderDone', 'nerveGapDone'], badge: 'nerveex', done: [['mom', 'Expedition complete! In, out, along and across: that’s how I press a button.'], ['dad', 'And how I play guitar. Nerves and muscles. Teamwork.']] },
   yeast: { flags: ['yeastSortDone', 'yeastRiseDone'], badge: 'yeastex', done: [['mom', 'Expedition complete! A fungus with a wall, a nucleus and a big appetite for sugar. Its carbon dioxide is what puffs up the bubbles in my bread.'], ['dad', 'So the bread’s ready? I’ve been very patient.'], ['fox', '(The Cuddle Fox’s nose is twitching. It can smell the oven from here.)']] },
-  pond: { flags: ['pondSortDone', 'pondPumpDone'], badge: 'pondex', done: [['mom', 'Expedition complete! One cell that swims with its cilia, eats through a groove, and pumps out the pond that keeps seeping in.'], ['dad', 'I’m never looking at my rain barrel the same way again.']] },
-  skin: { flags: ['skinOrderDone', 'skinSunDone'], badge: 'skinex', done: [['mom', 'Expedition complete! New cells at the bottom, tough flat ones at the top, and melanin keeping watch over the DNA.'], ['bro', 'And that’s everyone in the crew, cell by cell. The Captain’s on the family collage now.']] },
+  pond: { flags: ['pondSortDone', 'pondPumpDone'], badge: 'pondex', done: [['mom', 'Expedition complete! One cell that swims with its cilia, eats through a groove, and pumps out the pond water that keeps seeping in.'], ['dad', 'I’m never looking at my rain barrel the same way again.']] },
+  skin: { flags: ['skinOrderDone', 'skinSunDone'], badge: 'skinex', done: () => [['mom', 'Expedition complete! New cells at the bottom, tough flat ones at the top, and melanin keeping watch over the DNA.'], ['bro', S.cos.includes('familytour') ? 'And that’s everyone in the crew, cell by cell. The Captain’s on the family collage now.' : 'Finish the family trips too, and the Captain goes on the family collage with the rest of us.']] },
   cheek: { flags: ['cheekSortDone', 'cheekStainDone'], badge: 'cheekex', done: [['bro', 'My own cheek cell, fully explored! I’m calling this slide “CELLS: they’re also small.”'], ['mom', 'A cheek cell, Captain: nucleus, membrane, mitochondria, and no wall. A plain animal cell, and a very useful one to know.']] },
 };
 const FAMILY_TRIPS = ['blood', 'muscle', 'nerve', 'cheek']; // the family tour: Dad's blood and muscle, Mom's nerve, Bro's cheek
@@ -6575,7 +6590,7 @@ function tripGrant(trip, flag, tokens, once) {
   const all = both && FAMILY_TRIPS.includes(trip) && FAMILY_TRIPS.every(k => k === trip || S.cos.includes(TRIPS[k].badge)), tour = all && !S.cos.includes('familytour'); // (a save from an earlier build may already have the badge)
   grant({ flags: { [flag]: true }, tokens, once, cos: both ? (tour ? [T.badge, 'familytour'] : [T.badge]) : [] }, () => {
     buildEnts(); updateObjective();
-    if (both) say(T.done.concat(all ? [['bro', 'That’s all four! Dad’s blood, Dad’s muscle, Mom’s nerve and my cheek. The whole family, cell by cell.'], ['fox', '(The Cuddle Fox would like to volunteer a cell next time.)']] : []));
+    if (both) say((typeof T.done === 'function' ? T.done() : T.done).concat(all ? [['bro', 'That’s all four! Dad’s blood, Dad’s muscle, Mom’s nerve and my cheek. The whole family, cell by cell.'], ['fox', '(The Cuddle Fox would like to volunteer a cell next time.)']] : []));
   });
 }
 const bloodGrant = (flag, tokens, once) => tripGrant('blood', flag, tokens, once);
@@ -6759,7 +6774,7 @@ defArea('cheek', {
    around it. In dough it breaks sugar down and gives off carbon dioxide (and alcohol, which bakes off); the gas
    bubbles make the dough rise. New cells come from budding. Not one of the family trips (the family tour stays four).
    Flags yeastArrive, yeastSortDone, yeastRiseDone. ---------- */
-const yeastBudWall = (x, y) => x >= 21 && y >= 3 && y <= 9 && !(x === 21 && (y === 6 || y === 7)); // the bud's walls (no bud scars yet)
+const yeastBudWall = (x, y) => x >= 22 && y >= 3 && y <= 9; // the bud's own walls (no bud scars yet); the wall it shares with the mother cell is the mother's
 function yeastSort() {
   if (S.flags.yeastSortDone) return say([['sign', 'YEAST OR PLANT? Both: nucleus, mitochondria, a cell wall (made of different stuff). Plant only: chloroplasts, food from light. Yeast: takes in sugar from around it, and buds.']]);
   sortPuzzle({ eyebrow: 'Yeast cell expedition', title: 'Yeast, plant cell, or both?', prompt: 'Yeast is a fungus. Compare it with the leaf cell from the garden. Sort each feature.',
@@ -6812,7 +6827,7 @@ function pondSort() {
     items: [{ id: 'a', label: 'Cilia', sub: 'thousands of tiny beating hairs (they also row it along)', bin: 'food' }, { id: 'b', label: 'The oral groove', sub: 'a funnel in its side', bin: 'food' }, { id: 'c', label: 'Food vacuoles', bin: 'food' },
       { id: 'd', label: 'Contractile vacuoles', bin: 'water' }, { id: 'e', label: 'Star-shaped canals', sub: 'around each contractile vacuole', bin: 'water' },
       { id: 'f', label: 'The macronucleus', sub: 'the big nucleus', bin: 'dna' }, { id: 'g', label: 'The micronucleus', sub: 'the small nucleus', bin: 'dna' }],
-    hints: ['Look around: where does food go in? Which parts squeeze?', 'Cilia, the oral groove and food vacuoles are about food. The contractile vacuoles and their canals pump water. Both nuclei hold DNA.', 'Food: cilia, oral groove, food vacuoles. Water: contractile vacuoles, canals. DNA: macronucleus, micronucleus.'],
+    hints: ['Look around: where does food go in (the funnel at the bottom)? Which parts squeeze?', 'Cilia, the oral groove and food vacuoles are about food. The contractile vacuoles and their canals pump water. Both nuclei hold DNA.', 'Food: cilia, oral groove, food vacuoles. Water: contractile vacuoles, canals. DNA: macronucleus, micronucleus.'],
     explain: it => ({ a: 'Cilia sweep food into the oral groove. They’re how it swims, too.', b: 'The oral groove is where food goes in: the cilia sweep bacteria down it.', c: 'Food vacuoles are bubbles of swallowed food, digested as they travel around the cell.', d: 'Contractile vacuoles fill with extra water, then squeeze it out of the cell.', e: 'The star-shaped canals collect water from all over the cell and pass it to a contractile vacuole.', f: 'The big nucleus holds DNA and runs the cell from day to day.', g: 'The small nucleus holds DNA too: a copy kept for passing on.' })[it.id],
     success: 'One cell, and it does everything: swims, eats, pumps and runs itself!',
     onDone: () => tripGrant('pond', 'pondSortDone', 10, 'pondSortReward') });
@@ -6827,15 +6842,15 @@ function pondPump() {
     onDone: () => tripGrant('pond', 'pondPumpDone', 5, 'pondPumpReward') });
 }
 defArea('pond', {
-  act: 'Expedition', name: 'Paramecium Expedition', theme: 'pond', arrive: 'pondArrive', need: 'gloomDone', camp: { x: 3, y: 10, dir: 'right' },
-  rows: ['WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW', 'WWW.....s...................WW', 'WW..A.........SS........A...WW', 'W.............SS.............W', 'W....m.................m.....W', 'W..........OOOO..............W', '>..........OOOO..z...........W', 'W............................W', 'W......S...........SS........W', 'W..................SS........W', 'WWc.............m...........WW', 'WWW........................WWW', 'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW'],
+  act: 'Expedition', name: 'Paramecium Expedition', theme: 'pond', arrive: 'pondArrive', need: 'gloomDone', camp: { x: 4, y: 10, dir: 'right' },
+  rows: ['wwwwwwwwwwwwwwwwwwwwwwwwwwwwww', 'wwWWWWWWWWWWWWWWWWWWWWWWWWWWww', 'wWW.A...s.....SS........A..WWw', 'wW............SS............Ww', 'wW...m.................m....Ww', 'wW.........OOOO.............Ww', '>..........OOOO..z..........Ww', 'wW..........................Ww', 'wW.....S...........SS.......Ww', 'wW.................SS.......Ww', 'wWWc............m..........WWw', 'wwWWWWWWWWllWWWWWWWWWWWWWWWWww', 'wwwwwwwwwwwwwwwwwwwwwwwwwwwwww'],
   start: { x: 1, y: 6 },
   exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
   signs: { '8,1': 'A DROP FROM DAD’S RAIN BARREL, in the station garden. One paramecium, enlarged a great deal. Please keep clear of the food vacuoles.' },
   use: { '5,4': pondSort, '23,4': pondPump, '16,10': () => say([['sign', 'A paramecium is a single cell about a quarter of a millimeter long: a giant among single cells. It’s a protist: it has a nucleus (two, in fact), but it isn’t a plant, an animal or a fungus.'], ['sign', 'Thousands of cilia beat in waves to row it through the water and sweep bacteria, algae and yeast into its oral groove.'], ['sign', 'When it’s grown big enough, it splits across the middle into two new paramecia. Both nuclei divide too.']]) },
-  tiles: { W: () => say([['sign', 'The outer layer, covered in thousands of tiny hairs called cilia. They beat in waves, like wind across a field of grass. No cell wall here.']]), A: () => say([['sign', 'A contractile vacuole. Its star-shaped canals collect extra water, then it squeezes and pumps the water out of the cell. Over and over.']]), S: () => say([['sign', 'A food vacuole: a bubble of swallowed bacteria and algae, being digested.']]), O: () => say([['sign', 'The macronucleus, the big nucleus. It runs the cell from day to day.']]), z: () => say([['sign', 'The micronucleus, the small nucleus. It keeps a copy of the DNA for passing on.']]) },
+  tiles: { W: () => say([['sign', 'The outer layer, covered in thousands of tiny hairs called cilia that wave out into the pond. They beat in waves, like wind across a field of grass. No cell wall here.']]), w: () => say([['sign', 'Pond water from Dad’s rain barrel, outside the cell. The cilia row through it.']]), l: () => say([['sign', 'The oral groove: a funnel in the side, lined with cilia that sweep bacteria and algae in. Keep clear, Captain.']]), A: () => say([['sign', 'A contractile vacuole. Its star-shaped canals collect extra water, then it squeezes and pumps the water out of the cell. Over and over.']]), S: () => say([['sign', 'A food vacuole: a bubble of swallowed bacteria and algae, being digested.']]), O: () => say([['sign', 'The macronucleus, the big nucleus. It runs the cell from day to day.']]), z: () => say([['sign', 'The micronucleus, the small nucleus. It keeps a copy of the DNA for passing on.']]) },
   ents: (f, add) => {
-    add({ id: 'pondbact', x: 21, y: 6, spr: 'blob', pal: blobPal('#8a7a4a', '#e0d4a0'), float: true, talk: () => say([['res', 'I’m a bacterium from the rain barrel. I’m keeping well away from that oral groove, thank you.']]) });
+    add({ id: 'pondbact', x: 11, y: 10, spr: 'blob', pal: blobPal('#8a7a4a', '#e0d4a0'), float: true, talk: () => say([['res', 'I’m a bacterium from the rain barrel. I got swept in through the oral groove, right behind me. Next stop: a food vacuole. I’ve had better days.']]) });
     if (S.friends.O && buddySym() !== 'O') add({ id: 'pondO', x: 9, y: 9, spr: 'blob', pal: blobPal(...FRIENDS.O.pix), label: 'O', name: FRIENDS.O.name, talk: () => say([['O', 'Every water molecule that seeps in is one of me and two hydrogen atoms. And every few seconds, out we go again. Rude, but fair.']]) });
   },
   onArrive: () => say([['sign', 'A long, slipper-shaped cell, rowing through pond water with thousands of tiny beating hairs.'], ['dad', 'A drop from my rain barrel in the station garden. I collect rainwater for the flowers.'], ['bro', 'And it collected a paramecium! One cell that swims, eats and pumps. It’s a protist.'], ['mom', 'Stay clear of the food vacuoles, Captain. Those bubbles are where it digests its lunch.'], ['dad', 'Noted. Not lunch.']], () => updateObjective()),
@@ -6870,18 +6885,18 @@ function skinSun() {
 }
 defArea('skin', {
   act: 'Expedition', name: 'Skin Expedition', theme: 'skin', arrive: 'skinArrive', need: 'gloomDone', camp: { x: 3, y: 10, dir: 'right' },
-  rows: ['111111111111111111111111111111', '11..11..11..11..11..11..11..11', '1.......s....m...............1', '1.22..22..22..22..22..22..22.1', '1.22..22..22..22..22..22..22.1', '1............................1', '>............................1', '1.33..33..44..33..33..33..33.1', '1.33..33..44..33..33..33..33.1', '1............................1', '1.c.........m..........m.....1', '1............................1', '999999999999999999999999999999'],
+  rows: ['111111111111111111111111111111', '11..11..11..11..11..11..11..11', '5.......s....m...............5', '5.22..22..22..22..22..22..22.5', '5.22..22..22..22..22..22..22.5', '5............................5', '>............................5', '5.33..33..44..33..33..33..33.5', '5.33..33..44..33..33..33..33.5', '5............................5', '5.c.........m..........m.....5', '5............................5', '999999999999999999999999999999'],
   start: { x: 1, y: 6 },
   exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
   signs: { '8,2': 'THE CAPTAIN’S SKIN, the back of the hand, its outer layer from bottom to top. Enlarged a great deal. No tickling.' },
-  use: { '13,2': skinOrder, '12,10': skinSun, '23,10': () => say([['sign', 'Your skin’s outer layer renews itself every few weeks: new cells start at the bottom and work their way up.'], ['sign', 'The top layer is dead, flat cells packed with keratin: tough and waterproof. You shed tens of thousands of them every minute, and never notice.'], ['sign', 'Melanin is made by melanocytes, the cells with long arms in the bottom layer. They hand it out to the skin cells around them.']]) },
-  tiles: { '1': () => say([['sign', 'Flat, dead skin cells, packed with keratin and stacked like roof tiles: a tough, waterproof shield. They’ll flake off soon.']]), '2': () => say([['sign', 'Skin cells on their way up, filling with keratin and getting flatter. Each still has its nucleus, with a cap of melanin on top.']]), '3': () => say([['sign', 'Cells in the bottom layer. When one divides, a new skin cell starts its trip to the top.']]), '4': () => say([['sign', 'A melanocyte: it makes melanin and reaches out with long arms to hand it to the skin cells around it.']]), '9': () => say([['sign', 'The bottom of the outer layer. Below it is the dermis, with blood vessels that bring food and oxygen.']]) },
+  use: { '13,2': skinOrder, '12,10': skinSun, '23,10': () => say([['sign', 'Your skin’s outer layer renews itself every few weeks: new cells start at the bottom and work their way up.'], ['sign', 'The top layer is dead, flat cells packed with keratin, with fats sealing the gaps between them: tough and waterproof. You shed tens of thousands of them every minute, and never notice.'], ['sign', 'Melanin is made by melanocytes, the cells with long arms in the bottom layer. They hand it out to the skin cells around them.']]) },
+  tiles: { '1': () => say([['sign', 'Flat, dead skin cells, packed with keratin and stacked like roof tiles, with fats sealing the gaps: a tough, waterproof shield. They’ll flake off soon.']]), '5': () => say([['sign', 'The Captain’s skin goes on and on this way. The expedition only covers this tiny patch.']]), '2': () => say([['sign', 'Skin cells on their way up, filling with keratin and getting flatter. Each still has its nucleus, with a cap of melanin on top.']]), '3': () => say([['sign', 'Cells in the bottom layer. When one divides, a new skin cell starts its trip to the top.']]), '4': () => say([['sign', 'A melanocyte: it makes melanin and reaches out with long arms to hand it to the skin cells around it.']]), '9': () => say([['sign', 'The bottom of the outer layer. Below it is the dermis, with blood vessels that bring food and oxygen.']]) },
   ents: (f, add) => {
     add({ id: 'deadcell', x: 2, y: 1, spr: 'blob', pal: blobPal('#e8d8c8', '#fff4ea'), talk: () => say([['res', 'I’m a flat, dead skin cell at the top. Don’t be sad! This is my job: tough, waterproof, on guard. Any day now, I’ll flake off.']]) });
-    add({ id: 'melanin', x: 9, y: 7, spr: 'blob', pal: blobPal('#5a3a2a', '#a07858'), talk: () => say([['res', 'I’m a melanin granule. My job: sit on top of a nucleus and soak up sunlight. Basically, I’m a tiny umbrella.']]) });
+    add({ id: 'melanin', x: 9, y: 7, spr: 'blob', pal: blobPal('#5a3a2a', '#a07858'), talk: () => say([['res', 'I’m a melanin granule, on my way from the melanocyte to a skin cell. Once I’m there, I sit on top of its nucleus and soak up sunlight. Basically, a tiny umbrella.']]) });
     if (S.friends.S && buddySym() !== 'S') add({ id: 'skinS', x: 20, y: 5, spr: 'blob', pal: blobPal(...FRIENDS.S.pix), label: 'S', name: FRIENDS.S.name, talk: () => say([['S', 'Keratin gets some of its toughness from bonds between my atoms. Hair and nails have even more of them. Finally, some respect.']]) });
   },
-  onArrive: () => say([['sign', 'Layers of cells, stacked like a wall: rounder ones at the bottom, flatter ones higher up, and flat, tough scales on top.'], ['bro', 'The family tour missed someone. Everyone’s cells, except the Captain’s!'], ['mom', 'A tiny patch of skin from the back of the Captain’s hand, from the bottom layer to the top.'], ['dad', 'Don’t worry, Captain. You lose thousands of these every minute. You won’t miss a few.']], () => updateObjective()),
+  onArrive: () => say([['sign', 'Layers of cells, stacked like a wall: rounder ones at the bottom, flatter ones higher up, and flat, tough scales on top.'], ['bro', S.cos.includes('familytour') ? 'The family tour missed someone. Everyone’s cells, except the Captain’s!' : 'Today it’s the Captain’s turn. Very, very up close.'], ['mom', 'We’re in a tiny patch on the back of the Captain’s hand, from the bottom layer to the top.'], ['dad', 'Don’t worry, Captain, you won’t feel a thing. You shed tens of thousands of these every minute anyway.']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.skinOrderDone) o.push('Answer the console at the top (north).'); if (!f.skinSunDone) o.push('Answer the console near the melanocyte (south).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
   hints: f => !f.skinOrderDone ? ['The console is in the top corridor, under the flat cells.', 'Cells start at the bottom and end at the top.', 'Made at the bottom → pushed up → keratin, flatter → no nucleus, dead → flakes off.'] : !f.skinSunDone ? ['The console is in the bottom corridor, near the dark cell with long arms.', 'What’s inside the nucleus that’s worth protecting from sunlight?', 'It soaks up ultraviolet light from the sun, like an umbrella over the DNA in the nucleus.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the melanin granule, or the flat cell at the top.', 'Walk left to the exit.'],
 });
@@ -7257,8 +7272,8 @@ const CAMP_TALKS = [
     ['dad', 'So the bread is my cousin?'],
     ['bro', 'A very, very distant cousin. And mostly flour.'],
     ['fox', '(The Cuddle Fox is pretending it didn’t eat the crust.)']] },
-  { id: 'ct31', title: 'The rain barrel', when: f => f.pondArrive, lines: [
-    ['dad', 'I put a lid on the rain barrel. Pamela deserves some privacy.'],
+  { id: 'ct31', title: 'The rain barrel', when: (f, s = S) => s.cos.includes('pondex'), lines: [ // once the paramecium trip is finished
+    ['dad', 'I named our paramecium Pamela. And I put a lid on the rain barrel. Pamela deserves some privacy.'],
     ['bro', 'Dad, there are probably thousands of paramecia in there.'],
     ['dad', 'Then they ALL deserve privacy.'],
     ['mom', 'Water seeps into them all day, and they pump it out all day. That’s dedication.'],
@@ -7569,8 +7584,8 @@ const POSTCARDS = [
   { id: 'cheek', need: 'cheekArrive', map: 'cheek', who: 'bro', note: 'My cheek, on a slide. Working title: “CELLS: they’re also small.”' },
   { id: 'nerve', need: 'nerveArrive', map: 'nerve', who: 'bro', note: 'The nerve cell that runs down Mom’s arm. She says she felt us. She did not.' },
   { id: 'yeast', need: 'yeastArrive', map: 'yeast', who: 'mom', at: [14, 3], note: 'From my bread dough: one yeast cell, budding. Dad keeps asking if the bread is ready.' },
-  { id: 'pond', need: 'pondArrive', map: 'pond', who: 'dad', note: 'From my rain barrel. I named it Pamela. Bro says you can’t name a paramecium. I did anyway.' },
-  { id: 'skin', need: 'skinArrive', map: 'skin', who: 'bro', note: 'The Captain’s skin, layer by layer. The family collage is finally complete.' },
+  { id: 'pond', need: 'pondArrive', map: 'pond', who: 'dad', at: [13, 0], note: 'From my rain barrel. I named it Pamela. Bro says you can’t name a paramecium. I did anyway.' },
+  { id: 'skin', need: 'skinArrive', map: 'skin', who: 'bro', at: [8, 1], note: 'The Captain’s skin, layer by layer: flat on top, round at the bottom, and very well protected.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];
 function postcardsHtml() {
@@ -7623,7 +7638,7 @@ MAPS.station.fx = (c, t, cx, cy, ox, oy) => {
     if (T.pic === 'slide') { R('#8a8aa0', 1, 1, 6, 1); R('#b0b0c0', 1, 3, 5, 1); R('#b0b0c0', 1, 5, 4, 1); }
     if (T.pic === 'party') { R('#3a2a55', 0, 0, 8, 7); [['#ff6a2e', 3, 1], ['#5fd0ff', 1, 3], ['#9b6bff', 5, 3], ['#9fd640', 2, 5], ['#ff5d6c', 6, 5]].forEach(([col, a, b]) => R(col, a, b, 2, 2)); R('#ffd23f', 0, 0, 8, 1); }
     if (T.pic === 'cheek') { R('#c8d4ff', 1, 1, 6, 5); R('#2a3a9a', 3, 2, 2, 2); }
-    if (T.pic === 'family') { [['#d8384e', 0, 1], ['#e8a0ac', 4, 1], ['#7a70c0', 0, 4], ['#5a6aa8', 4, 4]].forEach(([col, a, b]) => R(col, a, b, 3, 2)); }
+    if (T.pic === 'family') { [['#d8384e', 0, 1], ['#e8a0ac', 4, 1], ['#7a70c0', 0, 4], ['#5a6aa8', 4, 4]].forEach(([col, a, b]) => R(col, a, b, 3, 2)); if (S.cos.includes('skinex')) R('#f0b8a8', 2, 3, 3, 1); } // the Captain's skin joins the collage
   });
 };
 

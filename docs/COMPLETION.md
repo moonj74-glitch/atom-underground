@@ -103,6 +103,9 @@ the same Shrink Drive used since Phase Zero, run "the other way" (the grow pad).
 | Red blood cell expedition (Nov 2) | kept/given-up checklist (no nucleus, mitochondria, DNA or ribosomes); oxygen from the lungs to the tissues; Iron's cameo | bloodSortDone, bloodO2Done; badge with the second, in one grant | blood.js |
 | Cheek cell expedition (Nov 2) | Bro's second slide: cheek cell, plant cell or both; why the blue stain | cheekSortDone, cheekStainDone; badge with the second, in one grant | cheek.js |
 | Nerve cell expedition (Nov 2) | put a nerve signal in order (sodium in, potassium out, along the axon, messengers across the gap); how the signal crosses the gap; Sodium and Potassium | nerveOrderDone, nerveGapDone; badge with the second, in one grant | nerve.js |
+| Skin expedition (Nov 2) | the Captain's own skin: the life of a skin cell in order; melanin's umbrella; Sulfur's cameo; the family collage adds the Captain | skinOrderDone, skinSunDone; badge with the second, in one grant (not part of the family tour) | skin.js |
+| Paramecium expedition (Nov 2) | Dad's rain barrel: what each part is for; why it keeps pumping; Oxygen's cameo | pondSortDone, pondPumpDone; badge with the second, in one grant (not part of the family tour) | pond.js |
+| Yeast cell expedition (Nov 2) | Mom's bread dough: yeast, plant cell or both; why the dough rises; a bud to walk into; Carbon's cameo | yeastSortDone, yeastRiseDone; badge with the second, in one grant (not part of the family tour) | yeast.js |
 | Muscle fiber expedition (Nov 2) | muscle fiber, red blood cell or both; calcium and ATP make it contract; Calcium's cameo | muscleSortDone, muscleGoDone; badge with the second, in one grant | muscle.js |
 | Back home (Nov 1) | homecoming: Dad plays the song he saved; Mom, Dad and the Cuddle Fox have after-ending lines; the fox digs up Bro's lost slide; Dad plays requests; H, Na and Ne visit the garden; Drab's crate and Smog's filter grumble | foxSlide + badge in one grant | crew.js |
 | Dodge marathon (Nov 1) | in Bro's sims list: waves until five hits; best kept; badge at wave 10 | marathonBest; badge in one grant | sims.js |
@@ -147,7 +150,7 @@ tests/areas.js checks every area's exits lead to real areas and every console, s
 
 * Not yet played on a real iPhone or iPad. Phone-call audio recovery and real-device usability are untested.
 * Penny's playtest has not happened. Difficulty, pacing and reading load are unmeasured. Everything added after the
-  ending on Nov 1–2 (the party, the four family expeditions, the hangouts, the trophy wall, the element of the day) has
+  ending on Nov 1–2 (the party and its encore, the four family expeditions, the yeast cell, the paramecium, the Captain's skin, the hangouts, the trophy wall, the element of the day) has
   only been played by the automated tests. `docs/PLAYTEST.md` is a short guide for that playtest.
 * Science claims are search-corroborated or textbook-level, not independently reviewed (docs/SCIENCE.md lists
   open questions).

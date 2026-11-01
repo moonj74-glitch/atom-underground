@@ -383,3 +383,62 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 120. **The party encore**: after the party, the Tag Town theater door offers "Encore!". The guests, Mom and Bro come
      back to Tag Square, Dad plays again, everyone dances and Bro takes another photo. Nothing new is saved or paid
      (no second badge, hat or postcard). Tested in tests/party.js.
+121. **Graphics: floors for the four family trips.** A red blood cell's floor is speckled with hemoglobin (and nothing
+     else), a muscle fiber's is striped in step with its myofibrils, a nerve cell's has faint filaments running along
+     the axon, and the cheek cell gets the granules and fibres the other cells have. Texture only.
+122. **A new level: the Yeast Cell Expedition** (a seventh Carbon Gate beacon): a yeast cell in Mom's bread dough,
+     rising on the station counter. A comparison board (yeast, plant cell or both: both have a nucleus, mitochondria and
+     a wall, built from different stuff; only the plant cell makes food from light; yeast takes in sugar and buds), a
+     question (why the dough rises: the yeast breaks down sugar and gives off carbon dioxide, and the bubbles are
+     trapped in the dough), an information console (a one-celled fungus about the size of a red blood cell, billions in
+     a gram of dry yeast, alcohol that bakes away, budding and bud scars) and a bud, with its own nucleus, to walk into
+     through a narrow gap. Characters: the bud, a sugar molecule that has made its peace with things, and Carbon.
+     Outside the cell, bread dough with slowly swelling bubbles; on its wall, ring-shaped bud scars. A badge, a Cell
+     Atlas card, a postcard from Mom, a campfire talk once the bread is baked ("Bread day": fungi are more closely
+     related to us than to plants) and a model note (the alcohol, air from kneading, and steam in the oven). It doesn't
+     count toward the family tour, which stays the family's own four cells. Goals and the Captain's log count it. Tested
+     in tests/yeast.js; the blood, nerve, cheek and flair suites expect the new beacons.
+123. **Graphics: Tag Town gets paths and flowers.** Cobbled paths join the Shrink Drive pad to Neon's theater, the old
+     Grayout outpost's door, Tag Square and the bridge (gray stones until the Eraser is beaten, then the town's colors),
+     and little flowers grow in the grass once the colors are back. Ground only: nothing is blocked, and the postcard
+     shows them.
+124. **A new level: the Paramecium Expedition** (an eighth beacon): a paramecium in a drop of water from Dad's rain
+     barrel in the station garden. A protist, so the beacons now visit plants, animals, a fungus, a bacterium and a
+     protist. Its edge is fringed with cilia that beat in waves; two contractile vacuoles fill through star-shaped
+     canals and squeeze empty every few seconds; food vacuoles hold swallowed bacteria and algae; a big macronucleus and
+     a small micronucleus. A board (what is each part for: food, pumping out water, or DNA), a question (why it keeps
+     pumping: pond water seeps in by osmosis, and it would swell and could burst), an information console (about a
+     quarter of a millimeter long, a protist, cilia for rowing and feeding, splitting in two), a bacterium keeping clear
+     of the oral groove, and Oxygen. A badge, a Cell Atlas card, a postcard from Dad (he named it Pamela), a campfire
+     talk ("The rain barrel") and a model note. Not a family trip. Tested in tests/pond.js.
+125. **A new level: the Captain's own skin** (a ninth beacon): the family tour missed someone. A tiny patch from the
+     back of the Captain's hand, from the bottom layer to the top: flat, dead cells stacked like roof tiles on top (one
+     lifting off), cells on their way up filling with keratin, the bottom layer, and a melanocyte with long arms; every
+     living cell has a cap of melanin over its nucleus. A new kind of puzzle for the expeditions: put the life of a skin
+     cell in order (made at the bottom, pushed up, filled with keratin and flattened, loses its nucleus and dies, flakes
+     off). A question (why melanin sits on top of the nucleus: it soaks up much of the sun's ultraviolet light, like an
+     umbrella over the DNA; shade and sunscreen still matter), an information console (renewed every few weeks; tens of
+     thousands of flakes a minute; melanocytes hand out melanin), a flat dead cell who doesn't mind, a melanin granule,
+     and Sulfur (keratin's toughness). The trophy wall's family collage adds the Captain once it's done. A badge, a Cell
+     Atlas card, a postcard from Bro, a campfire talk once finished ("Sunscreen") and a model note. Tested in
+     tests/skin.js.
+126. **Fixes from an eighth independent review**, made before release: the "Bread day" campfire talk waits until the
+     yeast trip is finished, and Mom's postcard no longer says the bread is out of the oven; the Cuddle Fox, which
+     follows the Captain into the cell, isn't also by the oven; the bud has its own nucleus and a scar-free new wall;
+     Mom's postcard shows the bud; the yeast's size is "about 5 to 10 micrometers" (close to a red blood cell's, where
+     "a few" made it sound much smaller); the bubbles are puffed up by carbon dioxide (they start as air from kneading),
+     and yeast makes about as much alcohol as carbon dioxide; the Cell Atlas's nucleus, mitochondrion and cell-wall
+     cards mention fungi (and protists); every dough bubble now swells; Carbon and Oxygen say "molecule" and "atoms".
+127. **Test fix.** The full run of the encore build (`cc2672d`) failed once in tests/monkey.js: the random taps reached
+     Menu → Save → Switch player, which goes back to the title, and the next map's forced start left the title on
+     screen. Not a game bug (Switch player works as designed, and tests/saves.js covers it). The monkey now leaves that
+     button alone, as it already did Delete and Replace. That build was not delivered.
+128. **Fixes from a ninth independent review**, made before release: the paramecium now sits in pond water with its
+     cilia waving out into it (they had pointed into the cell), and the oral groove is a funnel you can see, with the
+     bacterium just swept in through it; "The rain barrel" campfire talk waits for the finished trip (it gave away the
+     pump answer) and Dad introduces Pamela himself; Bro's lines about the family collage depend on whether the family
+     tour is done; the skin cells on their way up are drawn flatter, the melanocyte has long arms, and the map's sides
+     are plain skin instead of dead cells; Dad says "tens of thousands" like the console (and "you won't feel a thing");
+     fats between the dead cells do the waterproofing; the melanin granule is on its way to a nucleus; the paramecium
+     and skin postcards show the cilia and the layers; the family collage picture gets the Captain's swatch; the wall
+     the yeast bud shares with its mother counts as the mother's.
