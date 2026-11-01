@@ -49,6 +49,7 @@ const FLOOR_DECOR = {
   // a nerve cell: faint filaments running the length of the axon (east to west)
   nerve: (R, h, h2) => { R('rgba(200,190,255,.08)', 0, 4, 16, 1); R('rgba(200,190,255,.06)', 0, 11, 16, 1); if (h2 < .3) R('rgba(200,190,255,.1)', 0, 7 + (h * 3 | 0), 16, 1); },
   cheek: (R, h, h2) => fxGranules(R, h, h2, .13),
+  yeast: (R, h, h2) => fxGranules(R, h, h2, .14),
 };
 FLOOR_DECOR.garden = FLOOR_DECOR.station;
 /* small round specks in a cell's cytoplasm (texture only; not meant as any particular structure) */
@@ -59,7 +60,7 @@ function fxGranules(R, h, h2, a) {
 function fxFloor(R, theme, h, tx, ty) {
   const f = FLOOR_DECOR[theme]; if (f) f(R, h, hash(tx * 7 + 3, ty * 13 + 11));
   // inside a cell: faint fibres that run on across the floor (texture only)
-  if (CELLISH.includes(theme) || theme === 'plant' || theme === 'bact' || theme === 'cheek') {
+  if (CELLISH.includes(theme) || theme === 'plant' || theme === 'bact' || theme === 'cheek' || theme === 'yeast') {
     const a = S.flags.gloomDone || !CELLISH.includes(theme) ? .1 : .065;
     if ((tx - ty) % 9 === 0) for (let i = 0; i < 16; i += 2) R(FXA(a), i, i, 2, 1);
     if ((tx + ty) % 11 === 0) for (let i = 0; i < 16; i += 2) R(FXA(a), 15 - i, i, 1, 2);
@@ -142,6 +143,7 @@ function fxKind(theme) {
     case 'muscle': return 'mote:255,220,180';
     case 'nerve': return 'mote:200,220,255';
     case 'cheek': return 'mote:120,150,255';
+    case 'yeast': return 'bubble';
   }
   return null;
 }

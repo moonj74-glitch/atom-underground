@@ -496,6 +496,7 @@ const ATLAS = [
   { flag: 'photoDone', name: 'Chloroplast', desc: 'Captures light energy and stores it in sugar (photosynthesis).', where: 'Plant cells (not animal cells)' },
   { flag: 'plantSortDone', name: 'Cell wall and central vacuole', desc: 'A tough outer wall and a big water-filled sac that keep a plant cell firm.', where: 'Plant cells (bacteria have their own kind of wall)' },
   { flag: 'bactSortDone', name: 'Nucleoid', desc: 'The region where a bacterium’s DNA sits, with no envelope around it.', where: 'Bacteria' },
+  { flag: 'yeastSortDone', name: 'Yeast cell', desc: 'A single-celled fungus: nucleus, mitochondria, a vacuole and a tough cell wall (not made of cellulose), but no chloroplasts. It takes in sugar and makes new cells by budding.', where: 'In bread dough (Mom’s)' },
   { flag: 'cheekSortDone', name: 'Cheek cell', desc: 'A flat, scale-like animal cell from the lining of the mouth: nucleus, membrane, mitochondria, and no cell wall.', where: 'Inside your cheek (Bro’s)' },
   { flag: 'nerveOrderDone', name: 'Nerve cell', desc: 'A cell body with the nucleus, branches that pick up signals, and a long axon that sends them on. A signal is sodium rushing in and potassium flowing out, patch by patch.', where: 'Nerves (the one that moves Mom’s radio-button finger)' },
   { flag: 'muscleSortDone', name: 'Muscle fiber', desc: 'One long cell with many nuclei and lots of mitochondria, packed with protein filaments that slide to make it contract.', where: 'Skeletal muscle (Dad’s forearm)' },

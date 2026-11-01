@@ -16,12 +16,13 @@ Object.assign(THEMES, {
   bact: { floor: '#2f6a6e', floor2: '#357478', wall: '#0f2a2c', wallFace: '#1f4c50', line: '#5aa6aa' },
   blood: { floor: '#7a2a36', floor2: '#84303c', wall: '#3a0c14', wallFace: '#5a1a24', line: '#b85a66' },
   muscle: { floor: '#6a3040', floor2: '#743648', wall: '#2e0e18', wallFace: '#4e1c2a', line: '#b0687a' },
+  yeast: { floor: '#9a7838', floor2: '#a27e3e', wall: '#3a2808', wallFace: '#5a4012', line: '#e0c070' },
   cheek: { floor: '#5a6aa8', floor2: '#6272b2', wall: '#1e2450', wallFace: '#2e3870', line: '#9aa8e0' },
   nerve: { floor: '#3a3470', floor2: '#40397a', wall: '#14102e', wallFace: '#262058', line: '#7a70c0' },
   garden: { floor: '#2c3266', floor2: '#343b78', wall: '#141838', wallFace: '#232a5c', line: '#3e4688' },
   gate: { floor: '#3a3a48', floor2: '#424252', wall: '#121218', wallFace: '#2a2a36', line: '#5a5a70' },
 });
-'mZXprvyORnaL~CVDtWQheiMYJNEI'.split('').forEach(ch => SOLID.add(ch));
+'mZXprvyORnaL~CVDtWQheiMYJNEIU'.split('').forEach(ch => SOLID.add(ch));
 /* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
 const CELLISH = ['cell', 'nucleus', 'mito'];
 /* an organelle tile that joins its neighbours of the same kind into one body: rounded outer corners and a membrane on
@@ -55,7 +56,7 @@ const TILE_EXT = {
   'y': (c, R, floor, h, t, th) => { floor(); const ok = recovered(th) || th === 'plant' || th === 'garden'; R(ok ? '#3a9a5a' : '#6a6a50', 7, 4, 2, 12); R(ok ? '#5ac87a' : '#8a8a68', 3, 2, 5, 4); R(ok ? '#5ac87a' : '#8a8a68', 8, 5, 5, 4); },
   'O': (c, R, floor, h, t, th, tx, ty) => {
     floor();
-    const col = { cheek: ['#203a9a', '#5a7ae0', '#14256a'], nerve: ['#7a5ad0', '#b8a0f0', '#4a3090'], mito: ['#ff8a4a', '#ffc49c', '#c4552a'], plant: ['#3aa84a', '#9ae8a0', '#23803a'], cell: ['#c86ad0', '#f0c0f4', '#9a4aa8'], nucleus: ['#8a6af0', '#d0c4ff', '#5a44c0'], bact: ['#3ab8a8', '#a0f0e8', '#22887a'] }[th] || ['#c86ad0', '#f0c0f4', '#9a4aa8'];
+    const col = { yeast: ['#9a6ad0', '#d8c0f8', '#6a40a0'], cheek: ['#203a9a', '#5a7ae0', '#14256a'], nerve: ['#7a5ad0', '#b8a0f0', '#4a3090'], mito: ['#ff8a4a', '#ffc49c', '#c4552a'], plant: ['#3aa84a', '#9ae8a0', '#23803a'], cell: ['#c86ad0', '#f0c0f4', '#9a4aa8'], nucleus: ['#8a6af0', '#d0c4ff', '#5a44c0'], bact: ['#3ab8a8', '#a0f0e8', '#22887a'] }[th] || ['#c86ad0', '#f0c0f4', '#9a4aa8'];
     const b = organelle(R, 'O', tx, ty, col);
     if (th === 'plant') { for (const [gx, gy] of [[3, 4], [9, 8]]) for (let k = 0; k < 3; k++) R(col[1], gx, gy + k * 2, 4, 1); } // grana stacks
     else { R(col[1], 3, b.y0 + 3, 10, 1); R(col[1], 3, b.y0 + 6, 10, 1); if (b.y1 - b.y0 > 10) R(col[1], 3, b.y0 + 9, 10, 1); }
@@ -65,6 +66,11 @@ const TILE_EXT = {
   'V': (c, R, floor) => { floor(); R('#5b514b', 6, 6, 4, 10); R(S.flags.smogDone ? '#4ac87a' : '#c0182a', 2, 2, 12, 4); R('#2a221e', 7, 3, 2, 2); },
   't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
   'W': (c, R, floor, h, t, th) => {
+    if (th === 'yeast') { // a thick wall, with a ring-shaped bud scar here and there
+      R('#d0a650', 0, 0, 16, 16); R('#ecc878', 0, 0, 16, 3); R('#a87a30', 0, 13, 16, 3); R('#f8e0a0', (h * 12 | 0), 1, 3, 1);
+      if (h > .78) { const x = 3 + (h * 50 | 0) % 8; R('#8a5e22', x + 1, 5, 3, 1); R('#8a5e22', x + 1, 9, 3, 1); R('#8a5e22', x, 6, 1, 3); R('#8a5e22', x + 4, 6, 1, 3); }
+      return;
+    }
     if (th === 'cheek') { R('#8a9ad8', 0, 0, 16, 16); R('#aab8f0', 0, 0, 16, 3); R('#6070b0', 0, 13, 16, 3); R('#d0d8ff', (h * 12 | 0), 1, 3, 1); return; }
     if (th === 'nerve') { R('#4a3c8a', 0, 0, 16, 16); R('#6a5cb0', 0, 0, 16, 3); R('#30285e', 0, 13, 16, 3); R('#9a8ae0', (h * 12 | 0), 1, 3, 1); return; }
     if (th === 'blood' || th === 'muscle') { R('#a8384a', 0, 0, 16, 16); R('#c8586a', 0, 0, 16, 3); R('#8a2a3a', 0, 13, 16, 3); R('#e07a8a', (h * 12 | 0), 1, 3, 1); return; } // a soft membrane, no wall
@@ -84,6 +90,13 @@ const TILE_EXT = {
   },
   // the gap between two nerve cells, with chemical messengers drifting across it
   'I': (c, R, floor, h, t) => { R('#120e28', 0, 0, 16, 16); for (let i = 0; i < 3; i++) { const k = S.set.reduced ? i * 5 : ((t / 90 | 0) + i * 5 + (h * 16 | 0)) % 14; R('#78f0c6', 1 + k, 3 + i * 5, 2, 2); } },
+  // bread dough outside the yeast cell, full of gas bubbles (some slowly swell and shrink)
+  'U': (c, R, floor, h, t) => {
+    R(h < .5 ? '#e8d4a4' : '#ecd9ac', 0, 0, 16, 16);
+    const k = hash(h * 1e3 | 0, 7), x = 2 + (h * 97 | 0) % 9, y = 2 + (k * 89 | 0) % 9, g = h > .6 && !S.set.reduced ? Math.round(1 + Math.sin(t / 900 + h * 20)) : 1;
+    R('#c8a468', x, y + 1, 3 + g, 2 + g); R('#c8a468', x + 1, y, 1 + g, 4 + g); R('#a8844a', x + 1, y + 1, 1 + g, 2 + g); R('#fff6dc', x + 1, y + 1, 1, 1);
+    if (k > .55) { const x2 = (x + 7) % 12 + 1, y2 = (y + 6) % 11 + 2; R('#c8a468', x2, y2, 2, 2); R('#fff6dc', x2, y2, 1, 1); }
+  },
   // one of a muscle fiber's many nuclei
   'N': (c, R, floor) => { floor(); R('#7a5ad0', 3, 4, 10, 8); R('#7a5ad0', 2, 5, 12, 6); R('#a890f0', 4, 5, 4, 2); R('#4a3090', 9, 8, 2, 2); },
   // hemoglobin, packed in: four subunits, each with its iron (gold) in the middle

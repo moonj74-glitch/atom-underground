@@ -142,6 +142,13 @@ const CAMP_TALKS = [
     ['dad', 'A franchise.'],
     ['mom', 'I’m framing both. Next to the fox’s muddy postcard.'],
     ['fox', '(The Cuddle Fox sniffs the second slide and sneezes.)']] },
+  { id: 'ct30', title: 'Bread day', when: f => f.yeastArrive, lines: [
+    ['mom', 'The bread came out lovely. Thank you for checking on the yeast, Captain.'],
+    ['dad', 'I had four slices. For science.'],
+    ['bro', 'Fun fact: fungi are more closely related to us than to plants.'],
+    ['dad', 'So the bread is my cousin?'],
+    ['bro', 'A very, very distant cousin. And mostly flour.'],
+    ['fox', '(The Cuddle Fox is pretending it didn’t eat the crust.)']] },
 ];
 /* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
 function campTalk() {
@@ -391,11 +398,11 @@ function buddyArrive() {
 /* ---------- the Captain's log: a few numbers about this game, at the top of the Journal ----------
    Steps are counted in flags.steps (capped well inside what a save allows). */
 function countStep() { S.flags.steps = Math.min(999999, (+S.flags.steps || 0) + 1); }
-function tripDone(id) { // the plant cell and bacterium by their steps, the three family trips by their badges
+function tripDone(id) { // the plant cell and bacterium by their steps, the later trips by their badges
   const f = S.flags;
-  return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : S.cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex', cheek: 'cheekex' }[id]);
+  return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : S.cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex', cheek: 'cheekex', yeast: 'yeastex' }[id]);
 }
-const TRIP_IDS = ['plant', 'bact', 'blood', 'muscle', 'nerve', 'cheek'];
+const TRIP_IDS = ['plant', 'bact', 'blood', 'muscle', 'nerve', 'cheek', 'yeast'];
 function expeditionsDone() { return TRIP_IDS.filter(tripDone).length; }
 /* the Journal's goals after the story: what's done and what's left, at a glance (nothing here is a new reward) */
 function goalsHtml() {
@@ -442,6 +449,7 @@ const POSTCARDS = [
   { id: 'muscle', need: 'muscleArrive', map: 'muscle', who: 'mom', note: 'Inside Dad’s arm. He wanted to play a song. We said no.' },
   { id: 'cheek', need: 'cheekArrive', map: 'cheek', who: 'bro', note: 'My cheek, on a slide. Working title: “CELLS: they’re also small.”' },
   { id: 'nerve', need: 'nerveArrive', map: 'nerve', who: 'bro', note: 'The nerve cell that runs down Mom’s arm. She says she felt us. She did not.' },
+  { id: 'yeast', need: 'yeastArrive', map: 'yeast', who: 'mom', note: 'From my bread dough: one yeast cell, budding. The bread came out lovely. Dad had four slices.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];
 function postcardsHtml() {

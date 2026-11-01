@@ -3,7 +3,8 @@
 // might; fail on any page or console error. It finds crashes the scripted suites don't reach. The presses come from a
 // fixed seed and the game's own random numbers are seeded too, so runs are close to repeatable (timing can still differ).
 // Keys are real key presses; buttons are tapped with element.click(); the #autest hook puts the Captain on each map,
-// ends any fight (fights have their own suites) and closes panels when a run of presses is over.
+// ends any fight (fights have their own suites) and closes panels when a run of presses is over. It never taps the
+// buttons that delete, replace or leave the game (Switch player goes back to the title; tests/saves.js covers that).
 const { start } = require('./lib');
 const fs = require('fs'), path = require('path');
 const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').trim();
@@ -19,7 +20,7 @@ let seed = 20261102; const rnd = () => (seed = (Math.imul(seed, 1103515245) + 12
       if (m === 'enc') { await ev(() => { try { __au.closePanel(true); endEncounter(); } catch (e) { } __au.setMode('world'); }); continue; } // fights are covered by their own suites
       if (await ev(() => document.querySelector('#panel.on') !== null)) {
         const n = await ev(() => document.querySelectorAll('#panel.on button:not([disabled])').length);
-        if (n && r < .6) { const k = Math.floor(rnd() * n); await ev(k => { const b = document.querySelectorAll('#panel.on button:not([disabled])')[k]; if (b && !/data-k="(new|del|code|import|wipe|reset|paste|replace)"/.test(b.outerHTML)) b.click(); }, k); }
+        if (n && r < .6) { const k = Math.floor(rnd() * n); await ev(k => { const b = document.querySelectorAll('#panel.on button:not([disabled])')[k]; if (b && !/data-k="(new|del|code|import|wipe|reset|paste|replace|title)"/.test(b.outerHTML)) b.click(); }, k); }
         else await ev(() => __au.closePanel(true));
         await p.waitForTimeout(60); continue;
       }

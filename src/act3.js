@@ -74,10 +74,10 @@ function gatePad() {
 }
 function expeditionConsole() {
   const f = S.flags;
-  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell and a cheek cell. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
+  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell, a cheek cell and a yeast cell. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
   const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells.</p>
-    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="cheek">A cheek cell<small>a swab from inside Bro’s cheek, on a microscope slide${tripDone('cheek') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
-  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6], cheek: ['Cheek cell', 'a flat cell from inside the mouth, roughly 40 to 60 micrometers across', 6] };
+    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="cheek">A cheek cell<small>a swab from inside Bro’s cheek, on a microscope slide${tripDone('cheek') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="yeast">A yeast cell<small>in Mom’s bread dough, rising on the station counter${tripDone('yeast') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
+  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6], cheek: ['Cheek cell', 'a flat cell from inside the mouth, roughly 40 to 60 micrometers across', 6], yeast: ['Yeast cell', 'a single-celled fungus, a few micrometers across', 6] };
   $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k, T = TRIP[to]; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[T[0], T[1]]]), () => arriveAt(to, 1, T[2], 'right')); });
 }
 defArea('gate', {
@@ -98,7 +98,7 @@ defArea('gate', {
   objectives: f => f.gloomDone ? ['Expedition beacons are online (east console).'] : !f.gateDone ? ['Talk to Carbon at the gate.'] : ['Step on the grow pad (east side of the gate).'],
   hints: f => !f.gateDone ? ['Carbon is standing near the middle of the gate.', 'Sort each carbon thing by asking whether it’s made of working cells.', 'Living: earthworm, leaf, bacterium. Nonliving: diamond, graphite, carbon dioxide, coal.']
     : !f.gloomDone ? ['The grow pad is the glowing square on the east side.', 'Walk onto the pad and choose “Grow!”.', 'Walk right along the middle row onto the green pad and pick “Grow!”.']
-      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell or a cheek cell.'],
+      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell, a cheek cell or a yeast cell.'],
 });
 
 /* ===================== THE MEMBRANE (selective transport) ===================== */
@@ -614,16 +614,19 @@ BADGES.muscleex = { icon: '≋', name: 'Muscle fiber expedition' };
 BADGES.nerveex = { icon: '⚡', name: 'Nerve cell expedition' };
 BADGES.cheekex = { icon: '◌', name: 'Cheek cell expedition (Bro’s cheek)' };
 BADGES.familytour = { icon: '♥', name: 'Family tour: cells from the whole family' };
+BADGES.yeastex = { icon: '◎', name: 'Yeast cell expedition (Mom’s bread)' };
 const TRIPS = {
   blood: { flags: ['bloodSortDone', 'bloodO2Done'], badge: 'bloodex', done: [['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']] },
   muscle: { flags: ['muscleSortDone', 'muscleGoDone'], badge: 'muscleex', done: [['mom', 'Expedition complete! One long cell, lots of mitochondria, and filaments that pull when calcium says go.'], ['dad', 'My arm and I are very proud.']] },
   nerve: { flags: ['nerveOrderDone', 'nerveGapDone'], badge: 'nerveex', done: [['mom', 'Expedition complete! In, out, along and across: that’s how I press a button.'], ['dad', 'And how I play guitar. Nerves and muscles. Teamwork.']] },
+  yeast: { flags: ['yeastSortDone', 'yeastRiseDone'], badge: 'yeastex', done: [['mom', 'Expedition complete! A fungus with a wall, a nucleus and a big appetite for sugar. Every bubble in my bread is its carbon dioxide.'], ['dad', 'So the bread’s ready? I’ve been very patient.'], ['fox', '(The Cuddle Fox has been sitting next to the oven for an hour.)']] },
   cheek: { flags: ['cheekSortDone', 'cheekStainDone'], badge: 'cheekex', done: [['bro', 'My own cheek cell, fully explored! I’m calling this slide “CELLS: they’re also small.”'], ['mom', 'A cheek cell, Captain: nucleus, membrane, mitochondria, and no wall. A plain animal cell, and a very useful one to know.']] },
 };
+const FAMILY_TRIPS = ['blood', 'muscle', 'nerve', 'cheek']; // the family tour: Dad's blood and muscle, Mom's nerve, Bro's cheek
 function tripGrant(trip, flag, tokens, once) {
   const T = TRIPS[trip], both = T.flags.every(k => k === flag || S.flags[k]);
   // finishing the last of the family trips (Dad's blood and muscle, Mom's nerve, Bro's cheek) also earns the family tour badge, in the same save
-  const all = both && Object.values(TRIPS).every(o => o === T || S.cos.includes(o.badge)), tour = all && !S.cos.includes('familytour'); // (a save from an earlier build may already have the badge)
+  const all = both && FAMILY_TRIPS.includes(trip) && FAMILY_TRIPS.every(k => k === trip || S.cos.includes(TRIPS[k].badge)), tour = all && !S.cos.includes('familytour'); // (a save from an earlier build may already have the badge)
   grant({ flags: { [flag]: true }, tokens, once, cos: both ? (tour ? [T.badge, 'familytour'] : [T.badge]) : [] }, () => {
     buildEnts(); updateObjective();
     if (both) say(T.done.concat(all ? [['bro', 'That’s all four! Dad’s blood, Dad’s muscle, Mom’s nerve and my cheek. The whole family, cell by cell.'], ['fox', '(The Cuddle Fox would like to volunteer a cell next time.)']] : []));
@@ -804,11 +807,57 @@ defArea('cheek', {
   hints: f => !f.cheekSortDone ? ['The comparison board is on the left.', 'Plant cells have mitochondria too.', 'Both: nucleus, membrane, mitochondria. Plant: wall, chloroplasts, large vacuole. Cheek: flat and scale-like.'] : !f.cheekStainDone ? ['The stain console is on the right.', 'Without stain, cells are almost see-through.', 'To make the nucleus easy to see: the stain clings to DNA, so the nucleus turns dark blue.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the drop of stain, or to the bacteria.', 'Walk left to the exit.'],
 });
 
+/* ---------- the seventh beacon: a yeast cell in Mom's bread dough, rising on the station counter
+   Baker's yeast: a single-celled fungus, a few micrometers across, with a nucleus, mitochondria, a vacuole and a tough
+   cell wall (sugar chains and proteins with a little chitin, not cellulose), and no chloroplasts: it takes in sugar from
+   around it. In dough it breaks sugar down and gives off carbon dioxide (and a little alcohol, which bakes off); the gas
+   bubbles make the dough rise. New cells come from budding. Not one of the family trips (the family tour stays four).
+   Flags yeastArrive, yeastSortDone, yeastRiseDone. ---------- */
+function yeastSort() {
+  if (S.flags.yeastSortDone) return say([['sign', 'YEAST OR PLANT? Both: nucleus, mitochondria, a cell wall (made of different stuff). Plant only: chloroplasts, food from light. Yeast: takes in sugar from around it, and buds.']]);
+  sortPuzzle({ eyebrow: 'Yeast cell expedition', title: 'Yeast, plant cell, or both?', prompt: 'Yeast is a fungus. Compare it with the leaf cell from the garden. Sort each feature.',
+    bins: [{ id: 'yeast', label: 'Yeast' }, { id: 'plant', label: 'Plant cell' }, { id: 'both', label: 'Both' }],
+    items: [{ id: 'a', label: 'A nucleus', bin: 'both' }, { id: 'b', label: 'Mitochondria', bin: 'both' }, { id: 'c', label: 'A cell wall', sub: 'a tough outer layer', bin: 'both' },
+      { id: 'd', label: 'Chloroplasts', bin: 'plant' }, { id: 'e', label: 'Makes its own food from light', bin: 'plant' },
+      { id: 'f', label: 'Takes in sugar from around it', sub: 'like the sugar in bread dough', bin: 'yeast' }, { id: 'g', label: 'Makes new cells by budding', sub: 'a bump grows out and pinches off', bin: 'yeast' }],
+    hints: ['Look around this cell: is there a wall? A nucleus? Any chloroplasts?', 'Both have a nucleus, mitochondria and a wall. Only the plant cell has chloroplasts, so only it makes food from light.', 'Both: nucleus, mitochondria, wall. Plant: chloroplasts, food from light. Yeast: takes in sugar, budding.'],
+    explain: it => ({ a: 'Both have a nucleus, like your own cells.', b: 'Both have mitochondria.', c: 'Both have a wall, built from different stuff. A plant’s is mostly cellulose. Yeast’s is other sugar chains and proteins, plus a little chitin, the stuff in a mushroom’s wall.', d: 'Yeast has no chloroplasts, so it can’t make food from light.', e: 'Only the plant cell can do that. Yeast has to find its food.', f: 'That’s yeast: it takes in sugar from around it, like the sugar in the dough.', g: 'That’s yeast: a bud grows out of the cell, then pinches off as a new cell. Plant cells divide in two instead.' })[it.id],
+    success: 'Yeast is a fungus: it has a wall like a plant, but it has to find its food, like you!',
+    onDone: () => tripGrant('yeast', 'yeastSortDone', 10, 'yeastSortReward') });
+}
+function yeastRise() {
+  if (S.flags.yeastRiseDone) return say([['sign', 'Yeast breaks down sugar and gives off carbon dioxide gas. The bubbles get trapped in the stretchy dough, so it rises.']]);
+  choicePanel({ eyebrow: 'Yeast cell expedition', title: 'Why does the dough rise?', prompt: '<p>Mom left the dough on the counter for an hour, and now it’s twice as big. What happened?</p>',
+    choices: [{ label: 'The yeast cells grew as big as marbles', why: 'Each yeast cell stays tiny, a few micrometers across. They don’t blow up like balloons.' },
+      { label: 'The yeast breathed out oxygen', why: 'Giving off oxygen is what plants do in light, and yeast has no chloroplasts. It gives off a different gas.' },
+      { label: 'The yeast broke down sugar and gave off carbon dioxide gas, and the bubbles got trapped in the dough', ok: true, why: 'Right! The yeast breaks down sugar and gives off carbon dioxide. The stretchy dough traps the bubbles, so it puffs up.' }],
+    hints: ['What do you see outside the cell, in the dough?', 'The bubbles are a gas. The yeast makes it while breaking down sugar.', 'The yeast broke down sugar and gave off carbon dioxide gas, and the bubbles got trapped in the dough.'],
+    onDone: () => tripGrant('yeast', 'yeastRiseDone', 5, 'yeastRiseReward') });
+}
+defArea('yeast', {
+  act: 'Expedition', name: 'Yeast Cell Expedition', theme: 'yeast', arrive: 'yeastArrive', need: 'gloomDone', camp: { x: 3, y: 10, dir: 'right' },
+  rows: ['WWWWWWWWWWWWWWWWWWWWWWUUUUUUUU', 'W..........s.........WUUUUUUUU', 'W...hh...............WUUUUUUUU', 'W....................WWWWWWUUU', 'W....m.......eee.m...W....WUUU', 'W............eee.....W....WUUU', '>.......OO................WUUU', 'W.......OO................WUUU', 'W....................W....WUUU', 'W......hh............WWWWWWUUU', 'W.c.............m....WUUUUUUUU', 'W....................WUUUUUUUU', 'WWWWWWWWWWWWWWWWWWWWWWUUUUUUUU'],
+  start: { x: 1, y: 6 },
+  exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
+  signs: { '11,1': 'MOM’S BREAD DOUGH, rising on the station counter. One yeast cell, enlarged a great deal. Do not poke the dough.' },
+  use: { '5,4': yeastSort, '17,4': yeastRise, '16,10': () => say([['sign', 'Yeast is a fungus, like a mushroom, but just one cell: an oval a few micrometers across. One gram of dry baker’s yeast holds billions of them.'], ['sign', 'In the dough, yeast breaks down sugar. It gives off carbon dioxide, which makes the bubbles, and a little alcohol, which bakes away in the oven.'], ['sign', 'New yeast cells come from budding: a bump grows out of the cell, gets a nucleus of its own and pinches off. Each bud leaves a ring-shaped scar on the wall.']]) },
+  tiles: { W: () => say([['sign', 'The yeast’s cell wall: thick and tough. The rings are bud scars, one for every bud this cell has made.']]), O: () => say([['sign', 'The nucleus. Yeast keeps its DNA inside one, just like your cells do.']]), h: () => say([['sign', 'A mitochondrion. Yeast has them too.']]), e: () => say([['sign', 'The vacuole: a sac for storing things and breaking old parts down.']]), U: () => say([['sign', 'Bread dough, outside the cell: flour, water, and bubbles of carbon dioxide getting bigger.']]) },
+  ents: (f, add) => {
+    add({ id: 'bud', x: 24, y: 6, spr: 'blob', pal: blobPal('#e8c060', '#fff0c0'), talk: () => say([['res', 'I’m the bud! I’m growing out of this cell. When I’m big enough, I’ll pinch off and be a whole new yeast cell.'], ['res', 'I already got my own nucleus. I’m very grown up.']]) });
+    add({ id: 'sugar', x: 18, y: 7, spr: 'blob', pal: blobPal('#f4f0e8', '#ffffff'), talk: () => say([['res', 'I’m a sugar molecule from the flour. The yeast is going to break me down. I’ve made my peace with it.']]) });
+    if (S.friends.C && buddySym() !== 'C') add({ id: 'yeastC', x: 11, y: 9, spr: 'blob', pal: blobPal(...FRIENDS.C.pix), label: 'C', name: FRIENDS.C.name, talk: () => say([['C', 'See the bubbles in the dough? Every carbon dioxide is one of me and two Oxygens. The yeast takes me out of sugar and lets me go.']]) });
+  },
+  onArrive: () => say([['sign', 'A round, golden cell with a thick wall, in bread dough full of bubbles. On the east side, a small bump is growing.'], ['mom', 'Welcome to my bread dough, Captain! It’s rising on the station counter.'], ['bro', 'Yeast is a fungus. Same big group as mushrooms, just one cell.'], ['dad', 'So the bread is alive?'], ['mom', 'The yeast is, until it goes in the oven. Go and see what it’s up to.']], () => updateObjective()),
+  objectives: f => { const o = []; if (!f.yeastSortDone) o.push('Compare the cells at the board (west).'); if (!f.yeastRiseDone) o.push('Answer the rise console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
+  hints: f => !f.yeastSortDone ? ['The comparison board is on the left.', 'Yeast has a wall too, but no chloroplasts.', 'Both: nucleus, mitochondria, wall. Plant: chloroplasts, food from light. Yeast: takes in sugar, budding.'] : !f.yeastRiseDone ? ['The rise console is near the top, east of the vacuole.', 'Look at the dough outside the cell: what are the bubbles made of?', 'The yeast broke down sugar and gave off carbon dioxide gas, and the bubbles got trapped in the dough.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Walk through the narrow gap on the east side, into the bud.', 'Walk left to the exit.'],
+});
+
 // where the family trips simplify (shown in the Journal's "How this game models science")
 MODEL_NOTES.push(
   ['Red blood cells', 'The expedition shows a human red blood cell. A mature one in a mammal has no nucleus, but birds, reptiles, amphibians and fish keep the nucleus in theirs.'],
   ['Muscle fibers', 'The muscle expedition shows skeletal muscle, the kind you move on purpose, with many nuclei in each long cell. Heart muscle and the smooth muscle in your stomach are built differently.'],
   ['Nerve signals', 'The nerve expedition shows sodium rushing in and potassium flowing out, patch by patch, and chemical messengers crossing the gap. Real signals involve more kinds of channels, and at a few connections the signal crosses electrically instead.'],
+  ['Yeast and bread', 'The yeast expedition shows the carbon dioxide that makes dough rise. Yeast also makes a little alcohol, and in the oven, steam and the heated gas puff the bread up more.'],
   ['Map sizes', 'Expedition maps are squeezed to fit a screen. A real axon can be a meter long, and a real cell holds far more parts than any map can show.']);
 
 Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });
