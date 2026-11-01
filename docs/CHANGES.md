@@ -358,7 +358,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      and smooth muscle are built differently); real nerve signals involve more channels, and a few connections pass
      the signal electrically; expedition maps are squeezed to fit a screen.
 
-# November 2, late night (next build)
+# November 2, late night (build 2026-11-01-831e6cf)
 
 115. **A new robustness test, tests/monkey.js**: seeded random play on every map, in a game halfway through and in a
      finished one (arrow keys, A and B, random taps on whatever buttons and choices appear), failing on any page or

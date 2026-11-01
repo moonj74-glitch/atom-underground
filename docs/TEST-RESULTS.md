@@ -1,4 +1,52 @@
-# Test results — build 2026-11-01-94c5bc6
+# Test results — build 2026-11-01-831e6cf
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `831e6cf`; title screen shows `build 2026-11-01-831e6cf`. `index.html` SHA-256
+  `12800f4b63597e51a3066c4273f7465a28b0f897763576be203fe36b354d41c3`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-01-831e6cf python3 build.py`).
+* What changed since 94c5bc6: `docs/CHANGES.md` items 115–116 (the seeded random-play test; each player's progress on the title). Recorded but not sent: the build after it adds the sixth review's fixes.
+
+## Full run: 30 suites, 852 checks passed, 0 failed (38 min 57 s, `tests/all.sh` exit 0)
+
+New suite `monkey.js` (seeded random play on every map, halfway and finished, failing on any page or console error); `flair.js` checks the title's progress line. Other suites as for 94c5bc6.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 25 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 51 |
+| side quests | 16 |
+| the party after the ending | 41 |
+| emotes and act title cards | 29 |
+| red blood cell expedition | 24 |
+| muscle fiber expedition | 19 |
+| nerve cell expedition | 24 |
+| cheek cell expedition | 21 |
+| monkey: random play on every map | 2 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-01-94c5bc6
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 
