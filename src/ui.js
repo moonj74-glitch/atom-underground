@@ -459,7 +459,7 @@ function tabDex(tb, view) {
     <div class="frdetail" aria-live="polite"></div>
     ${view === 'table' ? `<p class="tiny muted">Bright: met. Dashed “?”: a story friend still ahead. Blue-edged: a lab record. Faint: waiting at discovery sparkles. Tap any square to see where to look. Scroll sideways to see it all.</p>
     <div class="ptwrap"><div class="ptable">${TABLE.map(cellHtml).join('')}<div class="ptgap" style="grid-row:6;grid-column:3">57–71</div><div class="ptgap" style="grid-row:7;grid-column:3">89–103</div></div></div>`
-    : `<div class="friends">${list.map(e => { const f = S.friends[e.sym]; return `<button class="fr" data-k="${e.sym}" ${f ? '' : 'aria-label="Not found yet"'}>${sq(e.sym, !f)}<span>${f ? e.sym + ' • ' + e.name : '???'}</span></button>`; }).join('') || '<p class="muted">No friends yet.</p>'}</div>`}
+    : `<div class="friends">${list.map(e => { const f = S.friends[e.sym]; return `<button class="fr" data-k="${e.sym}" ${f ? '' : 'aria-label="Not found yet"'}>${sq(e.sym, !f)}<span>${f ? e.sym + ' • ' + e.name : '???'}</span>${f && S.flags.buddy === e.n ? '<small class="walking">walking with you</small>' : ''}</button>`; }).join('') || '<p class="muted">No friends yet.</p>'}</div>`}
     ${S.events.length ? `<h3>Event visitors</h3><ul class="plain">${S.events.filter(id => EVENT_FINDS[id]).map(id => `<li>✨ ${esc(EVENT_FINDS[id].name)}</li>`).join('')}</ul>` : ''}
     <p class="tiny muted">How rare a find is in this game is a game setting for fun. It is not how common an element is in nature.</p>`;
   $$('[data-v]', tb).forEach(b => b.onclick = () => tabDex(tb, b.dataset.v));
