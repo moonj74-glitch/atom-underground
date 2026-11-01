@@ -48,12 +48,15 @@ const ACT_CARDS = {
   pass: { n: 'Act I', name: 'The Element Underground', sub: 'Director Drab has stamped the whole Underground gray.', faces: ['gray'] },
   marsh: { n: 'Act II', name: 'The Reaction Wastes', sub: 'Baron Von Smog’s pollution is spreading.', faces: ['smog'] },
   membrane: { n: 'Act III', name: 'The Living Layer', sub: 'The Gloom Alliance is slowing a living cell down.', faces: ['fog', 'static', 'junk'] },
+  // the story's frame: at the very start, and at the homecoming (crew portraits instead of villains)
+  prologue: { n: 'Prologue', name: 'The Station Garden', sub: 'Something is turning the garden gray.', faces: ['gray', 'smog'] },
+  epilogue: { n: 'Epilogue', name: 'Back at Full Size', sub: 'Home, with the whole crew.', crew: ['mom', 'dad', 'bro', 'fox'] },
 };
 let ACT_CARD_T = 0;
 function actCard(map) {
   const C = ACT_CARDS[map]; if (!C) return;
   let el = $('#actcard'); if (!el) { el = document.createElement('div'); el.id = 'actcard'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-  el.innerHTML = `<div class="ac-band"><div class="ac-txt"><span class="ac-num">${esc(C.n)}</span><b class="ac-name">${esc(C.name)}</b><span class="ac-sub">${esc(C.sub)}</span></div><span class="ac-faces">${C.faces.map(f => `<span class="sq">${villainSVG(f)}</span>`).join('')}</span></div>`;
+  el.innerHTML = `<div class="ac-band"><div class="ac-txt"><span class="ac-num">${esc(C.n)}</span><b class="ac-name">${esc(C.name)}</b><span class="ac-sub">${esc(C.sub)}</span></div><span class="ac-faces">${C.crew ? C.crew.map(w => portrait(w, '')).join('') : C.faces.map(f => `<span class="sq">${villainSVG(f)}</span>`).join('')}</span></div>`;
   el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); SFX.stamp();
   clearTimeout(ACT_CARD_T); ACT_CARD_T = setTimeout(() => el.classList.remove('on'), 3600);
 }

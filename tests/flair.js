@@ -142,6 +142,9 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   await ev(() => __au.travel('town', 13, 19, 'left')); await t.waitWorld(5000); await t.talkThrough();
   await ev(c => __au.travel('marsh', c.x, c.y, 'down'), camp); await p.waitForTimeout(1600);
   check(await ev(() => !document.querySelector('#actcard').classList.contains('on')), 'coming back to the marsh later: no card');
-  check(await ev(() => Object.keys(ACT_CARDS).sort().join() === 'marsh,membrane,pass' && ['pass', 'marsh', 'membrane'].every(m => __au.AREAS[m] && __au.AREAS[m].arrive)), 'there is one card per act, each on an area with its own arrival');
+  check(await ev(() => Object.keys(ACT_CARDS).sort().join() === 'epilogue,marsh,membrane,pass,prologue' && ['pass', 'marsh', 'membrane'].every(m => __au.AREAS[m] && __au.AREAS[m].arrive)), 'there is one card per act, each on an area with its own arrival, plus a prologue and an epilogue');
+  const frame = await ev(() => { actCard('epilogue'); const ep = { text: document.querySelector('#actcard').innerText.replace(/\s+/g, ' '), faces: document.querySelectorAll('#actcard .ac-faces .sq').length }; actCard('prologue'); const pr = { text: document.querySelector('#actcard').innerText.replace(/\s+/g, ' '), faces: document.querySelectorAll('#actcard .ac-faces svg').length }; return { ep, pr }; });
+  check(/Epilogue/i.test(frame.ep.text) && frame.ep.faces === 4 && /Prologue/i.test(frame.pr.text) && frame.pr.faces === 2, `the frame: “${frame.pr.text}” with Drab and Smog; “${frame.ep.text}” with the crew`);
+  await t.shot('actcard-epilogue');
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });

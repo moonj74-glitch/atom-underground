@@ -75,7 +75,7 @@ function homecoming() {
   el.innerHTML = `<div class="tr-ring" style="--k:3"></div><div class="tr-txt"><b>${esc(MAPS.station.name)}</b><span>back to full size</span></div>`;
   setTimeout(() => {
     el.classList.remove('on');
-    S.flags.homeSeen = true; loadMap('station', 7, 9, 'up'); setMode('world'); music('explore'); saveGame(); updateObjective();
+    S.flags.homeSeen = true; loadMap('station', 7, 9, 'up'); setMode('world'); music('explore'); saveGame(); updateObjective(); actCard('epilogue');
     say([['sign', 'Back at full size. The station garden is green again, and the soil is moving.'],
       ['bro', 'Look! The earthworm! Its cells are working again, and so is the soil it keeps loose.'],
       ['mom', 'Atoms make molecules. Molecules make cells. Cells make the earthworm, and the earthworm helps the whole garden. Everything’s connected, Captain.'],

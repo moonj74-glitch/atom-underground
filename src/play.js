@@ -335,6 +335,7 @@ function askMom(hints, key, after) {
 /* ---------- story: station ---------- */
 function stationIntro() {
   const f = S.flags; if (f.intro) return;
+  actCard('prologue');
   say([
     ['mom', 'Captain! Come look at the station garden.'],
     ['bro', 'Every plant is fading to gray. And my sensors picked up two signals I really didn’t want to see again.'],
