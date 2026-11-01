@@ -90,6 +90,17 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   });
   check(/255,127,191/.test(nap.awake) && !/200,220,255/.test(nap.awake) && /200,220,255/.test(nap.asleep) && !/255,127,191/.test(nap.asleep), `after 5 s still the fox shows a heart; after 30 s it naps (z z z)`);
 
+  // ---- the crew notice the Captain's outfit (after the ending, once per outfit)
+  const looks = await ev(() => {
+    __au.loadMap('station', 7, 6, 'up'); __au.setMode('world'); __au.buildEnts();
+    if (!__au.S.cos.includes('tophat')) __au.S.cos.push('tophat'); __au.S.wear = 'tophat'; const hadAsk = __au.S.flags.partyAsk; __au.S.flags.partyAsk = true; // (Mom's invitation already given)
+    const hear = fn => { fn(); const l = __au.DLG.cur && __au.DLG.cur.text; __au.DLG.q = []; document.querySelector('#dlg').classList.remove('on'); __au.closePanel(true); __au.setMode('world'); return l; };
+    const first = [hear(talkMomStation), hear(talkDadStation), hear(talkBro)], again = [hear(talkMomStation), hear(talkDadStation), hear(talkBro)];
+    __au.S.wear = null; const none = hear(talkMomStation); __au.S.flags.partyAsk = hadAsk;
+    return { first, again, none };
+  });
+  check(looks.first.every(l => /top hat/i.test(l || '')) && !looks.again.some(l => /top hat/i.test(l || '')) && !/top hat/i.test(looks.none || ''), `wearing the top hat after the ending, Mom, Dad and Bro each mention it once (“${looks.first.join('” / “')}”), then go back to their usual lines`);
+
   // ---- the Journal's section links
   await p.click('#hudMenu'); await p.click('.tabs [data-t=journal]'); await p.waitForTimeout(300);
   const jump = await ev(() => ({ links: [...document.querySelectorAll('#panel .jump button')].map(b => b.textContent), h3: document.querySelectorAll('#panel h3').length }));

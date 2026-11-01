@@ -175,10 +175,27 @@ const AFTER_LINES = {
 };
 const AFTER_I = { mom: 0, dad: 0, fox: 0 };
 function crewAfter(who) { const L = AFTER_LINES[who]; return L[AFTER_I[who]++ % L.length]; }
+/* after the ending, the crew at the station notice what the Captain is wearing (once per outfit, each time the game is
+   opened) */
+const OUTFIT_TALK = {
+  goggles: { mom: 'Safety goggles! Very responsible, Captain. I approve.', dad: 'Goggles! Now you look like a real scientist. Well, you ARE a real scientist.', bro: 'Nice goggles. Mine are in the drawer with the sandwich. Don’t ask.' },
+  partyhat: { mom: 'Still wearing the party hat? Good. Every day should be a little bit of a party.', dad: 'Love the hat, Captain. Should I play something festive?', bro: 'The party hat suits you. The fox keeps looking at it, though.' },
+  scarf: { mom: 'That star scarf is lovely. It matches the station lights.', dad: 'A star scarf! Reminds me of all those nights out among the stars.', bro: 'Cool scarf. It has more stars than my star chart.' },
+  crown: { mom: 'A crystal crown! Your Majesty, the garden needs watering.', dad: 'Bow before the magnificent Captain! (Dad bows. The fox bows too.)', bro: 'Are those real crystals? Can I scan it? For science?' },
+  labcoat: { mom: 'A lab coat! Now you really look like a chemist.', dad: 'Lab coat on. Somebody’s about to discover something.', bro: 'Matching lab coats? We should make it the team uniform.' },
+  tophat: { mom: 'A top hat? Very fancy, Captain. Are we going somewhere?', dad: 'A top hat! Now THAT is a look. Neon would be jealous.', bro: 'The top hat makes you about ten centimeters taller. I measured.' },
+  cape: { mom: 'The cape looks great. Try not to trip over the earthworms.', dad: 'A cape! Every hero needs one.', bro: 'Capes are a known tripping hazard. It looks awesome, though.' },
+  helmet: { mom: 'The old space helmet! That takes me back.', dad: 'The space helmet! Ready for liftoff, Captain?', bro: 'Classic helmet. My fingerprints are still on the visor. Sorry.' },
+};
+const OUTFIT_SEEN = {};
+function outfitNote(who) {
+  const w = S.wear, L = w && OUTFIT_TALK[w]; if (!S.flags.finaleDone || !L || !L[who] || OUTFIT_SEEN[who + ':' + w]) return null;
+  OUTFIT_SEEN[who + ':' + w] = true; return L[who];
+}
 function talkDadStation() {
   const f = S.flags;
   if (!f.finaleDone) return say([['dad', f.hydrogen ? 'Ready when you are, Captain. I packed my guitar.' : 'Go see what your brother built. I’ll be right here.']]);
-  say([{ who: 'dad', text: crewAfter('dad'), choices: [{ label: 'Play something', fn: () => dadRequests() }, { label: 'Not now', fn: () => { } }] }]);
+  say([{ who: 'dad', text: outfitNote('dad') || crewAfter('dad'), choices: [{ label: 'Play something', fn: () => dadRequests() }, { label: 'Not now', fn: () => { } }] }]);
 }
 
 /* the Journal's campfire section: every talk heard so far, to read again */

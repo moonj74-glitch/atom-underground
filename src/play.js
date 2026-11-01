@@ -350,7 +350,7 @@ function stationIntro() {
 }
 function introEnd() { return [['bro', 'Good news: I built a Shrink Drive. Bad news: I’ve only tested it on a sandwich. Come talk to me when you’re ready.']]; }
 function introDone() { S.flags.intro = true; saveGame(); updateObjective(); }
-function talkMomStation() { if (S.flags.homeSeen && !S.flags.partyAsk) return partyInvite(); if (S.flags.finaleDone) return say([['mom', crewAfter('mom')]]); say([['mom', S.flags.hydrogen ? 'Mission Control is ready. I’ll be on the radio the whole time. Tap the radio button if you want help.' : 'Your brother’s been waiting all morning to show you that Shrink Drive.']]); }
+function talkMomStation() { if (S.flags.homeSeen && !S.flags.partyAsk) return partyInvite(); if (S.flags.finaleDone) return say([['mom', outfitNote('mom') || crewAfter('mom')]]); say([['mom', S.flags.hydrogen ? 'Mission Control is ready. I’ll be on the radio the whole time. Tap the radio button if you want help.' : 'Your brother’s been waiting all morning to show you that Shrink Drive.']]); }
 function talkBro() {
   const f = S.flags;
   if (!f.intro) return stationIntro();
@@ -360,7 +360,7 @@ function talkBro() {
       say([['bro', 'Oh, and one of the sandwich atoms followed me back. It’s floating right there. Say hi!']], () => { buildEnts(); updateObjective(); });
     }));
   if (!f.hydrogen) return say([['bro', 'Go say hi to the little one! It’s right there.']]);
-  if (f.finaleDone) return stationTravel();
+  if (f.finaleDone) { const o = outfitNote('bro'); return o ? say([['bro', o]], stationTravel) : stationTravel(); }
   say([['bro', 'Shrink Drive’s warmed up. Step on the pad when you’re ready. Try not to turn into a sandwich.']]);
 }
 function stepPad() {
