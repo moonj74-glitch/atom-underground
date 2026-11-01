@@ -392,3 +392,18 @@ Object.assign(FX_VPAL, {
 FX_SHADOWED.add('crate'); FX_SHADOWED.add('filter');
 /* sprites whose feet are higher than a person's get their shadow raised to meet them */
 const FX_SHADOW_DY = { eraser: -2, fog: -3, static: -2, junk: -2, crate: -2, filter: -1 };
+
+/* ---------- footstep dust: a tiny puff at the Captain's feet with each step, on dusty ground (not inside cells) ---------- */
+const FX_DUSTY = { under: '200,190,230', cavern: '170,200,230', mine: '190,160,140', market: '210,180,230', factory: '190,190,200', works: '200,170,140', gate: '180,180,200', marsh: '170,180,140', springs: '190,200,150', refinery: '180,170,175' };
+const FX_DUST = { list: [], frame: null };
+function fxDust(ctx, t, theme, cx, cy, ox, oy) {
+  const rgb = FX_DUSTY[theme];
+  if (S.set.reduced || !rgb) { FX_DUST.list.length = 0; return; }
+  if (P.moving && FX_DUST.frame !== P.frame) { FX_DUST.list.push({ x: P.fx + (P.frame ? 5 : 10), y: P.fy + 15, t0: t }); if (FX_DUST.list.length > 8) FX_DUST.list.shift(); }
+  FX_DUST.frame = P.moving ? P.frame : null;
+  FX_DUST.list = FX_DUST.list.filter(d => t - d.t0 < 420);
+  FX_DUST.list.forEach(d => {
+    const k = (t - d.t0) / 420, x = Math.round(d.x - cx + ox), y = Math.round(d.y - cy + oy - k * 3);
+    ctx.fillStyle = fxRGBA(rgb, .55 * (1 - k)); ctx.fillRect(x - 1 - Math.round(k * 2), y, 2, 1); ctx.fillRect(x + 1 + Math.round(k * 2), y, 2, 1);
+  });
+}

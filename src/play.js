@@ -160,6 +160,7 @@ function render(t) {
   ENTS.forEach(e => { if (!e.hidden && FX_SHADOWED.has(e.spr)) fxShadow(lctx, e.x * TS - cx + ox, e.y * TS - cy + oy + (FX_SHADOW_DY[e.spr] || 0), e.spr === 'fox' ? 10 : 12); });
   FOL.forEach(fo => fxShadow(lctx, Math.round(fo.fx - cx + ox), Math.round(fo.fy - cy + oy), fo.kind === 'fox' ? 10 : 12));
   if (S.style === 'rockstar') fxShadow(lctx, Math.round(P.fx - cx + ox), Math.round(P.fy - cy + oy), 12);
+  fxDust(lctx, t, theme, cx, cy, ox, oy);
   // actors sorted by y
   const actors = [];
   ENTS.forEach(e => { if (!e.hidden) actors.push({ y: e.y * TS, draw: () => drawEnt(e, t) }); });
