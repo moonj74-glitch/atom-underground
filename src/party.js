@@ -9,7 +9,7 @@
    what the game already teaches (lantern flames need oxygen; a catalyst isn't used up; iron in blood helps carry
    oxygen; hydrogen dates from the very beginning). */
 BADGES.party = { icon: '✦', name: 'Guest of honor' };
-const PARTY = { here: false, dance: 0, flash: 0 };
+const PARTY = { here: false, dance: 0, flash: 0, encore: false };
 const PARTY_DANCE_MS = 9000;
 /* Tag Square, with an aisle up column 12 so the Captain can walk straight up to Neon at (12, 5) */
 const PARTY_GUESTS = [
@@ -105,7 +105,17 @@ function partyDance() {
   const list = moves.length > 1 ? moves.slice(0, -1).join('. ') + '. And ' + moves[moves.length - 1] : moves[0];
   say([['sign', played ? 'Dad plays Mozart’s fast one, and everybody dances.' : 'The music is off, so Dad hums and everybody claps the beat.'],
     ['sign', list[0].toUpperCase() + list.slice(1) + '.'],
-    ['bro', 'Group photo! Everybody squish in. Captain, front and center!']], partyPhoto);
+    ['bro', PARTY.encore ? 'Encore photo! Squish in, everybody!' : 'Group photo! Everybody squish in. Captain, front and center!']], PARTY.encore ? partyEncoreEnd : partyPhoto);
+}
+/* the encore (after the party, from the theater door): everyone comes back to Tag Square for one more dance and
+   another photo. Nothing new is saved or paid; the crowd stays until the Captain leaves Tag Town, as before. */
+function partyEncore() {
+  PARTY.here = true; PARTY.encore = true; buildEnts();
+  say([['Ne', 'An encore? Darling, you spoil us! Everyone, to Tag Square!'], ['dad', 'One more song. I knew I should have tuned up.']], partyDance);
+}
+function partyEncoreEnd() {
+  PARTY.flash = performance.now(); PARTY.encore = false; SFX.ok();
+  say([['bro', 'Got it! That one’s even better. I’m keeping both.'], ['Ne', 'Bravo, darling. Bravo!']]);
 }
 function partyPhoto() {
   PARTY.flash = performance.now(); PARTY.here = true; SFX.ok();

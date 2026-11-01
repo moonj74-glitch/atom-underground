@@ -413,7 +413,7 @@ function talkCarbon() {
 }
 function talkTheater() {
   const f = S.flags;
-  if (f.partyDone) return say([['Ne', 'Every night now: “A Noble Evening.” And the Captain is always on the guest list, darling.']]);
+  if (f.partyDone) return say([{ who: 'Ne', text: 'Every night now: “A Noble Evening.” And the Captain is always on the guest list, darling.', choices: [{ label: 'Encore!', fn: partyEncore }, { label: 'Maybe later', fn: () => { } }] }]);
   if (f.partyAsk) return say([['sign', 'A note on the theater door: “Tonight’s show is in TAG SQUARE. Don’t be late, darling! —Neon”']]);
   if (f.theaterDone) return say([['Ne', 'Tonight’s show: “A Noble Evening.” Starring me. Obviously.']]);
   const lines = f.neonMet ? [] : [['Ne', 'Who’s there? The show is CANCELED! Drab’s goons yanked the copper wire right out of my sign’s circuit.'], ['Ne', 'No electricity, no glow. No glow, no show!']];

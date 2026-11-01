@@ -417,7 +417,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-01-4c8b617';
+<script>const BUILD_ID = '2026-11-01-484b9e5+';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -2794,7 +2794,7 @@ function talkCarbon() {
 }
 function talkTheater() {
   const f = S.flags;
-  if (f.partyDone) return say([['Ne', 'Every night now: “A Noble Evening.” And the Captain is always on the guest list, darling.']]);
+  if (f.partyDone) return say([{ who: 'Ne', text: 'Every night now: “A Noble Evening.” And the Captain is always on the guest list, darling.', choices: [{ label: 'Encore!', fn: partyEncore }, { label: 'Maybe later', fn: () => { } }] }]);
   if (f.partyAsk) return say([['sign', 'A note on the theater door: “Tonight’s show is in TAG SQUARE. Don’t be late, darling! —Neon”']]);
   if (f.theaterDone) return say([['Ne', 'Tonight’s show: “A Noble Evening.” Starring me. Obviously.']]);
   const lines = f.neonMet ? [] : [['Ne', 'Who’s there? The show is CANCELED! Drab’s goons yanked the copper wire right out of my sign’s circuit.'], ['Ne', 'No electricity, no glow. No glow, no show!']];
@@ -7430,7 +7430,7 @@ function questName(id) { const q = QUESTS.find(x => x.id === id); return q ? q.g
    what the game already teaches (lantern flames need oxygen; a catalyst isn't used up; iron in blood helps carry
    oxygen; hydrogen dates from the very beginning). */
 BADGES.party = { icon: '✦', name: 'Guest of honor' };
-const PARTY = { here: false, dance: 0, flash: 0 };
+const PARTY = { here: false, dance: 0, flash: 0, encore: false };
 const PARTY_DANCE_MS = 9000;
 /* Tag Square, with an aisle up column 12 so the Captain can walk straight up to Neon at (12, 5) */
 const PARTY_GUESTS = [
@@ -7526,7 +7526,17 @@ function partyDance() {
   const list = moves.length > 1 ? moves.slice(0, -1).join('. ') + '. And ' + moves[moves.length - 1] : moves[0];
   say([['sign', played ? 'Dad plays Mozart’s fast one, and everybody dances.' : 'The music is off, so Dad hums and everybody claps the beat.'],
     ['sign', list[0].toUpperCase() + list.slice(1) + '.'],
-    ['bro', 'Group photo! Everybody squish in. Captain, front and center!']], partyPhoto);
+    ['bro', PARTY.encore ? 'Encore photo! Squish in, everybody!' : 'Group photo! Everybody squish in. Captain, front and center!']], PARTY.encore ? partyEncoreEnd : partyPhoto);
+}
+/* the encore (after the party, from the theater door): everyone comes back to Tag Square for one more dance and
+   another photo. Nothing new is saved or paid; the crowd stays until the Captain leaves Tag Town, as before. */
+function partyEncore() {
+  PARTY.here = true; PARTY.encore = true; buildEnts();
+  say([['Ne', 'An encore? Darling, you spoil us! Everyone, to Tag Square!'], ['dad', 'One more song. I knew I should have tuned up.']], partyDance);
+}
+function partyEncoreEnd() {
+  PARTY.flash = performance.now(); PARTY.encore = false; SFX.ok();
+  say([['bro', 'Got it! That one’s even better. I’m keeping both.'], ['Ne', 'Bravo, darling. Bravo!']]);
 }
 function partyPhoto() {
   PARTY.flash = performance.now(); PARTY.here = true; SFX.ok();
@@ -7730,7 +7740,7 @@ function newPlayer() {
 function startGame() {
   ACT_GEN++; VIEW_GEN++;
   $('#title').hidden = true;
-  foxSeek = null; for (const k in HINTSTEP) delete HINTSTEP[k]; Object.assign(PARTY, { here: false, dance: 0, flash: 0 }); for (const k in GRUMBLE_PARTY) delete GRUMBLE_PARTY[k]; for (const k in OUTFIT_SEEN) delete OUTFIT_SEEN[k]; // don't carry the last player's fox chase or hint level over
+  foxSeek = null; for (const k in HINTSTEP) delete HINTSTEP[k]; Object.assign(PARTY, { here: false, dance: 0, flash: 0, encore: false }); for (const k in GRUMBLE_PARTY) delete GRUMBLE_PARTY[k]; for (const k in OUTFIT_SEEN) delete OUTFIT_SEEN[k]; // don't carry the last player's fox chase or hint level over
   applySettings(); ac();
   loadMap(S.pos.map, S.pos.x, S.pos.y, S.pos.dir);
   repairState();
