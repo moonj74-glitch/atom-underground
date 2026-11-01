@@ -191,3 +191,15 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 64. **Bro's dodge marathon** (in the hologram sims): dodge waves that chain and speed up; five hits end the run, even in
     No-damage mode; the best run is kept (flags.marathonBest) and reaching wave 10 earns a badge.
 65. **The title screen** shows Mom, Dad and Bro under the Captain, the Cuddle Fox and Sodium.
+
+# November 1, night (build 2026-11-01-2f46f87)
+
+66. **Eight more campfire talks** (25 in all) for the middles of the acts and the expeditions: the isotope twins, market
+    day, "atoms are never lost, they rearrange", Calcium at Acid Springs, the nucleus library, the powerhouse nickname,
+    the plant cell and the bacterium.
+67. **Mom checks in over the radio** if the Captain stands still for 90 s (a toast, at most once every 4 minutes, never at
+    the station).
+68. **Notes rise from Dad** while he plays at a campfire rest; a **shiny walking friend twinkles**.
+69. **Faint fibres** run across the cell floors (texture only); the **encounter portrait floats** gently.
+70. **Sounds** for the VS splash (an impact) and a beaten villain shrinking away (a sparkle).
+71. **Dex periodic table**: elements of a completed family get a gold outline.

@@ -170,6 +170,13 @@ appear there; plant and bacterial cells appear only on the post-story expedition
 | ct9 Mom | a cell is enormous next to an atom, yet too small to see without a microscope | TB (Shrink Drive scale: cell about 10 µm, atom about 0.1 nm) |
 | ct11 Mom / Phosphorus | a gene is copied one base at a time; cells do it daily; phosphorus in the DNA backbone | TB (Act III) |
 | ct12 Dad | the cell stores the energy in sugar in ATP, with the mitochondria doing most of that work | TB; worded so it doesn't undo the game's correction that the first steps happen in the cytoplasm |
+| ct18 Mom | isotopes: same protons, different neutrons, same element | TB (Isotope Mines) |
+| ct20 Mom | atoms aren't lost in reactions; they rearrange into new substances | TB (Act II balancing) |
+| ct21 Mom | neutralizing acidic water helps; stopping the source matters more | TB (Act II) |
+| ct22 Mom | the instructions stay in the nucleus; copies go out to do the work | TB (Act III; worded for a nuclear gene, as the game is) |
+| ct23 | "the powerhouse of the cell" is a nickname for mitochondria | TB |
+| ct24 Mom | plant cells have chloroplasts and mitochondria | TB (plant expedition) |
+| ct25 Bro | a bacterium has DNA but no nucleus | TB (bacterium expedition) |
 | Dad, twinkle | Mozart wrote a set of variations on the tune | matches the credits (K. 265, about 1781–82); TB |
 
 ## Walking-friend arrival lines (Nov 1; personality lines, for the independent check)

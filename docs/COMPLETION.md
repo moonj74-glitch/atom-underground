@@ -121,7 +121,7 @@ tests/areas.js checks every area's exits lead to real areas and every console, s
   friend that completes it and announced after that friend's card; a game that already has a complete family gets
   it on load. The Journal lists badges and family progress. Tested in tests/families.js.
 * Friend chats: 24 Dex chats (18 added Oct 31), so every story friend has at least one. tests/families.js.
-* Campfire talks (Nov 1): 17 crew conversations, one per rest in story order (flags ct1–ct17); the Journal replays
+* Campfire talks (Nov 1): 25 crew conversations, one per rest in story order (flags ct1–ct25); the Journal replays
   the ones heard. Tested in tests/crew.js.
 * A walking friend (Nov 1): Dex → any element met → Walk with me; it follows behind Dad and comments on arrival.
   Four new outfits (80–150 tokens). Tested in tests/crew.js.

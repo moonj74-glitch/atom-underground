@@ -1,4 +1,20 @@
-# Test results — build 2026-11-01-74600d3
+# Test results — build 2026-11-01-2f46f87
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `2f46f87`; `index.html` SHA-256 `d85ae4af4786418768d8a1a71c48d9c4b36124780b5e0ba97f3f5273cf3eb6f0`, reproduced byte for byte from a fresh checkout.
+* What changed since 74600d3: `docs/CHANGES.md` items 66–71 (eight more campfire talks, Mom's radio check-ins, Dad's
+  notes at a rest, the shiny friend's twinkle, cell fibres, the floating encounter portrait, sounds for the VS splash
+  and a beaten villain, gold outlines for completed families).
+
+## Full run: 22 suites, 664 checks passed, 0 failed (`tests/all.sh` exit 0)
+
+Same suites and counts as 74600d3 below (the new talks are covered by `crew.js`'s talk-window, Journal and
+real-rest checks; the visual additions were checked in screenshots).
+
+# Previous: build 2026-11-01-74600d3 (1 November 2026)
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate.** Not "ready for public release": that still needs Penny's playtest on a
 real iPhone/iPad and an independent review of the science and the new dialogue (docs/SCIENCE.md).
