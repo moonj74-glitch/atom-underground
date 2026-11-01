@@ -146,5 +146,9 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
     for (let i = 0; i < 2; i++) { check(await t.use(ex, ey), `walked up to it in the ${m}`); const l = await heard(); await t.talkThrough(); said.push(l); }
     check(re.test(said[0][0][1]) && ['drab', 'smog'].includes(said[0][1][0]) && said[0][1][1] !== said[1][1][1], `${m}: it grumbles, and says something different the second time (“${said[1][1][1]}”)`);
   }
+  // before the Gloom Machine they grumble from inside; after it (Bro sent them far away) letters turn up instead
+  const where = await ev(() => { const hear = (k, gloom) => { const keep = __au.S.flags.gloomDone; __au.S.flags.gloomDone = gloom; grumble(k); const q = [__au.DLG.cur].concat(__au.DLG.q).map(l => l.text); __au.DLG.q = []; document.querySelector('#dlg').classList.remove('on'); __au.setMode('world'); __au.S.flags.gloomDone = keep; return q; };
+    return { inside: hear('crate', false), letter: hear('crate', true), smogIn: hear('filter', false), smogLetter: hear('filter', true) }; });
+  check(/It sighs/.test(where.inside[0]) && !/Dear Captain/.test(where.inside[1]) && /empty/.test(where.letter[0]) && /^Dear Captain/.test(where.letter[1]) && /coughing/.test(where.smogIn[0]) && /^Dear Captain/.test(where.smogLetter[1]), 'before the Gloom Machine Drab and Smog grumble from the crate and the filter; after it, since Bro sent them far away, letters turn up instead');
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });

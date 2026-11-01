@@ -246,28 +246,42 @@ function foxFind() {
 }
 
 /* ---------- defeated, not redeemed: after their fights, Drab's crate (in the factory's Lost and Found) and Smog's own
-   particle filter (in the refinery) grumble when you talk to them. They stay where the story left them, and they were
-   not invited to the party. ---------- */
+   particle filter (in the refinery) grumble when you talk to them. After the Gloom Machine, Bro sends the villains back
+   to full size, very far from the garden (act3.js), so from then on the crate and the filter are empty and grumpy letters
+   from far away turn up in them instead. They were not invited to the party. ---------- */
 const GRUMBLES = {
   crate: { first: 'A crate labeled “DEFINITELY NOT DIRECTOR DRAB,” shelved in the factory’s Lost and Found. It sighs.', who: 'drab', lines: [
     'This crate is empty. Move along. Nothing gray to see here.',
     'Is it… COLORFUL out there now? Disgusting. Wonderful. No. Disgusting.',
     'I am a crate. Crates have no opinions about name tags. None. Whatsoever.',
     'If you see the Grayout Eraser, tell it I said… nothing. Crates don’t talk.'],
-    party: 'I heard there was a party in Tag Square. With COLORS. And real NAME TAGS. I wasn’t invited. Good. Crates don’t dance.' },
+    party: 'I heard there was a party in Tag Square. With COLORS. And real NAME TAGS. I wasn’t invited. Good. Crates don’t dance.',
+    away: 'Drab’s old crate, labeled “DEFINITELY NOT DIRECTOR DRAB,” sits empty in the Lost and Found. Since Bro sent the villains far away, gray letters keep turning up inside it.', letters: [
+    'Dear Captain. I am at full size, very far away, in a gray room I painted myself. It is perfect. Do not visit.',
+    'Dear Captain. Someone sent me a postcard of Tag Town in COLOR. I have filed it under “Never.”',
+    'Dear Captain. I am being ordinary, quietly, as planned. It is going well. This letter is not a cry for help.',
+    'Dear Captain. If the Grayout Eraser ever rolls out from under that conveyor belt, tell it I said… nothing.'],
+    partyLetter: 'Dear Captain. I heard there was a party in Tag Town. With COLORS. I was not invited. Good. I would not have come.' },
   filter: { first: 'Smog’s own particle filter. It works perfectly. Something inside is coughing politely.', who: 'smog', lines: [
     'Mmmf! It’s so CLEAN in here. I hate it.',
     'Do you know how many particles this thing catches? ALL of MINE.',
     'I’d like to file a complaint about the air quality. It’s far too good.',
     'Fine! You win! Again! Now please stop visiting, it’s embarrassing.'],
+    away: 'Smog’s old particle filter, empty and spotless. Since Bro sent the villains far away, sooty notes keep turning up inside it.', letters: [
+    'Dear Captain. I am back at full size and the air here is TERRIBLY clean. Someone planted trees. On purpose.',
+    'Dear Captain. I tried to start a smoke club. Nobody came. They were all outside, breathing.',
+    'Dear Captain. I would like to file a complaint about the air quality. It is far too good. —B. v. S.',
+    'Dear Captain. Fine! You win! Again! Please stop reading my letters, it’s embarrassing.'],
+    partyLetter: 'Dear Captain. A party? With lanterns? Do you know how much smoke a lantern can… oh. Clean lanterns. Of course.',
     party: 'A party? With lanterns? Do you know how much smoke a lantern can… oh. Clean lanterns. Of course they are.' },
 };
 const GRUMBLE_I = { crate: 0, filter: 0 };
 const GRUMBLE_PARTY = {}; // after the party (party.js), each grumbles about it once per visit to the game
 function grumble(k) {
-  const G = GRUMBLES[k], party = S.flags.partyDone && !GRUMBLE_PARTY[k];
+  const G = GRUMBLES[k], party = S.flags.partyDone && !GRUMBLE_PARTY[k], away = !!S.flags.gloomDone; // after the Gloom Machine: letters
   if (party) GRUMBLE_PARTY[k] = true;
-  say([['sign', G.first], [G.who, party ? G.party : G.lines[GRUMBLE_I[k]++ % G.lines.length]]]);
+  const L = away ? G.letters : G.lines;
+  say([['sign', away ? G.away : G.first], [G.who, party ? (away ? G.partyLetter : G.party) : L[GRUMBLE_I[k]++ % L.length]]]);
 }
 /* after the homecoming, three of the first friends visit the recovered garden */
 const GARDEN_VISITORS = [

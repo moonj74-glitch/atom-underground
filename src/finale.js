@@ -34,6 +34,7 @@ function credits(done) {
   const p = openPanel(`<div class="eyebrow">Squish Cosmos</div><h2>Atom Underground</h2><div class="credits">
     <h3>Starring</h3><canvas class="cast" data-cast="crew" width="300" height="56" aria-hidden="true"></canvas><p>The Captain (that’s you)</p><p>Mom, on the radio</p><p>Dad, with his guitar</p><p>Bro, with the Shrink Drive</p><p>The Cuddle Fox</p><p>…and ${n} element friends</p>
     <h3>Villains</h3><canvas class="cast" data-cast="villains" width="300" height="22" aria-hidden="true"></canvas><p>Director Drab • Baron Von Smog • the Gloom Alliance: Fog, Static and Junk</p>
+    <h3>Where are they now?</h3><p>The Grayout Eraser: a tiny pink crumb under a conveyor belt in the Gray Factory</p><p>Director Drab: back at full size, very far away, in a gray room he painted himself</p><p>Baron Von Smog: back at full size, very far away, complaining about the clean air</p><p>Fog, Static and Junk: back at full size, very far away. Still defeated.</p>
     <h3>Your adventure</h3><p>${(+S.flags.steps || 0).toLocaleString()} steps • ${(m => m + (m === 1 ? ' minute' : ' minutes'))(Math.max(1, Math.round(S.playMs / 60000)))} • ${n} elements met • ${CAMP_TALKS.filter(c => S.flags[c.id]).length} campfire talks</p>
     <h3>Special thanks</h3><p>One earthworm, and one particular cell inside it</p><p>Bro’s one slide</p>
     <h3>Scientists on the Luminary cards</h3><p>${LUMS.map(l => esc(l.name)).join(' • ')}</p>
