@@ -365,3 +365,16 @@ function fxFamily(ctx, sym, x, y) {
   const e = BYSYM[sym]; if (!e) return;
   for (const [c, rx, ry, w, h] of FX_FAM[e.cat] || []) { ctx.fillStyle = c; ctx.fillRect(x + rx, y + ry, w, h); }
 }
+
+/* ---------- a short "VS" splash when a villain fight starts (purely visual; taps pass through; gone in 1.5 s) ---------- */
+const FX_VS = ['drab', 'drab2', 'eraser', 'muck', 'smog', 'fog', 'static', 'junk', 'gloom'];
+function fxVersus(id, def) {
+  const key = id.startsWith('sim-') ? id.slice(4) : id;
+  if (!FX_VS.includes(key)) return;
+  const el = $('#enc'), old = $('.vs', el); if (old) old.remove();
+  const C = def.custom, name = $('#encName').textContent, art = $('#encArt').innerHTML;
+  const v = document.createElement('div'); v.className = 'vs' + (S.set.reduced ? ' still' : ''); v.setAttribute('aria-hidden', 'true');
+  v.innerHTML = `<div class="vs-side vs-cap">${capSquish()}</div><div class="vs-mid"><b>VS</b><span>${esc(name)}</span></div><div class="vs-side vs-foe">${art}</div>`;
+  el.appendChild(v);
+  setTimeout(() => v.remove(), S.set.reduced ? 900 : 1500);
+}

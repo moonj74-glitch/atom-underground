@@ -49,6 +49,7 @@ function startEncounter(id, def) {
   $('#encArt').innerHTML = C ? C.art() : def.boss ? `<span class="sq big">${villainSVG('gray')}</span>` : portrait(def.tag ? 'res:' + def.tag : def.k);
   AR.px = AR.W / 2; AR.py = AR.H / 2; AR.haz = [];
   encMeter();
+  fxVersus(id, def);
   if (C) return C.start();
   if (def.boss) {
     say([['drab', 'Welcome to Grayout Corp.’s newest outpost! Down here, nobody can tell anybody apart. Same gray. Same tag. So efficient!'],
