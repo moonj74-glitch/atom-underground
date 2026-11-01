@@ -12,14 +12,16 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await p.click('.preview [data-k=new]'); await p.waitForTimeout(900); await t.talkThrough();
   const id = await ev(() => __au.S.id);
   const disk = () => ev(id => JSON.parse(localStorage.getItem('atomUnderground.player.' + id)), id);
-  const lines = async () => { const out = []; for (let i = 0; i < 40 && await t.mode() === 'dialog'; i++) { const l = await ev(() => __au.DLG.cur && { who: __au.DLG.cur.who, text: __au.DLG.cur.text, name: document.querySelector('#dlgName').textContent }); if (l && (!out.length || out[out.length - 1].text !== l.text)) out.push(l); if (await ev(() => !!(__au.DLG.cur && __au.DLG.cur.choices))) break; await t.talkThrough(1); await p.waitForTimeout(60); } return out; };
+  const lines = async () => { const out = []; for (let i = 0; i < 40 && await t.mode() === 'dialog'; i++) { const l = await ev(() => __au.DLG.cur && { who: __au.DLG.cur.who, text: __au.DLG.cur.text, name: document.querySelector('#dlgName').textContent, radio: document.querySelector('#dlg').classList.contains('radio') }); if (l && (!out.length || out[out.length - 1].text !== l.text)) out.push(l); if (await ev(() => !!(__au.DLG.cur && __au.DLG.cur.choices))) break; await t.talkThrough(1); await p.waitForTimeout(60); } return out; };
   check(await ev(() => __au.S.flags.homeSeen && !__au.S.flags.partyAsk), 'the finished campaign is home, with no invitation yet');
+  check(await ev(() => { __au.S.pos.map = 'station'; return /news/.test(worldHints()[0]); }), 'Mom’s radio hint at the station points to her news');
 
   // ---- the invitation
   await ev(id => { const k = 'atomUnderground.player.' + id, s = JSON.parse(localStorage.getItem(k)); s.pos = { map: 'station', x: 7, y: 6, dir: 'up' }; localStorage.setItem(k, JSON.stringify(s)); }, id);
   await t.reloadPick();
   check(await ev(() => ENTS.find(e => e.id === 'mom').mark()), 'after the homecoming Mom has a “!”');
   check(await t.use(3, 5), 'walked to Mom'); const inv = await lines(); await t.talkThrough();
+  check(inv.length && inv[0].who === 'mom' && inv[0].radio === false, 'at the station Mom speaks in person (no radio styling)');
   check(inv.some(l => /A Noble Evening/.test(l.text)) && inv.some(l => l.who === 'bro') && inv.some(l => l.who === 'fox') && (await disk()).flags.partyAsk === true, 'Mom passes on the invitation (Bro, Dad and the fox chime in); saved');
   check(await ev(() => !ENTS.find(e => e.id === 'mom').mark()) && /party/.test(await p.textContent('#objective')), 'the “!” is gone and the objective points to the party: ' + await p.textContent('#objective'));
   check(await t.use(3, 5), 'talked to Mom again'); const mom2 = await lines(); await t.talkThrough();
@@ -44,7 +46,18 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   check(await t.use(10, 8), 'walked to Sodium'); const na = await lines(); await t.talkThrough();
   check(na.length && na[0].who === 'Na' && /REAL name tag/.test(na[0].text), 'Sodium shows off its real name tag');
   check(await t.use(14, 5), 'walked to Mom at the party'); const pm = await lines(); await t.talkThrough();
-  check(pm.length && pm[0].who === 'mom' && /radio/.test(pm[0].text) && pm[0].name && !/radio/.test(pm[0].name), `Mom is there in person: her name has no “• radio” (“${pm[0] && pm[0].name}”)`);
+  check(pm.length && pm[0].who === 'mom' && /radio/.test(pm[0].text) && pm[0].name && !/radio/.test(pm[0].name) && pm[0].radio === false, `Mom is there in person: no “• radio” on her name (“${pm[0] && pm[0].name}”) and no radio styling`);
+  const extras = await ev(() => {
+    const out = { looks: ['pmom', 'pbro'].map(id => ENTS.find(e => e.id === id).crew).join(), hint: worldHints()[0] };
+    talkTheater(); out.door = __au.DLG.cur && __au.DLG.cur.text; __au.DLG.q = []; document.querySelector('#dlg').classList.remove('on'); __au.setMode('world');
+    const now = performance.now(); CHECKIN.last = -Infinity; const before = document.querySelector('#toast').textContent; momCheckin(200000, now); out.checkin = document.querySelector('#toast').textContent !== before;
+    __au.S.flags.buddy = 8; FOL.length = 2; buddyFollow(); BUBBLE.text = ''; buddyArrive(); out.guestBubble = BUBBLE.text;
+    __au.S.flags.buddy = 2; FOL.length = 2; buddyFollow(); BUBBLE.text = ''; buddyArrive(); out.otherBubble = !!BUBBLE.text;
+    delete __au.S.flags.buddy; FOL.length = 2; BUBBLE.text = '';
+    return out;
+  });
+  check(extras.looks === 'mom,bro' && /Tag Square/.test(extras.hint) && /TAG SQUARE/.test(extras.door) && !extras.checkin, `at the party Mom and Bro keep their own look, Mom’s hint points to Neon, the theater door has a note (“${extras.door}”), and no radio check-in`);
+  check(extras.guestBubble === '' && extras.otherBubble, 'a walking friend who joins the crowd (Oxygen) says nothing from behind Dad; one who isn’t a guest (Helium) still does');
 
   // ---- the show
   check(await t.use(12, 5), 'walked up the aisle to Neon'); await t.talkThrough(); await t.choose('Mingle first'); await t.talkThrough();
@@ -95,6 +108,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   const gr = await ev(() => { const out = []; for (const k of ['crate', 'filter']) for (let i = 0; i < 2; i++) { grumble(k); out.push(__au.DLG.q.map(l => l.who + '|' + l.text).concat([__au.DLG.cur.who + '|' + __au.DLG.cur.text]).join(' / ')); __au.DLG.q = []; document.querySelector('#dlg').classList.remove('on'); __au.setMode('world'); } return out; });
   check(/drab\|I heard there was a party/.test(gr[0]) && !/party/.test(gr[1].split(' / ').filter(s => s.startsWith('drab')).join()) && /smog\|A party\? With lanterns/.test(gr[2]) && !/A party/.test(gr[3]), 'Drab’s crate and Smog’s filter each grumble about the party once (defeated, not invited)');
   // a different player loaded afterwards never inherits this party
-  check(await ev(() => { PARTY.here = true; __au.startGame(); return PARTY.here === false && PARTY.dance === 0; }), 'starting a game clears the party crowd, dance and flash');
+  check(await ev(() => { PARTY.dance = performance.now(); const keep = __au.S.pos.map; __au.S.pos.map = 'station'; let m = 0; for (let k = 0; k < 30; k++) m = Math.max(m, partyHop(PARTY.dance + k * 37, 1)); __au.S.pos.map = keep; PARTY.dance = 0; return m === 0; }), 'the dance stays in Tag Town: nobody bounces on another map');
+  check(await ev(() => { PARTY.here = true; __au.startGame(); return PARTY.here === false && PARTY.dance === 0 && !Object.keys(GRUMBLE_PARTY).length; }), 'starting a game clears the party crowd, dance, flash and the villains’ party grumbles');
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });

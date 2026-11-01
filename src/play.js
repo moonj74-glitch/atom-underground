@@ -212,7 +212,7 @@ function drawFollower(fo, t) {
 }
 function drawEnt(e, t) {
   const x = e.x * TS - CAM.x + CAM.ox, y = e.y * TS - CAM.y + CAM.oy - (e.dance ? partyHop(t, e.x * .7 + e.y * 1.3) : 0);
-  if (e.spr === 'person') { const rows = e.dir === 'up' ? SPR.personUp : e.dir === 'down' ? SPR.personDown : SPR.personSide; drawSprite(lctx, rows, x, y, e.pal, e.dir === 'left'); fxCrew(lctx, e.id, e.dir, x, y, e.dir === 'left'); }
+  if (e.spr === 'person') { const rows = e.dir === 'up' ? SPR.personUp : e.dir === 'down' ? SPR.personDown : SPR.personSide; drawSprite(lctx, rows, x, y, e.pal, e.dir === 'left'); fxCrew(lctx, e.crew || e.id, e.dir, x, y, e.dir === 'left'); }
   else if (e.spr === 'fox') drawSprite(lctx, SPR.fox, x, y + 3, e.pal, false);
   else if (e.spr === 'blob') {
     let dy = 2, dx = 0;
@@ -305,11 +305,14 @@ function worldHints() {
   const f = S.flags;
   const A = AREAS[S.pos.map]; if (A && A.hints) return A.hints(f);
   if (S.pos.map === 'station') {
+    if (f.homeSeen && !f.partyAsk) return ['I have news for you, Captain! Come and find me.', 'I’m by my console on the left side of the station.', 'Walk to me at the top left of the station, face me and press A.'];
+    if (f.partyAsk && !f.partyDone) return ['Tag Town is throwing you a party!', 'Step on the glowing pad and pick Tag Town.', 'Walk onto the glowing pad in the middle, choose “Pick a place”, then “Tag Town”.'];
     if (f.finaleDone) return ['Step on the glowing pad to travel anywhere you’ve been.', 'The Carbon Gate has expedition beacons: a plant cell and a bacterium. Wild spots everywhere still turn up new elements.', 'Check Menu → Dex to see which elements you haven’t met yet, and where to look.'];
     if (!f.stardust) return ['Bro is standing by the blue console on the right side of the station.', 'Walk up next to Bro so you’re facing him, then press A to talk.', 'Use the arrows to walk right until you reach Bro, then press A. He’ll teach you about stardust.'];
     if (!f.hydrogen) return ['There’s a tiny light-blue squish floating near Bro.', 'Walk up to Hydrogen and press A. That starts your first encounter.', 'Face Hydrogen, press A, then pick SCAN, then ACT → Invite it along.'];
     return ['The Shrink Drive pad is the glowing square in the middle.', 'Walk onto any of the four glowing tiles.', 'Walk down and to the middle of the room and step on the green pad.'];
   }
+  if (f.partyAsk && !f.partyDone) return ['The party is in Tag Square, and Neon is hosting.', 'Tag Square is the green square in the northwest. Neon is at the top of it.', 'Walk up the middle of Tag Square to Neon, face Neon, press A and pick “Start the show!”'];
   if (!f.naDone) return ['A resident in Tag Square says its tag reads “Ne,” but it’s acting very jittery for a neon.', 'Tag Square is the gray area on the west side. Talk to the jittery one with the “Ne” tag.', 'Go west into Tag Square and talk to the squish with the “Ne” tag. In the encounter, SCAN it, then ACT → Check the table and pick the element with that many protons.'];
   if (!f.theaterDone) {
     if (!f.carbonMet) return ['Neon’s sign needs a complete circuit. Somebody nearby has samples to test.', 'Carbon is standing near the rocky mine at the top of the map.', 'Go north to the mine (the rocks near the top middle) and talk to Carbon. Carbon will give you a tester and samples.'];
@@ -408,6 +411,8 @@ function talkCarbon() {
 }
 function talkTheater() {
   const f = S.flags;
+  if (f.partyDone) return say([['Ne', 'Every night now: “A Noble Evening.” And the Captain is always on the guest list, darling.']]);
+  if (f.partyAsk) return say([['sign', 'A note on the theater door: “Tonight’s show is in TAG SQUARE. Don’t be late, darling! —Neon”']]);
   if (f.theaterDone) return say([['Ne', 'Tonight’s show: “A Noble Evening.” Starring me. Obviously.']]);
   const lines = f.neonMet ? [] : [['Ne', 'Who’s there? The show is CANCELED! Drab’s goons yanked the copper wire right out of my sign’s circuit.'], ['Ne', 'No electricity, no glow. No glow, no show!']];
   f.neonMet = true;

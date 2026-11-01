@@ -77,7 +77,7 @@ function dlgNext() {
   const prev = DLG.cur && DLG.cur.who, l = DLG.q.shift(); DLG.cur = l;
   const pt = portrait(l.who, l.text);
   // Mom (and Bro, except where he's standing with you) talk over the radio from the station
-  const radio = (l.who === 'mom' && S.pos.map !== 'station') || (l.who === 'bro' && !['station', 'gate'].includes(S.pos.map));
+  const radio = ((l.who === 'mom' && S.pos.map !== 'station') || (l.who === 'bro' && !['station', 'gate'].includes(S.pos.map))) && !partyCrewHere(); // at the party they're there in person
   box.className = 'on' + (l.who === 'sign' ? ' sign' : '') + (radio && MODE !== 'title' ? ' radio' : '');
   const pp = $('#dlgPortrait'); pp.innerHTML = pt; pp.style.display = pt ? '' : 'none';
   if (pt && l.who !== prev) { pp.classList.remove('talkpop'); void pp.offsetWidth; pp.classList.add('talkpop'); } // a new speaker bounces in

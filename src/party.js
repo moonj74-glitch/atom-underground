@@ -76,7 +76,7 @@ function partyEnts(map, f, add) {
   const done = !!f.partyDone;
   partyGuests().forEach(g => add({ id: 'party' + g.k, x: g.x, y: g.y, spr: 'blob', pal: blobPal(...FRIENDS[g.k].pix), label: g.k, float: g.k === 'H', name: FRIENDS[g.k].name, dance: true,
     talk: g.host ? partyHost : () => say([[g.k, done ? g.after : g.chat]]), mark: g.host ? () => !S.flags.partyDone : undefined }));
-  PARTY_CREW.forEach(c => add({ id: c.id, x: c.x, y: c.y, spr: c.spr, pal: PALS[c.who], dir: 'down', name: c.name, dance: true,
+  PARTY_CREW.forEach(c => add({ id: c.id, x: c.x, y: c.y, spr: c.spr, pal: PALS[c.who], crew: c.who, dir: 'down', name: c.name, dance: true,
     talk: () => say([[c.who, done ? c.after : c.chat]]) }));
 }
 function partyHost() {
@@ -171,7 +171,7 @@ function fxParty(c, t, cx, cy, ox, oy) {
 function partyGlows(glow) { if (partyDecor()) partyLanterns().forEach(([wx, wy], i) => glow(wx, wy + 2, i % 2 ? '255,170,110' : '255,214,120', .75, true, .2)); }
 /* everybody bounces while the music plays (nothing moves with Reduce motion) */
 function partyHop(t, seed) {
-  if (!PARTY.dance || S.set.reduced) return 0;
+  if (!PARTY.dance || S.set.reduced || S.pos.map !== 'town') return 0;
   const e = t - PARTY.dance; if (e < 0 || e > PARTY_DANCE_MS) return 0;
   return Math.round(Math.abs(Math.sin(e / 150 + seed)) * 3);
 }

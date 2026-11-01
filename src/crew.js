@@ -323,6 +323,7 @@ const BUDDY_FAMILY = {
 const BUBBLE = { text: '', until: 0 };
 function buddyArrive() {
   const sym = buddySym(); if (!sym || !FOL.some(f => f.kind === 'buddy')) return;
+  if (partyCrewHere() && PARTY_GUESTS.some(g => g.k === sym)) return; // it has joined the party crowd (drawFollower hides it)
   BUBBLE.text = BUDDY_SAYS[sym] || BUDDY_FAMILY[BYSYM[sym].cat]; BUBBLE.until = performance.now() + 4200;
 }
 
@@ -346,7 +347,7 @@ const MOM_CHECKINS = ['📻 Mom: Still there, Captain? Take all the time you nee
   '📻 Mom: If you’re stuck, the radio button has hints. No rush, though.'];
 const CHECKIN = { last: -Infinity, i: 0 };
 function momCheckin(idleMs, t) {
-  if (idleMs < 90000 || t - CHECKIN.last < 240000 || S.pos.map === 'station' || MODE !== 'world') return;
+  if (idleMs < 90000 || t - CHECKIN.last < 240000 || S.pos.map === 'station' || MODE !== 'world' || partyCrewHere()) return; // (at the party she's right there)
   CHECKIN.last = t; toast(MOM_CHECKINS[CHECKIN.i++ % MOM_CHECKINS.length], 5200);
 }
 
