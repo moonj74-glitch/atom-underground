@@ -290,6 +290,11 @@ no mitochondria; they give up almost everything to carry oxygen" (SC, see the re
 
 **Campfire talk ct29 (Nov 2):** no science.
 
+**Model notes for the family trips (Nov 2):** red blood cells: mammals' mature ones have no nucleus, birds', reptiles',
+amphibians' and fish's keep it (SC, Nov 2: histology references and physiology notes agree that enucleation is
+restricted to mammals); muscle: skeletal muscle shown, heart and smooth muscle built differently (TB); nerve signals:
+more channel types in reality, and some synapses are electrical (TB); map sizes (no claim).
+
 ## Walking-friend arrival lines (Nov 1; personality lines, for the independent check)
 
 | Line | Fact in it | Status |

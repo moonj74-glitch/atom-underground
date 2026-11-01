@@ -348,3 +348,12 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      the fox's find; two hints no longer say every plant and animal cell has a nucleus or that only plants have walls;
      the station objective says "You've done it all" when nothing is left; the cheek cell gets a size on the Shrink
      Drive screen.
+
+# November 2, later still (next build)
+
+113. **A trophy wall at the station**: four picture frames on the wall between the flowerbeds fill in as mementos are
+     earned (Bro's first slide, the party photo, Bro's cheek slide, the family tour); facing one and pressing A reads it.
+114. **"How this game models science"** gains four notes on where the new levels simplify: mammals' red blood cells lose
+     their nucleus but birds', reptiles', amphibians' and fish's keep it; the muscle level shows skeletal muscle (heart
+     and smooth muscle are built differently); real nerve signals involve more channels, and a few connections pass
+     the signal electrically; expedition maps are squeezed to fit a screen.
