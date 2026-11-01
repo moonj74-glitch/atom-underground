@@ -121,6 +121,12 @@ const CAMP_TALKS = [
     ['bro', 'No nucleus, but it still has DNA. Respect.'],
     ['dad', 'Small, and it still gets the job done. Like a good fox.'],
     ['fox', '(The Cuddle Fox agrees completely.)']] },
+  { id: 'ct26', title: 'Dad’s finger', when: f => f.bloodArrive, lines: [
+    ['dad', 'I’d like everyone to know my finger is fine. Completely healed. Barely a scratch.'],
+    ['bro', 'Millions of red blood cells in one drop, and you complained about every single one.'],
+    ['mom', 'No nucleus, no mitochondria. They give up almost everything to carry oxygen.'],
+    ['dad', 'Very noble. Like me, donating my finger to science.'],
+    ['fox', '(The Cuddle Fox licks Dad’s finger, just to be sure.)']] },
 ];
 /* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
 function campTalk() {

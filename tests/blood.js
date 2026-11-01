@@ -15,6 +15,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await ev(id => { const k = 'atomUnderground.player.' + id, s = JSON.parse(localStorage.getItem(k)); s.pos = { map: 'gate', x: 26, y: 10, dir: 'right' }; localStorage.setItem(k, JSON.stringify(s)); }, id);
   await t.reloadPick();
   const tok0 = await ev(() => __au.S.tokens), explorer0 = await ev(() => JSON.stringify(EXPLORER));
+  const talkBefore = await ev(() => CAMP_TALKS.find(c => c.id === 'ct26').when(__au.S.flags));
 
   // ---- the beacons offer a third trip
   check(await t.use(27, 11), 'walked to the expedition beacons');
@@ -25,6 +26,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   const where = await t.where(), d0 = await disk();
   check(where.map === 'blood' && d0.flags.bloodArrive === true && arrive.some(l => /^bro\|.*guitar string/.test(l)) && arrive.some(l => /^dad\|.*Totally fine/.test(l)), 'the Shrink Drive arrives in a red blood cell from Dad’s finger (Bro and Dad explain); saved');
   check(/checklist/.test(await p.textContent('#objective')), 'objective: ' + await p.textContent('#objective'));
+  check(!talkBefore && await ev(() => CAMP_TALKS.find(c => c.id === 'ct26').when(__au.S.flags)), 'a campfire talk about Dad’s finger opens up once the expedition is reached');
   await t.shot('blood-arrive');
 
   // ---- what a mature red blood cell keeps (DNA deliberately wrong first)
