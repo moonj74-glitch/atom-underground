@@ -612,6 +612,7 @@ defArea('bact', {
 BADGES.bloodex = { icon: '◍', name: 'Red blood cell expedition' };
 BADGES.muscleex = { icon: '≋', name: 'Muscle fiber expedition' };
 BADGES.nerveex = { icon: '⚡', name: 'Nerve cell expedition' };
+BADGES.familytour = { icon: '♥', name: 'Family tour: Dad’s blood and muscle, Mom’s nerve' };
 const TRIPS = {
   blood: { flags: ['bloodSortDone', 'bloodO2Done'], badge: 'bloodex', done: [['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']] },
   muscle: { flags: ['muscleSortDone', 'muscleGoDone'], badge: 'muscleex', done: [['mom', 'Expedition complete! One long cell, lots of mitochondria, and filaments that pull when calcium says go.'], ['dad', 'My arm and I are very proud.']] },
@@ -619,7 +620,12 @@ const TRIPS = {
 };
 function tripGrant(trip, flag, tokens, once) {
   const T = TRIPS[trip], both = T.flags.every(k => k === flag || S.flags[k]);
-  grant({ flags: { [flag]: true }, tokens, once, cos: both ? [T.badge] : [] }, () => { buildEnts(); updateObjective(); if (both) say(T.done); });
+  // finishing the last of the three family trips also earns the family tour badge, in the same save
+  const tour = both && Object.values(TRIPS).every(o => o === T || S.cos.includes(o.badge)) && !S.cos.includes('familytour');
+  grant({ flags: { [flag]: true }, tokens, once, cos: both ? (tour ? [T.badge, 'familytour'] : [T.badge]) : [] }, () => {
+    buildEnts(); updateObjective();
+    if (both) say(T.done.concat(tour ? [['bro', 'That’s all three! Dad’s blood, Dad’s muscle and Mom’s nerve. The whole family, cell by cell.'], ['fox', '(The Cuddle Fox would like to volunteer a cell next time.)']] : []));
+  });
 }
 const bloodGrant = (flag, tokens, once) => tripGrant('blood', flag, tokens, once);
 function bloodSort() {

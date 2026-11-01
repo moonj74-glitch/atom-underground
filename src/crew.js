@@ -372,11 +372,14 @@ function buddyArrive() {
 /* ---------- the Captain's log: a few numbers about this game, at the top of the Journal ----------
    Steps are counted in flags.steps (capped well inside what a save allows). */
 function countStep() { S.flags.steps = Math.min(999999, (+S.flags.steps || 0) + 1); }
+function expeditionsDone() { // the plant cell and bacterium by their steps, the three family trips by their badges
+  const f = S.flags; return [f.plantSortDone && f.photoDone, f.bactSortDone && f.bactRiboDone, ...['bloodex', 'muscleex', 'nerveex'].map(b => S.cos.includes(b))].filter(Boolean).length;
+}
 function logHtml() {
   const f = S.flags, mins = Math.round(S.playMs / 60000), met = Object.keys(S.friends).length, shiny = Object.values(S.friends).filter(x => x.shiny).length;
   const bosses = ['bossDone', 'drabDone', 'smogDone', 'gloomDone'].filter(k => f[k]).length, talks = CAMP_TALKS.filter(c => f[c.id]).length;
   const rows = [['Time played', mins < 60 ? `${mins} min` : `${Math.floor(mins / 60)} h ${mins % 60} min`], ['Steps walked', (+f.steps || 0).toLocaleString()], ['Elements met', `${met} of 118`],
-    ['Shiny friends', shiny], ['Villains beaten', `${bosses} of 4`], ['Campfire rests', +f.rests || 0], ['Campfire talks heard', `${talks} of ${CAMP_TALKS.length}`],
+    ['Shiny friends', shiny], ['Villains beaten', `${bosses} of 4`], ['Expeditions finished', `${expeditionsDone()} of 5`], ['Campfire rests', +f.rests || 0], ['Campfire talks heard', `${talks} of ${CAMP_TALKS.length}`],
     ['Wishes made', S.wishes || 0], ['Badges', S.cos.filter(c => BADGES[c]).length], ['Discovery Tokens', S.tokens]];
   return `<h3>Captain’s log</h3><dl class="caplog">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>`;
 }

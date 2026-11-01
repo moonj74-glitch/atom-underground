@@ -44,6 +44,12 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   const done = await heard(); await t.closeCards();
   const d2 = await disk();
   check(d2.flags.nerveGapDone === true && d2.cos.includes('nerveex') && d2.tokens === tok0 + 15 && done.some(l => /Expedition complete/.test(l)), `answered: saved with the expedition badge in the same save (${d2.tokens} tokens)`);
+  check(!d2.cos.includes('familytour') && !done.some(l => /all three/.test(l)), 'with only one family trip done, no family tour badge yet');
+  // the family tour: with the other two trips' badges already earned, finishing a trip adds it in the same save
+  await ev(() => { __au.S.cos = __au.S.cos.filter(c => c !== 'nerveex'); __au.S.cos.push('bloodex', 'muscleex'); __au.S.flags.nerveGapDone = false; let lines = []; const o = window.say; window.say = (l, a) => { lines = lines.concat(l.map(x => Array.isArray(x) ? x[1] : x.text)); return o(l, a); }; tripGrant('nerve', 'nerveGapDone', 5, 'nerveGapReward'); window.say = o; });
+  await t.talkThrough(); await t.closeCards(); await t.talkThrough();
+  const d2b = await disk();
+  check(d2b.cos.includes('familytour') && d2b.cos.includes('nerveex') && await ev(() => expeditionsDone()) === 5, 'all three family trips: the “Family tour” badge, saved with the last trip’s badge; the Captain’s log counts 5 of 5 expeditions');
 
   // ---- the rest of the cell
   check(await t.use(23, 10), 'walked to the information console'); const info = await heard();
