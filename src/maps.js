@@ -20,6 +20,18 @@ Object.assign(THEMES, {
 'mZXprvyORnaL~CVDtWQheiM'.split('').forEach(ch => SOLID.add(ch));
 /* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
 const CELLISH = ['cell', 'nucleus', 'mito'];
+/* an organelle tile that joins its neighbours of the same kind into one body: rounded outer corners and a membrane on
+   every side that doesn't join (cols: body, highlight, membrane). Returns the body's box and which sides join. */
+function organelle(R, ch, tx, ty, col) {
+  const O = (dx, dy) => cell(tx + dx, ty + dy) === ch, u = O(0, -1), d = O(0, 1), l = O(-1, 0), r = O(1, 0);
+  const x0 = l ? 0 : 1, x1 = r ? 16 : 15, y0 = u ? 0 : 2, y1 = d ? 16 : 14, w = x1 - x0, hh = y1 - y0;
+  R(col[0], x0, y0 + 1, w, hh - 2); R(col[0], x0 + (l || u ? 0 : 1), y0, w - (l || u ? 0 : 1) - (r || u ? 0 : 1), 1); R(col[0], x0 + (l || d ? 0 : 1), y1 - 1, w - (l || d ? 0 : 1) - (r || d ? 0 : 1), 1);
+  if (!u) R(col[2], x0 + (l ? 0 : 1), y0, w - (l ? 0 : 1) - (r ? 0 : 1), 1);
+  if (!d) R(col[2], x0 + (l ? 0 : 1), y1 - 1, w - (l ? 0 : 1) - (r ? 0 : 1), 1);
+  if (!l) R(col[2], x0, y0 + (u ? 0 : 1), 1, hh - (u ? 0 : 1) - (d ? 0 : 1));
+  if (!r) R(col[2], x1 - 1, y0 + (u ? 0 : 1), 1, hh - (u ? 0 : 1) - (d ? 0 : 1));
+  return { x0, x1, y0, y1, u, d, l, r };
+}
 const recovered = th => (['marsh', 'works', 'springs', 'refinery'].includes(th) && S.flags.smogDone) || (['cell', 'nucleus', 'mito'].includes(th) && S.flags.gloomDone) || (th === 'factory' && S.flags.drabDone);
 
 const TILE_EXT = {
@@ -37,7 +49,13 @@ const TILE_EXT = {
   '~': (c, R, floor, h, t, th) => { const ok = recovered(th); R(ok ? '#2a6cc4' : '#4a4a2a', 0, 0, 16, 16); const o = (t / 300 | 0) % 4; R(ok ? '#5aa0f0' : '#6a6a3a', (o * 4 + (h * 8 | 0)) % 14, 4, 3, 1); R(ok ? '#5aa0f0' : '#7a5a8a', (o * 3 + 6) % 14, 11, 3, 1); },
   'a': (c, R, floor, h, t, th) => { const ok = S.flags.springsDone; R(ok ? '#2a8a8a' : '#9aaa2a', 0, 0, 16, 16); if ((t / 400 | 0) % 2) R(ok ? '#6ad0d0' : '#d8e85a', (h * 12 | 0), 5, 2, 2); },
   'y': (c, R, floor, h, t, th) => { floor(); const ok = recovered(th) || th === 'plant' || th === 'garden'; R(ok ? '#3a9a5a' : '#6a6a50', 7, 4, 2, 12); R(ok ? '#5ac87a' : '#8a8a68', 3, 2, 5, 4); R(ok ? '#5ac87a' : '#8a8a68', 8, 5, 5, 4); },
-  'O': (c, R, floor, h, t, th) => { floor(); const col = { mito: ['#ff8a4a', '#ffc49c'], plant: ['#3aa84a', '#9ae8a0'], cell: ['#c86ad0', '#f0c0f4'], nucleus: ['#8a6af0', '#d0c4ff'], bact: ['#3ab8a8', '#a0f0e8'] }[th] || ['#c86ad0', '#f0c0f4']; R(col[0], 1, 3, 14, 10); R(col[1], 3, 5, 10, 1); R(col[1], 3, 8, 10, 1); R(col[1], 3, 11, 10, 1); },
+  'O': (c, R, floor, h, t, th, tx, ty) => {
+    floor();
+    const col = { mito: ['#ff8a4a', '#ffc49c', '#c4552a'], plant: ['#3aa84a', '#9ae8a0', '#23803a'], cell: ['#c86ad0', '#f0c0f4', '#9a4aa8'], nucleus: ['#8a6af0', '#d0c4ff', '#5a44c0'], bact: ['#3ab8a8', '#a0f0e8', '#22887a'] }[th] || ['#c86ad0', '#f0c0f4', '#9a4aa8'];
+    const b = organelle(R, 'O', tx, ty, col);
+    if (th === 'plant') { for (const [gx, gy] of [[3, 4], [9, 8]]) for (let k = 0; k < 3; k++) R(col[1], gx, gy + k * 2, 4, 1); } // grana stacks
+    else { R(col[1], 3, b.y0 + 3, 10, 1); R(col[1], 3, b.y0 + 6, 10, 1); if (b.y1 - b.y0 > 10) R(col[1], 3, b.y0 + 9, 10, 1); }
+  },
   'R': (c, R, floor, h) => { floor(); R('#4a2a6a', 3, 5, 6, 6); R('#6a4a9a', 7, 3, 7, 7); R('#ffffff', 9, 5, 2, 1); },
   'n': (c, R, floor, h, t, th) => { const lit = S.flags.gloomDone || th === 'plant' || th === 'bact'; R(th === 'plant' ? '#1e5a20' : th === 'bact' ? '#1f5a5a' : '#5a1c4a', 0, 0, 16, 16); R(lit ? '#ffd76a' : '#a06a90', 0, 3, 16, 2); R(lit ? '#ffd76a' : '#a06a90', 0, 11, 16, 2); for (let i = 0; i < 4; i++) R('#2a0f20', i * 4 + 1, 6, 2, 4); },
   'V': (c, R, floor) => { floor(); R('#5b514b', 6, 6, 4, 10); R(S.flags.smogDone ? '#4ac87a' : '#c0182a', 2, 2, 12, 4); R('#2a221e', 7, 3, 2, 2); },
@@ -47,7 +65,15 @@ const TILE_EXT = {
   /* the Gloom Machine: riveted gray hulk with blinking red lights; after its defeat it cools down to one green light */
   'M': (c, R, floor, h, t, th) => { const on = !S.flags.gloomDone, k = S.set.reduced ? 0 : (t / 280 | 0) % 3; R('#2a2a34', 0, 0, 16, 16); R('#4a4a58', 1, 1, 14, 14); R('#6a6a7a', 1, 1, 14, 2); R('#1a1a24', 1, 13, 14, 2); R('#8a8a96', 2, 4, 1, 1); R('#8a8a96', 13, 4, 1, 1); R('#8a8a96', 2, 11, 1, 1); R('#8a8a96', 13, 11, 1, 1); R('#3a3a46', 4, 6, 8, 5); if (on) { R(k === (h * 3 | 0) ? '#ff4d4d' : '#7a2020', 5, 7, 2, 2); R(k === ((h * 3 | 0) + 1) % 3 ? '#ffd23f' : '#6a5a20', 9, 7, 2, 2); if (!S.set.reduced && h > .6) R('rgba(160,160,180,.7)', 6 + k, 0, 4, 1); } else R('#4ac87a', 7, 8, 2, 2); },
   /* a mitochondrion (orange, folded inner membrane) in any cell */
-  'h': (c, R, floor, h, t, th) => { floor(); R('#ff8a4a', 1, 2, 14, 12); R('#ffc49c', 3, 5, 3, 6); R('#ffc49c', 7, 4, 2, 8); R('#ffc49c', 10, 5, 3, 6); if (S.flags.gloomDone || th !== 'mito') R('#fff2c0', 13, 3, 1, 1); },
+  // a mitochondrion: the tiles join into one band with the outer membrane round the outside and folded inner
+  // membranes (cristae) across it
+  'h': (c, R, floor, h, t, th, tx, ty) => {
+    floor();
+    const col = ['#ff8a4a', '#ffc49c', '#c4552a'], b = organelle(R, 'h', tx, ty, col), across = !(b.l || b.r) || (b.u && b.d); // a vertical run folds sideways
+    if (across) for (let k = 0; k < 3; k++) { const y = 3 + k * 5; if (k % 2) R(col[1], b.x1 - 9, y, 7, 1); else R(col[1], b.x0 + 2, y, 7, 1); }
+    else for (let k = 0; k < 3; k++) { const x = 3 + k * 5; if (k % 2) R(col[1], x, b.y1 - 8, 1, 6); else R(col[1], x, b.y0 + 2, 1, 6); }
+    if (S.flags.gloomDone || th !== 'mito') R('#fff2c0', 13, 4, 1, 1);
+  },
   /* a plant cell's large central vacuole */
   'e': (c, R, floor, h, t) => { R('#3a86c8', 0, 0, 16, 16); R('#6ab4f0', (h * 10 | 0) + 1, 3, 3, 1); if (!S.set.reduced && (t / 500 | 0) % 2) R('#a8dcff', (h * 7 | 0) + 4, 10, 2, 1); },
   /* a bacterium's DNA in its nucleoid: no nucleus around it */
