@@ -203,3 +203,26 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 69. **Faint fibres** run across the cell floors (texture only); the **encounter portrait floats** gently.
 70. **Sounds** for the VS splash (an impact) and a beaten villain shrinking away (a sparkle).
 71. **Dex periodic table**: elements of a completed family get a gold outline.
+
+# November 1, late night (first in build 2026-11-01-9194294)
+
+72. **Postcards** in the Journal: after each victory (Tag Town, the Gray Factory, the marsh, the Cell Center, both
+    expeditions, home) a pixel snapshot of that place as it looks now, with the Captain, Dad and the Cuddle Fox posing
+    on open floor, and a note from one of the crew.
+73. **Credits**: "Your adventure" (steps, minutes, elements met, campfire talks) and a special thanks to the earthworm
+    and Bro's one slide.
+74. **Fixes from an independent code review**: leaving the dodge marathon mid-run still records it; the next wave waits
+    while Settings is open; the run-over screen shows no hits left; the idle timer restarts after menus, so Mom's
+    check-in can't fire the instant a long menu visit ends; the walking friend's bubble only on a real change of map;
+    Dad faces left; postcards draw the Captain in the chosen look. The unused Phase Zero friend list was removed.
+
+# November 1–2 (build 2026-11-01-9194294)
+
+75. **Three side quests**, one per act, open after that act's villain: the color stamp (a Tag Town painter; Drab put it
+    in his factory's Lost and Found), the lily pad (a worried frog in the marsh; it floated to the springs) and the cargo
+    tag (a vesicle courier at the membrane; lost near the powerhouse). Ask → find the gold sparkle in another area →
+    bring it back for 15 Discovery Tokens and a badge, once. Quest characters have their own portraits and names; the
+    Journal lists the quests. Saved as numbers in flags (qStamp, qLily, qTag: 0 not asked … 3 done).
+76. **Postcards include your walking friend**; the Dex marks which friend is walking with you.
+77. Fix found by a full run: in the dodge marathon a real hazard hit plus later hits could push the count past five
+    ("hits left -1"); hits after a run is over, or outside a dodge, are now ignored.

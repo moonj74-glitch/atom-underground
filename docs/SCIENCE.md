@@ -169,7 +169,7 @@ appear there; plant and bacterial cells appear only on the post-story expedition
 | ct8 Mom | stopping releases at the source cleared the marsh and springs | TB (story) |
 | ct9 Mom | a cell is enormous next to an atom, yet too small to see without a microscope | TB (Shrink Drive scale: cell about 10 µm, atom about 0.1 nm) |
 | ct11 Mom / Phosphorus | a gene is copied one base at a time; cells do it daily; phosphorus in the DNA backbone | TB (Act III) |
-| ct12 Dad | the cell stores the energy in sugar in ATP, with the mitochondria doing most of that work | TB; worded so it doesn't undo the game's correction that the first steps happen in the cytoplasm |
+| ct12 Dad | the cell stores the energy in sugar in ATP, with the mitochondria doing most of that work | SC (Nov 2): glycolysis in the cytoplasm nets 2 ATP; the mitochondria about 28 of the roughly 30–32 per glucose (Berg; LibreTexts). Worded so it doesn't undo the game's correction that the first steps happen in the cytoplasm |
 | ct18 Mom | isotopes: same protons, different neutrons, same element | TB (Isotope Mines) |
 | ct20 Mom | atoms aren't lost in reactions; they rearrange into new substances | TB (Act II balancing) |
 | ct21 Mom | neutralizing acidic water helps; stopping the source matters more | TB (Act II) |
@@ -178,6 +178,11 @@ appear there; plant and bacterial cells appear only on the post-story expedition
 | ct24 Mom | plant cells have chloroplasts and mitochondria | TB (plant expedition) |
 | ct25 Bro | a bacterium has DNA but no nucleus | TB (bacterium expedition) |
 | Dad, twinkle | Mozart wrote a set of variations on the tune | matches the credits (K. 265, about 1781–82); TB |
+
+## Side quests (Nov 2)
+
+Character dialogue. The only science: a vesicle carries things from place to place inside a cell (Act III already
+shows a vesicle carrying the crew). The cargo tag is a playful stand-in, not a real cell structure. TB.
 
 ## Walking-friend arrival lines (Nov 1; personality lines, for the independent check)
 
@@ -199,7 +204,7 @@ These are jokes between characters, not lessons, but the facts inside them shoul
 | He + H | hydrogen and helium formed in the Big Bang; heavier elements later | TB (matches the Stardust lesson) |
 | He + Ar | noble gases rarely react ("generally unreactive" per the correction table) | TB |
 | He + Ne | helium is lighter than neon; neon glows | TB |
-| Ar + Ne | argon also glows when electricity passes through it | TB (gas-discharge tubes); **check** |
+| Ar + Ne | argon also glows when electricity passes through it | SC (Nov 2): argon discharge tubes glow violet to lavender (LibreTexts and Purdue gas-discharge demos) |
 | Ga + Na | gallium was predicted before it was found | SC (see Hall of Predictions row) |
 | Mg + Na | losing electrons doesn't change the element; sodium has 11 protons | TB |
 | Mg + Ca | same column (group 2), two outer electrons each | TB |
@@ -207,7 +212,7 @@ These are jokes between characters, not lessons, but the facts inside them shoul
 | Cu + C | graphite conducts | TB (Phase Zero circuit) |
 | N + O | most of the air is nitrogen; the oxygen in air is what we breathe to stay alive | TB |
 | S + O | sulfur dioxide contains sulfur and oxygen; burning fuel makes it | TB (Act II) |
-| S + Cl | the smell blamed on sulfur comes from its compounds; chlorine compounds disinfect swimming pools | TB; **check** wording |
+| S + Cl | the smell blamed on sulfur comes from its compounds; chlorine compounds disinfect swimming pools | SC (Nov 2): pools are disinfected with chlorine compounds; the typical “pool smell” is mostly chloramines (chlorine reacting with nitrogen compounds), which the line doesn't contradict |
 | Ca + Cl | calcium chloride is a compound of the two | TB |
 | Pt + H | a catalyst speeds a reaction and comes out unchanged; reactants are used up | TB (Act II) |
 | P + K | ATP contains phosphate groups; cells pump potassium in | TB (Act III) |

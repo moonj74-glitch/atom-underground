@@ -1,4 +1,53 @@
-# Test results — build 2026-11-01-2f46f87
+# Test results — build 2026-11-01-9194294
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `9194294`; title screen shows `build 2026-11-01-9194294`. `index.html` SHA-256
+  `37cb9d4ce9f1f0e072032e9d80c4066c3f673c8291c13e80ef8c3790531f337f`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-01-9194294 python3 build.py`).
+* What changed since 2f46f87: `docs/CHANGES.md` items 72–77 (postcards, the credits' "Your adventure", fixes from an
+  independent code review, three side quests, the walking friend in postcards and the Dex, a marathon hit-count fix).
+
+## Full run: 23 suites, 684 checks passed, 0 failed (31 min 38 s, `tests/all.sh` exit 0)
+
+New suite `quests.js` (14 checks: every quest giver and lost item on open floor, reachable, sharing no tile; the color
+stamp played through with real walking and A presses: asked, saved as started, listed in the Journal, found, returned
+for 15 tokens and the badge, saved, no second reward, still done after a reload; the lily pad and the cargo tag through
+the same functions). `crew.js` is now 48 checks (the Journal's postcards are drawn after the whole campaign; the
+walking friend's arrival bubble shows only on a real change of map, not on a reload or a story event), `sims.js` 22
+(the marathon's run-over screen shows no hits left; leaving mid-run from the settings still records the waves cleared).
+Other suites as for 2f46f87.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 22 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 48 |
+| side quests | 14 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-01-2f46f87
+
+Kept as the record for that build; the build above superseded it.
+
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 

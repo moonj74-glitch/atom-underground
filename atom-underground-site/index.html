@@ -353,6 +353,16 @@ body.reduced .ti-sky i,.ti-sky.still i{animation:none;opacity:.22;bottom:auto;to
 body.reduced #encArt .sq{animation:none}
 @media (prefers-reduced-motion:reduce){#encArt .sq{animation:none}}
 .pt.famdone{box-shadow:inset 0 0 0 2px #ffd23f}
+
+/* postcards in the Journal (crew.js) */
+.cards-pc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:.4em 0 1em}
+.pc{margin:0;background:#fff8ec;color:#2a1b3d;border-radius:8px;padding:6px 6px 8px;box-shadow:0 4px 12px rgba(0,0,0,.35);transform:rotate(-1deg)}
+.pc:nth-child(2n){transform:rotate(1.2deg)}
+.pc canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:4px}
+.pc figcaption{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:.85em}.pc figcaption i{font-style:normal;opacity:.7}
+body.reduced .pc,body.reduced .pc:nth-child(2n){transform:none}
+.fr .walking{display:block;font-size:.68em;color:var(--mint);font-weight:700}
+.quests li.done b{color:var(--mint)}
 </style>
 </head>
 <body data-mode="title">
@@ -387,7 +397,7 @@ body.reduced #encArt .sq{animation:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-01-2f46f87';
+<script>const BUILD_ID = '2026-11-01-9194294';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -725,7 +735,6 @@ const FRIENDS = {
     spec: { shape: 'round', body: ['#9fd640', '#f1ffd2'], eyes: 'grumpy', mouth: 'flat', f: ['swirl', 'label'], label: 'Cl' },
     pix: ['#9fd640', '#e6ffb0'], pattern: 'reach' },
 };
-const FRIEND_ORDER = ['H', 'C', 'O', 'Ne', 'Na', 'Cl'];
 
 const FOX = { id: 'cuddlefox', name: 'Cuddle Fox', shape: 'round', body: ['#ff9a5c', '#ffeadb'], eyes: 'star', mouth: 'w', f: ['halo', 'foxtail', 'foxears', 'muzzle', 'forestar', 'sparkle'], glow: '#ffc6ec' };
 const CAPTAIN_SQUISH = { id: 'captain-blob', name: 'Captain', shape: 'round', body: 'captain', eyes: 'star', mouth: 'smile', f: ['helmet', 'headphones'] };
@@ -1742,6 +1751,8 @@ const FX_SHADOWED = new Set(['person', 'villain', 'fox', 'eraser', 'fog', 'stati
    heart. Only in the world, only while nobody moves; off with Reduce motion. ---------- */
 const FX_HEART = ['.x.x.', 'xxxxx', '.xxx.', '..x..'], FX_NOTE = ['..xx', '..x.', '..x.', 'xxx.', 'xx..'];
 function fxIdle(ctx, t, cx, cy, ox, oy) {
+  if (!FX.idleSeen || t - FX.idleSeen > 250) FX.idle = t; // the map wasn't drawn for a while: start counting again
+  FX.idleSeen = t;
   if (!S.set.reduced && MUS.want === 'camp' && MODE === 'dialog') { // Dad plays during a campfire rest
     FOL.forEach((fo, i) => { if (fo.kind !== 'dad') return; const ph = (t % 1600) / 1600, x = Math.round(fo.fx - cx + ox), y = Math.round(fo.fy - cy + oy);
       ctx.fillStyle = fxRGBA('255,214,120', ph < .8 ? 1 : (1 - ph) * 5); FX_NOTE.forEach((r, j) => { for (let k = 0; k < r.length; k++) if (r[k] === 'x') ctx.fillRect(x + 11 + Math.round(Math.sin(ph * 6) * 2) + k, y - 3 - Math.round(ph * 9) + j, 1, 1); }); });
@@ -2226,6 +2237,7 @@ const GRAY = ['#8a8a92', '#c9c9d0'];
 
 /* ---------- map + entities ---------- */
 function loadMap(id, x, y, dir) {
+  const fromMap = S.pos && S.pos.map;
   GRID = areaRows(id, S.flags);
   MAPH = GRID.length; MAPW = GRID[0].length;
   S.pos = { map: id, x, y, dir: dir || 'down' };
@@ -2237,7 +2249,7 @@ function loadMap(id, x, y, dir) {
     const [fx, fy] = [[x, y + 1], [x - 1, y], [x + 1, y], [x, y - 1]].find(([a, b]) => passable(a, b)) || [x, y];
     ['fox', 'dad'].forEach(kind => FOL.push({ kind, x: fx, y: fy, fx: fx * TS, fy: fy * TS }));
     buddyFollow(); // a friend chosen in the Dex walks behind Dad
-    buddyArrive();
+    if (fromMap !== id) buddyArrive();
   }
 }
 function cell(x, y) { return (y >= 0 && y < MAPH && x >= 0 && x < MAPW) ? GRID[y][x] : '#'; }
@@ -2268,6 +2280,7 @@ function buildEnts() {
   const A = AREAS[map];
   if (A && A.ents) A.ents(f, add);
   crewEnts(map, f, add);
+  questEnts(map, f, add);
 }
 /* a pixel squish for any element, in its friend colors if it has them */
 function elBlob(sym) { const F = FRIENDS[sym]; return blobPal(...(F ? F.pix : catPix(sym))); }
@@ -2408,7 +2421,7 @@ function drawFollower(fo, t) {
   const x = Math.round(fo.fx - CAM.x + CAM.ox), y = Math.round(fo.fy - CAM.y + CAM.oy);
   if (fo.kind === 'buddy') { const F = FRIENDS[fo.sym], dy = 2 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 260 + 1))); drawSprite(lctx, SPR.blob, x, y + dy, blobPal(...(F ? F.pix : catPix(fo.sym))), false); fxFamily(lctx, fo.sym, x, y + dy); if (S.friends[fo.sym] && S.friends[fo.sym].shiny) fxTwinkle(lctx, x, y + dy, t); return; }
   if (fo.kind === 'fox') drawSprite(lctx, SPR.fox, x, y + 3 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 200))), PALS.fox, fo.fx > P.fx);
-  else { const dir = fo.fx < P.fx - 4 ? 'right' : fo.fy > P.fy ? 'up' : 'down', flip = fo.fx > P.fx + 4; drawSprite(lctx, dir === 'right' ? SPR.personSide : dir === 'up' ? SPR.personUp : SPR.personDown, x, y, PALS.dad, flip); fxCrew(lctx, 'dad', dir, x, y, flip); }
+  else { const dir = fo.fx < P.fx - 4 ? 'right' : fo.fx > P.fx + 4 ? 'left' : fo.fy > P.fy ? 'up' : 'down', flip = dir === 'left'; drawSprite(lctx, dir === 'right' || dir === 'left' ? SPR.personSide : dir === 'up' ? SPR.personUp : SPR.personDown, x, y, PALS.dad, flip); fxCrew(lctx, 'dad', dir, x, y, flip); }
 }
 function drawEnt(e, t) {
   const x = e.x * TS - CAM.x + CAM.ox, y = e.y * TS - CAM.y + CAM.oy;
@@ -2755,6 +2768,7 @@ function moodMouth(text) {
   return /!$/.test(s) ? 'open' : /\?$/.test(s) ? 'o' : /…$|\.\.\.$/.test(s) ? 'flat' : null;
 }
 function portrait(who, text) {
+  if (who.startsWith('q:')) return questPortrait(who.slice(2));
   if (who === 'cap') return capSquish();
   if (who === 'dad' || who === 'mom' || who === 'bro') return squish({ id: who });
   if (who === 'fox') return squish(FOX);
@@ -2784,6 +2798,7 @@ function whoName(who) {
   if (k === 'fox') return 'Cuddle Fox';
   if (k === 'drab') return 'Director Drab';
   if (k === 'res') return mod ? `Resident (tag: “${mod}”)` : 'Resident';
+  if (k === 'q') return questName(mod);
   if (k === 'sign') return '';
   if (VILLAINS[k]) return VILLAINS[k].name;
   if (k === 'cell') return 'Cell';
@@ -3195,7 +3210,7 @@ function tabDex(tb, view) {
     <div class="frdetail" aria-live="polite"></div>
     ${view === 'table' ? `<p class="tiny muted">Bright: met. Dashed “?”: a story friend still ahead. Blue-edged: a lab record. Faint: waiting at discovery sparkles. Tap any square to see where to look. Scroll sideways to see it all.</p>
     <div class="ptwrap"><div class="ptable">${TABLE.map(cellHtml).join('')}<div class="ptgap" style="grid-row:6;grid-column:3">57–71</div><div class="ptgap" style="grid-row:7;grid-column:3">89–103</div></div></div>`
-    : `<div class="friends">${list.map(e => { const f = S.friends[e.sym]; return `<button class="fr" data-k="${e.sym}" ${f ? '' : 'aria-label="Not found yet"'}>${sq(e.sym, !f)}<span>${f ? e.sym + ' • ' + e.name : '???'}</span></button>`; }).join('') || '<p class="muted">No friends yet.</p>'}</div>`}
+    : `<div class="friends">${list.map(e => { const f = S.friends[e.sym]; return `<button class="fr" data-k="${e.sym}" ${f ? '' : 'aria-label="Not found yet"'}>${sq(e.sym, !f)}<span>${f ? e.sym + ' • ' + e.name : '???'}</span>${f && S.flags.buddy === e.n ? '<small class="walking">walking with you</small>' : ''}</button>`; }).join('') || '<p class="muted">No friends yet.</p>'}</div>`}
     ${S.events.length ? `<h3>Event visitors</h3><ul class="plain">${S.events.filter(id => EVENT_FINDS[id]).map(id => `<li>✨ ${esc(EVENT_FINDS[id].name)}</li>`).join('')}</ul>` : ''}
     <p class="tiny muted">How rare a find is in this game is a game setting for fun. It is not how common an element is in nature.</p>`;
   $$('[data-v]', tb).forEach(b => b.onclick = () => tabDex(tb, b.dataset.v));
@@ -3237,11 +3252,14 @@ function tabJournal(tb) {
     ${S.lessons.length ? `<div class="row"><select class="relearn">${S.lessons.map(id => `<option value="${id}">${esc(LESSONS[id].title)}</option>`).join('')}</select><button class="btn ghost" data-k="again">Replay lesson</button></div>` : ''}
     <h3>Kit</h3><ul class="plain">${S.items.map(i => `<li><b>${ITEMS[i].name}</b>: ${esc(ITEMS[i].desc)}${S.tested[i] !== undefined ? ` <em>Tested: ${S.tested[i] ? 'conducts' : 'insulator'}.</em>` : ''}</li>`).join('')}</ul>
     ${badgesHtml()}
+    ${questsHtml()}
     ${campHtml()}
+    ${postcardsHtml()}
     <h3>Cell Atlas</h3><p class="tiny muted">Cell parts you’ve repaired or explored.</p><div class="atlas">${ATLAS.map(a => { const got = S.flags[a.flag]; return `<div class="card ${got ? '' : 'no'}"><b>${got ? esc(a.name) : '???'}</b><p class="tiny">${got ? esc(a.desc) : 'Not found yet.'}</p>${got ? `<p class="tiny muted">${esc(a.where)}</p>` : ''}</div>`; }).join('')}</div>
     <h3>How this game models science</h3>${MODEL_NOTES.map(([t, d]) => `<details><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join('')}`;
   const a = $('[data-k=again]', tb); if (a) a.onclick = () => { const id = $('.relearn', tb).value; closePanel(true); openLesson(id, () => { }); };
   $$('[data-ct]', tb).forEach(b => b.onclick = () => replayCamp(b.dataset.ct, () => openMenu('journal')));
+  drawPostcards(tb);
 }
 function tabLums(tb) {
   tb.innerHTML = `<h2>Luminary cards</h2><p class="muted">Real scientists connected to what you’re discovering. ${S.lums.length} of ${LUMS.length} found. Cards are optional discoveries; tap a locked card to see where to look.</p>${LUMS.map(L => lumCard(L, !S.lums.includes(L.id))).join('')}`;
@@ -6238,6 +6256,8 @@ function credits(done) {
   const p = openPanel(`<div class="eyebrow">Squish Cosmos</div><h2>Atom Underground</h2><div class="credits">
     <h3>Starring</h3><p>The Captain (that’s you)</p><p>Mom, on the radio</p><p>Dad, with his guitar</p><p>Bro, with the Shrink Drive</p><p>The Cuddle Fox</p><p>…and ${n} element friends</p>
     <h3>Villains</h3><p>Director Drab • Baron Von Smog • the Gloom Alliance: Fog, Static and Junk</p>
+    <h3>Your adventure</h3><p>${(+S.flags.steps || 0).toLocaleString()} steps • ${(m => m + (m === 1 ? ' minute' : ' minutes'))(Math.max(1, Math.round(S.playMs / 60000)))} • ${n} elements met • ${CAMP_TALKS.filter(c => S.flags[c.id]).length} campfire talks</p>
+    <h3>Special thanks</h3><p>One earthworm, and one particular cell inside it</p><p>Bro’s one slide</p>
     <h3>Scientists on the Luminary cards</h3><p>${LUMS.map(l => esc(l.name)).join(' • ')}</p>
     <h3>Music</h3><p class="tiny muted">Public-domain compositions in new synthesized arrangements</p>${tracks}
     <h3>Science sources</h3><p>IUPAC • Royal Society of Chemistry • American Chemical Society • OpenStax Chemistry 2e and Biology 2e • US EPA • NASA • NIH NCBI Bookshelf</p>
@@ -6309,7 +6329,7 @@ function simWin() {
     ['bro', `Sim complete! The ${s.name} hologram fizzles out. You still remember every move, Captain.`],
     ['mom', 'Same science, second time faster. That’s what practice is for.']], () => { buildEnts(); updateObjective(); })));
 }
-function simLeave() { SIM = null; FX.leaving = true; endEncounter(() => say([['bro', 'Sim stopped. The hologram will be here whenever you want another go.']])); }
+function simLeave() { if (ENC.def === MARATHON_DEF && !ENC.data.over) marathonOver(); SIM = null; FX.leaving = true; endEncounter(() => say([['bro', 'Sim stopped. The hologram will be here whenever you want another go.']])); }
 
 /* ---------- Bro's dodge marathon (in the hologram sims): dodge waves for as long as you can ----------
    Waves chain on their own and speed up. Five hits end the run, even in No-damage mode, so the score means something.
@@ -6320,16 +6340,16 @@ const MARATHON_DEF = {
   music: 'battle',
   custom: {
     name: () => 'Bro’s dodge marathon', art: () => portrait('bro'),
-    meter: () => { const D = ENC.data; return `<span class="tiny">Wave ${(D.wave || 0) + 1} • hits left ${5 - (D.hits || 0)} • best ${+S.flags.marathonBest || 0}</span>`; },
+    meter: () => { const D = ENC.data; return `<span class="tiny">Wave ${(D.wave || 0) + 1} • hits left ${Math.max(0, 5 - (D.hits || 0))} • best ${+S.flags.marathonBest || 0}</span>`; },
     start: () => { Object.assign(ENC.data, { wave: 0, hits: 0, over: false }); encMeter(); say([['bro', 'Welcome to the dodge marathon! Waves keep coming, faster every time. Five hits and the run is over. Ready?']], () => encChoose('Tap ACT to start the first wave.')); },
     pattern: () => MARATHON_PATTERNS[(ENC.data.wave || 0) % MARATHON_PATTERNS.length],
     after: () => {
       const D = ENC.data;
       if (D.over) { Object.assign(D, { wave: 0, hits: 0, over: false }); encMeter(); return 'New run! Tap ACT to start.'; }
-      D.wave++; encMeter(); setTimeout(() => { if (ENC.def === MARATHON_DEF && ENC.state === 'choose' && !D.over) marathonWave(); }, 900);
+      D.wave++; encMeter(); setTimeout(() => { if (ENC.def === MARATHON_DEF && ENC.state === 'choose' && MODE === 'enc' && !D.over) marathonWave(); }, 900);
       return `Wave ${D.wave} cleared! Wave ${D.wave + 1} is coming…`;
     },
-    onHit: () => { const D = ENC.data; D.hits = (D.hits || 0) + 1; encMeter(); if (D.hits >= 5) arenaFail(); },
+    onHit: () => { const D = ENC.data; if (D.over || ENC.state !== 'dodge') return; D.hits = (D.hits || 0) + 1; encMeter(); if (D.hits >= 5) arenaFail(); },
     onFail: () => marathonOver(),
     command: c => {
       if (c === 'act') return marathonWave();
@@ -6346,7 +6366,7 @@ function marathonWave() {
 }
 function marathonOver() {
   const D = ENC.data, waves = D.wave || 0, best = Math.max(waves, +S.flags.marathonBest || 0);
-  D.over = true; S.flags.marathonBest = best;
+  D.over = true; D.hits = Math.max(D.hits || 0, 5); encMeter(); S.flags.marathonBest = best;
   if (waves >= 10 && !S.cos.includes('marathon')) grant({ cos: ['marathon'] }); else saveGame();
   return ` Run over: you cleared ${waves} wave${waves === 1 ? '' : 's'}. Best: ${best}.`;
 }
@@ -6672,6 +6692,112 @@ function momCheckin(idleMs, t) {
   if (idleMs < 90000 || t - CHECKIN.last < 240000 || S.pos.map === 'station' || MODE !== 'world') return;
   CHECKIN.last = t; toast(MOM_CHECKINS[CHECKIN.i++ % MOM_CHECKINS.length], 5200);
 }
+
+/* ---------- postcards: after each victory the Journal gets a pixel snapshot of that place as it looks now, with the
+   crew in it and a short note from one of them. Drawn on demand from the area's own tiles. ---------- */
+const POSTCARDS = [
+  { id: 'town', need: 'bossDone', map: 'town', who: 'mom', note: 'Tag Town, everyone in their own colors again. Even the rocks.' },
+  { id: 'factory', need: 'drabDone', map: 'factory', who: 'bro', note: 'The factory prints name tags in every color now. I asked for a plaid one.' },
+  { id: 'marsh', need: 'smogDone', map: 'marsh', who: 'dad', note: 'Wish you were here. Wait, you WERE here. The marsh is clear!' },
+  { id: 'core', need: 'gloomDone', map: 'core', who: 'mom', note: 'One cell, saved. The earthworm says thanks (probably).' },
+  { id: 'plant', need: 'plantArrive', map: 'plant', who: 'dad', note: 'A leaf cell, all green and busy. I tried to play along with it.' },
+  { id: 'bact', need: 'bactArrive', map: 'bact', who: 'bro', note: 'Tiny, no nucleus, full of DNA. I’m putting it on a slide.' },
+  { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
+];
+function postcardsHtml() {
+  const got = POSTCARDS.filter(c => S.flags[c.need]);
+  if (!got.length) return '';
+  return `<h3>Postcards</h3><div class="cards-pc">${got.map(c => `<figure class="pc"><canvas data-pc="${c.id}" width="192" height="112" aria-label="Postcard from ${esc((MAPS[c.map] || {}).name || c.map)}"></canvas><figcaption><b>${esc((MAPS[c.map] || {}).name || c.map)}</b><span>${esc(c.note)}<i> — ${esc(whoName(c.who))}</i></span></figcaption></figure>`).join('')}</div>`;
+}
+function drawPostcards(root) {
+  $$('canvas[data-pc]', root).forEach(cv => {
+    const c = POSTCARDS.find(x => x.id === cv.dataset.pc), M = MAPS[c.map]; if (!M) return;
+    const g = areaRows(c.map, S.flags), H = g.length, W = g[0].length, cw = 12, ch = 7;
+    const A = AREAS[c.map], cx = Math.max(0, Math.min(W - cw, Math.round(W / 2 - cw / 2))), cy = Math.max(0, Math.min(H - ch, Math.round(H / 2 - ch / 2)));
+    const lo = document.createElement('canvas'); lo.width = cw * TS; lo.height = ch * TS; const x = lo.getContext('2d');
+    const keepG = GRID, keepW = MAPW, keepH = MAPH; GRID = g; MAPW = W; MAPH = H; // drawTile reads neighbours through cell()
+    try { for (let y = 0; y < ch; y++) for (let xx = 0; xx < cw; xx++) drawTile(x, g[cy + y][cx + xx], cx + xx, cy + y, xx * TS, y * TS, M.theme, 0, cell(cx + xx, cy + y + 1)); }
+    finally { GRID = keepG; MAPW = keepW; MAPH = keepH; }
+    // the crew, posing on the open floor nearest the middle (fox, Captain, Dad side by side)
+    const open = (xx, yy) => yy >= 0 && yy < ch && xx >= 0 && xx < cw && !SOLID.has(g[cy + yy][cx + xx]);
+    let spot = [5, 3], best = 1e9;
+    const bud = buddySym(), need = bud ? 2 : 1; // with a walking friend, room for one more on the right
+    for (let yy = 0; yy < ch; yy++) for (let xx = 1; xx < cw - need; xx++) if (open(xx - 1, yy) && open(xx, yy) && open(xx + 1, yy) && (!bud || open(xx + 2, yy))) { const d = Math.abs(xx - 5.5) + Math.abs(yy - 3) * 1.5; if (d < best) { best = d; spot = [xx, yy]; } }
+    const px = spot[0] * TS, py = spot[1] * TS;
+    if (S.style === 'rockstar') { drawSprite(x, SPR.personDown, px, py, capPal(), false); x.fillStyle = '#ff7fbf'; x.fillRect(px + 2, py + 5, 2, 3); x.fillRect(px + 12, py + 5, 2, 3); fxCrew(x, 'cap', 'down', px, py, false); }
+    else { const [m, l] = CAPTAIN_COLORS[S.color] || CAPTAIN_COLORS.pink; drawSprite(x, SPR.blob, px, py + 2, blobPal(m, l), false); x.fillStyle = '#ffffff'; x.fillRect(px + 4, py + 1, 8, 2); }
+    drawSprite(x, SPR.personDown, px + 16, py, PALS.dad, false); fxCrew(x, 'dad', 'down', px + 16, py, false);
+    drawSprite(x, SPR.fox, px - 15, py + 4, PALS.fox, false);
+    if (bud) { const F = FRIENDS[bud]; drawSprite(x, SPR.blob, px + 32, py + 2, blobPal(...(F ? F.pix : catPix(bud))), false); fxFamily(x, bud, px + 32, py + 2); }
+    const o = cv.getContext('2d'); o.imageSmoothingEnabled = false; o.drawImage(lo, 0, 0, cv.width, cv.height);
+  });
+}
+
+/* ===================== ATOM UNDERGROUND — SIDE QUESTS ===================== */
+/* Three small optional errands, one per act, open once that act's villain is beaten: someone asks the Captain for help,
+   the thing they lost is in another area (a gold sparkle), and bringing it back pays 15 Discovery Tokens and a badge,
+   once. Progress is a number in flags (0 not asked, 1 asked, 2 found, 3 done). No story flag depends on them.
+   Character dialogue; the only science is that vesicles carry things around a cell, which Act III already shows. */
+const QUESTS = [
+  { id: 'stamp', flag: 'qStamp', need: 'drabDone', title: 'The color stamp', icon: '✎',
+    giver: { map: 'town', x: 27, y: 15, name: 'Tag Town painter', who: 'res', pal: ['#ff7fbf', '#ffd6ec'] },
+    item: { map: 'factory', x: 26, y: 10, name: 'color stamp' },
+    ask: ['Director Drab took my color stamp for his “Lost and Found.” I’ve been painting with my thumb ever since.', 'Could you look in his factory, Captain? Bring it back and I’ll make it worth your while!'],
+    wait: 'Any luck in Drab’s factory? The Lost and Found should be near the back.',
+    found: 'A color stamp, with rainbow ink still wet on it. Somebody will be happy to see this.',
+    done: ['My stamp! Now Tag Town gets ALL the colors.', 'Here, Discovery Tokens, and a stamp of my own on your Journal.'],
+    thanks: 'Look at the rocks! I painted them. They still prefer gray, but they’re coming around.' },
+  { id: 'lily', flag: 'qLily', need: 'smogDone', title: 'The lily pad', icon: '❀',
+    giver: { map: 'marsh', x: 27, y: 12, name: 'Worried frog', who: 'frog', pal: ['#5ac87a', '#c8f5d0'] },
+    item: { map: 'springs', x: 26, y: 11, name: 'lily pad' },
+    ask: ['Ribbit. My lily pad floated off while the marsh was full of Smog’s mess.', 'Downstream, I think. Toward the springs. Ribbit?'],
+    wait: 'Ribbit. Still no lily pad. The springs are that way, past the works.',
+    found: 'A lily pad, a little sour-smelling but perfectly fine. A frog-sized seat.',
+    done: ['Ribbit! Home sweet pad.', 'Take these tokens. I found them in the mud. Ribbit.'],
+    thanks: 'Ribbit. The marsh is clear, my pad is back, and the flies are worried.' },
+  { id: 'tag', flag: 'qTag', need: 'gloomDone', title: 'The cargo tag', icon: '⬭',
+    giver: { map: 'membrane', x: 26, y: 6, name: 'Vesicle courier', who: 'vesicle', pal: ['#ff9ad0', '#ffe0f0'] },
+    item: { map: 'mito', x: 25, y: 6, name: 'cargo tag' },
+    ask: ['Hi! I’m a vesicle. I carry things from place to place inside the cell.', 'During all the gloom I lost my cargo tag somewhere near the powerhouse. Without it, I don’t know where my load goes!'],
+    wait: 'Still looking for my cargo tag? Try near the mitochondria in the powerhouse.',
+    found: 'A cargo tag: “DELIVER TO: CELL MEMBRANE.” That explains a lot.',
+    done: ['My tag! Now I know exactly where this goes.', 'Thank you, Captain. Here’s a little something for the trip.'],
+    thanks: 'Deliveries are back on schedule. The membrane says hi.' },
+];
+QUESTS.forEach(q => { BADGES['q-' + q.id] = { icon: q.icon, name: `Side quest: ${q.title}` }; });
+const qStage = q => +S.flags[q.flag] || 0;
+function questEnts(map, f, add) {
+  QUESTS.forEach(q => {
+    if (!f[q.need]) return;
+    const st = qStage(q);
+    if (q.giver.map === map) add({ id: 'qg-' + q.id, x: q.giver.x, y: q.giver.y, spr: 'blob', pal: blobPal(...q.giver.pal), name: q.giver.name, float: q.giver.who === 'vesicle', talk: () => questTalk(q), mark: () => qStage(q) === 0 || qStage(q) === 2 });
+    if (q.item.map === map && st === 1) add({ id: 'qi-' + q.id, x: q.item.x, y: q.item.y, spr: 'spark', event: true, name: q.item.name, talk: () => questFind(q) });
+  });
+}
+function questTalk(q) {
+  const st = qStage(q), say1 = t => ['q:' + q.id, t]; // the giver speaks with their own portrait and name
+  if (st === 0) { S.flags[q.flag] = 1; saveGame(); return say(q.ask.map(say1), () => { buildEnts(); toast(`Side quest: ${q.title}`, 2600); }); }
+  if (st === 1) return say([say1(q.wait)]);
+  if (st === 2) return say(q.done.map(say1), () => grant({ flags: { [q.flag]: 3 }, tokens: 15, once: q.flag + 'Reward', cos: ['q-' + q.id] }, () => buildEnts()));
+  say([say1(q.thanks)]);
+}
+function questFind(q) {
+  if (qStage(q) !== 1) return;
+  S.flags[q.flag] = 2; saveGame(); SFX.shiny();
+  say([['sign', q.found]], () => { buildEnts(); toast(`Found the ${q.item.name}! Take it back to the ${q.giver.name.toLowerCase()}.`, 3400); });
+}
+/* the Journal's list of side quests that are open, in progress or done */
+function questsHtml() {
+  const open = QUESTS.filter(q => S.flags[q.need]);
+  if (!open.length) return '';
+  const where = m => (MAPS[m] || {}).name || m;
+  return `<h3>Side quests</h3><ul class="plain quests">${open.map(q => { const st = qStage(q); return `<li class="${st === 3 ? 'done' : ''}"><b>${st === 3 ? '✓' : q.icon} ${esc(q.title)}</b> <span class="muted">${st === 0 ? `Someone in ${esc(where(q.giver.map))} needs help.` : st === 1 ? `Find the ${esc(q.item.name)} in ${esc(where(q.item.map))}.` : st === 2 ? `Take the ${esc(q.item.name)} back to the ${esc(q.giver.name.toLowerCase())} in ${esc(where(q.giver.map))}.` : 'Done.'}</span></li>`; }).join('')}</ul>`;
+}
+function questPortrait(id) {
+  const q = QUESTS.find(x => x.id === id); if (!q) return '';
+  return squish({ id: 'res', shape: q.giver.who === 'frog' ? 'wide' : q.giver.who === 'vesicle' ? 'small' : 'round', body: q.giver.pal, eyes: 'happy', mouth: q.giver.who === 'frog' ? 'w' : 'smile' });
+}
+function questName(id) { const q = QUESTS.find(x => x.id === id); return q ? q.giver.name : ''; }
 
 /* ===================== ATOM UNDERGROUND — TITLE, PLAYERS, BOOT ===================== */
 function toTitle() {
