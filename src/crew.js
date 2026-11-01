@@ -183,7 +183,14 @@ const GRUMBLES = {
 };
 const GRUMBLE_I = { crate: 0, filter: 0 };
 function grumble(k) { const G = GRUMBLES[k]; say([['sign', G.first], [G.who, G.lines[GRUMBLE_I[k]++ % G.lines.length]]]); }
+/* after the homecoming, three of the first friends visit the recovered garden */
+const GARDEN_VISITORS = [
+  { k: 'H', x: 6, y: 3, line: 'So THIS is the garden we saved. It’s enormous from up here!' },
+  { k: 'Na', x: 9, y: 3, line: 'Can I live here? I want to live here. Everything is so GREEN!' },
+  { k: 'Ne', x: 13, y: 7, line: 'Darling, this garden is the best stage I’ve ever seen. And I’ve seen my own theater.' },
+];
 function crewEnts(map, f, add) {
+  if (map === 'station' && f.homeSeen) GARDEN_VISITORS.forEach(v => { if (S.friends[v.k]) add({ id: 'visit' + v.k, x: v.x, y: v.y, spr: 'blob', pal: blobPal(...FRIENDS[v.k].pix), label: v.k, float: v.k === 'H', name: FRIENDS[v.k].name, talk: () => say([[v.k, v.line]]) }); });
   if (map === 'factory' && f.drabDone) add({ id: 'crate', x: 26, y: 9, spr: 'crate', pal: FX_VPAL.crate, name: 'A crate', talk: () => grumble('crate') });
   if (map === 'refinery' && f.smogDone) add({ id: 'filter', x: 28, y: 7, spr: 'filter', pal: FX_VPAL.filter, name: 'Particle filter', talk: () => grumble('filter') });
 }

@@ -53,10 +53,14 @@ function homecoming() {
     say([['sign', 'Back at full size. The station garden is green again, and the soil is moving.'],
       ['bro', 'Look! The earthworm! Its cells are working again, and so is the soil it keeps loose.'],
       ['mom', 'Atoms make molecules. Molecules make cells. Cells make the earthworm, and the earthworm helps the whole garden. Everything’s connected, Captain.'],
-      ['dad', 'So… campfire song? I’ve been saving one.'],
+      ['dad', 'So… campfire song? I’ve been saving one.']], () => {
+      // the song he saved is Beethoven's Ode to Joy (crew.js playRequest; hummed if music is off)
+      const played = playRequest('ode');
+      say([['dad', played ? 'Beethoven’s Ode to Joy. For the Captain.' : 'Music’s off, so I’ll hum it. Hmm-hmm-hmmm, hmm-hmm-hmmm…'],
       ['fox', 'The Cuddle Fox flops down in the flowers, very pleased with everybody.'],
       ['bro', 'The Shrink Drive pad can take you back to anywhere we’ve been. And the expedition beacons at the Carbon Gate are online now: a plant cell and a bacterium.'],
       ['mom', 'There are still elements out there to meet, Captain. All 118 of them. And a few Luminary cards you might have missed.']], () => updateObjective());
+    });
   }, S.set.reduced ? 500 : 1200);
 }
 /* the station after the story: the pad becomes a travel beacon */

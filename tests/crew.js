@@ -84,6 +84,8 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   // defeated, not redeemed: Drab's crate in the factory and Smog's filter in the refinery grumble, a different line each visit
   const only = await ev(() => { const got = []; crewEnts('factory', {}, e => got.push(e.id)); crewEnts('refinery', {}, e => got.push(e.id)); crewEnts('factory', { drabDone: true }, e => got.push(e.id)); crewEnts('refinery', { smogDone: true }, e => got.push(e.id)); return got.join(); });
   check(only === 'crate,filter', 'the crate and the filter appear only after Drab and Smog are beaten');
+  const visitors = await ev(() => { const a = [], b = []; crewEnts('station', {}, e => a.push(e.id)); crewEnts('station', { homeSeen: true }, e => b.push(e.id)); return { before: a.join(), after: b.join() }; });
+  check(visitors.before === '' && visitors.after === 'visitH,visitNa,visitNe', 'after the homecoming, Hydrogen, Sodium and Neon visit the garden');
   for (const [m, x, y, ex, ey, re] of [['factory', 24, 9, 26, 9, /DEFINITELY NOT DIRECTOR DRAB/], ['refinery', 26, 7, 28, 7, /particle filter/]]) {
     await ev(([m, x, y]) => { __au.loadMap(m, x, y, 'right'); __au.setMode('world'); __au.buildEnts(); }, [m, x, y]);
     const said = [];
