@@ -1,4 +1,38 @@
-# Test results — build 2026-10-31-12f2a4d
+# Test results — build 2026-11-01-501113c
+
+**Status: integrated browser-tested candidate.** Not "ready for public release": that still needs Penny's playtest on
+a real iPhone/iPad and an independent review of the science, including the new dialogue (docs/SCIENCE.md).
+
+Run on 1 November 2026: headless Chromium (Playwright 1.56.1, Node 22) with iPhone SE, iPhone 13 and iPad emulation.
+**Browser emulation, not a real iPhone or iPad.**
+
+* Source commit `501113c` on `master`; title screen shows `build 2026-11-01-501113c`.
+* `index.html` SHA-256 `9768d6750bee8a81ba56452dcfc774fbf28a75dbddfec832e0d859bc2e23bb09`; `sw.js` unchanged
+  (`b5302f8b…c1d0b6`). Reproduced byte for byte from a fresh checkout (`AU_BUILD_ID=2026-11-01-501113c python3 build.py`).
+* What changed since 2026-10-31-12f2a4d: `docs/CHANGES.md` items 43–57.
+* An intermediate build, `2026-11-01-5e7b462` (items 43–50 only), also passed the full run (22 suites, 639 checks).
+
+## Full run: 22 suites, 647 checks passed, 0 failed (30 min 31 s, `tests/all.sh` exit 0)
+
+Same suites as the Oct 31 run below, plus **`crew.js` (33 checks)**: campfire talks through real rests at Tag Town's
+campfire (first talk, the next one, nothing new → Dad's usual line, heard talks stay heard after a reload), the Journal
+replay, talk windows and friend lines, the station crew after the ending (Mom, the fox's find of Bro's slide, Dad's song
+request actually playing Ode to Joy without changing the Music setting), the campfire's song option, Drab's crate and
+Smog's filter grumbling with a new line each visit, the garden visitors after the homecoming, and every solid tile in
+every area having a line. `devices.js` now checks 18 screens (adds Dad's song list) on iPhone SE / 13 / iPad at normal
+and extra-large text; the VS splash and other overlays don't block any tap. Counts: runner 6, areas 1, saves 26,
+explorer 24, content 14, families 13, sims 14, offline 5, quiz 8, crew 33, regress 8, inputs 1, campaign
+21 + 45 + 53 + 69 + 17, Act I–III from a real Oct 16 save 45 + 53 + 69, devices 8, storage 9, older suites 29 + 34 + 14 + 28.
+
+How it was checked beyond the suites: every area, the crew and villain sprites, the VS splash, the title screen,
+footstep dust, idle moments and the garden were looked at in screenshots. Speed in Chromium with the CPU slowed 4×,
+measured after a map has settled: 3.6–5.5 ms per frame against 3.1–4.9 ms for the Oct 29 build. Not measured on a phone.
+
+Not established: real-device play, sound and speed; Penny's reaction; the science and the new dialogue's facts.
+
+# Previous: build 2026-10-31-12f2a4d (31 October 2026)
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate.** Not "ready for public release": that still needs Penny's playtest on
 a real iPhone/iPad and an independent science review (including the new friend chats; see docs/SCIENCE.md).

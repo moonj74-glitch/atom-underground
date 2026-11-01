@@ -126,3 +126,46 @@ rules above changed; the Adventure log is still held (item 31).
 ## Tests
 42. New suites: `families.js`, `sims.js`, `offline.js` (served over http from a local server), `quiz.js`; `devices.js`
     now also checks the family card, the quiz and the sim list on small and large screens (17 screens).
+
+# November 1 improvements (build 2026-11-01-501113c)
+
+Asked for on Oct 31: keep improving the graphics, the story and the characters. The story itself is unchanged
+(villains defeated, not redeemed; the Captain never speaks; no crossover cast invented); the Adventure log is still held.
+
+## Graphics
+43. **The crew's map sprites match their portraits**: Dad's olive cap, glasses, white beard and guitar on his back; Mom's
+    radio headset with its pink mic and her star-print top; Bro's thick glasses and wrench; the lightning bolt on the
+    Captain's shirt and pink headphones from every side.
+44. **Villains on the map get their own sprites** after their portraits: the Grayout Eraser (pink block, blue GRAYOUT
+    sleeve), Fog (a scowling cloud that drifts), Static (a TV with antennae, its screen flickering) and Junk (a dented box
+    with a satellite dish and papers).
+45. **Element squishes shown with their symbol** carry a small family feature (noble-gas halo, alkali curl, metal shine,
+    halogen wisp, …). Never on a disguised, tagged squish, so no identification puzzle is given away.
+46. **Idle moments**: stand still for a few seconds and Dad strums a little note while the Cuddle Fox sends up a heart.
+
+## Story and characters
+47. **17 campfire talks**: each rest plays the next crew conversation that fits where the story is, once each, with the
+    running jokes (Bro's one slide, the sandwich, "I'd know that smell anywhere") and lines from friends who have joined.
+    The Journal keeps the talks heard so far, to read again.
+48. **After the ending**, Mom, Dad and the Cuddle Fox at the station have new things to say (they used to repeat their
+    pre-mission lines), and the fox digs up Bro's lost first slide ("ATOMS: they're small.") for a badge.
+49. **Dad takes requests**: any of the 7 public-domain pieces, from a campfire once travel is open and from Dad at the
+    station after the ending. The Music setting is not changed.
+
+## More of the same (later on Nov 1)
+51. **Mom's radio marker** (mint border, ◉) shows wherever she talks from the station, not only in Tag Town; Bro's too,
+    except where he stands with you.
+52. **Portraits come alive**: a new speaker's portrait bounces in, and element squishes change expression with what they
+    say (open mouth for "!", an "o" for "?", flat for a trailing "…").
+53. **A VS splash** when a villain fight starts: the Captain and the villain slide in with a big VS (also in hologram sims).
+54. **Footstep dust** on dusty ground, and **element symbols drift** behind the title screen.
+55. **Defeated, not redeemed**: after their fights, Drab's crate ("DEFINITELY NOT DIRECTOR DRAB") in the factory's Lost and
+    Found and Smog's own particle filter in the refinery grumble when you talk to them, a different line each visit.
+56. **Homecoming**: Dad's "campfire song? I've been saving one" now plays it (Beethoven's Ode to Joy), and Hydrogen, Sodium
+    and Neon visit the recovered garden afterwards.
+57. The edge darkening is drawn once per darkness level; frame cost is back near the Oct 29 build.
+
+## Tests
+50. New `tests/crew.js` (campfire talks through real rests, their windows and friend lines, the Journal replay, the station
+    crew after the ending, the fox's find, a song request that really plays, the grumbling crate and filter, the garden visitors); `devices.js` also checks Dad's
+    song list.

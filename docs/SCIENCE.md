@@ -158,6 +158,20 @@ appear there; plant and bacterial cells appear only on the post-story expedition
   hydrogen counted with the nonmetals). No new claims. TB.
 * **Family badges (Oct 31):** use the same `elCat()` groups (6 + 6 + 38 + 12 + 6 + 7 + 6 + 7 + 15 + 15 = 118). TB.
 
+## Campfire talks and Dad's songs (Nov 1; character dialogue, for the independent check)
+
+| Line | Science or fact in it | Status |
+|---|---|---|
+| ct3 Mom | an atom's identity is its proton count, whatever its tag says | TB (the game's core lesson) |
+| ct4 Mom | copper carries current, rubber stops it, glass lets light through | TB (Material Market) |
+| ct6 Mom | pollution can be traced to a source | TB (Act II) |
+| ct7 Platinum | a catalyst comes out of a reaction unchanged | TB (Act II) |
+| ct8 Mom | stopping releases at the source cleared the marsh and springs | TB (story) |
+| ct9 Mom | a cell is enormous next to an atom, yet too small to see without a microscope | TB (Shrink Drive scale: cell about 10 µm, atom about 0.1 nm) |
+| ct11 Mom / Phosphorus | a gene is copied one base at a time; cells do it daily; phosphorus in the DNA backbone | TB (Act III) |
+| ct12 Dad | the cell stores the energy in sugar in ATP, with the mitochondria doing most of that work | TB; worded so it doesn't undo the game's correction that the first steps happen in the cytoplasm |
+| Dad, twinkle | Mozart wrote a set of variations on the tune | matches the credits (K. 265, about 1781–82); TB |
+
 ## Friend chats added Oct 31 (character dialogue; science in them needs the independent check)
 
 These are jokes between characters, not lessons, but the facts inside them should still be right.

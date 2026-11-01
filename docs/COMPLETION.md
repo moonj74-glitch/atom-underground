@@ -100,6 +100,7 @@ the same Shrink Drive used since Phase Zero, run "the other way" (the grow pad).
 | Return to exploration | station pad = travel to any visited area; campfires travel too; sparkles keep giving finds | — | act3.js |
 | Plant cell expedition | compare cells (mitochondria in both); photosynthesis balance; Tu and Turing cards | flags per step | act3.js |
 | Bacterium expedition | has/hasn't checklist; ribosomes without a nucleus | flags per step | act3.js |
+| Back home (Nov 1) | homecoming: Dad plays the song he saved; Mom, Dad and the Cuddle Fox have after-ending lines; the fox digs up Bro's lost slide; Dad plays requests; H, Na and Ne visit the garden; Drab's crate and Smog's filter grumble | foxSlide + badge in one grant | crew.js |
 | Hologram sims (Oct 31) | ask Bro at the station → replay Drab, Smog or the Gloom Machine (the real fight); story untouched | first win per boss: badge + 20 tokens (simDrab / simSmog / simGloom) | sims.js |
 
 No required route ends at "coming soon", a placeholder, an inaccessible exit or an unimplemented boss:
@@ -119,6 +120,8 @@ tests/areas.js checks every area's exits lead to real areas and every console, s
   friend that completes it and announced after that friend's card; a game that already has a complete family gets
   it on load. The Journal lists badges and family progress. Tested in tests/families.js.
 * Friend chats: 24 Dex chats (18 added Oct 31), so every story friend has at least one. tests/families.js.
+* Campfire talks (Nov 1): 17 crew conversations, one per rest in story order (flags ct1–ct17); the Journal replays
+  the ones heard. Tested in tests/crew.js.
 * Element quiz (Oct 31): Dex → Element quiz, ten questions about elements already met (symbol, name, protons,
   family). A perfect round earns a badge once; the best score is kept. Tested in tests/quiz.js.
 * No story step checks tokens, sparkle finds or lab records. Tokens are spent only at the wish pool, the lab
