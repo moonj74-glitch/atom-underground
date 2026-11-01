@@ -511,6 +511,16 @@ function tabJournal(tb) {
   const a = $('[data-k=again]', tb); if (a) a.onclick = () => { const id = $('.relearn', tb).value; closePanel(true); openLesson(id, () => { }); };
   $$('[data-ct]', tb).forEach(b => b.onclick = () => replayCamp(b.dataset.ct, () => openMenu('journal')));
   drawPostcards(tb);
+  journalJump(tb);
+}
+/* the Journal grows long after the campaign, so a row of links at the top jumps to each section */
+const JUMP_NAMES = { 'Captain’s log': 'Log', 'Element families': 'Families', 'Side quests': 'Quests', 'Campfire talks': 'Talks', 'How this game models science': 'Science' };
+function journalJump(tb) {
+  const hs = $$('h3', tb); if (hs.length < 4) return;
+  const nav = document.createElement('nav'); nav.className = 'jump'; nav.setAttribute('aria-label', 'Journal sections');
+  nav.innerHTML = hs.map((h, i) => `<button type="button" data-j="${i}">${esc(JUMP_NAMES[h.textContent] || h.textContent)}</button>`).join('');
+  $('h2', tb).after(nav);
+  $$('button', nav).forEach(b => b.onclick = () => hs[+b.dataset.j].scrollIntoView({ block: 'start', behavior: S.set.reduced ? 'auto' : 'smooth' }));
 }
 function tabLums(tb) {
   tb.innerHTML = `<h2>Luminary cards</h2><p class="muted">Real scientists connected to what you’re discovering. ${S.lums.length} of ${LUMS.length} found. Cards are optional discoveries; tap a locked card to see where to look.</p>${LUMS.map(L => lumCard(L, !S.lums.includes(L.id))).join('')}`;

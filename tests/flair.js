@@ -80,6 +80,14 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   });
   check(/255,127,191/.test(nap.awake) && !/200,220,255/.test(nap.awake) && /200,220,255/.test(nap.asleep) && !/255,127,191/.test(nap.asleep), `after 5 s still the fox shows a heart; after 30 s it naps (z z z)`);
 
+  // ---- the Journal's section links
+  await p.click('#hudMenu'); await p.click('.tabs [data-t=journal]'); await p.waitForTimeout(300);
+  const jump = await ev(() => ({ links: [...document.querySelectorAll('#panel .jump button')].map(b => b.textContent), h3: document.querySelectorAll('#panel h3').length }));
+  await p.click('#panel .jump button:has-text("Postcards")'); await p.waitForTimeout(900);
+  const landed = await ev(() => { const h = [...document.querySelectorAll('#panel h3')].find(x => x.textContent === 'Postcards'), r = h.getBoundingClientRect(); return r.top >= -2 && r.top < innerHeight / 3; });
+  check(jump.links.length === jump.h3 && jump.links.includes('Postcards') && jump.links[0] === 'Log' && landed, `the Journal opens with a link to each of its ${jump.h3} sections (${jump.links.join(', ')}); “Postcards” jumps there`);
+  await ev(() => __au.closePanel(true));
+
   // ---- the credits' cast line-up (the finished campaign has met every story friend)
   await ev(() => credits(() => { })); await p.waitForTimeout(300);
   const cast = await ev(() => [...document.querySelectorAll('#panel canvas.cast')].map(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let lit = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) lit++; return [c.dataset.cast, lit]; }));
