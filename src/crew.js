@@ -233,7 +233,35 @@ const GARDEN_VISITORS = [
   { k: 'Na', x: 9, y: 3, line: 'Can I live here? I want to live here. Everything is so GREEN!' },
   { k: 'Ne', x: 13, y: 7, line: 'Darling, this garden is the best stage I’ve ever seen. And I’ve seen my own theater.' },
 ];
+/* after the ending, the friends from the acts hang out where the Captain met them, each with a line about the place
+   (not while they're at the party, and not the friend walking with the Captain, who is right behind Dad) */
+const FRIEND_HANGOUTS = [
+  { k: 'C', map: 'town', x: 14, y: 4, line: 'Neon’s theater glows every night now. I like to stand here and think about all the ways I could link up. There are a LOT.' },
+  { k: 'O', map: 'town', x: 26, y: 11, line: 'The well has water again. I’m the middle of every water molecule in it, you know. Every single one.' },
+  { k: 'Cl', map: 'town', x: 26, y: 5, line: 'Real names on every tag in Tag Town. I still have opinions about the paint colors. Good opinions, mostly.' },
+  { k: 'He', map: 'pass', x: 14, y: 6, line: 'The Pass is all sorted now! I still float a little when I’m happy, which is always. Have you ever thought about being a balloon?' },
+  { k: 'Ar', map: 'pass', x: 17, y: 8, line: 'Nobody wears my tag but me now. I find that extremely calming. I find most things extremely calming.' },
+  { k: 'Ga', map: 'pass', x: 12, y: 8, line: 'Predicted before anyone found me, and right where the gap said I’d be. I like to come back and stand near my spot.' },
+  { k: 'Mg', map: 'mines', x: 15, y: 7, line: 'The carts run on time now! Did I ever tell you I lost two electrons once? I did? It’s still a good story.' },
+  { k: 'Cu', map: 'market', x: 14, y: 9, line: 'Every stall has its right job now. Mine is connecting things, and I’m extremely good at it.' },
+  { k: 'Fe', map: 'market', x: 16, y: 9, line: 'I stood here for weeks with the wrong job tag. Now I just stand here. Steadily.' },
+  { k: 'N', map: 'market', x: 14, y: 7, line: 'Mostly I hang around in the air. Today I’m hanging around the market. Same thing, more snacks.' },
+  { k: 'S', map: 'marsh', x: 14, y: 9, line: 'The marsh smells fine now, and everyone STILL looks at me. Sulfur this, sulfur that.' },
+  { k: 'Pt', map: 'works', x: 15, y: 8, line: 'I drop by the Works to speed something up now and then. Then I leave exactly as I arrived. It’s my thing.' },
+  { k: 'Ca', map: 'springs', x: 15, y: 9, line: 'The springs are calm now. I like to think I helped. I did help. Bones everywhere are proud of me.' },
+  { k: 'K', map: 'membrane', x: 15, y: 8, line: 'In, out, in, out! I’m only stopping for a second. Okay, I’m going. Okay, I’m back.' },
+  { k: 'P', map: 'nucleus', x: 15, y: 8, line: 'The copies come out perfect now. Have I told you about backbones? I LOVE backbones.' },
+];
+function hangoutEnts(map, f, add) {
+  if (!f.finaleDone) return;
+  const bud = buddySym(), partying = partyOn(f) ? new Set(PARTY_GUESTS.map(g => g.k)) : new Set();
+  FRIEND_HANGOUTS.forEach(h => {
+    if (h.map !== map || !S.friends[h.k] || h.k === bud || partying.has(h.k)) return;
+    add({ id: 'hang' + h.k, x: h.x, y: h.y, spr: 'blob', pal: blobPal(...FRIENDS[h.k].pix), label: h.k, float: h.k === 'He', name: FRIENDS[h.k].name, talk: () => say([[h.k, h.line]]) });
+  });
+}
 function crewEnts(map, f, add) {
+  hangoutEnts(map, f, add);
   if (map === 'station' && f.homeSeen) GARDEN_VISITORS.forEach(v => { if (S.friends[v.k]) add({ id: 'visit' + v.k, x: v.x, y: v.y, spr: 'blob', pal: blobPal(...FRIENDS[v.k].pix), label: v.k, float: v.k === 'H', name: FRIENDS[v.k].name, talk: () => say([[v.k, v.line]]) }); });
   if (map === 'factory' && f.drabDone) add({ id: 'crate', x: 26, y: 9, spr: 'crate', pal: FX_VPAL.crate, name: 'A crate', talk: () => grumble('crate') });
   if (map === 'refinery' && f.smogDone) add({ id: 'filter', x: 28, y: 7, spr: 'filter', pal: FX_VPAL.filter, name: 'Particle filter', talk: () => grumble('filter') });

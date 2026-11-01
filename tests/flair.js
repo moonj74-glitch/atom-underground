@@ -44,6 +44,34 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   const still = await ev(() => { __au.S.set.reduced = true; let ok = true; try { for (let k = 0; k < 20; k++) { EMO.next = 0; fxEmote(lctx, 3e7 + k * 900, CAM.x, CAM.y, CAM.ox, CAM.oy); } } catch (e) { ok = false; } __au.S.set.reduced = false; return ok; });
   check(still, 'with Reduce motion emotes still appear, without the pop or fade');
 
+  // ---- after the ending the friends hang out where the Captain met them
+  const hang = await ev(() => {
+    const bad = [], maps = [...new Set(FRIEND_HANGOUTS.map(h => h.map))], seen = [];
+    for (const m of maps) {
+      const A = __au.AREAS[m], st = A ? A.start : __au.MAPS[m].start;
+      __au.loadMap(m, st.x, st.y, 'down'); __au.buildEnts();
+      const occ = {}; ENTS.forEach(e => { const k = e.x + ',' + e.y; if (occ[k]) bad.push(`${m}: ${occ[k]} and ${e.id} share ${k}`); occ[k] = e.id; });
+      const W = MAPW, H = MAPH, q = [[__au.P.x, __au.P.y]], vis = new Set([__au.P.x + ',' + __au.P.y]);
+      while (q.length) { const [x, y] = q.shift(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (nx < 0 || ny < 0 || nx >= W || ny >= H || vis.has(k) || !__au.passable(nx, ny)) continue; vis.add(k); q.push([nx, ny]); } }
+      const reach = (x, y) => vis.has(x + ',' + y) || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => vis.has((x + dx) + ',' + (y + dy)));
+      ((A && A.exits) || []).forEach(ex => { if (!reach(ex.x, ex.y)) bad.push(`${m}: exit ${ex.x},${ex.y} blocked`); });
+      ENTS.forEach(e => { if (!reach(e.x, e.y)) bad.push(`${m}: ${e.id} can't be reached`); });
+      ENTS.filter(e => e.id.startsWith('hang')).forEach(e => { seen.push(e.id.slice(4)); if (SOLID.has(GRID[e.y][e.x])) bad.push(`${m}: ${e.id} not on floor`); });
+    }
+    return { bad, seen: seen.sort().join() };
+  });
+  check(!hang.bad.length && hang.seen === 'Ar,C,Ca,Cl,Cu,Fe,Ga,He,K,Mg,N,O,P,Pt,S', `15 friends hang out in 9 areas, on open floor, reachable, blocking no exit or character (${hang.seen})${hang.bad.length ? ': ' + hang.bad.join('; ') : ''}`);
+  await ev(() => { __au.loadMap('market', 15, 12, 'up'); __au.setMode('world'); __au.buildEnts(); }); await p.waitForTimeout(200);
+  check(await t.use(16, 9), 'walked to Iron in the market'); await p.waitForTimeout(150);
+  const fe = await ev(() => __au.DLG.cur && [__au.DLG.cur.who, __au.DLG.cur.text]); await t.talkThrough();
+  check(fe && fe[0] === 'Fe' && /wrong job tag/.test(fe[1]), `Iron has something to say about the market (“${fe && fe[1]}”)`);
+  const rules = await ev(() => { const ids = (map, fl) => { const a = []; hangoutEnts(map, fl, e => a.push(e.id)); return a.join(); };
+    const all = ids('market', __au.S.flags), early = ids('market', Object.assign({}, __au.S.flags, { finaleDone: false }));
+    __au.S.flags.buddy = 26; const walking = ids('market', __au.S.flags); delete __au.S.flags.buddy;
+    const pa = Object.assign({}, __au.S.flags, { partyAsk: true, partyDone: false }), party = ids('town', pa) + '|' + ids('market', pa);
+    return { all, early, walking, party }; });
+  check(rules.all === 'hangCu,hangFe,hangN' && rules.early === '' && rules.walking === 'hangCu,hangN' && rules.party === '|hangCu,hangN', `only after the ending; never the friend walking with you; not while they're at the party: Carbon, Oxygen and Chlorine leave Tag Town's streets for Tag Square, Iron leaves the market (${JSON.stringify(rules)})`);
+
   // ---- standing still: hearts from the fox at first, then a nap
   const nap = await ev(() => {
     const look = idleFor => { const used = new Set(), c = { set fillStyle(v) { this._s = v; }, get fillStyle() { return this._s; }, fillRect() { used.add(this._s.replace(/,[\d.]+\)$/, ')')); } };
