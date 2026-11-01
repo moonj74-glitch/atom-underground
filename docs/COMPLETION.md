@@ -126,6 +126,8 @@ tests/areas.js checks every area's exits lead to real areas and every console, s
 * Postcards (Nov 1): seven, one per victory and expedition plus home, in the Journal. Tested in tests/crew.js.
 * The party (Nov 2): after the homecoming, Mom's invitation; Neon's show in Tag Square with nine friends, Mom and Bro;
   a dance; the group photo (an eighth postcard) and the "Guest of honor" badge, once. Tested in tests/party.js.
+* After the ending (Nov 2): 15 friends hang out where the Captain met them, each with a line. Act title cards on each
+  act's first arrival; emotes; the credits' cast line-up. Tested in tests/flair.js.
 * Campfire talks (Nov 1): 25 crew conversations, one per rest in story order (flags ct1–ct25); the Journal replays
   the ones heard. Tested in tests/crew.js.
 * A walking friend (Nov 1): Dex → any element met → Walk with me; it follows behind Dad and comments on arrival.

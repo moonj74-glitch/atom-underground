@@ -248,3 +248,35 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
     their usual grumbles.
 83. **Water**: foam along the banks, darker water in the middle of a pool, and an occasional glint on clean water (the
     marsh only glints once it's cleaned up; none with Reduce motion).
+
+# November 2, later (next build)
+
+84. **Emotes**: every few seconds someone in view shows a little feeling above their head: hearts, notes and sparkles
+    from happy squishes, a sweat drop from gray-tagged or worried ones, an angry mark from a villain who is waiting for
+    the Captain, "…" from Drab's crate and Smog's filter. Never during dialogue; decoration only.
+85. **Act title cards**: the first arrival in each act's first area shows a banner naming the act and its villain
+    (Act I, the Element Underground; Act II, the Reaction Wastes; Act III, the Living Layer). It takes no taps; the
+    arrival talk runs underneath.
+86. **The color stamp's payoff**: once that side quest is done, Tag Town's crystals wear the painter's polka dots.
+87. **Credits**: a pixel cast line-up: the crew, every story friend met, and the villains in their own row.
+88. **The Cuddle Fox naps** (z z z) after half a minute of standing still.
+89. **After the ending, 15 friends hang out where the Captain met them**, each with a line about the place (not while
+    they're at the party, and never the friend walking with the Captain).
+90. **Fixes from an independent review of the party**: Mom and Bro keep their own look there; no radio styling on
+    their lines and no radio check-in while they're there in person; no speech bubble over a walking friend who has
+    joined the crowd; the villains' party grumble starts fresh for each player; Mom's hints point to her news and to
+    Neon; the theater door has a note during the party and Neon's every-night line after it; the dance only bounces
+    in Tag Town.
+91. **A party hat for the guest of honor**: Neon gives the Captain the party hat (worn straight away unless the Captain
+    is already wearing something). An outfit given as a reward now says "New outfit" instead of "Badge unlocked".
+92. **Organelles join up**: neighbouring organelle tiles draw as one body with a membrane round the outside;
+    mitochondria (the powerhouse rings) become a continuous band with folded inner membranes, and chloroplasts get
+    little stacks (grana).
+93. **Journal section links**: a row of links at the top jumps to each section (it had grown to about eight phone
+    screens after the campaign).
+94. **Fixes from a second independent review**: Chlorine's hangout stood on the only tile the factory gate can be
+    used from, which after the ending blocked Bro's workshop and the freight lift (moved; the test now checks every
+    console, sign, door and gate stays usable); several news toasts in a row are shown as one, so none hides another;
+    the first map after the party no longer leaves out a friend; choosing a hangout friend in the Dex updates the map at
+    once; the act title card sits under the dialogue box; Copper and Iron hang out where they were met. The act card
+    also stacks its villain faces under the text on narrow screens.

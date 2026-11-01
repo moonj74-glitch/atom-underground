@@ -208,6 +208,28 @@ Personality lines. Where a line touches science it repeats something the game al
 | Potassium: "In, out, in, out" | K⁺ ions move in and out of cells | TB (see the sodium–potassium pump row; matches the K entry) |
 | Chlorine next to Sodium "on purpose this time" | story callback (Drab's fake tags); no chemistry claimed | n/a |
 
+## Friends after the ending (Nov 2; personality lines, for the independent check)
+
+Fifteen lines (`FRIEND_HANGOUTS` in `src/crew.js`). Where one touches science it repeats something the game already
+teaches.
+
+| Friend | Science in the line | Status |
+|---|---|---|
+| Oxygen | the middle of every water molecule | TB (matches the well's sign) |
+| Helium | floats; balloons | TB (personality and He entry) |
+| Gallium | predicted before it was found, where the gap said | SC (see the Hall of Predictions row) |
+| Magnesium | "lost two electrons once" | TB (Mg²⁺; personality line already in the game) |
+| Copper | connecting things | TB (conducts electricity; Property Lab) |
+| Nitrogen | "mostly hang around in the air" | TB (personality: "mostly air") |
+| Platinum | speeds things up, leaves as it arrived | SC (see the Catalyst Lab row) |
+| Calcium | bones | TB (matches the Ca entry) |
+| Potassium | in, out | TB (see the sodium–potassium pump row) |
+| Phosphorus | backbones | TB (personality; phosphate in the DNA backbone, Act III) |
+| Carbon, Chlorine, Argon, Iron, Sulfur | none (story and personality) | n/a |
+
+**Organelle pictures (Nov 2):** mitochondria are drawn with an outer membrane and folded inner membranes (cristae);
+chloroplasts with stacks of thylakoids (grana). Pictures only, no text. TB (OS-B ch. 4.3).
+
 ## Walking-friend arrival lines (Nov 1; personality lines, for the independent check)
 
 | Line | Fact in it | Status |
