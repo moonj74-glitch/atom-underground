@@ -28,7 +28,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   const where = await t.where(), d0 = await disk();
   check(where.map === 'yeast' && d0.flags.yeastArrive === true && arrive.some(l => /^mom\|.*my bread dough/.test(l)) && arrive.some(l => /^bro\|.*fungus/.test(l)), 'the Shrink Drive arrives in a yeast cell in Mom’s bread dough (Mom and Bro explain); saved');
   check(/board/.test(await p.textContent('#objective')), 'objective: ' + await p.textContent('#objective'));
-  check(!talkBefore && await ev(() => CAMP_TALKS.find(c => c.id === 'ct30').when(__au.S.flags)), 'a campfire talk, “Bread day”, opens up once the expedition is reached');
+  check(!talkBefore && await ev(() => !CAMP_TALKS.find(c => c.id === 'ct30').when(__au.S.flags, __au.S)), 'the “Bread day” campfire talk waits: the bread isn’t baked yet');
   await t.shot('yeast-arrive');
   const layout = await ev(() => { const bad = [], seen = {}; ENTS.forEach(e => { const k = e.x + ',' + e.y; if (seen[k]) bad.push(k); seen[k] = 1; if (SOLID.has(GRID[e.y][e.x])) bad.push(e.id + ' on a wall'); }); return bad; });
   check(!layout.length, 'its characters stand on open floor, one to a tile' + (layout.length ? ': ' + layout.join(', ') : ''));
@@ -50,6 +50,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await p.click('#panel .opt:has-text("carbon dioxide gas")'); await p.waitForTimeout(1700);
   const done = await heard(); await t.closeCards();
   const d2 = await disk();
+  check(await ev(() => CAMP_TALKS.find(c => c.id === 'ct30').when(__au.S.flags, __au.S)), 'once the trip is finished, the “Bread day” campfire talk opens up');
   check(d2.flags.yeastRiseDone === true && d2.cos.includes('yeastex') && d2.tokens === tok0 + 15 && done.some(l => /^mom\|Expedition complete/.test(l)) && !d2.cos.includes('familytour') && !done.some(l => /all four/.test(l)), `answered: saved with the expedition badge in the same save (${d2.tokens} tokens); Mom: expedition complete; it doesn’t count toward the family tour`);
 
   // ---- the rest of the cell, and the bud
@@ -63,6 +64,8 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   check(c.length && /^C\|.*two Oxygens/.test(c[0]), 'Carbon: “Every carbon dioxide is one of me and two Oxygens”');
   const walls = await ev(() => { const out = {}; for (const ch of 'WUOhe') { const fn = AREAS.yeast.tiles[ch]; out[ch] = typeof fn === 'function'; } return out; });
   check(Object.values(walls).every(Boolean), 'the wall (bud scars), the dough, the nucleus, a mitochondrion and the vacuole each have a line');
+  const bud2 = await ev(() => { let lines = []; const o = window.say; window.say = (l, a) => { lines = lines.concat(l.map(x => x[1])); }; AREAS.yeast.tiles.W(26, 6); AREAS.yeast.tiles.W(10, 0); AREAS.yeast.tiles.O(23, 8); window.say = o; return { lines, budO: GRID[8][23] === 'O' }; });
+  check(/No scars yet/.test(bud2.lines[0]) && /bud scars/.test(bud2.lines[1]) && /bud’s own nucleus/.test(bud2.lines[2]) && bud2.budO, 'the bud has its own nucleus and a new wall with no scars; the mother cell’s wall has the bud scars');
   check(await ev(e0 => JSON.stringify(EXPLORER) === e0, explorer0), 'the Cell explorer badge rules are unchanged');
 
   // ---- the Journal and travel

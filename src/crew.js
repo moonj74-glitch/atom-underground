@@ -142,7 +142,7 @@ const CAMP_TALKS = [
     ['dad', 'A franchise.'],
     ['mom', 'I’m framing both. Next to the fox’s muddy postcard.'],
     ['fox', '(The Cuddle Fox sniffs the second slide and sneezes.)']] },
-  { id: 'ct30', title: 'Bread day', when: f => f.yeastArrive, lines: [
+  { id: 'ct30', title: 'Bread day', when: (f, s) => s.cos.includes('yeastex'), lines: [ // once the yeast trip is finished (the bread is baked)
     ['mom', 'The bread came out lovely. Thank you for checking on the yeast, Captain.'],
     ['dad', 'I had four slices. For science.'],
     ['bro', 'Fun fact: fungi are more closely related to us than to plants.'],
@@ -455,7 +455,7 @@ const POSTCARDS = [
   { id: 'muscle', need: 'muscleArrive', map: 'muscle', who: 'mom', note: 'Inside Dad’s arm. He wanted to play a song. We said no.' },
   { id: 'cheek', need: 'cheekArrive', map: 'cheek', who: 'bro', note: 'My cheek, on a slide. Working title: “CELLS: they’re also small.”' },
   { id: 'nerve', need: 'nerveArrive', map: 'nerve', who: 'bro', note: 'The nerve cell that runs down Mom’s arm. She says she felt us. She did not.' },
-  { id: 'yeast', need: 'yeastArrive', map: 'yeast', who: 'mom', note: 'From my bread dough: one yeast cell, budding. The bread came out lovely. Dad had four slices.' },
+  { id: 'yeast', need: 'yeastArrive', map: 'yeast', who: 'mom', at: [14, 3], note: 'From my bread dough: one yeast cell, budding. Dad keeps asking if the bread is ready.' },
   { id: 'pond', need: 'pondArrive', map: 'pond', who: 'dad', note: 'From my rain barrel. I named it Pamela. Bro says you can’t name a paramecium. I did anyway.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];

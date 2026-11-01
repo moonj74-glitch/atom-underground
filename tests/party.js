@@ -110,7 +110,6 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   // the villains weren't invited, and they've heard about it (once; then their usual grumbles)
   const gr = await ev(() => { const out = []; for (const k of ['crate', 'filter']) for (let i = 0; i < 2; i++) { grumble(k); out.push(__au.DLG.q.map(l => l.who + '|' + l.text).concat([__au.DLG.cur.who + '|' + __au.DLG.cur.text]).join(' / ')); __au.DLG.q = []; document.querySelector('#dlg').classList.remove('on'); __au.setMode('world'); } return out; });
   check(/drab\|.*I heard there was a party/.test(gr[0]) && !/party/.test(gr[1].split(' / ').filter(s => s.startsWith('drab')).join()) && /smog\|.*A party\? With lanterns/.test(gr[2]) && !/A party/.test(gr[3]), 'Drab’s crate and Smog’s filter each grumble about the party once (defeated, not invited)');
-  // a different player loaded afterwards never inherits this party
   // the encore from the theater door: the crowd comes back, one more dance and photo, nothing new saved
   const before = await disk();
   await ev(() => { __au.loadMap('town', 6, 5, 'up'); __au.setMode('world'); __au.buildEnts(); }); await p.waitForTimeout(200);
@@ -120,6 +119,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   const after = await disk(), crowd = await ev(() => ENTS.filter(e => e.dance).length);
   check(enc.some(l => /encore/i.test(l)) && encDance && enc.some(l => /keeping both/.test(l)) && crowd === 11 && JSON.stringify(after.cos) === JSON.stringify(before.cos) && after.tokens === before.tokens && await ev(() => !PARTY.encore), 'the theater door offers an encore: the crowd comes back, everyone dances, another photo, and nothing new is saved or paid');
   check(await ev(() => { PARTY.dance = performance.now(); const keep = __au.S.pos.map; __au.S.pos.map = 'station'; let m = 0; for (let k = 0; k < 30; k++) m = Math.max(m, partyHop(PARTY.dance + k * 37, 1)); __au.S.pos.map = keep; PARTY.dance = 0; return m === 0; }), 'the dance stays in Tag Town: nobody bounces on another map');
-  check(await ev(() => { PARTY.here = true; __au.startGame(); return PARTY.here === false && PARTY.dance === 0 && !Object.keys(GRUMBLE_PARTY).length; }), 'starting a game clears the party crowd, dance, flash and the villains’ party grumbles');
+  // a different player loaded afterwards never inherits this party
+  check(await ev(() => { PARTY.here = true; PARTY.encore = true; __au.startGame(); return PARTY.here === false && PARTY.dance === 0 && PARTY.encore === false && !Object.keys(GRUMBLE_PARTY).length; }), 'starting a game clears the party crowd, dance, flash, a half-finished encore and the villains’ party grumbles');
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });

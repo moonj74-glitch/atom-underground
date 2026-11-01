@@ -77,9 +77,9 @@ const TILE_EXT = {
         if (open(-1, 0)) { R('#bfeee4', 2, p, 2, 1); R('#e8fffa', 0, p + w, 2, 1); } }
       return;
     }
-    if (th === 'yeast') { // a thick wall, with a ring-shaped bud scar here and there
+    if (th === 'yeast') { // a thick wall, with a ring-shaped bud scar here and there (not on the bud)
       R('#d0a650', 0, 0, 16, 16); R('#ecc878', 0, 0, 16, 3); R('#a87a30', 0, 13, 16, 3); R('#f8e0a0', (h * 12 | 0), 1, 3, 1);
-      if (h > .78) { const x = 3 + (h * 50 | 0) % 8; R('#8a5e22', x + 1, 5, 3, 1); R('#8a5e22', x + 1, 9, 3, 1); R('#8a5e22', x, 6, 1, 3); R('#8a5e22', x + 4, 6, 1, 3); }
+      if (h > .78 && !yeastBudWall(tx, ty)) { const x = 3 + (h * 50 | 0) % 8; R('#8a5e22', x + 1, 5, 3, 1); R('#8a5e22', x + 1, 9, 3, 1); R('#8a5e22', x, 6, 1, 3); R('#8a5e22', x + 4, 6, 1, 3); }
       return;
     }
     if (th === 'cheek') { R('#8a9ad8', 0, 0, 16, 16); R('#aab8f0', 0, 0, 16, 3); R('#6070b0', 0, 13, 16, 3); R('#d0d8ff', (h * 12 | 0), 1, 3, 1); return; }
@@ -119,7 +119,7 @@ const TILE_EXT = {
   // bread dough outside the yeast cell, full of gas bubbles (some slowly swell and shrink)
   'U': (c, R, floor, h, t) => {
     R(h < .5 ? '#e8d4a4' : '#ecd9ac', 0, 0, 16, 16);
-    const k = hash(h * 1e3 | 0, 7), x = 2 + (h * 97 | 0) % 9, y = 2 + (k * 89 | 0) % 9, g = h > .6 && !S.set.reduced ? Math.round(1 + Math.sin(t / 900 + h * 20)) : 1;
+    const k = hash(h * 1e3 | 0, 7), x = 2 + (h * 97 | 0) % 9, y = 2 + (k * 89 | 0) % 9, g = h > .6 && !S.set.reduced ? Math.floor((t / 1400 + h * 7) % 3) : 1; // grows, then pops back
     R('#c8a468', x, y + 1, 3 + g, 2 + g); R('#c8a468', x + 1, y, 1 + g, 4 + g); R('#a8844a', x + 1, y + 1, 1 + g, 2 + g); R('#fff6dc', x + 1, y + 1, 1, 1);
     if (k > .55) { const x2 = (x + 7) % 12 + 1, y2 = (y + 6) % 11 + 2; R('#c8a468', x2, y2, 2, 2); R('#fff6dc', x2, y2, 1, 1); }
   },

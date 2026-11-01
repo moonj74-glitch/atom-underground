@@ -51,7 +51,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await ev(() => { __au.S.cos = __au.S.cos.filter(c => c !== 'nerveex'); __au.S.cos.push('bloodex', 'muscleex', 'cheekex'); __au.S.flags.nerveGapDone = false; let lines = []; const o = window.say; window.say = (l, a) => { lines = lines.concat(l.map(x => Array.isArray(x) ? x[1] : x.text)); return o(l, a); }; tripGrant('nerve', 'nerveGapDone', 5, 'nerveGapReward'); window.say = o; });
   await t.talkThrough(); await t.closeCards(); await t.talkThrough();
   const d2b = await disk();
-  check(d2b.cos.includes('familytour') && d2b.cos.includes('nerveex') && await ev(() => expeditionsDone()) === 6, 'all four family trips: the “Family tour” badge, saved with the last trip’s badge; the Captain’s log counts 6 of 6 expeditions');
+  check(d2b.cos.includes('familytour') && d2b.cos.includes('nerveex') && await ev(() => expeditionsDone()) === 6, 'all four family trips: the “Family tour” badge, saved with the last trip’s badge; the Captain’s log counts 6 expeditions finished (the yeast cell and the paramecium aren’t family trips)');
 
   // ---- the rest of the cell
   check(await t.use(23, 10), 'walked to the information console'); const info = await heard();
