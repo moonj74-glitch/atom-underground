@@ -308,3 +308,19 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      information console, the Cell Atlas and the bacterium lines no longer say every cell has them); Bro's homecoming
      line and Mom's hints name all four beacons; the Cell explorer recovery message names the consoles that confirm it;
      panel titles keep clear of the close button on narrow phones.
+
+# November 2, night (next build)
+
+103. **A new level: the Nerve Cell Expedition**, a fifth Carbon Gate beacon: the nerve cell that tells Mom's
+     radio-button finger to press (its cell body near her spine, its axon down her arm to a muscle fiber; the Shrink
+     Drive skips most of the axon). A cell body with its nucleus, an axon wrapped in myelin with gaps, and a terminal
+     across a tiny gap from the muscle fiber; a signal flashes from gap to gap down the axon. Two activities: put a
+     nerve signal in order (in one patch sodium rushes in, then potassium flows out to reset it; meanwhile the signal
+     has moved on; at the end chemical messengers cross the gap) and how the signal crosses the gap to the muscle. Sodium and Potassium in their own voices, a chemical messenger. 15 tokens
+     and a badge; a Cell Atlas card, a postcard from Bro, campfire talk 28 ("Pressing buttons").
+104. **The family tour badge**: finishing all three family trips (Dad's blood, Dad's muscle, Mom's nerve) earns it,
+     saved with the last trip's badge. The Captain's log counts expeditions finished, of 5.
+105. The expedition beacons mark the trips already finished.
+106. **Fixes from a fourth independent review**: the nerve cell's anatomy (its cell body was in the fingertip) and the
+     order puzzle's wording (it implied the signal waits for potassium) were corrected before release; the signal's
+     glow now sits under the characters.

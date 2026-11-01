@@ -262,6 +262,20 @@ no mitochondria; they give up almost everything to carry oxygen" (SC, see the re
 
 **Campfire talk ct27 (Nov 2):** Mom, "calcium says go, and ATP pays for every pull" (SC, see the muscle rows above).
 
+## Nerve Cell Expedition (Nov 2)
+
+| Claim | Where | Source | Status |
+|---|---|---|---|
+| A nerve cell has a cell body with the nucleus, branches that pick up signals, and a long axon that sends them on | arrival; Cell Atlas | OS-B ch. 35.1 | TB |
+| The nerve cell that moves a finger has its cell body near the spine and its axon down the arm to a muscle, where its signal makes the muscle fiber release calcium and pull | beacon; sign; arrival; gap console | OS-B ch. 35, 38.4 | TB. Corrected before release after an independent review (a first draft put the cell body in the fingertip) |
+| A signal: in one patch sodium channels open and sodium ions rush in; then potassium channels open and potassium ions flow out, resetting that patch; meanwhile the rushing sodium has set off the next patch | order puzzle; Sodium's and Potassium's lines; Cell Atlas | OS-B ch. 35.2 | SC (Nov 2): voltage-gated Na⁺ channels open and Na⁺ flows in; then K⁺ channels open and K⁺ flows out; the signal propagates as a chain along the axon (Encyclopedia.com, Macmillan, Varsity Tutors). Worded after an independent review so the signal isn't shown waiting for potassium |
+| The fast reset comes from potassium flowing out; the ATP-powered sodium-potassium pump keeps sodium mostly outside and potassium mostly inside between signals | information console | OS-B ch. 35.2 | SC (Nov 2): one source warns that the pump does not directly cause the fast repolarization; the game's wording keeps them apart |
+| At the end of the axon, chemical messengers cross a tiny gap to the next cell | gap console; messenger's line | OS-B ch. 35.2 | SC (Nov 2): neurotransmitters released at the terminal diffuse across the synapse. Simplification: some synapses are electrical; the wrong answers don't claim otherwise |
+| Myelin; the signal skips from gap to gap, which makes it much faster | information console; the animated signal | OS-B ch. 35.2 | SC (Nov 2): saltatory conduction from node of Ranvier to node increases conduction speed |
+| Axons from the bottom of the spine to the toes can be about a meter long, each part of a single cell | information console | | SC (Nov 2): sciatic nerve axons from the base of the spine to the big toe may reach about a meter (a commonly repeated estimate) |
+
+**Campfire talk ct28 (Nov 2):** Bro and Dad, sodium rushing in then potassium flowing out (SC, see above).
+
 ## Walking-friend arrival lines (Nov 1; personality lines, for the independent check)
 
 | Line | Fact in it | Status |
