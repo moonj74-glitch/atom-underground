@@ -132,6 +132,11 @@ const CAMP_TALKS = [
     ['bro', 'It explains nothing about the guitar solos.'],
     ['mom', 'Calcium says go, and ATP pays for every pull. That’s every move you make, Captain.'],
     ['fox', '(The Cuddle Fox flexes. Nobody knows which muscles it is using.)']] },
+  { id: 'ct28', title: 'Pressing buttons', when: f => f.nerveArrive, lines: [
+    ['mom', 'Every time I press the radio button, a signal runs down a nerve cell just like that one.'],
+    ['bro', 'So technically, every hint you ever gave us started with sodium rushing in.'],
+    ['dad', 'And then potassium flowing out. I was paying attention.'],
+    ['fox', '(The Cuddle Fox’s ears twitch. Signal received.)']] },
 ];
 /* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
 function campTalk() {
@@ -399,6 +404,7 @@ const POSTCARDS = [
   { id: 'bact', need: 'bactArrive', map: 'bact', who: 'bro', note: 'Tiny, no nucleus, full of DNA. I’m putting it on a slide.' },
   { id: 'blood', need: 'bloodArrive', map: 'blood', who: 'dad', note: 'My blood, my cell, my guitar-string injury. Worth it.' },
   { id: 'muscle', need: 'muscleArrive', map: 'muscle', who: 'mom', note: 'Inside Dad’s arm. He wanted to play a song. We said no.' },
+  { id: 'nerve', need: 'nerveArrive', map: 'nerve', who: 'bro', note: 'A nerve cell from Mom’s fingertip. She says she felt us. She did not.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];
 function postcardsHtml() {

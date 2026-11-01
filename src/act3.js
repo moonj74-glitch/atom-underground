@@ -74,10 +74,10 @@ function gatePad() {
 }
 function expeditionConsole() {
   const f = S.flags;
-  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell and a muscle fiber. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
+  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell, a muscle fiber and a nerve cell. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
   const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells.</p>
-    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)</small></button></div>`, 'lesson', null);
-  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6] };
+    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)</small></button><button class="opt" data-k="nerve">A nerve cell<small>from Mom’s fingertip (the radio-button finger)</small></button></div>`, 'lesson', null);
+  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body with one long, thin axon', 6] };
   $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k, T = TRIP[to]; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[T[0], T[1]]]), () => arriveAt(to, 1, T[2], 'right')); });
 }
 defArea('gate', {
@@ -98,7 +98,7 @@ defArea('gate', {
   objectives: f => f.gloomDone ? ['Expedition beacons are online (east console).'] : !f.gateDone ? ['Talk to Carbon at the gate.'] : ['Step on the grow pad (east side of the gate).'],
   hints: f => !f.gateDone ? ['Carbon is standing near the middle of the gate.', 'Sort each carbon thing by asking whether it’s made of working cells.', 'Living: earthworm, leaf, bacterium. Nonliving: diamond, graphite, carbon dioxide, coal.']
     : !f.gloomDone ? ['The grow pad is the glowing square on the east side.', 'Walk onto the pad and choose “Grow!”.', 'Walk right along the middle row onto the green pad and pick “Grow!”.']
-      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick a plant cell, a bacterium, a red blood cell or a muscle fiber.'],
+      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick a plant cell, a bacterium, a red blood cell, a muscle fiber or a nerve cell.'],
 });
 
 /* ===================== THE MEMBRANE (selective transport) ===================== */
@@ -611,9 +611,11 @@ defArea('bact', {
    activities is finished second, in the same save. ---------- */
 BADGES.bloodex = { icon: '◍', name: 'Red blood cell expedition' };
 BADGES.muscleex = { icon: '≋', name: 'Muscle fiber expedition' };
+BADGES.nerveex = { icon: '⚡', name: 'Nerve cell expedition' };
 const TRIPS = {
   blood: { flags: ['bloodSortDone', 'bloodO2Done'], badge: 'bloodex', done: [['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']] },
   muscle: { flags: ['muscleSortDone', 'muscleGoDone'], badge: 'muscleex', done: [['mom', 'Expedition complete! One long cell, lots of mitochondria, and filaments that pull when calcium says go.'], ['dad', 'My arm and I are very proud.']] },
+  nerve: { flags: ['nerveOrderDone', 'nerveGapDone'], badge: 'nerveex', done: [['mom', 'Expedition complete! In, out, along and across: that’s how I press a button.'], ['dad', 'And how I play guitar. Nerves and muscles. Teamwork.']] },
 };
 function tripGrant(trip, flag, tokens, once) {
   const T = TRIPS[trip], both = T.flags.every(k => k === flag || S.flags[k]);
@@ -698,6 +700,57 @@ defArea('muscle', {
   onArrive: () => say([['sign', 'Long striped bundles run from one end to the other, with rows of mitochondria between them and a nucleus here and there.'], ['bro', 'We’re inside a muscle fiber in Dad’s forearm. The one that strums the guitar. The Shrink Drive is totally harmless, I promise.'], ['dad', 'I can’t feel a thing. Should I play something? I’ll play something.'], ['mom', 'Please don’t strum while the Captain is inside your arm.'], ['mom', 'One muscle fiber is one long cell, Captain. Let’s see what makes it different.']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.muscleSortDone) o.push('Compare the cells at the board (west).'); if (!f.muscleGoDone) o.push('Answer the signal console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
   hints: f => !f.muscleSortDone ? ['The comparison board is on the left.', 'Which cell needs a lot of energy? Which gave up its nucleus?', 'Muscle: lots of mitochondria, many nuclei. Red blood cell: no nucleus, hemoglobin. Both: membrane, ATP.'] : !f.muscleGoDone ? ['The signal console is on the right.', 'Something released inside the fiber lets the filaments grab on.', 'Calcium ions are released inside the fiber, and protein filaments use ATP to pull past each other.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the myosin, or to Calcium.', 'Walk left to the exit.'],
+});
+
+/* ---------- the fifth beacon: a nerve cell from Mom's fingertip (the one that presses the radio button)
+   A cell body with the nucleus, a long axon wrapped in myelin, and a terminal across a tiny gap from the next cell. A
+   signal: sodium ions rush in, potassium ions flow out, patch by patch down the axon; at the end, chemical messengers
+   cross the gap. (The fast reset is potassium flowing out; the ATP-powered pump keeps the ions ready over time.)
+   Optional, after the ending. Flags nerveArrive, nerveOrderDone, nerveGapDone; the "nerveex" badge with the second. */
+const NERVE_NODES = [9, 12, 16, 20, 22]; // where the signal flashes along the axon (the gaps in the myelin, then the end)
+function nerveOrder() {
+  if (S.flags.nerveOrderDone) return say([['sign', 'A NERVE SIGNAL: branches → sodium in → potassium out → on down the axon → messengers across the gap.']]);
+  orderPuzzle({ eyebrow: 'Nerve cell expedition', title: 'Send a signal', prompt: 'Put a nerve signal in order, from the moment it arrives to the moment it’s passed on.',
+    steps: ['A signal reaches the nerve cell’s branches', 'Sodium channels open, and sodium ions rush in', 'Potassium channels open, and potassium ions flow out', 'The same thing happens a little further along, so the signal travels down the axon', 'At the end, chemical messengers cross a tiny gap to the next cell'],
+    hints: ['It starts at the branches and ends at the next cell.', 'Sodium rushes in first, then potassium flows out, then the next patch of the axon does the same.', 'Branches → sodium in → potassium out → along the axon → messengers cross the gap.'],
+    explain: i => ['It starts where the signal comes in: the branches.', 'First the sodium channels open, and sodium rushes in.', 'Right after sodium rushes in, potassium channels open and potassium flows out.', 'Each patch of the axon does the same in turn, so the signal moves along.', 'At the very end, the signal is passed on as chemical messengers.'][i],
+    success: 'Signal sent! In, out, and on down the axon.',
+    onDone: () => tripGrant('nerve', 'nerveOrderDone', 10, 'nerveOrderReward') });
+}
+function nerveGap() {
+  if (S.flags.nerveGapDone) return say([['sign', 'The messengers drift across the gap and land on the next cell. Signal passed on.']]);
+  choicePanel({ eyebrow: 'Nerve cell expedition', title: 'Across the gap', prompt: '<p>The signal has reached the end of the axon. There’s a tiny gap between this cell and the next one. How does the signal get across?</p>',
+    choices: [{ label: 'The two cells are joined into one, so there’s no real gap', why: 'There is a gap, even if it’s tiny. The next cell’s membrane is right over there.' },
+      { label: 'Chemical messengers are released, cross the gap and land on the next cell', ok: true, why: 'Right! The messengers drift across and are picked up by the next cell, which can start a signal of its own.' },
+      { label: 'The axon grows until it reaches the next cell', why: 'The axon doesn’t grow for every signal. The messengers do the crossing.' }],
+    hints: ['Look at the little dots drifting across the gap.', 'For the trip across, the signal changes from moving ions to moving chemicals.', 'Chemical messengers are released, cross the gap and land on the next cell.'],
+    onDone: () => tripGrant('nerve', 'nerveGapDone', 5, 'nerveGapReward') });
+}
+defArea('nerve', {
+  act: 'Expedition', name: 'Nerve Cell Expedition', theme: 'nerve', arrive: 'nerveArrive', need: 'gloomDone', camp: { x: 3, y: 10, dir: 'right' },
+  rows: ['WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW', 'W......s.WWWWWWWWWWWWW....WIWW', 'W........WWWWWWWWWWWWW....WIWW', 'W..OO....WWWWWWWWWWWWW..m.WIWW', 'W..OO....EEEWEEEWEEEWE....WIWW', 'W.........................WIWW', '>.........................WIWW', 'W.........................WIWW', 'W........EEEWEEEWEEEWE....WIWW', 'W......m.WWWWWWWWWWWWW....WIWW', 'W.c......WWWWWWWWWWWWW.m..WIWW', 'W........WWWWWWWWWWWWW....WIWW', 'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW'],
+  start: { x: 1, y: 6 },
+  exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
+  signs: { '7,1': 'A NERVE CELL from Mom’s fingertip. Signals travel this way →' },
+  use: { '7,9': nerveOrder, '24,3': nerveGap, '23,10': () => say([['sign', 'The pale bands around the axon are myelin. The signal skips from gap to gap between them, which makes it much faster.'], ['sign', 'Some axons are very long: the ones that run from the bottom of your spine to your toes can be about a meter long. Each is part of a single cell!'], ['sign', 'Between signals, the sodium-potassium pump uses ATP to keep sodium mostly outside and potassium mostly inside, ready for the next one.']]) },
+  tiles: { W: () => say([['sign', 'The nerve cell’s membrane, full of channels that let ions through when a signal comes.']]), E: () => say([['sign', 'Myelin: pale, fatty wrapping around the axon. The signal skips between its gaps.']]), I: () => say([['sign', 'The gap between this cell and the next one. Tiny, but the signal has to cross it.']]), O: () => say([['sign', 'The nerve cell’s nucleus, in the cell body.']]) },
+  ents: (f, add) => {
+    add({ id: 'messenger', x: 23, y: 4, spr: 'blob', pal: blobPal('#78f0c6', '#d7fff0'), float: true, talk: () => say([['res', 'I’m a chemical messenger! I wait at the end of the axon, then I float across the gap. Very important. Very small.']]) });
+    const bud = buddySym();
+    if (S.friends.Na && bud !== 'Na') add({ id: 'nerveNa', x: 24, y: 6, spr: 'blob', pal: blobPal(...FRIENDS.Na.pix), label: 'Na', name: FRIENDS.Na.name, talk: () => say([['Na', 'Every signal starts with ME rushing in! In! In! Then the pump sends me back out so I can do it again.']]) });
+    if (S.friends.K && bud !== 'K') add({ id: 'nerveK', x: 24, y: 8, spr: 'blob', pal: blobPal(...FRIENDS.K.pix), label: 'K', name: FRIENDS.K.name, talk: () => say([['K', 'And right after Sodium rushes in, I flow out. In, out, in, out: I told you I never stay still.']]) });
+  },
+  // the signal, flashing from gap to gap down the axon (none with Reduce motion)
+  fx: (c, t, cx, cy, ox, oy) => {
+    if (S.set.reduced) return;
+    const ph = (t % 2600) / 2600, k = Math.floor(ph * NERVE_NODES.length), a = 1 - (ph * NERVE_NODES.length - k);
+    const x = NERVE_NODES[k] * TS + 8 - cx + ox, y = 6 * TS + 8 - cy + oy;
+    c.fillStyle = `rgba(255,240,160,${(.35 * a).toFixed(2)})`; c.fillRect(x - 7, y - 7, 14, 14);
+    c.fillStyle = `rgba(255,250,210,${(.9 * a).toFixed(2)})`; c.fillRect(x - 2, y - 2, 4, 4); c.fillRect(x - 4, y - 1, 8, 2); c.fillRect(x - 1, y - 4, 2, 8);
+  },
+  onArrive: () => say([['sign', 'A big round cell body on the left, and a long, narrow axon stretching away to the right, wrapped in pale bands.'], ['bro', 'This is a nerve cell from Mom’s fingertip: the one that presses the radio button.'], ['mom', 'I can feel you in there. No, I can’t. I’m imagining it.'], ['dad', 'Send a signal, Mom! Wiggle your finger!'], ['mom', 'Not while the Captain is inside it. Captain, follow the signal: from the cell body, down the axon, to the very end.']], () => updateObjective()),
+  objectives: f => { const o = []; if (!f.nerveOrderDone) o.push('Send a signal at the console (cell body, west).'); if (!f.nerveGapDone) o.push('Cross the gap at the far end of the axon (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
+  hints: f => !f.nerveOrderDone ? ['The signal console is in the cell body, on the left.', 'Sodium rushes in first, then potassium flows out.', 'Branches → sodium in → potassium out → along the axon → messengers cross the gap.'] : !f.nerveGapDone ? ['Walk down the axon to the far end.', 'Look at the little dots in the gap.', 'Chemical messengers are released, cross the gap and land on the next cell.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to Sodium and Potassium at the end of the axon.', 'Walk left to the exit.'],
 });
 
 Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });

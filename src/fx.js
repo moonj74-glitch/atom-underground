@@ -133,6 +133,7 @@ function fxKind(theme) {
     case 'bact': return 'bubble';
     case 'blood': return 'mote:255,200,210';
     case 'muscle': return 'mote:255,220,180';
+    case 'nerve': return 'mote:200,220,255';
   }
   return null;
 }
