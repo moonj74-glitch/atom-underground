@@ -43,7 +43,6 @@ Object.assign(LESSONS, {
 });
 Object.assign(BADGES, { act1: { icon: '⚙', name: 'Gray Factory shut down' } });
 const PAL_DRAB = { a: '#6d6d78', b: '#9a9aa6', w: '#ffffff', k: '#2a2a33', c: '#5a5a66', d: '#3a3a44' };
-const PAL_ERASER = { a: '#c95a84', b: '#ff8fb5', w: '#ffffff', k: '#3a1426', c: '#3f6fd8', d: '#2a4fa8' };
 const tagged = (sym, tag) => ({ spr: 'blob', pal: blobPal(...GRAY), tag, label: null, name: BYSYM[sym].name });
 const friendly = sym => ({ spr: 'blob', pal: elBlob(sym), label: sym });
 
@@ -618,7 +617,7 @@ defArea('factory', {
   use: { '11,2': drabFactoryBoss, '12,2': drabFactoryBoss, '10,2': drabFactoryBoss, '13,2': drabFactoryBoss, '14,7': () => say([['sign', S.flags.drabDone ? 'The machine now prints name tags. Real ones.' : 'A stamping machine. Every stamp says GRAY.']]), '15,7': () => say([['sign', 'Same machine, other side. Still stamping.']]), '1,1': () => say([['sign', 'A dusty console. Its screen says: “Error: too many colors detected.”']]), '5,1': () => say([['sign', 'Inventory: 9,999 gray tags. 1 “definitely not Drab” label (reserved).']]) },
   tiles: { b: () => benchAnywhere() },
   ents: (f, add) => {
-    if (!f.eraserDone) add({ id: 'eraser', x: 12, y: 5, spr: 'villain', pal: PAL_ERASER, talk: eraserFight, mark: () => true });
+    if (!f.eraserDone) add({ id: 'eraser', x: 12, y: 5, spr: 'eraser', pal: FX_VPAL.eraser, talk: eraserFight, mark: () => true });
     const happy = f.drabDone;
     [[6, 10, 'Ti'], [20, 10, 'Ni'], [22, 4, 'Zn']].forEach(([x, y, s]) => add(Object.assign({ id: 'w' + s, x, y, talk: () => say([[happy ? s : 'res:GRAY', happy ? `I’m ${BYSYM[s].name}! I get to be ${BYSYM[s].name} at work now!` : 'Can’t talk. Must stamp. Gray, gray, gray.']]) }, happy ? friendly(s) : tagged(s, 'GRAY'))));
     add(wildSpot('factory', 10, 12));

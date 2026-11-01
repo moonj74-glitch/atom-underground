@@ -156,7 +156,7 @@ function render(t) {
   }
   fxEdges(lctx, x0, y0, cx, cy, ox, oy);
   // shadows first, so nobody's shadow falls across someone standing above them
-  ENTS.forEach(e => { if (!e.hidden && (e.spr === 'person' || e.spr === 'villain' || e.spr === 'fox')) fxShadow(lctx, e.x * TS - cx + ox, e.y * TS - cy + oy, e.spr === 'fox' ? 10 : 12); });
+  ENTS.forEach(e => { if (!e.hidden && FX_SHADOWED.has(e.spr)) fxShadow(lctx, e.x * TS - cx + ox, e.y * TS - cy + oy, e.spr === 'fox' ? 10 : 12); });
   FOL.forEach(fo => fxShadow(lctx, Math.round(fo.fx - cx + ox), Math.round(fo.fy - cy + oy), fo.kind === 'fox' ? 10 : 12));
   if (S.style === 'rockstar') fxShadow(lctx, Math.round(P.fx - cx + ox), Math.round(P.fy - cy + oy), 12);
   // actors sorted by y
@@ -212,7 +212,11 @@ function drawEnt(e, t) {
     lctx.fillStyle = e.event ? '#ff7ab8' : '#78f0c6'; lctx.fillRect(x + 7, y + 7, 2, 2);
     if (k > 1) { lctx.fillStyle = c; lctx.fillRect(x + 3, y + 3, 1, 1); lctx.fillRect(x + 12, y + 12, 1, 1); }
   }
-  else if (SPR[e.spr]) drawSprite(lctx, SPR[e.spr], x, y + (e.spr === 'villain' ? 0 : 2), e.pal, e.flip);
+  else if (SPR[e.spr]) {
+    const rows = SPR[e.spr], dy = (rows.length >= 16 ? 0 : 2) + (e.float && !S.set.reduced ? Math.round(Math.sin(t / 420) * 1.5) : 0);
+    drawSprite(lctx, rows, x, y + dy, e.pal, e.flip);
+    if (e.spr === 'static') fxStaticNoise(lctx, x, y + dy, t);
+  }
 }
 function drawOverlays(t) {
   const sc = CAM.scale;

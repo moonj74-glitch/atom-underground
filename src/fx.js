@@ -305,3 +305,28 @@ function fxCrew(ctx, who, dir, x, y, flip) {
   const list = set[dir === 'left' || dir === 'right' ? 'side' : dir] || []; 
   for (const [c, rx, ry, w, h] of list) { ctx.fillStyle = c; ctx.fillRect(flip ? x + 16 - rx - w : x + rx, y + ry, w, h); }
 }
+
+/* ---------- villains on the map, each drawn after its own portrait (16×16, palette letters like SPR) ---------- */
+Object.assign(SPR, {
+  eraser: ['................', '................', '..aaaaaaaaaaad..', '..abbbbbbbccdd..', '..abkkbbkkcldd..', '..abwwbbwwccdd..', '..abwkbbwkcldd..', '..abbbbbbbccdd..',
+    '..abbkkkkbcldd..', '..abkbbbbkccdd..', '..abbbbbbbccdd..', '..aaaaaaaaaddd..', '...aaaaaaaaddd..', '................', '.r..r...........', '..r.............'],
+  fog: ['................', '................', '.....hhh..hhh...', '....hggghhggghh.', '..hhggggggggggh.', '.hggkkkgggkkkggh', 'hggggwwgggwwgggs', 'gggggwkgggkwgggs',
+    'ggggggggggggggss', 'gggggkkkkkggggss', 'sggkggggggkgggs.', '.ssssssssssssss.', '................', '..r.......r.....', '...........r....', '................'],
+  static: ['..y..........y..', '...a..y.y.y.a...', '....ayyyyyyya...', '..ffffffffffff..', '..fsnsssnssnsf..', '..fskksssskksf..', '..fsrrsnssrrsf..', '..fnssssnssssf..',
+    '..fsskkkkkksnf..', '..fnsssnssssnf..', '..ffffffffffff..', '...ll......ll...', '...ll......ll...', '................', '................', '................'],
+  junk: ['.....wwwww......', '.......w........', '...dddddddddd...', '...dbbbbbbrrd...', '...dbkkbbkkrd...', 'pp.dbyybbyybd...', 'pl.dbykbbkybd...', 'pp.dbbbbbbbbd...',
+    'plpdbbkkkkbbd...', '...dbkbbbbkbd...', '...dnnbbbbbbd...', '...dnnbbbbbbd...', '...dddddddddd...', '................', '................', '................'],
+});
+const FX_VPAL = {
+  eraser: { a: '#c95a84', b: '#ff8fb5', c: '#3f6fd8', d: '#2a4fa8', l: '#dfe8ff', w: '#ffffff', k: '#3a1426', r: '#e8b4c8' },
+  fog: { g: '#8f8f9c', h: '#b4b4c0', s: '#6e6e7a', w: '#ffffff', k: '#2a2a34', r: '#9a9aa6' },
+  static: { f: '#2a2a34', s: '#9a9aa6', n: '#d8d8e0', r: '#ff4050', k: '#141018', y: '#ffd23f', a: '#8a8a96', l: '#2a2a34' },
+  junk: { b: '#8a8478', d: '#4e483f', y: '#ffd23f', k: '#1e1a16', p: '#e8eef8', l: '#3f6fd8', w: '#d0d8e8', r: '#a0623a', n: '#4a5a7a' },
+};
+/* Static's screen keeps flickering: a few noise pixels move around its gray screen */
+function fxStaticNoise(ctx, x, y, t) {
+  if (S.set.reduced) return;
+  const rows = SPR.static, k = t / 110 | 0;
+  for (let i = 0; i < 7; i++) { const h = hash(k + i * 13, i * 7 + 3), cx = 3 + (h * 10 | 0), cy = 4 + ((h * 977 | 0) % 6); if (rows[cy][cx] === 's' || rows[cy][cx] === 'n') { ctx.fillStyle = i % 2 ? '#d8d8e0' : '#b8b8c4'; ctx.fillRect(x + cx, y + cy, 1, 1); } }
+}
+const FX_SHADOWED = new Set(['person', 'villain', 'fox', 'eraser', 'fog', 'static', 'junk']);

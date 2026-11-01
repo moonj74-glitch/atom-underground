@@ -24,7 +24,6 @@ Object.assign(LESSONS, {
   cells: { title: 'Animal, plant and bacterial cells', tokens: 5, lum: null },
 });
 Object.assign(BADGES, { act3: { icon: '♥', name: 'The cell is saved' }, explorer: { icon: '⌖', name: 'Cell explorer' } });
-const PAL_GLOOM = { a: '#3a3a48', b: '#5a5a6a', w: '#8af0ff', k: '#1a1a24', c: '#4a4a58', d: '#2a2a34' };
 const CELL_NOTE = 'Not to scale: the Living Layer is a model. Real cells are crowded and always moving.';
 
 /* scale changes along the Shrink Drive: each step names a real size */
@@ -167,7 +166,7 @@ defArea('membrane', {
   use: { '8,4': membraneGate, '8,8': membraneGate, '8,12': membraneGate },
   tiles: { n: () => say([['sign', 'The cell membrane: two layers of lipid molecules, with oily tails in the middle. Proteins poke through it.']]), O: () => say([['sign', 'Vesicles: little membrane bubbles that carry cargo around the cell.']]), R: () => say([['sign', 'Ribosomes, floating free in the cytoplasm. They build proteins.']]) },
   ents: (f, add) => {
-    if (f.transportDone && !f.fogDone) add({ id: 'fog', x: 20, y: 9, spr: 'villain', pal: PAL_GLOOM, talk: fogEncounter, mark: () => true });
+    if (f.transportDone && !f.fogDone) add({ id: 'fog', x: 20, y: 9, spr: 'fog', pal: FX_VPAL.fog, float: true, talk: fogEncounter, mark: () => true });
     if (!f.fogDone) add(Object.assign({ id: 'K', x: 24, y: 7, talk: () => say([['K', f.transportDone ? 'I’m STUCK! Fog jammed my channel. Can you clear Fog out?' : 'Hey! Out there! The channels are jammed. Fix the Membrane Gate!']]) }, friendly('K')));
     add({ id: 'gluc', x: 4, y: 3, spr: 'blob', pal: blobPal('#ffe08a', '#fff6d0'), talk: () => say([['res', f.transportDone ? 'The glucose carrier is open! See you inside!' : 'I’m glucose. I’m lunch! But I can’t get into the cell. The carriers are jammed.']]) });
     if (f.transportDone) add({ id: 'cyto', x: 14, y: 5, spr: 'blob', pal: blobPal('#f0a0c8', '#ffe0f0'), talk: () => say([['res', f.fogDone ? 'Thanks, Captain! Everything’s moving again.' : 'I’m a busy little protein. Or I WOULD be, if Fog would let anything through.']]) });
@@ -268,7 +267,7 @@ defArea('nucleus', {
   use: { '5,4': libraryCopy, '6,4': libraryCopy, '6,2': franklinExhibit, '19,6': ribosomeRow, '24,8': golgiShipping },
   tiles: { i: () => say([['sign', 'Chromatin: the cell’s DNA, wound around proteins so it fits inside the nucleus.']]), n: (x, y) => say([['sign', y === 9 || x === 12 ? 'The nuclear envelope: a double membrane around the nucleus, with pores to let messages out.' : 'The nuclear envelope.']]), R: () => say([['sign', 'The rough ER: folded membranes covered in ribosomes.']]), O: (x, y) => say([['sign', y < 6 ? 'The Golgi: stacks of flattened membrane sacs that sort and ship proteins.' : 'A transport vesicle, waiting for cargo.']]) },
   ents: (f, add) => {
-    if (!f.staticDone) add({ id: 'static', x: 12, y: 6, spr: 'villain', pal: PAL_GLOOM, talk: staticEncounter, mark: () => f.copyDone });
+    if (!f.staticDone) add({ id: 'static', x: 12, y: 6, spr: 'static', pal: FX_VPAL.static, talk: staticEncounter, mark: () => f.copyDone });
     if (!f.copyDone) add(Object.assign({ id: 'P', x: 3, y: 6, talk: libraryCopy, mark: () => true }, friendly('P')));
     add({ id: 'pol', x: 9, y: 7, spr: 'blob', pal: blobPal('#8ad0ff', '#e0f4ff'), talk: () => say([['res', f.copyDone ? 'I’m RNA polymerase, the copier. Nice pairing, Captain.' : 'I copy genes into RNA. Or I would, if someone helped me get started!']]) });
     add({ id: 'chap', x: 16, y: 11, spr: 'blob', pal: blobPal('#ffb86b', '#ffe9cf'), talk: () => say([['res', f.deliverDone ? 'Shipped and delivered. I love a good vesicle.' : 'I help new proteins fold. Proteins have to be the right SHAPE to work.']]) });
@@ -357,7 +356,7 @@ defArea('mito', {
   use: { '14,0': neighborWindow, '12,3': splitter, '5,4': respirationConsole, '19,4': respirationConsole, '9,12': () => say([['sign', S.flags.atpDone ? 'An ATP gauge, needle steady in the green.' : 'An ATP gauge. The needle barely moves.']]), '5,6': margulisExhibit },
   tiles: { h: () => say([['sign', 'A mitochondrion: an outer membrane wrapped around a folded inner membrane. Lots of folds, lots of room for making ATP.']]), R: () => say([['sign', 'Free ribosomes, building proteins for the cell.']]) },
   ents: (f, add) => {
-    if (!f.junkDone) add({ id: 'junk', x: 20, y: 8, spr: 'villain', pal: PAL_GLOOM, talk: junkEncounter, mark: () => true });
+    if (!f.junkDone) add({ id: 'junk', x: 20, y: 8, spr: 'junk', pal: FX_VPAL.junk, talk: junkEncounter, mark: () => true });
     add({ id: 'adp', x: 24, y: 5, spr: 'blob', pal: blobPal('#ffd76a', '#fff4c0'), talk: () => say([['res', f.atpDone ? 'I’m ATP again! Fully charged. Off to power a pump!' : 'I’m ADP. I used to be ATP, but I spent a phosphate. I need recharging!']]) });
     add(wildSpot('mito', 16, 13)); add(wildSpot('mito', 25, 11));
   },
