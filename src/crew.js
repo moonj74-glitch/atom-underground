@@ -323,6 +323,7 @@ const POSTCARDS = [
   { id: 'core', need: 'gloomDone', map: 'core', who: 'mom', note: 'One cell, saved. The earthworm says thanks (probably).' },
   { id: 'plant', need: 'plantArrive', map: 'plant', who: 'dad', note: 'A leaf cell, all green and busy. I tried to play along with it.' },
   { id: 'bact', need: 'bactArrive', map: 'bact', who: 'bro', note: 'Tiny, no nucleus, full of DNA. I’m putting it on a slide.' },
+  { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];
 function postcardsHtml() {
   const got = POSTCARDS.filter(c => S.flags[c.need]);
