@@ -62,6 +62,7 @@ function buildEnts() {
   const A = AREAS[map];
   if (A && A.ents) A.ents(f, add);
   crewEnts(map, f, add);
+  questEnts(map, f, add);
 }
 /* a pixel squish for any element, in its friend colors if it has them */
 function elBlob(sym) { const F = FRIENDS[sym]; return blobPal(...(F ? F.pix : catPix(sym))); }

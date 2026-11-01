@@ -345,3 +345,4 @@ body.reduced #encArt .sq{animation:none}
 .pc figcaption{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:.85em}.pc figcaption i{font-style:normal;opacity:.7}
 body.reduced .pc,body.reduced .pc:nth-child(2n){transform:none}
 .fr .walking{display:block;font-size:.68em;color:var(--mint);font-weight:700}
+.quests li.done b{color:var(--mint)}

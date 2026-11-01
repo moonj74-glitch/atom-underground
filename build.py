@@ -1,7 +1,7 @@
 import os,re,sys
 d=os.path.dirname(os.path.abspath(__file__)); src=os.path.join(d,'src')
 r=lambda f: open(os.path.join(src,f),encoding='utf-8').read()
-FILES=['sc_shared.js','data.js','elements.js','world.js','maps.js','fx.js','core.js','play.js','ui.js','engine.js','widgets.js','collect.js','enc.js','act1.js','act2.js','act3.js','finale.js','crew.js','main.js']
+FILES=['sc_shared.js','data.js','elements.js','world.js','maps.js','fx.js','core.js','play.js','ui.js','engine.js','widgets.js','collect.js','enc.js','act1.js','act2.js','act3.js','finale.js','crew.js','quests.js','main.js']
 # every module is required, in this order; a missing one, or a .js file nobody registered, stops the build
 missing=[f for f in FILES if not os.path.exists(os.path.join(src,f))]
 unlisted=sorted(f for f in os.listdir(src) if f.endswith('.js') and f not in FILES)

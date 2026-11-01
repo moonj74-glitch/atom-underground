@@ -18,6 +18,7 @@ else
   run "offline play" node tests/offline.js
   run "element quiz" node tests/quiz.js
   run "crew: campfire talks, after the ending, song requests" node tests/crew.js
+  run "side quests" node tests/quests.js
   run regress node tests/regress.js
   run inputs node tests/inputs.js
   run "campaign from a new game" sh tests/campaign.sh

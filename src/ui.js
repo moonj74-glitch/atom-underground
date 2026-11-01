@@ -19,6 +19,7 @@ function moodMouth(text) {
   return /!$/.test(s) ? 'open' : /\?$/.test(s) ? 'o' : /…$|\.\.\.$/.test(s) ? 'flat' : null;
 }
 function portrait(who, text) {
+  if (who.startsWith('q:')) return questPortrait(who.slice(2));
   if (who === 'cap') return capSquish();
   if (who === 'dad' || who === 'mom' || who === 'bro') return squish({ id: who });
   if (who === 'fox') return squish(FOX);
@@ -48,6 +49,7 @@ function whoName(who) {
   if (k === 'fox') return 'Cuddle Fox';
   if (k === 'drab') return 'Director Drab';
   if (k === 'res') return mod ? `Resident (tag: “${mod}”)` : 'Resident';
+  if (k === 'q') return questName(mod);
   if (k === 'sign') return '';
   if (VILLAINS[k]) return VILLAINS[k].name;
   if (k === 'cell') return 'Cell';
@@ -501,6 +503,7 @@ function tabJournal(tb) {
     ${S.lessons.length ? `<div class="row"><select class="relearn">${S.lessons.map(id => `<option value="${id}">${esc(LESSONS[id].title)}</option>`).join('')}</select><button class="btn ghost" data-k="again">Replay lesson</button></div>` : ''}
     <h3>Kit</h3><ul class="plain">${S.items.map(i => `<li><b>${ITEMS[i].name}</b>: ${esc(ITEMS[i].desc)}${S.tested[i] !== undefined ? ` <em>Tested: ${S.tested[i] ? 'conducts' : 'insulator'}.</em>` : ''}</li>`).join('')}</ul>
     ${badgesHtml()}
+    ${questsHtml()}
     ${campHtml()}
     ${postcardsHtml()}
     <h3>Cell Atlas</h3><p class="tiny muted">Cell parts you’ve repaired or explored.</p><div class="atlas">${ATLAS.map(a => { const got = S.flags[a.flag]; return `<div class="card ${got ? '' : 'no'}"><b>${got ? esc(a.name) : '???'}</b><p class="tiny">${got ? esc(a.desc) : 'Not found yet.'}</p>${got ? `<p class="tiny muted">${esc(a.where)}</p>` : ''}</div>`; }).join('')}</div>
