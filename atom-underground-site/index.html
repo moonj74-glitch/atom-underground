@@ -328,6 +328,15 @@ body.reduced .ti-sky i,.ti-sky.still i{animation:none;opacity:.22;bottom:auto;to
 @keyframes vspop{from{transform:scale(2.6);opacity:0}to{transform:none;opacity:1}}
 #enc .vs.still,#enc .vs.still *{animation:none!important}
 @media (prefers-reduced-motion:reduce){#enc .vs,#enc .vs *{animation:none!important}}
+
+/* a beaten villain shrinks away over the map (fx.js fxBeaten) */
+#beaten{position:fixed;left:50%;top:32%;width:0;height:0;z-index:60;pointer-events:none}
+#beaten .bt-art{position:absolute;left:-90px;top:-90px;width:180px;height:180px;display:flex;align-items:center;justify-content:center;animation:beaten 1.25s ease-in forwards}
+#beaten .bt-art .sq{--s:150px}
+@keyframes beaten{0%{transform:none;filter:none;opacity:1}10%{transform:translateX(-10px) rotate(-6deg)}20%{transform:translateX(10px) rotate(6deg)}30%{transform:translateX(-8px) rotate(-4deg);filter:brightness(3)}
+  40%{transform:translateX(6px);filter:brightness(1)}55%{transform:scale(1.08)}100%{transform:scale(0) rotate(200deg);opacity:0}}
+#beaten.still .bt-art{animation:none;opacity:.0}
+@media (prefers-reduced-motion:reduce){#beaten{display:none}}
 </style>
 </head>
 <body data-mode="title">
@@ -362,7 +371,7 @@ body.reduced .ti-sky i,.ti-sky.still i{animation:none;opacity:.22;bottom:auto;to
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-01-501113c';
+<script>const BUILD_ID = '2026-11-01-35d76b5';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -1716,7 +1725,7 @@ function fxIdle(ctx, t, cx, cy, ox, oy) {
   FOL.forEach(fo => {
     const x = Math.round(fo.fx - cx + ox), y = Math.round(fo.fy - cy + oy);
     if (fo.kind === 'fox') pix(FX_HEART, x + 6, y - 2 - rise, '255,127,191');
-    else pix(FX_NOTE, x + 11, y - 3 - rise, '255,214,120');
+    else if (fo.kind === 'dad') pix(FX_NOTE, x + 11, y - 3 - rise, '255,214,120');
   });
 }
 
@@ -1780,6 +1789,38 @@ function fxDust(ctx, t, theme, cx, cy, ox, oy) {
     const k = (t - d.t0) / 420, x = Math.round(d.x - cx + ox), y = Math.round(d.y - cy + oy - k * 3);
     ctx.fillStyle = fxRGBA(rgb, .55 * (1 - k)); ctx.fillRect(x - 1 - Math.round(k * 2), y, 2, 1); ctx.fillRect(x + 1 + Math.round(k * 2), y, 2, 1);
   });
+}
+
+/* ---------- a beaten villain shakes, flashes and shrinks away over the map as the victory scene starts ----------
+   An overlay only: the encounter ends on time underneath and taps pass through. Not when leaving a hologram sim. */
+function fxBeaten(id) {
+  const key = String(id || '').replace(/^sim-/, '');
+  if (!FX_VS.includes(key) || FX.leaving) { FX.leaving = false; return; }
+  const art = $('#encArt').innerHTML; if (!art) return;
+  const old = $('#beaten'); if (old) old.remove();
+  const b = document.createElement('div'); b.id = 'beaten'; b.setAttribute('aria-hidden', 'true');
+  b.className = S.set.reduced ? 'still' : '';
+  b.innerHTML = `<div class="bt-art">${art}</div>${S.set.reduced ? '' : fxBurst(18, ['#ffffff', '#ffd23f', '#9ff3ff', '#ff9ee8'])}`;
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), S.set.reduced ? 600 : 1300);
+}
+
+/* a speech bubble over the walking friend (crew.js buddyArrive), drawn at screen resolution so the words stay crisp */
+function fxBubble(c, t) {
+  if (typeof BUBBLE === 'undefined' || !BUBBLE.text || t > BUBBLE.until || MODE !== 'world') return;
+  const b = FOL.find(f => f.kind === 'buddy'); if (!b) return;
+  const sc = CAM.scale, [sx, sy] = scr(b.fx + 8, b.fy - 2), pad = 3 * sc, fs = Math.round(sc * 4.4);
+  c.save(); c.font = `700 ${fs}px "Atkinson Hyperlegible", system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const maxW = c.canvas.width * .62, words = BUBBLE.text.split(' '), lines = [''];
+  words.forEach(w => { const tryL = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + w : w; if (c.measureText(tryL).width > maxW && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = tryL; });
+  const w = Math.max(...lines.map(l => c.measureText(l).width)) + pad * 2, h = lines.length * fs * 1.25 + pad * 1.4;
+  const x = Math.max(4, Math.min(c.canvas.width - w - 4, sx - w / 2)), y = Math.max(4, sy - h - 3 * sc);
+  const fade = Math.min(1, (BUBBLE.until - t) / 400);
+  c.globalAlpha = fade; c.fillStyle = '#ffffff'; c.strokeStyle = '#1b1030'; c.lineWidth = Math.max(1, sc * .6);
+  c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, 3 * sc); else c.rect(x, y, w, h); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(sx - 2 * sc, y + h); c.lineTo(sx, y + h + 3 * sc); c.lineTo(sx + 2 * sc, y + h); c.closePath(); c.fill();
+  c.fillStyle = '#1b1030'; lines.forEach((l, i) => c.fillText(l, x + w / 2, y + pad * .7 + fs * .62 + i * fs * 1.25));
+  c.restore();
 }
 
 /* ===================== ATOM UNDERGROUND — CORE (state, saves, audio, voice, input) ===================== */
@@ -2156,6 +2197,8 @@ function loadMap(id, x, y, dir) {
     // a reloaded save can put the player above a wall, the stream or the wish pool, so start the fox and Dad on an open tile
     const [fx, fy] = [[x, y + 1], [x - 1, y], [x + 1, y], [x, y - 1]].find(([a, b]) => passable(a, b)) || [x, y];
     ['fox', 'dad'].forEach(kind => FOL.push({ kind, x: fx, y: fy, fx: fx * TS, fy: fy * TS }));
+    buddyFollow(); // a friend chosen in the Dex walks behind Dad
+    buddyArrive();
   }
 }
 function cell(x, y) { return (y >= 0 && y < MAPH && x >= 0 && x < MAPW) ? GRID[y][x] : '#'; }
@@ -2253,6 +2296,7 @@ function interact() {
     case 'H': return say([['sign', 'A little house. Someone inside is reading by crystal light.']]);
     case 'd': return say([['sign', signs[key] || 'The station door.']]);
   }
+  const flavor = tileFlavor(c, MAPS[map].theme); if (flavor) say([['sign', flavor]]);
 }
 
 /* ---------- camera + render ---------- */
@@ -2285,7 +2329,7 @@ function render(t) {
   fxEdges(lctx, x0, y0, cx, cy, ox, oy);
   // shadows first, so nobody's shadow falls across someone standing above them
   ENTS.forEach(e => { if (!e.hidden && FX_SHADOWED.has(e.spr)) fxShadow(lctx, e.x * TS - cx + ox, e.y * TS - cy + oy + (FX_SHADOW_DY[e.spr] || 0), e.spr === 'fox' ? 10 : 12); });
-  FOL.forEach(fo => fxShadow(lctx, Math.round(fo.fx - cx + ox), Math.round(fo.fy - cy + oy), fo.kind === 'fox' ? 10 : 12));
+  FOL.forEach(fo => { if (fo.kind !== 'buddy') fxShadow(lctx, Math.round(fo.fx - cx + ox), Math.round(fo.fy - cy + oy), fo.kind === 'fox' ? 10 : 12); });
   if (S.style === 'rockstar') fxShadow(lctx, Math.round(P.fx - cx + ox), Math.round(P.fy - cy + oy), 12);
   fxDust(lctx, t, theme, cx, cy, ox, oy);
   // actors sorted by y
@@ -2322,6 +2366,7 @@ function drawPlayer(t) {
 }
 function drawFollower(fo, t) {
   const x = Math.round(fo.fx - CAM.x + CAM.ox), y = Math.round(fo.fy - CAM.y + CAM.oy);
+  if (fo.kind === 'buddy') { const F = FRIENDS[fo.sym], dy = 2 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 260 + 1))); drawSprite(lctx, SPR.blob, x, y + dy, blobPal(...(F ? F.pix : catPix(fo.sym))), false); fxFamily(lctx, fo.sym, x, y + dy); return; }
   if (fo.kind === 'fox') drawSprite(lctx, SPR.fox, x, y + 3 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 200))), PALS.fox, fo.fx > P.fx);
   else { const dir = fo.fx < P.fx - 4 ? 'right' : fo.fy > P.fy ? 'up' : 'down', flip = fo.fx > P.fx + 4; drawSprite(lctx, dir === 'right' ? SPR.personSide : dir === 'up' ? SPR.personUp : SPR.personDown, x, y, PALS.dad, flip); fxCrew(lctx, 'dad', dir, x, y, flip); }
 }
@@ -2369,6 +2414,7 @@ function drawOverlays(t) {
       dctx.strokeText('!', sx, sy - sc * 3 + b); dctx.fillText('!', sx, sy - sc * 3 + b);
     }
   });
+  fxBubble(dctx, performance.now());
   if (foxSeek && FOL[0]) {
     const [sx, sy] = scr(FOL[0].fx + 8, FOL[0].fy);
     dctx.font = `800 ${Math.round(sc * 6)}px "Baloo 2", system-ui, sans-serif`; dctx.fillStyle = '#ff9ee8'; dctx.strokeStyle = '#1b1030'; dctx.lineWidth = sc * .8;
@@ -3128,7 +3174,8 @@ function showFriend(tb, k) {
     ${D && D.pred ? '<p class="tiny muted">Some of this element’s properties have never been measured, because only a few atoms have ever been made. Those are predictions.</p>' : ''}
     ${f.shiny ? '<p class="tiny muted">Shiny is a rare color for your collection. It’s the same element with the same protons, not a different isotope.</p>' : ''}
     <p class="tiny muted">Source: <a href="${srcFor(k)}" target="_blank" rel="noopener">Royal Society of Chemistry periodic table</a>. ${esc(w.text)}</p>
-    ${chats.length ? `<button class="btn ghost" data-k="chat">Hear a chat</button>` : fr ? `<p class="tiny muted">Make more friends to hear ${e.name} chat with them.</p>` : ''}</div>`;
+    <div class="row">${chats.length ? `<button class="btn ghost" data-k="chat">Hear a chat</button>` : ''}<button class="btn ghost" data-k="buddy">${S.flags.buddy === e.n ? 'Stop walking together' : 'Walk with me'}</button></div>${!chats.length && fr ? `<p class="tiny muted">Make more friends to hear ${e.name} chat with them.</p>` : ''}</div>`;
+  const bb = $('[data-k=buddy]', d); if (bb) bb.onclick = () => { setBuddy(k); showFriend(tb, k); };
   const cb = $('[data-k=chat]', d);
   if (cb) cb.onclick = () => { const c = chats[(rnd() * chats.length) | 0]; closePanel(true); say([[c[0], c[2]], [c[1], c[3]]], () => openMenu('dex')); };
 }
@@ -3864,6 +3911,10 @@ Object.assign(OUTFITS, {
   partyhat: { name: 'Party hat', cost: 30 },
   scarf: { name: 'Star scarf', cost: 40 },
   crown: { name: 'Crystal crown', cost: 60 },
+  labcoat: { name: 'Lab coat', cost: 80 },
+  tophat: { name: 'Top hat', cost: 90 },
+  cape: { name: 'Star cape', cost: 120 },
+  helmet: { name: 'Space helmet (a Squish Cosmos classic)', cost: 150 },
 });
 function outfitShop() {
   const p = openPanel(`${X}<div class="eyebrow">Bro’s workshop</div><h2>Outfits</h2><p>Optional looks for your Captain. Outfits are just for fun: they don’t change the game.</p>
@@ -3882,6 +3933,11 @@ function drawOutfit(x, y, bob) {
   if (w === 'goggles') { c.fillStyle = '#78f0c6'; c.fillRect(x + 4, y + 4 + bob, 8, 2); c.fillStyle = '#1b1030'; c.fillRect(x + 7, y + 4 + bob, 2, 2); }
   if (w === 'partyhat') { c.fillStyle = '#ff7ab8'; c.fillRect(x + 7, y - 3 + bob, 2, 2); c.fillRect(x + 6, y - 1 + bob, 4, 2); c.fillStyle = '#ffd23f'; c.fillRect(x + 7, y - 4 + bob, 2, 1); }
   if (w === 'scarf') { c.fillStyle = '#ffd23f'; c.fillRect(x + 4, y + 8 + bob, 8, 2); c.fillRect(x + 10, y + 9 + bob, 2, 3); }
+  const side = P.dir === 'left' || P.dir === 'right', back = P.dir === 'up', fl = P.dir === 'left', X = (rx, wd) => fl ? x + 16 - rx - wd : x + rx;
+  if (w === 'labcoat') { c.fillStyle = '#f4f6fb'; if (back) c.fillRect(x + 4, y + 8 + bob, 8, 5); else if (side) { c.fillRect(X(4, 3), y + 8 + bob, 3, 5); c.fillRect(X(4, 6), y + 12 + bob, 6, 1); } else { c.fillRect(x + 3, y + 8 + bob, 3, 5); c.fillRect(x + 10, y + 8 + bob, 3, 5); c.fillStyle = '#c8cfe0'; c.fillRect(x + 6, y + 8 + bob, 1, 2); c.fillRect(x + 9, y + 8 + bob, 1, 2); } }
+  if (w === 'tophat') { c.fillStyle = '#1b1030'; c.fillRect(x + 3, y + 1 + bob, 10, 1); c.fillRect(x + 5, y - 4 + bob, 6, 5); c.fillStyle = '#ff7ab8'; c.fillRect(x + 5, y - 1 + bob, 6, 1); }
+  if (w === 'cape') { c.fillStyle = '#5a3bb0'; if (back) { c.fillRect(x + 3, y + 8 + bob, 10, 6); c.fillStyle = '#ffd23f'; c.fillRect(x + 7, y + 10 + bob, 2, 2); } else if (side) { c.fillRect(X(2, 3), y + 8 + bob, 3, 6); c.fillStyle = '#ffd23f'; c.fillRect(X(3, 1), y + 11 + bob, 1, 1); } else { c.fillRect(x + 2, y + 8 + bob, 1, 6); c.fillRect(x + 13, y + 8 + bob, 1, 6); c.fillStyle = '#ffd23f'; c.fillRect(x + 7, y + 8 + bob, 2, 1); } }
+  if (w === 'helmet') { c.fillStyle = 'rgba(160,230,255,.85)'; c.fillRect(x + 4, y - 1 + bob, 8, 1); c.fillRect(x + 2, y + 1 + bob, 1, 7); c.fillRect(x + 13, y + 1 + bob, 1, 7); c.fillRect(x + 3, y + bob, 1, 1); c.fillRect(x + 12, y + bob, 1, 1); c.fillRect(x + 3, y + 8 + bob, 10, 1); c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(x + 4, y + 1 + bob, 1, 2); }
   if (w === 'crown') { c.fillStyle = '#9fe8ff'; c.fillRect(x + 4, y - 1 + bob, 8, 2); c.fillRect(x + 4, y - 3 + bob, 2, 2); c.fillRect(x + 7, y - 4 + bob, 2, 3); c.fillRect(x + 10, y - 3 + bob, 2, 2); }
 }
 
@@ -4162,6 +4218,7 @@ function encHint(hints) {
   encResult(`<b>Mom • ${lab}</b><br>${esc(hints[Math.min(lv, hints.length - 1)])}<br><span class="tiny muted">Asking for help never costs you anything.</span>`, null);
 }
 function endEncounter(after) {
+  fxBeaten(ENC.id);
   speakStop(); AR.haz = []; ENC.state = 'done';
   $('#enc').classList.remove('on'); $('#encNext').hidden = true; $('#encCmds').hidden = false; setMode('world'); music('explore'); updateHud();
   if (after) after();
@@ -6209,7 +6266,7 @@ function simWin() {
     ['bro', `Sim complete! The ${s.name} hologram fizzles out. You still remember every move, Captain.`],
     ['mom', 'Same science, second time faster. That’s what practice is for.']], () => { buildEnts(); updateObjective(); })));
 }
-function simLeave() { SIM = null; endEncounter(() => say([['bro', 'Sim stopped. The hologram will be here whenever you want another go.']])); }
+function simLeave() { SIM = null; FX.leaving = true; endEncounter(() => say([['bro', 'Sim stopped. The hologram will be here whenever you want another go.']])); }
 
 /* ===================== ATOM UNDERGROUND — THE CREW BETWEEN MISSIONS ===================== */
 /* Campfire talks: each rest at a campfire plays the next crew conversation that fits where the story is, each one
@@ -6406,6 +6463,65 @@ function crewEnts(map, f, add) {
   if (map === 'station' && f.homeSeen) GARDEN_VISITORS.forEach(v => { if (S.friends[v.k]) add({ id: 'visit' + v.k, x: v.x, y: v.y, spr: 'blob', pal: blobPal(...FRIENDS[v.k].pix), label: v.k, float: v.k === 'H', name: FRIENDS[v.k].name, talk: () => say([[v.k, v.line]]) }); });
   if (map === 'factory' && f.drabDone) add({ id: 'crate', x: 26, y: 9, spr: 'crate', pal: FX_VPAL.crate, name: 'A crate', talk: () => grumble('crate') });
   if (map === 'refinery' && f.smogDone) add({ id: 'filter', x: 28, y: 7, spr: 'filter', pal: FX_VPAL.filter, name: 'Particle filter', talk: () => grumble('filter') });
+}
+
+/* ---------- the world answers back: pressing A at a decorative tile that had nothing to say now gets a line,
+   which changes once the area is won (gray → colorful after Drab, murky → clearing after Smog). ---------- */
+function tileFlavor(c, theme) {
+  const f = S.flags, ok = recovered(theme);
+  switch (c) {
+    case 'r': return theme === 'factory' ? (f.drabDone ? 'Crates of blank name tags. Somebody has started painting them in every color.' : 'Crates of blank gray name tags, waiting to be stamped.')
+      : theme === 'springs' ? (f.smogDone ? 'A rock by the springs. The acid stain on it is fading.' : 'A rock with a sour-smelling stain. Best not to touch it.') : 'A chunk of rock. Tap, tap. Very solid.';
+    case 'L': return 'A window panel glowing blue. Someone inside waves at you.';
+    case 'm': return theme === 'factory' ? (f.drabDone ? 'A factory machine, printing name tags in every color now.' : 'A stamping machine. Its screen just says GRAY.')
+      : theme === 'mine' ? 'A mine monitor, counting carts as they rattle past.'
+      : theme === 'works' ? (f.smogDone ? 'A reaction monitor. Its logs balance now.' : 'A reaction monitor, full of Smog’s mistakes.')
+      : theme === 'refinery' ? (f.smogDone ? 'Smog’s old control panel. Every light is green.' : 'Smog’s control panel. Most of the buttons say MORE.') : 'A humming machine.';
+    case 'D': return f.drabDone ? 'Drab’s office door, wide open. Inside: a lot of gray paperwork.' : 'Director Drab’s office door. Locked, and very, very gray.';
+    case 'p': return ok ? 'Clean water runs through this pipe now.' : 'A pipe, gurgling with something murky.';
+    case 'y': return ok ? 'Green reeds. A frog sits on one, looking relieved.' : 'Droopy gray reeds. The frogs look worried.';
+    case '~': return ok ? 'The water is clearing. You can almost see the bottom.' : 'Murky water. Definitely don’t drink it.';
+    case 'v': return ok ? 'A smokestack, cold and quiet now.' : 'A smokestack puffing gray smoke.';
+    case 'Z': return CELLISH.includes(theme) ? (f.gloomDone ? 'A broken bit of Gloom machinery. It isn’t going anywhere.' : 'A Gloom Alliance gadget. It looks grumpy about everything.') : 'A striped barrier. It lifts when the way ahead is ready.';
+  }
+  return null;
+}
+
+/* ---------- a friend walks with you: pick any element you've met in the Dex and it follows behind Dad ----------
+   Saved as its atomic number in flags.buddy (a number, like other counters); ignored if that friend isn't met. */
+function buddySym() { const n = +S.flags.buddy, e = n >= 1 && n <= 118 ? TABLE[n - 1] : null; return e && S.friends[e.sym] ? e.sym : null; }
+function buddyFollow() {
+  for (let i = FOL.length - 1; i >= 0; i--) if (FOL[i].kind === 'buddy') FOL.splice(i, 1);
+  const sym = buddySym(); if (!sym || !FOL.length) return;
+  const last = FOL[FOL.length - 1]; FOL.push({ kind: 'buddy', sym, x: last.x, y: last.y, fx: last.fx, fy: last.fy });
+}
+function setBuddy(sym) {
+  const e = BYSYM[sym]; if (!e || !S.friends[sym]) return;
+  if (S.flags.buddy === e.n) { delete S.flags.buddy; toast(`${e.name} waves and heads back to the Dex.`); }
+  else { S.flags.buddy = e.n; toast(`${e.name} will walk with you.`); }
+  buddyFollow(); saveGame();
+}
+
+/* ---------- the walking friend says something on arriving somewhere (a speech bubble; play doesn't stop) ----------
+   Story friends in their own voice; anyone else by family. Personality lines, not lessons. */
+const BUDDY_SAYS = {
+  H: 'I’m the simplest atom there is, and even I think this place is cool.', He: 'Hold on to me. I might float away.',
+  C: 'I could build so many things here.', O: 'Fresh place! Love it.', Ne: 'Darling, the lighting in here is a disaster.',
+  Na: 'Ooh! New place! Can we explore? Can we? Can we?', Cl: 'Hmph. It’ll do.', Ar: 'Calm. Quiet. Nice.',
+  Ga: 'Somebody should make a prediction about this place.', Mg: 'Still magnesium. Just checking.', Cu: 'Anything here need a wire?',
+  Fe: 'Strong. Steady. Exploring.', N: 'Smells a bit like air in here. That’s mostly me.', S: 'For the record, I didn’t make that smell.',
+  Ca: 'Need anything neutralized? Just asking.', Pt: 'Still here. Still exactly the same.', P: 'Somebody has to hold things together.', K: 'In! Out! Sorry. New places make me bouncy.',
+};
+const BUDDY_FAMILY = {
+  alkali: 'Anyone here want an electron? I have a spare!', alkaline: 'Two outer electrons, ready to go!', transition: 'Nice place. Very… sturdy.',
+  post: 'I like it here. Reminds me of home.', metalloid: 'A little bit metal, a little bit not. Like me.', nonmetal: 'Ooh, let’s look around!',
+  halogen: 'I have opinions about this place. Several.', noble: 'Lovely. I won’t react, but it’s lovely.', lanthanide: 'I don’t get out much. This is exciting!',
+  actinide: 'I don’t get out much. This is exciting!',
+};
+const BUBBLE = { text: '', until: 0 };
+function buddyArrive() {
+  const sym = buddySym(); if (!sym || !FOL.some(f => f.kind === 'buddy')) return;
+  BUBBLE.text = BUDDY_SAYS[sym] || BUDDY_FAMILY[BYSYM[sym].cat]; BUBBLE.until = performance.now() + 4200;
 }
 
 /* ===================== ATOM UNDERGROUND — TITLE, PLAYERS, BOOT ===================== */
