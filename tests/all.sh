@@ -20,6 +20,7 @@ else
   run "crew: campfire talks, after the ending, song requests" node tests/crew.js
   run "side quests" node tests/quests.js
   run "the party after the ending" node tests/party.js
+  run emotes node tests/emotes.js
   run regress node tests/regress.js
   run inputs node tests/inputs.js
   run "campaign from a new game" sh tests/campaign.sh

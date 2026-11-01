@@ -175,6 +175,7 @@ function render(t) {
   actors.push({ y: P.fy, draw: () => drawPlayer(t) });
   actors.sort((a, b) => a.y - b.y).forEach(a => a.draw());
   fxParty(lctx, t, cx, cy, ox, oy); // bunting, lanterns and confetti after the ending (party.js)
+  fxEmote(lctx, t, cx, cy, ox, oy);
   fxIdle(lctx, t, cx, cy, ox, oy);
   fxParticles(lctx, t, theme, cx, cy, ox, oy);
   fxLight(lctx, t, theme, cx, cy, ox, oy);

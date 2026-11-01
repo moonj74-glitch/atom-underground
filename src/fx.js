@@ -391,6 +391,45 @@ function fxIdle(ctx, t, cx, cy, ox, oy) {
   });
 }
 
+/* ---------- emotes: every few seconds someone in view shows a little feeling above their head (top right, clear of
+   any "!"): hearts, notes and sparkles from happy squishes, a sweat drop from a gray-tagged or worried one, an angry
+   mark from a villain still waiting for the Captain, "…" from the grumbling crate and filter. Pure decoration: no state
+   is saved and nothing waits for it. Only in the world, never in dialogue. */
+const FX_EMO = {
+  heart: [FX_HEART, '255,127,191'], note: [FX_NOTE, '255,214,120'], spark: [['..x..', '.xxx.', 'xx.xx', '.xxx.', '..x..'], '255,246,196'],
+  sweat: [['.x.', '.x.', 'xxx', 'xxx', '.x.'], '150,215,255'], anger: [['.x.x.', 'xx.xx', '.....', 'xx.xx', '.x.x.'], '255,90,90'], dots: [['x.x.x'], '235,235,245'],
+};
+const EMO = { e: null, kind: '', from: 0, until: 0, next: 0 };
+const FX_VILLAINS = new Set(['eraser', 'fog', 'static', 'junk', 'villain']);
+function fxEmoteKind(e) {
+  if (FX_VILLAINS.has(e.spr)) return 'anger';
+  if (e.spr === 'crate' || e.spr === 'filter') return 'dots';
+  if (e.tag || e.jitter) return 'sweat';
+  if (e.dance) return 'note';
+  if (e.spr === 'person') return e.id === 'dad' ? 'note' : 'heart';
+  if (e.spr === 'fox') return 'heart';
+  if (e.spr !== 'blob') return null;
+  const th = MAPS[S.pos.map].theme, worried = ['marsh', 'works', 'springs', 'refinery', 'cell', 'nucleus', 'mito', 'factory'].includes(th) && !recovered(th);
+  if (worried) return 'sweat';
+  return ['heart', 'note', 'spark'][Math.floor(Math.random() * 3)];
+}
+function fxEmote(ctx, t, cx, cy, ox, oy) {
+  if (MODE !== 'world') return;
+  const V = VIEW * TS, sx = e => e.x * TS - cx + ox, sy = e => e.y * TS - cy + oy;
+  if (t >= EMO.next) {
+    const seen = ENTS.filter(e => !e.hidden && e !== EMO.e && e.spr !== 'spark' && sx(e) > 0 && sy(e) > 8 && sx(e) < V - 16 && sy(e) < V - 16 && fxEmoteKind(e));
+    const e = seen.length ? seen[Math.floor(Math.random() * seen.length)] : null;
+    Object.assign(EMO, { e, kind: e ? fxEmoteKind(e) : '', from: t, until: t + 1600, next: t + 3500 + Math.random() * 3500 });
+  }
+  const e = EMO.e; if (!e || t > EMO.until || !ENTS.includes(e) || e.hidden) return;
+  const [rows, rgb] = FX_EMO[EMO.kind], age = t - EMO.from, still = S.set.reduced;
+  const a = still ? 1 : age < 120 ? age / 120 : EMO.until - t < 250 ? (EMO.until - t) / 250 : 1, lift = still ? 0 : age < 120 ? 1 : 0;
+  const x = Math.round(sx(e)) + 12, y = Math.round(sy(e)) - 3 + lift - (e.spr === 'person' ? 2 : 0);
+  ctx.fillStyle = `rgba(27,16,48,${(a * .55).toFixed(2)})`; ctx.fillRect(x - 1, y - 1, rows[0].length + 2, rows.length + 2); // a dark backing so it reads on any floor
+  ctx.fillStyle = `rgba(${rgb},${a.toFixed(2)})`;
+  rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === 'x') ctx.fillRect(x + i, y + j, 1, 1); });
+}
+
 /* ---------- a small family feature on element squishes shown with their symbol (never on a disguised, tagged one:
    that would give away the identification puzzle). Echoes the Dex art: noble-gas halo, alkali curl, alkaline-earth
    sparkle, metal shine, metalloid dots, nonmetal bubble, halogen wisp, orbit dots for the lanthanides/actinides. */
