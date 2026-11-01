@@ -29,6 +29,16 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   await t.reloadPick();
   const r4 = await rest();
   check(!r4.some(([, s]) => /First campfire|pencil core/.test(s)), 'after a reload, heard talks stay heard');
+  // the Journal keeps every talk heard, to read again
+  await p.click('#hudMenu'); await p.click('.tabs [data-t=journal]'); await p.waitForTimeout(200);
+  const jr = await p.textContent('#panel .tabbody');
+  check(/Campfire talks/.test(jr) && /2 of 17 heard/.test(jr) && await p.$('#panel [data-ct=ct1]') && await p.$('#panel [data-ct=ct2]') && !(await p.$('#panel [data-ct=ct3]')), 'Journal: “Campfire talks, 2 of 17 heard”, with the two heard talks to replay');
+  await p.click('#panel [data-ct=ct2]'); await p.waitForTimeout(200);
+  const again = await heard();
+  check(again.some(([, s]) => /pencil core and a water model/.test(s)), 'replaying “The outpost” from the Journal plays it again');
+  await t.talkThrough(); await p.waitForTimeout(200);
+  check(await t.mode() === 'panel' && await ev(() => !!document.querySelector('#panel [data-ct]')), 'and returns to the Journal');
+  await ev(() => __au.closePanel(true));
 
   // ---- talk windows and friend lines (read from the talk list)
   const win = await ev(() => {
@@ -50,8 +60,12 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   await t.reloadPick();
   check(await t.use(3, 5), 'walked to Mom'); const mom = await heard(); await t.talkThrough();
   check(mom.length && /garden’s greener|radio on|still in your Dex|hologram sims/.test(mom[0][1]), `Mom has something new to say after the ending (“${(mom[0] || [])[1]}”)`);
-  check(await t.use(4, 9), 'walked to the Cuddle Fox'); const fox = await heard(); await t.talkThrough();
-  check(fox.length && /flower|soil|Shrink Drive pad/.test(fox[0][1]), 'the Cuddle Fox too');
+  check(await ev(() => ENTS.find(e => e.id === 'fox').mark()), 'after the ending the Cuddle Fox has a “!”');
+  check(await t.use(4, 9), 'walked to the Cuddle Fox'); const dig = await heard(); await t.talkThrough(); await t.closeCards(); await p.waitForTimeout(300);
+  const slide = await ev(id => ({ ram: __au.S.cos.includes('slide'), disk: JSON.parse(localStorage.getItem('atomUnderground.player.' + id)).cos.includes('slide'), mark: ENTS.find(e => e.id === 'fox').mark() }), id2);
+  check(dig.some(([, s]) => /ATOMS: they’re small/.test(s)) && slide.ram && slide.disk && !slide.mark, 'the fox digs up Bro’s lost slide (“ATOMS: they’re small.”): badge saved, “!” gone');
+  check(await t.use(4, 9), 'walked to the Cuddle Fox again'); const fox = await heard(); await t.talkThrough();
+  check(fox.length && /flower|soil|Shrink Drive pad/.test(fox[0][1]) && await ev(() => __au.S.cos.filter(c => c === 'slide').length) === 1, 'after that, the fox has everyday after-ending moments (one badge only)');
   const trackBefore = await ev(() => __au.S.set.track);
   check(await t.use(10, 9), 'walked to Dad'); await t.choose('Play something'); await p.waitForSelector('#panel.on [data-tr]');
   const n = await ev(() => document.querySelectorAll('#panel [data-tr]').length);

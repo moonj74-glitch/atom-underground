@@ -5,83 +5,83 @@
    Character dialogue: any science in it is only what the game already teaches (listed in docs/SCIENCE.md). The Captain
    never speaks. A line from an element friend is left out if that friend hasn't joined yet. */
 const CAMP_TALKS = [
-  { id: 'ct1', when: f => !f.smogDone, lines: [
+  { id: 'ct1', title: 'First campfire', when: f => !f.smogDone, lines: [
     ['dad', 'First campfire of the trip. I tuned the guitar on the way down. Mostly.'],
     ['bro', 'Fun fact: the Shrink Drive shrank the guitar too. Every string is now extremely small.'],
     ['dad', 'Still in tune, though.'],
     ['fox', '(The Cuddle Fox curls up by the fire, one ear still listening.)'],
     ['mom', 'I’m on the radio whenever you need me, Captain. Get some rest. You did good today.']] },
-  { id: 'ct2', when: f => f.bossDone && !f.drabDone, lines: [
+  { id: 'ct2', title: 'The outpost', when: f => f.bossDone && !f.drabDone, lines: [
     ['bro', 'Can we talk about how you beat a Gray Factory outpost with a pencil core and a water model?'],
     ['dad', 'Graphite and a little chemistry. That’s my Captain.'],
     ['bro', 'I’m adding it to my slide. My one slide. It’s getting crowded.']] },
-  { id: 'ct3', when: f => f.passArrive && !f.drabDone, lines: [
+  { id: 'ct3', title: 'Glowing caves', when: f => f.passArrive && !f.drabDone, lines: [
     ['mom', 'How’s the Element Underground looking from down there?'],
     ['dad', 'Glowing caves, chatty elements, and a fox who thinks every crystal is a snack.'],
     ['fox', '(The Cuddle Fox licks a crystal. It is not a snack.)'],
     ['mom', 'Drab can stamp all the fake tags he likes. He can’t change how many protons an atom has. That’s who it really is.']] },
-  { id: 'ct4', when: f => f.eraserDone && !f.smogDone, lines: [
+  { id: 'ct4', title: 'Four drummers', when: f => f.eraserDone && !f.smogDone, lines: [
     ['dad', 'That Grayout Eraser wanted everybody the same color.'],
     ['bro', 'Same color, same tag, same job. Boring AND wrong.'],
     ['mom', 'Different is useful. Copper carries current, rubber stops it, glass lets light through. That’s why each one gets its own job.'],
     ['dad', 'Like a band. You don’t want four drummers.'],
     ['bro', 'I would LOVE four drummers.']] },
-  { id: 'ct5', when: f => f.drabDone && !f.smogDone, lines: [
+  { id: 'ct5', title: 'Lost and Found', when: f => f.drabDone && !f.smogDone, lines: [
     ['bro', 'Drab’s crate is in the Lost and Found. I checked the label twice.'],
     ['dad', '“Definitely Not Director Drab.” He had a gift for labels, I’ll give him that.'],
     ['mom', 'One villain down. I’m proud of you, Captain. Now rest. Smog won’t clean up after himself.']] },
-  { id: 'ct6', when: f => f.marshArrive && !f.smogDone, lines: [
+  { id: 'ct6', title: 'That smell', when: f => f.marshArrive && !f.smogDone, lines: [
     ['dad', 'I’d know that smell anywhere.'],
     ['bro', 'You said that last time.'],
     ['dad', 'And I was right last time.'],
     ['mom', 'Pollution can be traced, Captain. Every mess has a source. Follow it back and you’ll find Smog.']] },
-  { id: 'ct7', when: f => f.catalystDone && !f.gloomDone, lines: [
+  { id: 'ct7', title: 'A well-rested reactant', when: f => f.catalystDone && !f.gloomDone, lines: [
     ['Pt', 'I never get tired, you know. A catalyst comes out of a reaction exactly the same as it went in.'],
     ['dad', 'Must be nice. I come out of every adventure needing a nap.'],
     ['bro', 'Dad, you’re not a catalyst. You’re a reactant.'],
     ['dad', 'A well-rested reactant.']] },
-  { id: 'ct8', when: f => f.smogDone && !f.gloomDone, lines: [
+  { id: 'ct8', title: 'Clear skies', when: f => f.smogDone && !f.gloomDone, lines: [
     ['dad', 'Look up, Captain. You can see the cavern lights again. No smoke.'],
     ['mom', 'The marsh is clearing and the springs are calming, because you stopped the releases at the source.'],
     ['bro', 'Smog is still inside his own particle filter, by the way. It works perfectly.'],
     ['fox', '(The Cuddle Fox sneezes. Even the fox thinks it smells better now.)']] },
-  { id: 'ct9', when: f => f.memArrive && !f.gloomDone, lines: [
+  { id: 'ct9', title: 'Going up', when: f => f.memArrive && !f.gloomDone, lines: [
     ['dad', 'We went DOWN to atoms, and now we’re going UP to a cell. My sense of size is broken.'],
     ['bro', 'Mine too, and I built the machine.'],
     ['mom', 'A cell is enormous next to an atom, and still too small to see without a microscope. Both things are true.']] },
-  { id: 'ct10', when: f => f.transportDone && !f.gloomDone, lines: [
+  { id: 'ct10', title: 'Camping in a worm', when: f => f.transportDone && !f.gloomDone, lines: [
     ['dad', 'I just want to say it out loud: we are camping inside one cell of an earthworm.'],
     ['bro', 'An earthworm from OUR garden. We’re basically home.'],
     ['dad', 'Home is weird now.'],
     ['K', 'In! Out! In! Sorry. I’m still excited about the channels.']] },
-  { id: 'ct11', when: f => f.copyDone && !f.gloomDone, lines: [
+  { id: 'ct11', title: 'Keeping the pages in order', when: f => f.copyDone && !f.gloomDone, lines: [
     ['mom', 'You copied a gene today, one base at a time. Cells do that every single day.'],
     ['bro', 'I tried to copy my notes once. I lost a page.'],
     ['P', 'That’s why I hold the backbone together. Somebody has to keep the pages in order.']] },
-  { id: 'ct12', when: f => f.atpDone && !f.gloomDone, lines: [
+  { id: 'ct12', title: 'Like tokens', when: f => f.atpDone && !f.gloomDone, lines: [
     ['dad', 'So the cell takes the energy in sugar and stores it in ATP, and the mitochondria do most of that work.'],
     ['bro', 'And then the cell spends the ATP. Like tokens.'],
     ['dad', 'Like Discovery Tokens! I knew those were educational.'],
     ['mom', '…That’s actually not a bad comparison.']] },
-  { id: 'ct13', when: f => f.coreArrive && !f.gloomDone, lines: [
+  { id: 'ct13', title: 'The night before', when: f => f.coreArrive && !f.gloomDone, lines: [
     ['dad', 'Big one tomorrow, Captain. Want a song first?'],
     ['fox', '(The Cuddle Fox rests its head on your boot.)'],
     ['mom', 'Whatever happens in there, we’re with you. All of us, and every friend you’ve made down here.'],
     ['bro', 'And I triple-checked the Shrink Drive. You will NOT turn into a sandwich.']] },
-  { id: 'ct14', when: f => f.gloomDone, lines: [
+  { id: 'ct14', title: 'We did it', when: f => f.gloomDone, lines: [
     ['dad', 'We did it. The whole cell. The garden. Everything.'],
     ['mom', 'You did it, Captain. We helped.'],
     ['bro', 'I’d like the record to show I also helped a little.'],
     ['dad', 'The record shows it, Bro.'],
     ['fox', '(Proud fox noises.)']] },
-  { id: 'ct15', when: f => f.finaleDone && (f.plantArrive || f.bactArrive), lines: [
+  { id: 'ct15', title: 'What’s next?', when: f => f.finaleDone && (f.plantArrive || f.bactArrive), lines: [
     ['bro', 'A plant cell, a bacterium… what’s next, a mushroom?'],
     ['dad', 'Don’t give the Shrink Drive ideas.'],
     ['mom', 'There’s always something new to look at. That’s the best part of science.']] },
-  { id: 'ct16', when: f => f.simDrab || f.simSmog || f.simGloom, lines: [
+  { id: 'ct16', title: 'Hologram victory', when: f => f.simDrab || f.simSmog || f.simGloom, lines: [
     ['dad', 'I watched you beat a villain hologram. Same fight, twice the style.'],
     ['bro', 'The hologram sulked afterwards. I did NOT program it to sulk.']] },
-  { id: 'ct17', when: (f, st) => st.cos.some(c => c.startsWith('fam-')), lines: [
+  { id: 'ct17', title: 'A second slide', when: (f, st) => st.cos.some(c => c.startsWith('fam-')), lines: [
     ['bro', 'You finished a whole family on the periodic table! That’s going on the slide.'],
     ['dad', 'He’s going to need a second slide.'],
     ['bro', '…I have been thinking about a second slide.']] },
@@ -143,4 +143,26 @@ function talkDadStation() {
   const f = S.flags;
   if (!f.finaleDone) return say([['dad', f.hydrogen ? 'Ready when you are, Captain. I packed my guitar.' : 'Go see what your brother built. I’ll be right here.']]);
   say([{ who: 'dad', text: crewAfter('dad'), choices: [{ label: 'Play something', fn: () => dadRequests() }, { label: 'Not now', fn: () => { } }] }]);
+}
+
+/* the Journal's campfire section: every talk heard so far, to read again */
+function campHtml() {
+  const heard = CAMP_TALKS.filter(c => S.flags[c.id]);
+  return `<h3>Campfire talks</h3>${heard.length ? `<p class="tiny muted">${heard.length} of ${CAMP_TALKS.length} heard. Rest at a campfire to hear the next one.</p><div class="row wrap">${heard.map(c => `<button class="btn ghost" data-ct="${c.id}">${esc(c.title)}</button>`).join('')}</div>` : '<p class="muted">Rest at a campfire to hear the crew talk.</p>'}`;
+}
+function replayCamp(id, back) {
+  const T = CAMP_TALKS.find(c => c.id === id); if (!T || !S.flags[id]) return;
+  closePanel(true); say(T.lines.filter(([who]) => !BYSYM[who] || S.friends[who]), back);
+}
+
+/* ---------- the Cuddle Fox's find: after the ending, it digs something up in the garden (a cosmetic badge) ---------- */
+BADGES.slide = { icon: '▭', name: 'Bro’s lost slide' };
+function foxFind() {
+  const f = S.flags;
+  if (!f.finaleDone || f.foxSlide) return say([['fox', f.finaleDone ? crewAfter('fox') : 'The Cuddle Fox wags its whole body. It definitely wants to come along.']]);
+  say([['fox', '(The Cuddle Fox digs in the flowerbed, very seriously, and pulls out… a very muddy piece of plastic.)'],
+    ['bro', 'Is that… MY SLIDE? My original slide! I lost it before we even left!'],
+    ['bro', 'It says “ATOMS: they’re small.” Honestly? Still accurate.'],
+    ['dad', 'Frame it, Bro.'],
+    ['fox', '(Proud fox noises.)']], () => grant({ flags: { foxSlide: true }, cos: ['slide'] }));
 }

@@ -492,9 +492,11 @@ function tabJournal(tb) {
     ${S.lessons.length ? `<div class="row"><select class="relearn">${S.lessons.map(id => `<option value="${id}">${esc(LESSONS[id].title)}</option>`).join('')}</select><button class="btn ghost" data-k="again">Replay lesson</button></div>` : ''}
     <h3>Kit</h3><ul class="plain">${S.items.map(i => `<li><b>${ITEMS[i].name}</b>: ${esc(ITEMS[i].desc)}${S.tested[i] !== undefined ? ` <em>Tested: ${S.tested[i] ? 'conducts' : 'insulator'}.</em>` : ''}</li>`).join('')}</ul>
     ${badgesHtml()}
+    ${campHtml()}
     <h3>Cell Atlas</h3><p class="tiny muted">Cell parts you’ve repaired or explored.</p><div class="atlas">${ATLAS.map(a => { const got = S.flags[a.flag]; return `<div class="card ${got ? '' : 'no'}"><b>${got ? esc(a.name) : '???'}</b><p class="tiny">${got ? esc(a.desc) : 'Not found yet.'}</p>${got ? `<p class="tiny muted">${esc(a.where)}</p>` : ''}</div>`; }).join('')}</div>
     <h3>How this game models science</h3>${MODEL_NOTES.map(([t, d]) => `<details><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join('')}`;
   const a = $('[data-k=again]', tb); if (a) a.onclick = () => { const id = $('.relearn', tb).value; closePanel(true); openLesson(id, () => { }); };
+  $$('[data-ct]', tb).forEach(b => b.onclick = () => replayCamp(b.dataset.ct, () => openMenu('journal')));
 }
 function tabLums(tb) {
   tb.innerHTML = `<h2>Luminary cards</h2><p class="muted">Real scientists connected to what you’re discovering. ${S.lums.length} of ${LUMS.length} found. Cards are optional discoveries; tap a locked card to see where to look.</p>${LUMS.map(L => lumCard(L, !S.lums.includes(L.id))).join('')}`;

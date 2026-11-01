@@ -43,7 +43,7 @@ function buildEnts() {
     add({ id: 'mom', x: 3, y: 5, spr: 'person', pal: PALS.mom, dir: 'down', name: 'Mom', talk: talkMomStation });
     add({ id: 'bro', x: 12, y: 5, spr: 'person', pal: PALS.bro, dir: 'down', name: 'Bro', talk: talkBro, mark: () => f.intro && !f.stardust });
     add({ id: 'dad', x: 10, y: 9, spr: 'person', pal: PALS.dad, dir: 'left', name: 'Dad', talk: talkDadStation });
-    add({ id: 'fox', x: 4, y: 9, spr: 'fox', pal: PALS.fox, name: 'Cuddle Fox', talk: () => say([['fox', f.finaleDone ? crewAfter('fox') : 'The Cuddle Fox wags its whole body. It definitely wants to come along.']]) });
+    add({ id: 'fox', x: 4, y: 9, spr: 'fox', pal: PALS.fox, name: 'Cuddle Fox', talk: foxFind, mark: () => f.finaleDone && !f.foxSlide });
     if (f.finaleDone) add({ id: 'worm', x: 13, y: 2, spr: 'blob', pal: blobPal('#e08a8a', '#ffd0d0'), name: 'Earthworm', talk: () => say([['sign', 'The earthworm wriggles happily through the soil. Somewhere inside it, one particular cell is doing just fine.']]) });
     if (f.stardust && !f.hydrogen) add({ id: 'H', x: 11, y: 7, spr: 'blob', pal: blobPal(...FRIENDS.H.pix), label: 'H', float: true, talk: () => startEncounter('hydrogen'), mark: () => true });
   }
