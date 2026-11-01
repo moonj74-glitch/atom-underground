@@ -378,7 +378,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      reads the save the game would load and shows nothing for a save locked with a PIN; the monkey test also opens the
      Menu and Mom's radio and seeds the game's random numbers; the playtest guide says where the ready-made save starts.
 
-# November 2, past midnight (next build)
+# November 2, past midnight (build 2026-11-01-a20c987)
 
 120. **The party encore**: after the party, the Tag Town theater door offers "Encore!". The guests, Mom and Bro come
      back to Tag Square, Dad plays again, everyone dances and Bro takes another photo. Nothing new is saved or paid

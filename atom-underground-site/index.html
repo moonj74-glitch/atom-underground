@@ -383,6 +383,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 .goals li.done b{color:var(--mint)}
 .goals,.quests{list-style:none;padding-left:0}
 .plb{flex-direction:column;gap:0;line-height:1.15}.plb .plsub{font:600 .72rem/1.2 var(--body);opacity:.75}
+.sizes{margin:6px 0 4px}.szr{margin:0 0 8px}.szt{position:relative;height:8px;margin-top:3px;border-radius:4px;background:rgba(255,255,255,.08)}.szt i{position:absolute;top:0;bottom:0;border-radius:4px;min-width:5px}.szt::after{content:'';position:absolute;left:33.33%;top:-3px;bottom:-3px;border-left:1px dashed rgba(255,255,255,.45)}.szax{position:relative;height:1.4em;margin:2px 4px 0 0;font-size:.7em;opacity:.75}.szax span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.szax span:first-child{transform:none}.szax span:last-child{transform:translateX(-100%)}
 </style>
 </head>
 <body data-mode="title">
@@ -417,7 +418,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-01-03d451a+';
+<script>const BUILD_ID = '2026-11-01-a20c987';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -3563,14 +3564,34 @@ function tabJournal(tb) {
     ${campHtml()}
     ${postcardsHtml()}
     <h3>Cell Atlas</h3><p class="tiny muted">Cell parts you’ve repaired or explored.</p><div class="atlas">${ATLAS.map(a => { const got = S.flags[a.flag]; return `<div class="card ${got ? '' : 'no'}"><b>${got ? esc(a.name) : '???'}</b><p class="tiny">${got ? esc(a.desc) : 'Not found yet.'}</p>${got ? `<p class="tiny muted">${esc(a.where)}</p>` : ''}</div>`; }).join('')}</div>
+    ${sizesHtml()}
     <h3>How this game models science</h3>${MODEL_NOTES.map(([t, d]) => `<details><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join('')}`;
   const a = $('[data-k=again]', tb); if (a) a.onclick = () => { const id = $('.relearn', tb).value; closePanel(true); openLesson(id, () => { }); };
   $$('[data-ct]', tb).forEach(b => b.onclick = () => replayCamp(b.dataset.ct, () => openMenu('journal')));
   drawPostcards(tb);
   journalJump(tb);
 }
+/* the Journal's size lineup: every cell the Captain has visited on one ruler, from a micrometer to a meter, where each
+   step is ten times the one before (sizes as on the Shrink Drive screens; see docs/SCIENCE.md) */
+const CELL_SIZES = [
+  { need: 'bactArrive', name: 'Bacterium', lo: 1, hi: 2, text: '1 to 2 µm long', col: '#3ab8a8' },
+  { need: 'yeastArrive', name: 'Yeast cell', lo: 5, hi: 10, text: '5 to 10 µm across', col: '#d0a650' },
+  { need: 'bloodArrive', name: 'Red blood cell', lo: 7, hi: 8, text: '7 to 8 µm across', col: '#d8384e' },
+  { need: 'plantArrive', name: 'Leaf cell', lo: 20, hi: 100, text: '20 to 100 µm long', col: '#3aa84a' },
+  { need: 'cheekArrive', name: 'Cheek cell', lo: 40, hi: 60, text: 'about 40 to 60 µm across', col: '#5a7ae0' },
+  { need: 'pondArrive', name: 'Paramecium', lo: 200, hi: 300, text: '0.2 to 0.3 mm long', col: '#7ac4b8' },
+  { need: 'muscleArrive', name: 'Muscle fiber', lo: 1000, hi: 300000, text: 'millimeters to tens of centimeters long', col: '#b0405a' },
+  { need: 'nerveArrive', name: 'Nerve cell', lo: 500000, hi: 1000000, text: 'its axon down the arm: up to about a meter', col: '#7a5ad0' }];
+const SIZE_TICKS = ['1 µm', '10 µm', '0.1 mm', '1 mm', '1 cm', '10 cm', '1 m'];
+function sizesHtml() {
+  const got = CELL_SIZES.filter(c => S.flags[c.need]); if (!got.length) return '';
+  const at = v => (Math.log10(v) / 6 * 100).toFixed(2);
+  return `<h3>Cell sizes</h3><p class="tiny muted">Every cell you’ve visited, on one ruler (${got.length} of ${CELL_SIZES.length}). Each step along it is ten times bigger than the one before. The dashed line is about the smallest thing you can see without a microscope (0.1 mm).</p>
+    <div class="sizes">${got.map(c => `<div class="szr"><div><b>${esc(c.name)}</b> <span class="tiny muted">${esc(c.text)}</span></div><div class="szt" aria-hidden="true"><i style="left:${at(c.lo)}%;width:${(at(c.hi) - at(c.lo)).toFixed(2)}%;background:${c.col}"></i></div></div>`).join('')}
+    <div class="szax" aria-hidden="true">${SIZE_TICKS.map((l, i) => `<span style="left:${(i / 6 * 100).toFixed(2)}%">${l}</span>`).join('')}</div></div>`;
+}
 /* the Journal grows long after the campaign, so a row of links at the top jumps to each section */
-const JUMP_NAMES = { 'Captain’s log': 'Log', 'Goals': 'Goals', 'Element families': 'Families', 'Side quests': 'Quests', 'Campfire talks': 'Talks', 'How this game models science': 'Science' };
+const JUMP_NAMES = { 'Captain’s log': 'Log', 'Goals': 'Goals', 'Cell sizes': 'Sizes', 'Element families': 'Families', 'Side quests': 'Quests', 'Campfire talks': 'Talks', 'How this game models science': 'Science' };
 function journalJump(tb) {
   const hs = $$('h3', tb); if (hs.length < 4) return;
   const nav = document.createElement('nav'); nav.className = 'jump'; nav.setAttribute('aria-label', 'Journal sections');
@@ -6846,7 +6867,7 @@ defArea('pond', {
   rows: ['wwwwwwwwwwwwwwwwwwwwwwwwwwwwww', 'wwWWWWWWWWWWWWWWWWWWWWWWWWWWww', 'wWW.A...s.....SS........A..WWw', 'wW............SS............Ww', 'wW...m.................m....Ww', 'wW.........OOOO.............Ww', '>..........OOOO..z..........Ww', 'wW..........................Ww', 'wW.....S...........SS.......Ww', 'wW.................SS.......Ww', 'wWWc............m..........WWw', 'wwWWWWWWWWllWWWWWWWWWWWWWWWWww', 'wwwwwwwwwwwwwwwwwwwwwwwwwwwwww'],
   start: { x: 1, y: 6 },
   exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
-  signs: { '8,1': 'A DROP FROM DAD’S RAIN BARREL, in the station garden. One paramecium, enlarged a great deal. Please keep clear of the food vacuoles.' },
+  signs: { '8,2': 'A DROP FROM DAD’S RAIN BARREL, in the station garden. One paramecium, enlarged a great deal. Please keep clear of the food vacuoles.' },
   use: { '5,4': pondSort, '23,4': pondPump, '16,10': () => say([['sign', 'A paramecium is a single cell about a quarter of a millimeter long: a giant among single cells. It’s a protist: it has a nucleus (two, in fact), but it isn’t a plant, an animal or a fungus.'], ['sign', 'Thousands of cilia beat in waves to row it through the water and sweep bacteria, algae and yeast into its oral groove.'], ['sign', 'When it’s grown big enough, it splits across the middle into two new paramecia. Both nuclei divide too.']]) },
   tiles: { W: () => say([['sign', 'The outer layer, covered in thousands of tiny hairs called cilia that wave out into the pond. They beat in waves, like wind across a field of grass. No cell wall here.']]), w: () => say([['sign', 'Pond water from Dad’s rain barrel, outside the cell. The cilia row through it.']]), l: () => say([['sign', 'The oral groove: a funnel in the side, lined with cilia that sweep bacteria and algae in. Keep clear, Captain.']]), A: () => say([['sign', 'A contractile vacuole. Its star-shaped canals collect extra water, then it squeezes and pumps the water out of the cell. Over and over.']]), S: () => say([['sign', 'A food vacuole: a bubble of swallowed bacteria and algae, being digested.']]), O: () => say([['sign', 'The macronucleus, the big nucleus. It runs the cell from day to day.']]), z: () => say([['sign', 'The micronucleus, the small nucleus. It keeps a copy of the DNA for passing on.']]) },
   ents: (f, add) => {

@@ -1,4 +1,55 @@
-# Test results — build 2026-11-01-4c8b617
+# Test results — build 2026-11-01-a20c987
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `a20c987`; title screen shows `build 2026-11-01-a20c987`. `index.html` SHA-256
+  `1ddf312741dffe9572e5b07355de5c89ebd14055d24052e164e2285a8e8985f8`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-01-a20c987 python3 build.py`).
+* What changed since 4c8b617: `docs/CHANGES.md` items 120–130 (the party encore; floors for the four family trips; paths and flowers in Tag Town; three new expedition levels: a yeast cell in Mom's bread dough, a paramecium from Dad's rain barrel and the Captain's own skin; the Journal's cell-size ruler; fixes from an eighth and a ninth independent review). Builds cc2672d and 17b117e were not delivered: cc2672d's full run failed in tests/monkey.js (it had tapped Switch player; item 127), and 17b117e's run was stopped when tests/areas.js caught the paramecium sign on its old spot (item 130).
+
+## Full run: 33 suites, 942 checks passed, 0 failed (40 min 57 s, `tests/all.sh` exit 0)
+
+Three new suites play the new levels with the real UI: `yeast.js` (the comparison board, why the dough rises, the bud and its nucleus, Bread day after the bread is baked, the Journal's size ruler), `pond.js` (what each part is for, why it keeps pumping, the pond-water ring with the cilia waving out into it, the oral groove, the contractile vacuole moving and holding still with Reduce motion) and `skin.js` (the life of a skin cell in order, melanin's umbrella, the family collage adding the Captain). `party.js` checks the encore (the crowd comes back, nothing new is saved). `monkey.js` no longer taps Switch player.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 25 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 51 |
+| side quests | 16 |
+| the party after the ending | 42 |
+| emotes and act title cards | 31 |
+| red blood cell expedition | 24 |
+| muscle fiber expedition | 19 |
+| nerve cell expedition | 24 |
+| cheek cell expedition | 21 |
+| yeast cell expedition | 30 |
+| paramecium expedition | 29 |
+| skin expedition | 28 |
+| monkey: random play on every map | 2 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-01-4c8b617
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 
