@@ -270,3 +270,38 @@ function fxBurst(n, colors) {
   }
   return h + '</div>';
 }
+
+/* ---------- the crew's own details on their map sprites, matching their portraits ----------
+   [color, x, y, w, h] in sprite pixels, for a sprite facing down, up, or sideways (facing right; mirrored for left).
+   Dad: olive cap, glasses, white beard, guitar on his back. Mom: radio headset with a pink mic, star-print top.
+   Bro: thick glasses and his wrench. The Captain: the lightning bolt on the shirt and pink headphones all round. */
+const FXC = { cap: '#5c6138', capD: '#454a28', gold: '#ffd23f', frame: '#22202c', beard: '#ebe6de', neck: '#6b4528', head: '#3a2a20', gtr: '#e8963a', gtrD: '#b86a24', band: '#3a2a5a', cup: '#4a3a6a', mic: '#ff7fbf', star: '#e8b84a', steel: '#c8ccd8', steelD: '#8a8e9a', phone: '#ff9ad0', phoneL: '#ffe0f0', rim: '#3a3a46', lens: '#d6e8f7' };
+const FX_CREW = {
+  dad: {
+    down: [[FXC.cap, 4, 1, 8, 2], [FXC.gold, 7, 1, 2, 1], [FXC.capD, 3, 3, 10, 1], [FXC.rim, 5, 4, 6, 1], [FXC.lens, 5, 5, 1, 1], [FXC.lens, 10, 5, 1, 1],
+      [FXC.beard, 4, 6, 1, 1], [FXC.beard, 11, 6, 1, 1], [FXC.beard, 4, 7, 8, 1], [FXC.neck, 13, 6, 1, 2], [FXC.neck, 14, 4, 1, 2], [FXC.head, 14, 3, 1, 1], [FXC.gtr, 13, 11, 2, 2], [FXC.gtrD, 14, 12, 1, 1]],
+    up: [[FXC.cap, 4, 1, 8, 3], [FXC.capD, 4, 3, 8, 1], [FXC.gtr, 5, 9, 4, 3], [FXC.gtrD, 5, 11, 4, 1], [FXC.head, 6, 10, 1, 1], [FXC.neck, 9, 8, 1, 1], [FXC.neck, 10, 7, 1, 1], [FXC.neck, 11, 6, 1, 1], [FXC.neck, 12, 5, 1, 1], [FXC.head, 12, 4, 1, 1]],
+    side: [[FXC.cap, 5, 1, 7, 2], [FXC.capD, 8, 3, 6, 1], [FXC.gold, 9, 1, 1, 1], [FXC.rim, 8, 4, 4, 1], [FXC.lens, 9, 5, 1, 1], [FXC.lens, 11, 5, 1, 1],
+      [FXC.beard, 7, 7, 5, 1], [FXC.beard, 7, 6, 1, 1], [FXC.gtr, 2, 9, 2, 3], [FXC.gtrD, 2, 11, 2, 1], [FXC.neck, 3, 8, 1, 1], [FXC.neck, 3, 7, 1, 1], [FXC.neck, 2, 6, 1, 1], [FXC.head, 2, 5, 1, 1]],
+  },
+  mom: {
+    down: [[FXC.band, 5, 1, 6, 1], [FXC.cup, 3, 5, 1, 2], [FXC.cup, 12, 5, 1, 2], [FXC.cup, 4, 7, 1, 1], [FXC.mic, 5, 7, 1, 1], [FXC.star, 5, 9, 1, 1], [FXC.star, 10, 8, 1, 1], [FXC.star, 9, 10, 1, 1], [FXC.star, 5, 11, 1, 1], [FXC.star, 11, 11, 1, 1]],
+    up: [[FXC.band, 4, 1, 8, 1], [FXC.cup, 3, 5, 1, 2], [FXC.cup, 12, 5, 1, 2], [FXC.star, 5, 9, 1, 1], [FXC.star, 9, 8, 1, 1], [FXC.star, 7, 10, 1, 1], [FXC.star, 10, 11, 1, 1]],
+    side: [[FXC.band, 6, 1, 5, 1], [FXC.cup, 6, 4, 2, 2], [FXC.cup, 8, 6, 1, 1], [FXC.cup, 9, 7, 1, 1], [FXC.mic, 10, 7, 1, 1], [FXC.star, 6, 9, 1, 1], [FXC.star, 9, 10, 1, 1], [FXC.star, 7, 11, 1, 1]],
+  },
+  bro: {
+    down: [[FXC.frame, 4, 4, 8, 1], [FXC.lens, 5, 5, 1, 1], [FXC.lens, 10, 5, 1, 1], [FXC.frame, 4, 5, 1, 1], [FXC.frame, 11, 5, 1, 1], [FXC.steel, 13, 11, 1, 2], [FXC.steel, 12, 13, 1, 1], [FXC.steel, 14, 13, 1, 1], [FXC.steelD, 13, 12, 1, 1]],
+    up: [[FXC.steel, 2, 11, 1, 2], [FXC.steel, 1, 13, 1, 1], [FXC.steel, 3, 13, 1, 1]],
+    side: [[FXC.frame, 7, 4, 6, 1], [FXC.lens, 9, 5, 1, 1], [FXC.lens, 11, 5, 1, 1], [FXC.frame, 12, 5, 1, 1], [FXC.steel, 9, 11, 1, 2], [FXC.steel, 8, 13, 1, 1], [FXC.steel, 10, 13, 1, 1], [FXC.steelD, 9, 12, 1, 1]],
+  },
+  cap: {
+    down: [[FXC.gold, 8, 8, 1, 1], [FXC.gold, 7, 9, 2, 1], [FXC.gold, 7, 10, 1, 1], [FXC.gold, 6, 11, 1, 1]],
+    up: [[FXC.phone, 2, 5, 2, 3], [FXC.phone, 12, 5, 2, 3], [FXC.phoneL, 2, 5, 1, 1], [FXC.phoneL, 13, 5, 1, 1]],
+    side: [[FXC.phone, 6, 4, 2, 3], [FXC.phoneL, 6, 4, 1, 1], [FXC.gold, 9, 9, 1, 1], [FXC.gold, 8, 10, 1, 1]],
+  },
+};
+function fxCrew(ctx, who, dir, x, y, flip) {
+  const set = FX_CREW[who]; if (!set) return;
+  const list = set[dir === 'left' || dir === 'right' ? 'side' : dir] || []; 
+  for (const [c, rx, ry, w, h] of list) { ctx.fillStyle = c; ctx.fillRect(flip ? x + 16 - rx - w : x + rx, y + ry, w, h); }
+}

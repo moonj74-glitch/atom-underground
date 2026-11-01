@@ -181,6 +181,7 @@ function drawPlayer(t) {
     const rows = P.dir === 'up' ? SPR.personUp : P.dir === 'down' ? SPR.personDown : SPR.personSide;
     drawSprite(lctx, fxWalk(rows, fxPose()), x, y + bob, capPal(), P.dir === 'left');
     if (P.dir === 'down') { lctx.fillStyle = '#ff7fbf'; lctx.fillRect(x + 2, y + 5 + bob, 2, 3); lctx.fillRect(x + 12, y + 5 + bob, 2, 3); } // headphones
+    fxCrew(lctx, 'cap', P.dir, x, y + bob, P.dir === 'left');
   } else {
     const [m, l] = CAPTAIN_COLORS[S.color] || CAPTAIN_COLORS.pink;
     drawSprite(lctx, SPR.blob, x, y + 2 + bob, blobPal(m, l), false);
@@ -192,11 +193,11 @@ function drawPlayer(t) {
 function drawFollower(fo, t) {
   const x = Math.round(fo.fx - CAM.x + CAM.ox), y = Math.round(fo.fy - CAM.y + CAM.oy);
   if (fo.kind === 'fox') drawSprite(lctx, SPR.fox, x, y + 3 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 200))), PALS.fox, fo.fx > P.fx);
-  else drawSprite(lctx, fo.fx < P.fx - 4 ? SPR.personSide : fo.fy > P.fy ? SPR.personUp : SPR.personDown, x, y, PALS.dad, fo.fx > P.fx + 4);
+  else { const dir = fo.fx < P.fx - 4 ? 'right' : fo.fy > P.fy ? 'up' : 'down', flip = fo.fx > P.fx + 4; drawSprite(lctx, dir === 'right' ? SPR.personSide : dir === 'up' ? SPR.personUp : SPR.personDown, x, y, PALS.dad, flip); fxCrew(lctx, 'dad', dir, x, y, flip); }
 }
 function drawEnt(e, t) {
   const x = e.x * TS - CAM.x + CAM.ox, y = e.y * TS - CAM.y + CAM.oy;
-  if (e.spr === 'person') { const rows = e.dir === 'up' ? SPR.personUp : e.dir === 'down' ? SPR.personDown : SPR.personSide; drawSprite(lctx, rows, x, y, e.pal, e.dir === 'left'); }
+  if (e.spr === 'person') { const rows = e.dir === 'up' ? SPR.personUp : e.dir === 'down' ? SPR.personDown : SPR.personSide; drawSprite(lctx, rows, x, y, e.pal, e.dir === 'left'); fxCrew(lctx, e.id, e.dir, x, y, e.dir === 'left'); }
   else if (e.spr === 'fox') drawSprite(lctx, SPR.fox, x, y + 3, e.pal, false);
   else if (e.spr === 'blob') {
     let dy = 2, dx = 0;
