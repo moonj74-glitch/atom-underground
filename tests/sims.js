@@ -16,7 +16,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   const id = await ev(() => __au.S.id);
   await ev(id => { const k = 'atomUnderground.player.' + id, s = JSON.parse(localStorage.getItem(k)); s.pos = { map: 'station', x: 12, y: 9, dir: 'up' }; localStorage.setItem(k, JSON.stringify(s)); }, id);
   await t.reloadPick();
-  const before = await ev(() => ({ flags: JSON.stringify(__au.S.flags), tokens: __au.S.tokens, friends: Object.keys(__au.S.friends).length, map: __au.S.pos.map }));
+  const before = await ev(() => ({ flags: JSON.stringify(Object.assign({}, __au.S.flags, { steps: undefined })), tokens: __au.S.tokens, friends: Object.keys(__au.S.friends).length, map: __au.S.pos.map }));
   check(before.map === 'station', 'finished campaign loaded at the station');
   const bro = await ev(() => { const e = ENTS.find(e => e.id === 'bro'); return e && [e.x, e.y]; });
   const talkBro = async () => { await ev(() => { window.__who = null; const o = say; window.say = (l, a) => { if (!window.__who && l[0]) window.__who = Array.isArray(l[0]) ? l[0][0] : l[0].who; return o(l, a); }; }); check(await t.use(bro[0], bro[1]) && await ev(() => window.__who === 'bro'), 'walked to Bro and talked (not via the pad)'); await t.choose('Hologram sims'); await p.waitForSelector('#panel.on [data-sim]'); };
@@ -44,7 +44,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   const disk = await ev(id => JSON.parse(localStorage.getItem('atomUnderground.player.' + id)), id);
   check(after.mode === 'world' && after.map === 'station' && lines.some(l => /Sim complete/.test(l)) && !lines.some(l => /dives into his own particle filter/.test(l)), 'winning the sim: Bro’s “Sim complete!”, still at the station, Smog’s real defeat scene isn’t replayed');
   check(after.tokens === before.tokens + 20 && after.cos.includes('sim-smog') && after.flags.simSmog === true && disk.tokens === before.tokens + 20 && disk.cos.includes('sim-smog'), `first sim win: badge + 20 tokens, saved (${before.tokens} → ${after.tokens})`);
-  const storyNow = Object.assign({}, after.flags); delete storyNow.simSmog;
+  const storyNow = Object.assign({}, after.flags, { steps: undefined }); delete storyNow.simSmog; // the step counter isn't story
   check(JSON.stringify(storyNow) === before.flags && after.sim === null, 'no story flag changed by the sim');
 
   // ---- leaving a sim from the encounter's settings: nothing paid, nothing changed
@@ -63,5 +63,21 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   check(await ev(() => { ENC.def = DRAB2_DEF; const r = simActive('drab'); ENC.def = null; return r === false; }), 'guard: a sim from before leaving the game is ignored');
   await ev(() => { __au.startEncounter('wild', wildDef('Fe', 'common')); });
   check(await ev(() => SIM === null), 'any other encounter clears a leftover sim');
+  // ---- Bro's dodge marathon: waves chain and speed up; five hits end the run (even with No-damage); best kept
+  await ev(() => { endEncounter(); __au.S.set.diff = 'chill'; __au.loadMap('station', 12, 9, 'up'); __au.setMode('world'); __au.buildEnts(); }); await t.talkThrough();
+  await talkBro();
+  await p.click('#panel [data-k=marathon]'); await p.waitForTimeout(250); await t.talkThrough();
+  check(await t.mode() === 'enc' && await ev(() => __au.ENC.def === MARATHON_DEF), 'Bro’s list offers the dodge marathon, and it starts');
+  await p.click('#encCmds [data-c=act]'); await p.waitForTimeout(300);
+  const w1 = await ev(() => ({ st: __au.ENC.state, spd: AR.k.spd }));
+  for (let i = 0; i < 80 && await ev(() => (__au.ENC.data.wave || 0) < 1 || __au.ENC.state !== 'dodge'); i++) await p.waitForTimeout(100);
+  const w2 = await ev(() => ({ st: __au.ENC.state, wave: __au.ENC.data.wave, spd: AR.k.spd }));
+  check(w1.st === 'dodge' && w2.st === 'dodge' && w2.wave === 1 && w2.spd > w1.spd, `a wave cleared → the next starts by itself, faster (${w1.spd.toFixed(2)} → ${w2.spd.toFixed(2)})`);
+  for (let i = 0; i < 5; i++) await ev(() => ENC.def.custom.onHit());
+  await p.waitForTimeout(200);
+  const over = await ev(id => ({ msg: document.querySelector('#encMsg').innerText, best: __au.S.flags.marathonBest, disk: JSON.parse(localStorage.getItem('atomUnderground.player.' + id)).flags.marathonBest, story: __au.S.flags.gloomDone }), id);
+  check(/Run over: you cleared 1 wave\. Best: 1\./.test(over.msg) && over.best === 1 && over.disk === 1 && over.story === true, 'five hits (No-damage on): run over after 1 wave, best 1 saved, story untouched');
+  await p.click('#encMsg [data-k=leavesim]'); await p.waitForTimeout(250); await t.talkThrough();
+  check(await t.mode() === 'world' && await ev(() => SIM === null), 'Leave the sim from the run-over screen: back at the station');
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });

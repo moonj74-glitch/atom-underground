@@ -85,7 +85,9 @@ function openSims() {
   const p = openPanel(`${X}<div class="eyebrow">Bro’s hologram sims</div><h2>Replay a boss</h2>
     <p>A hologram replays the fight exactly as it happened: same phases, same science. The real villains stay defeated.</p>
     <div class="opts">${SIMS.map(s => { const ok = S.flags[s.need], won = S.cos.includes('sim-' + s.id); return `<button class="opt" data-sim="${s.id}" ${ok ? '' : 'disabled'}>${esc(s.name)} <small>${esc(s.where)} • ${!ok ? 'beat the real one first' : won ? 'beaten in the sim ◈' : 'first win: badge + 20 tokens'}</small></button>`; }).join('')}</div>
+    <h3>Dodge marathon</h3><div class="opts"><button class="opt" data-k="marathon">Waves until five hits<small>Best: ${+S.flags.marathonBest || 0} wave${(+S.flags.marathonBest || 0) === 1 ? '' : 's'}${S.cos.includes('marathon') ? ' ✦' : ' • reach 10 for a badge'}</small></button></div>
     <p class="tiny muted">Want it tougher? Settings → Challenge → Challenge. Chill, No-damage and Mom’s hints work here too.</p>`, 'lesson', null);
+  $('[data-k=marathon]', p).onclick = () => { closePanel(true); startMarathon(); };
   $$('[data-sim]', p).forEach(b => b.onclick = () => { const s = SIMS.find(x => x.id === b.dataset.sim); closePanel(true); startSim(s); });
 }
 function startSim(s) {
@@ -104,3 +106,49 @@ function simWin() {
     ['mom', 'Same science, second time faster. That’s what practice is for.']], () => { buildEnts(); updateObjective(); })));
 }
 function simLeave() { SIM = null; FX.leaving = true; endEncounter(() => say([['bro', 'Sim stopped. The hologram will be here whenever you want another go.']])); }
+
+/* ---------- Bro's dodge marathon (in the hologram sims): dodge waves for as long as you can ----------
+   Waves chain on their own and speed up. Five hits end the run, even in No-damage mode, so the score means something.
+   The best run is kept in flags.marathonBest; reaching wave 10 earns a badge once. No story change. */
+BADGES.marathon = { icon: '✦', name: 'Dodge marathon: 10 waves' };
+const MARATHON_PATTERNS = ['bubbles', 'sparks', 'dart', 'drops', 'rings', 'reach', 'clouds', 'orbit', 'spot', 'flicker', 'beams'];
+const MARATHON_DEF = {
+  music: 'battle',
+  custom: {
+    name: () => 'Bro’s dodge marathon', art: () => portrait('bro'),
+    meter: () => { const D = ENC.data; return `<span class="tiny">Wave ${(D.wave || 0) + 1} • hits left ${5 - (D.hits || 0)} • best ${+S.flags.marathonBest || 0}</span>`; },
+    start: () => { Object.assign(ENC.data, { wave: 0, hits: 0, over: false }); encMeter(); say([['bro', 'Welcome to the dodge marathon! Waves keep coming, faster every time. Five hits and the run is over. Ready?']], () => encChoose('Tap ACT to start the first wave.')); },
+    pattern: () => MARATHON_PATTERNS[(ENC.data.wave || 0) % MARATHON_PATTERNS.length],
+    after: () => {
+      const D = ENC.data;
+      if (D.over) { Object.assign(D, { wave: 0, hits: 0, over: false }); encMeter(); return 'New run! Tap ACT to start.'; }
+      D.wave++; encMeter(); setTimeout(() => { if (ENC.def === MARATHON_DEF && ENC.state === 'choose' && !D.over) marathonWave(); }, 900);
+      return `Wave ${D.wave} cleared! Wave ${D.wave + 1} is coming…`;
+    },
+    onHit: () => { const D = ENC.data; D.hits = (D.hits || 0) + 1; encMeter(); if (D.hits >= 5) arenaFail(); },
+    onFail: () => marathonOver(),
+    command: c => {
+      if (c === 'act') return marathonWave();
+      if (c === 'mom') return encHint(['Watch the dashed outlines: they show where danger is about to be.', 'Stay near the middle so you can move any way.', 'Drag your finger or hold the arrow keys; small moves are safer than big ones.']);
+      SFX.no(); encResult('This is a dodge marathon: ACT starts the next wave.', null);
+    },
+  },
+};
+function marathonWave() {
+  if (ENC.def !== MARATHON_DEF || ENC.state === 'dodge') return;
+  const w = ENC.data.wave || 0;
+  startDodge();
+  const k = AR.k; AR.k = { spd: k.spd * (1 + .07 * w), int: k.int * Math.max(.55, 1 - .04 * w), dur: k.dur };
+}
+function marathonOver() {
+  const D = ENC.data, waves = D.wave || 0, best = Math.max(waves, +S.flags.marathonBest || 0);
+  D.over = true; S.flags.marathonBest = best;
+  if (waves >= 10 && !S.cos.includes('marathon')) grant({ cos: ['marathon'] }); else saveGame();
+  return ` Run over: you cleared ${waves} wave${waves === 1 ? '' : 's'}. Best: ${best}.`;
+}
+function startMarathon() {
+  if (MODE !== 'world') return;
+  S.shields = MAX_SHIELDS; updateHud();
+  SIM = { id: 'marathon', def: MARATHON_DEF, live: activationScope() };
+  startEncounter('marathon', MARATHON_DEF);
+}

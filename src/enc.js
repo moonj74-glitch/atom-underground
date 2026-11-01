@@ -351,6 +351,7 @@ function arenaTick(dt, t) {
         A.inv = 1.1; SFX.hit(); A.flash = .25;
         if (!S.set.nodmg) { S.shields = Math.max(0, S.shields - 1); updateHud(); encMeter(); }
         if (S.shields <= 0) { arenaFail(); }
+        else if (ENC.def.custom && ENC.def.custom.onHit) ENC.def.custom.onHit();
       }
       if (A.t >= A.dur && ENC.state === 'dodge') endDodge();
     }
