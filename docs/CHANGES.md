@@ -366,7 +366,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 116. **Title screen**: each player's button shows where that game is ("Campaign finished • 19 of 118 elements"), so a
      returning player, or brothers and sisters sharing a device, can see at a glance. Not shown for PIN-locked players.
 
-# November 2, very late (next build)
+# November 2, very late (build 2026-11-01-4c8b617)
 
 117. **Bro's element of the day**: after the ending, Bro's hologram panel shows one element per calendar day (its Dex
      fact, and whether the Captain has met it), a reason to come back tomorrow. All 118 come up in 118 days. Nothing

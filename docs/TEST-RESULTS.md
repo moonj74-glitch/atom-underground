@@ -1,4 +1,52 @@
-# Test results — build 2026-11-01-831e6cf
+# Test results — build 2026-11-01-4c8b617
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `4c8b617`; title screen shows `build 2026-11-01-4c8b617`. `index.html` SHA-256
+  `dc757c42e722b58491b98b1195c08a5e73bd27b20b1a36e6d183b0dc9b6ed721`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-01-4c8b617 python3 build.py`).
+* What changed since 831e6cf: `docs/CHANGES.md` items 117–119 (Bro's element of the day; docs/PLAYTEST.md; fixes from a sixth independent review: Bro's menu on the smallest phone, "1 proton", the title's progress line for locked or damaged saves, the monkey test, the playtest guide).
+
+## Full run: 30 suites, 854 checks passed, 0 failed (39 min 5 s, `tests/all.sh` exit 0)
+
+`flair.js` checks the element of the day (the same all day, a new one each day, all 118 in 118 days, in Bro's hologram panel) and the title line for saves locked in the save itself or unreadable; `devices.js` checks the element-of-the-day panel on every device and text size; `monkey.js` now also opens the Menu and Mom's radio. Other suites as for 831e6cf.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 25 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 51 |
+| side quests | 16 |
+| the party after the ending | 41 |
+| emotes and act title cards | 31 |
+| red blood cell expedition | 24 |
+| muscle fiber expedition | 19 |
+| nerve cell expedition | 24 |
+| cheek cell expedition | 21 |
+| monkey: random play on every map | 2 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-01-831e6cf
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 
