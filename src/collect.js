@@ -120,6 +120,10 @@ Object.assign(OUTFITS, {
   partyhat: { name: 'Party hat', cost: 30 },
   scarf: { name: 'Star scarf', cost: 40 },
   crown: { name: 'Crystal crown', cost: 60 },
+  labcoat: { name: 'Lab coat', cost: 80 },
+  tophat: { name: 'Top hat', cost: 90 },
+  cape: { name: 'Star cape', cost: 120 },
+  helmet: { name: 'Space helmet (a Squish Cosmos classic)', cost: 150 },
 });
 function outfitShop() {
   const p = openPanel(`${X}<div class="eyebrow">Bro’s workshop</div><h2>Outfits</h2><p>Optional looks for your Captain. Outfits are just for fun: they don’t change the game.</p>
@@ -138,6 +142,11 @@ function drawOutfit(x, y, bob) {
   if (w === 'goggles') { c.fillStyle = '#78f0c6'; c.fillRect(x + 4, y + 4 + bob, 8, 2); c.fillStyle = '#1b1030'; c.fillRect(x + 7, y + 4 + bob, 2, 2); }
   if (w === 'partyhat') { c.fillStyle = '#ff7ab8'; c.fillRect(x + 7, y - 3 + bob, 2, 2); c.fillRect(x + 6, y - 1 + bob, 4, 2); c.fillStyle = '#ffd23f'; c.fillRect(x + 7, y - 4 + bob, 2, 1); }
   if (w === 'scarf') { c.fillStyle = '#ffd23f'; c.fillRect(x + 4, y + 8 + bob, 8, 2); c.fillRect(x + 10, y + 9 + bob, 2, 3); }
+  const side = P.dir === 'left' || P.dir === 'right', back = P.dir === 'up', fl = P.dir === 'left', X = (rx, wd) => fl ? x + 16 - rx - wd : x + rx;
+  if (w === 'labcoat') { c.fillStyle = '#f4f6fb'; if (back) c.fillRect(x + 4, y + 8 + bob, 8, 5); else if (side) { c.fillRect(X(4, 3), y + 8 + bob, 3, 5); c.fillRect(X(4, 6), y + 12 + bob, 6, 1); } else { c.fillRect(x + 3, y + 8 + bob, 3, 5); c.fillRect(x + 10, y + 8 + bob, 3, 5); c.fillStyle = '#c8cfe0'; c.fillRect(x + 6, y + 8 + bob, 1, 2); c.fillRect(x + 9, y + 8 + bob, 1, 2); } }
+  if (w === 'tophat') { c.fillStyle = '#1b1030'; c.fillRect(x + 3, y + 1 + bob, 10, 1); c.fillRect(x + 5, y - 4 + bob, 6, 5); c.fillStyle = '#ff7ab8'; c.fillRect(x + 5, y - 1 + bob, 6, 1); }
+  if (w === 'cape') { c.fillStyle = '#5a3bb0'; if (back) { c.fillRect(x + 3, y + 8 + bob, 10, 6); c.fillStyle = '#ffd23f'; c.fillRect(x + 7, y + 10 + bob, 2, 2); } else if (side) { c.fillRect(X(2, 3), y + 8 + bob, 3, 6); c.fillStyle = '#ffd23f'; c.fillRect(X(3, 1), y + 11 + bob, 1, 1); } else { c.fillRect(x + 2, y + 8 + bob, 1, 6); c.fillRect(x + 13, y + 8 + bob, 1, 6); c.fillStyle = '#ffd23f'; c.fillRect(x + 7, y + 8 + bob, 2, 1); } }
+  if (w === 'helmet') { c.fillStyle = 'rgba(160,230,255,.85)'; c.fillRect(x + 4, y - 1 + bob, 8, 1); c.fillRect(x + 2, y + 1 + bob, 1, 7); c.fillRect(x + 13, y + 1 + bob, 1, 7); c.fillRect(x + 3, y + bob, 1, 1); c.fillRect(x + 12, y + bob, 1, 1); c.fillRect(x + 3, y + 8 + bob, 10, 1); c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(x + 4, y + 1 + bob, 1, 2); }
   if (w === 'crown') { c.fillStyle = '#9fe8ff'; c.fillRect(x + 4, y - 1 + bob, 8, 2); c.fillRect(x + 4, y - 3 + bob, 2, 2); c.fillRect(x + 7, y - 4 + bob, 2, 3); c.fillRect(x + 10, y - 3 + bob, 2, 2); }
 }
 

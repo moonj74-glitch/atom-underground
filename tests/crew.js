@@ -92,6 +92,14 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   const dad = await ev(() => ({ text: __au.DLG.cur && __au.DLG.cur.text, cur: MUS.cur, music: __au.S.set.music, track: __au.S.set.track }));
   check(n === 7 && /Beethoven|hum it/.test(dad.text) && (dad.cur === 'ode' || /hum it/.test(dad.text)) && dad.track === trackBefore, `Dad offers all 7 pieces; asking for Ode to Joy plays it (now playing: ${dad.cur}) without changing the Music setting`);
   await t.talkThrough();
+  // the outfit shop has four new looks; buying one with real taps spends tokens, saves, and puts it on
+  const tok0 = await ev(() => __au.S.tokens);
+  await ev(() => outfitShop()); await p.waitForSelector('#panel.on .opt[data-id=tophat]');
+  const shop = await ev(() => [...document.querySelectorAll('#panel .opt')].map(b => b.dataset.id).join());
+  await p.click('#panel .opt[data-id=tophat]'); await p.waitForTimeout(250);
+  const hat = await ev(id => ({ wear: __au.S.wear, own: __au.S.cos.includes('tophat'), tok: __au.S.tokens, disk: JSON.parse(localStorage.getItem('atomUnderground.player.' + id)) }), id2);
+  check(/labcoat/.test(shop) && /tophat/.test(shop) && /cape/.test(shop) && /helmet/.test(shop) && hat.own && hat.wear === 'tophat' && hat.tok === tok0 - 90 && hat.disk.wear === 'tophat' && hat.disk.cos.includes('tophat'), `outfit shop: 8 looks; buying the Top hat (90 tokens: ${tok0} → ${hat.tok}) puts it on and saves it`);
+  await ev(() => __au.closePanel(true));
   // a campfire, once there's somewhere to travel, offers a song too
   await ev(id => { const k = 'atomUnderground.player.' + id, s = JSON.parse(localStorage.getItem(k)); s.pos = { map: 'gate', x: 5, y: 7, dir: 'down' }; localStorage.setItem(k, JSON.stringify(s)); }, id2);
   await t.reloadPick();
