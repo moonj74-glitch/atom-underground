@@ -80,5 +80,15 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   check(await t.use(13, 2), 'the order console again'); const again = await heard();
   const d3 = await disk();
   check(again.some(l => /THE LIFE OF A SKIN CELL/.test(l)) && d3.tokens === d2.tokens && d3.cos.filter(c => c === 'skinex').length === 1, 'after a reload the console just reads back the answer; no second reward');
+  // finishing the last of all nine expeditions also earns the "Every expedition" badge, in the same grant
+  const cap = await ev(() => { const keep = { cos: __au.S.cos.slice(), flags: Object.assign({}, __au.S.flags) };
+    ['bloodex', 'muscleex', 'nerveex', 'cheekex', 'yeastex', 'pondex'].forEach(b => __au.S.cos.includes(b) || __au.S.cos.push(b)); __au.S.cos = __au.S.cos.filter(c => c !== 'skinex' && c !== 'allexp'); __au.S.flags.skinSunDone = false;
+    const before = capstoneCos({}, []).length, plantLast = (() => { const f = Object.assign({}, __au.S.flags, { photoDone: false }); return TRIP_IDS.every(id => id === 'skin' || tripDone(id, f, __au.S.cos)); })();
+    let lines = []; const o = window.say; window.say = (l, a) => { lines = lines.concat(l.map(x => Array.isArray(x) ? x[1] : x.text)); return o(l, a); };
+    tripGrant('skin', 'skinSunDone', 5, 'skinSunReward'); window.say = o;
+    const r = { before, cap: __au.S.cos.filter(c => c === 'allexp').length, line: lines.some(l => /every beacon/.test(l)), plantLast, again: capstoneCos({}, []).length };
+    __au.S.cos = keep.cos; __au.S.flags = keep.flags; __au.saveGame(); return r; });
+  await t.talkThrough(); await t.closeCards(); await t.talkThrough();
+  check(cap.before === 0 && cap.cap === 1 && cap.line && cap.again === 0, 'finishing the last of all nine expeditions also earns the “Every expedition” badge (once, in the same grant), and Bro and Mom celebrate');
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });

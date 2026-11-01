@@ -409,9 +409,8 @@ function buddyArrive() {
 /* ---------- the Captain's log: a few numbers about this game, at the top of the Journal ----------
    Steps are counted in flags.steps (capped well inside what a save allows). */
 function countStep() { S.flags.steps = Math.min(999999, (+S.flags.steps || 0) + 1); }
-function tripDone(id) { // the plant cell and bacterium by their steps, the later trips by their badges
-  const f = S.flags;
-  return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : S.cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex', cheek: 'cheekex', yeast: 'yeastex', pond: 'pondex', skin: 'skinex' }[id]);
+function tripDone(id, f = S.flags, cos = S.cos) { // the plant cell and bacterium by their steps, the later trips by their badges
+  return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex', cheek: 'cheekex', yeast: 'yeastex', pond: 'pondex', skin: 'skinex' }[id]);
 }
 const TRIP_IDS = ['plant', 'bact', 'blood', 'muscle', 'nerve', 'cheek', 'yeast', 'pond', 'skin'];
 function expeditionsDone() { return TRIP_IDS.filter(tripDone).length; }

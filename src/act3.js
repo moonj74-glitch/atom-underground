@@ -486,13 +486,13 @@ function plantCompare() {
     hints: ['Plants need energy from food too.', 'Plant cells have mitochondria, just like animal cells. Chloroplasts, a cell wall and a big central vacuole are the plant extras.', 'Both: membrane, nucleus, mitochondria, ribosomes. Plant only: chloroplasts, cell wall, large central vacuole.'],
     explain: it => it.id === 'c' ? 'Plant cells have mitochondria too: they break down sugar for ATP, just like animal cells.' : it.bin === 'both' ? `Animal and plant cells both have this: ${it.label.toLowerCase()}.` : `The earthworm cell had no ${it.label.toLowerCase()}. That’s a plant extra.`,
     success: 'Plants have mitochondria AND chloroplasts!',
-    onDone: () => { const first = learn('cells'); grant({ flags: { plantSortDone: true }, tokens: first ? 10 : 0, once: 'plantSortReward' }, () => expeditionCheck('plantSortDone')); } });
+    onDone: () => { const first = learn('cells'); grant({ flags: { plantSortDone: true }, tokens: first ? 10 : 0, once: 'plantSortReward', cos: capstoneCos({ plantSortDone: true }, []) }, () => expeditionCheck('plantSortDone')); } });
 }
 function photoConsole() {
   if (S.flags.photoDone && !explorerNeedsProof()) return say([['sign', 'CHLOROPLAST CONTROL. Light energy in, sugar stored.']]);
   say([['mom', 'Chloroplasts capture light energy and store it in sugar. Overall, photosynthesis looks like respiration running the other way. Balance it.']], () => balancer({ eyebrow: 'Chloroplast control', title: 'Photosynthesis (overall)', left: ['CO2', 'H2O'], right: ['C6H12O6', 'O2'], prompt: 'Carbon dioxide + water → glucose + oxygen, powered by light energy. (Really many small steps; this is the total.)',
     hints: ['Glucose has 6 carbons, so you need 6 CO₂.', '12 hydrogens in glucose means 6 H₂O. Then count oxygens.', '6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.'], success: 'Balanced! The energy came from light, and now it’s stored in the sugar.',
-    onDone: () => grant({ flags: { photoDone: true }, tokens: 10, once: 'photoReward' }, () => expeditionCheck('photoDone')) }));
+    onDone: () => grant({ flags: { photoDone: true }, tokens: 10, once: 'photoReward', cos: capstoneCos({ photoDone: true }, []) }, () => expeditionCheck('photoDone')) }));
 }
 function tuExhibit() {
   const lines = [['sign', 'A pot of feathery sweet wormwood, next to an old book of remedies.'], ['mom', 'Plants make an amazing range of chemicals. Tu Youyou’s team found a malaria medicine, artemisinin, in this plant, with help from a very old recipe.']];
@@ -513,7 +513,7 @@ function bactCheck() {
     hints: ['Look for a nuclear envelope around the DNA. Is there one?', 'Bacteria have DNA, ribosomes, a membrane and usually a wall. They have no nucleus and no mitochondria.', 'Has it: ribosomes, DNA, membrane, cell wall. Doesn’t: nucleus, mitochondria.'],
     explain: it => ({ a: 'Bacteria have ribosomes: a cell needs them to build its proteins.', b: 'Bacteria do have DNA. It just isn’t inside a nucleus.', c: 'Every cell, bacteria included, has a cell membrane.', d: 'Most bacteria have a cell wall outside the membrane.', e: 'There’s no envelope around this DNA: no nucleus.', f: 'Bacteria have no mitochondria. They make ATP using their own cell membrane.' })[it.id],
     success: 'Ribosomes everywhere! But no nucleus and no mitochondria.',
-    onDone: () => { const first = learn('cells'); grant({ flags: { bactSortDone: true }, tokens: first ? 10 : 5, once: 'bactSortReward' }, () => expeditionCheck('bactSortDone')); } });
+    onDone: () => { const first = learn('cells'); grant({ flags: { bactSortDone: true }, tokens: first ? 10 : 5, once: 'bactSortReward', cos: capstoneCos({ bactSortDone: true }, []) }, () => expeditionCheck('bactSortDone')); } });
 }
 function bactRibosome() {
   if (S.flags.bactRiboDone && !explorerNeedsProof()) return say([['sign', 'A ribosome at work, building a protein right next to the DNA.']]);
@@ -521,7 +521,7 @@ function bactRibosome() {
     choices: [{ label: 'No: without a nucleus it can’t make proteins', why: 'It can! The nucleus isn’t what builds proteins. Ribosomes are.' },
       { label: 'Yes: it copies DNA into RNA and its ribosomes build the proteins', ok: true, why: 'Right. In bacteria, ribosomes can even start reading a message while it’s still being copied.' }],
     hints: ['What part of a cell actually builds proteins?', 'Ribosomes build proteins, and bacteria have ribosomes.', 'Yes: it copies DNA into RNA and its ribosomes build the proteins.'],
-    onDone: () => grant({ flags: { bactRiboDone: true }, tokens: 5, once: 'bactRiboReward' }, () => expeditionCheck('bactRiboDone')) });
+    onDone: () => grant({ flags: { bactRiboDone: true }, tokens: 5, once: 'bactRiboReward', cos: capstoneCos({ bactRiboDone: true }, []) }, () => expeditionCheck('bactRiboDone')) });
 }
 /* ---------- the Cell explorer reward: one set of rules for a completion made now and for a game loaded from storage ----------
    Existing identities only: the four expedition flags, the "explorer" badge, the "explorerReward" receipt, 25 tokens. */
@@ -617,6 +617,10 @@ BADGES.familytour = { icon: '♥', name: 'Family tour: cells from the whole fami
 BADGES.yeastex = { icon: '◎', name: 'Yeast cell expedition (Mom’s bread)' };
 BADGES.pondex = { icon: '∿', name: 'Paramecium expedition (Dad’s rain barrel)' };
 BADGES.skinex = { icon: '▤', name: 'Skin expedition (the Captain’s)' };
+BADGES.allexp = { icon: '✦', name: 'Every expedition: all nine beacons' };
+/* the "Every expedition" badge, added to the grant that finishes the last of the nine trips (so it's in the same save) */
+function capstoneCos(flags, cos) { const f = Object.assign({}, S.flags, flags), c = S.cos.concat(cos); return !S.cos.includes('allexp') && TRIP_IDS.every(id => tripDone(id, f, c)) ? ['allexp'] : []; }
+const CAPSTONE_LINES = [['bro', 'That’s every beacon! Plants, animals, a fungus, a bacterium, a protist… and the Captain.'], ['mom', 'Every expedition, Captain. I’m all out of beacons to give you.']];
 const TRIPS = {
   blood: { flags: ['bloodSortDone', 'bloodO2Done'], badge: 'bloodex', done: [['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']] },
   muscle: { flags: ['muscleSortDone', 'muscleGoDone'], badge: 'muscleex', done: [['mom', 'Expedition complete! One long cell, lots of mitochondria, and filaments that pull when calcium says go.'], ['dad', 'My arm and I are very proud.']] },
@@ -631,9 +635,10 @@ function tripGrant(trip, flag, tokens, once) {
   const T = TRIPS[trip], both = T.flags.every(k => k === flag || S.flags[k]);
   // finishing the last of the family trips (Dad's blood and muscle, Mom's nerve, Bro's cheek) also earns the family tour badge, in the same save
   const all = both && FAMILY_TRIPS.includes(trip) && FAMILY_TRIPS.every(k => k === trip || S.cos.includes(TRIPS[k].badge)), tour = all && !S.cos.includes('familytour'); // (a save from an earlier build may already have the badge)
-  grant({ flags: { [flag]: true }, tokens, once, cos: both ? (tour ? [T.badge, 'familytour'] : [T.badge]) : [] }, () => {
+  const cos = both ? (tour ? [T.badge, 'familytour'] : [T.badge]) : [], cap = capstoneCos({ [flag]: true }, cos);
+  grant({ flags: { [flag]: true }, tokens, once, cos: cos.concat(cap) }, () => {
     buildEnts(); updateObjective();
-    if (both) say((typeof T.done === 'function' ? T.done() : T.done).concat(all ? [['bro', 'That’s all four! Dad’s blood, Dad’s muscle, Mom’s nerve and my cheek. The whole family, cell by cell.'], ['fox', '(The Cuddle Fox would like to volunteer a cell next time.)']] : []));
+    if (both) say((typeof T.done === 'function' ? T.done() : T.done).concat(cap.length ? CAPSTONE_LINES : []).concat(all ? [['bro', 'That’s all four! Dad’s blood, Dad’s muscle, Mom’s nerve and my cheek. The whole family, cell by cell.'], ['fox', '(The Cuddle Fox would like to volunteer a cell next time.)']] : []));
   });
 }
 const bloodGrant = (flag, tokens, once) => tripGrant('blood', flag, tokens, once);
