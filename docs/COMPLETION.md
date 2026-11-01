@@ -124,6 +124,8 @@ tests/areas.js checks every area's exits lead to real areas and every console, s
 * Side quests (Nov 2): the color stamp (Act I), the lily pad (Act II), the cargo tag (Act III); 15 tokens and a badge
   each, once. Tested in tests/quests.js.
 * Postcards (Nov 1): seven, one per victory and expedition plus home, in the Journal. Tested in tests/crew.js.
+* The party (Nov 2): after the homecoming, Mom's invitation; Neon's show in Tag Square with nine friends, Mom and Bro;
+  a dance; the group photo (an eighth postcard) and the "Guest of honor" badge, once. Tested in tests/party.js.
 * Campfire talks (Nov 1): 25 crew conversations, one per rest in story order (flags ct1–ct25); the Journal replays
   the ones heard. Tested in tests/crew.js.
 * A walking friend (Nov 1): Dex → any element met → Walk with me; it follows behind Dad and comments on arrival.

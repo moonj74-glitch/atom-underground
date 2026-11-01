@@ -145,10 +145,20 @@ appear there; plant and bacterial cells appear only on the post-story expedition
 * Names, symbols and atomic numbers come from the game's 118-element table (`src/data.js`), which matches the IUPAC
   table as of 2026 (118 named elements; nihonium, moscovium, tennessine, oganesson named 2016). TB.
 * Every entry links its RSC page (`srcFor()` in `src/elements.js`). Those pages could not be opened from this
-  environment, so **the 118 one-line facts in `ELFACTS` are not individually verified**. Four were corrected on Oct 29 to
-  narrower accepted wording: fluorine "a highly reactive nonmetal" (not "the most reactive of all the elements"); indium
-  tin oxide on touch screens; neodymium-iron-boron magnets; curium-244 as the alpha-particle source of rock-analyzing
-  instruments on Mars (not their power source). Facts for Li, C, Ga, Sm, Re, Fr, Ac and At were search-corroborated in this session; the rest are TB at best.
+  environment. Four facts were corrected on Oct 29 to narrower accepted wording: fluorine "a highly reactive nonmetal"
+  (not "the most reactive of all the elements"); indium tin oxide on touch screens; neodymium-iron-boron magnets;
+  curium-244 as the alpha-particle source of rock-analyzing instruments on Mars (not their power source).
+* **All 118 checked, Nov 2: SC (search-level).** Three independent passes (elements 1–40, 41–80, 81–118) checked every
+  one-line fact against Britannica, NASA, USGS, NIST, LibreTexts, national labs (ORNL, LBNL, RIKEN), IUPAC and
+  peer-reviewed sources. No fact was found false. Nine were reworded to be more exact:
+  vanadium (named after Vanadís, a goddess of beauty, for its beautiful colors); bromine and mercury (liquid at
+  *normal* room temperature, since gallium and cesium melt on a warm day); cadmium (still used; many countries limit
+  it); xenon (glows blue when electricity passes through it; xenon lamps make bright camera flashes); cesium (the
+  second counts the microwave "ticks" of cesium atoms, not "vibrations"); astatine ("usually called" the rarest
+  natural element, and the vaporizing is a prediction); radium (its radiation harmed the dial painters, instead of
+  "before people understood"); tennessine (its chemistry has only been predicted, never tested).
+  This is still a search-level check, not a review by a chemist (see the note at the top: nothing here has been
+  independently reviewed yet).
 * Elements 104–118 carry `pred: true`; their Dex entries say some properties are predictions.
 * Gameplay rarity (common / rare / ultra-rare) is a game setting and is labeled that way on every wild find and in
   the Dex. It is not abundance.
@@ -183,6 +193,20 @@ appear there; plant and bacterial cells appear only on the post-story expedition
 
 Character dialogue. The only science: a vesicle carries things from place to place inside a cell (Act III already
 shows a vesicle carrying the crew). The cargo tag is a playful stand-in, not a real cell structure. TB.
+
+## The party after the ending (Nov 2; character dialogue, for the independent check)
+
+Personality lines. Where a line touches science it repeats something the game already teaches; nothing new is claimed.
+
+| Line | Claim | Status |
+|---|---|---|
+| Oxygen: lantern flames need oxygen | burning needs oxygen | TB (combustion; see the Energy Ledger row) |
+| Platinum: "not used up at all. Catalysts never are." | a catalyst speeds a reaction without being used up | SC (see the Catalyst Lab row; matches the Pt Dex fact) |
+| Iron: "In your blood I help carry oxygen" | iron in blood helps carry oxygen | TB (matches the Fe Dex fact) |
+| Hydrogen: "all the way from the very beginning" | nearly all hydrogen formed just after the Big Bang | SC (see the Stardust row) |
+| Sodium: "eleven snacks" | a joke on sodium's atomic number, 11 | TB |
+| Potassium: "In, out, in, out" | K⁺ ions move in and out of cells | TB (see the sodium–potassium pump row; matches the K entry) |
+| Chlorine next to Sodium "on purpose this time" | story callback (Drab's fake tags); no chemistry claimed | n/a |
 
 ## Walking-friend arrival lines (Nov 1; personality lines, for the independent check)
 

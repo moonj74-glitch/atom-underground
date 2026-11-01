@@ -226,3 +226,25 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 76. **Postcards include your walking friend**; the Dex marks which friend is walking with you.
 77. Fix found by a full run: in the dodge marathon a real hazard hit plus later hits could push the count past five
     ("hits left -1"); hits after a run is over, or outside a dodge, are now ignored.
+
+# November 2 (next build)
+
+78. **Dex facts: all 118 checked** (three web-search passes, Nov 2). No fact was found false; nine were reworded to be
+    more exact: vanadium, bromine, cadmium, xenon, cesium, mercury, astatine, radium and tennessine
+    (`docs/SCIENCE.md`, Dex section).
+79. **Quest characters get a look of their own**: the Tag Town painter's beret and paint dabs, the frog's eyes on top,
+    the vesicle courier's membrane ring.
+80. After the ending, the station's objective line says how many side quests are left.
+81. **The party after the ending.** After the homecoming, Mom has a "!" and passes on an invitation: Neon is putting
+    the show back on in Tag Town, "A Noble Evening", with the Captain as guest of honor. Tag Square gets bunting and
+    glowing paper lanterns; nine friends from all three acts come (Neon hosting), Mom and Bro come in person, and the
+    Cuddle Fox wears a party hat. Talking to Neon starts the show (or "Mingle first"): a few words from the guests, Dad
+    plays Mozart's fast one, everybody dances under falling confetti, and Bro's group photo saves the "Guest of honor"
+    badge, once, plus a new Journal postcard. The guests have their own lines before and after and stay until the
+    Captain leaves; the decorations stay for good and the theater sign changes. The villains aren't invited.
+    Reduce motion turns off the bouncing, confetti and the photo flash. Saved as flags partyAsk and partyDone.
+82. **The villains heard about the party.** After it, Drab's crate and Smog's filter grumble about it the first time you
+    talk to them (once each time the game is opened; they weren't invited: defeated, not redeemed), then go back to
+    their usual grumbles.
+83. **Water**: foam along the banks, darker water in the middle of a pool, and an occasional glint on clean water (the
+    marsh only glints once it's cleaned up; none with Reduce motion).
