@@ -354,6 +354,7 @@ function fxIdle(ctx, t, cx, cy, ox, oy) {
     return;
   }
   if (!FX.idle || P.moving || MODE !== 'world' || Object.values(KEYS).some(Boolean)) { FX.idle = t; return; }
+  momCheckin(t - FX.idle, t);
   if (S.set.reduced || t - FX.idle < 5000) return;
   const ph = ((t - FX.idle - 5000) % 2600) / 2600, rise = Math.round(ph * 7), a = ph < .15 ? ph / .15 : ph > .75 ? (1 - ph) / .25 : 1;
   const pix = (rows, x, y, rgb) => { ctx.fillStyle = `rgba(${rgb},${a.toFixed(2)})`; rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === 'x') ctx.fillRect(x + i, y + j, 1, 1); }); };

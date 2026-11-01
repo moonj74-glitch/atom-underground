@@ -301,3 +301,15 @@ function logHtml() {
     ['Wishes made', S.wishes || 0], ['Badges', S.cos.filter(c => BADGES[c]).length], ['Discovery Tokens', S.tokens]];
   return `<h3>Captain’s log</h3><dl class="caplog">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>`;
 }
+
+/* ---------- Mom checks in over the radio when the Captain has stood still for a while (a toast; nothing stops) ----------
+   At most once every few minutes, only in the world, never at the station (she's right there). */
+const MOM_CHECKINS = ['📻 Mom: Still there, Captain? Take all the time you need.',
+  '📻 Mom: Bro wants to know if you’ve tried pressing A on everything. He says it’s “being thorough.”',
+  '📻 Mom: Dad says the fox says hi. The fox did not actually say anything.',
+  '📻 Mom: If you’re stuck, the radio button has hints. No rush, though.'];
+const CHECKIN = { last: -Infinity, i: 0 };
+function momCheckin(idleMs, t) {
+  if (idleMs < 90000 || t - CHECKIN.last < 240000 || S.pos.map === 'station' || MODE !== 'world') return;
+  CHECKIN.last = t; toast(MOM_CHECKINS[CHECKIN.i++ % MOM_CHECKINS.length], 5200);
+}
