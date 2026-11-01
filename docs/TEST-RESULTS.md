@@ -1,4 +1,23 @@
-# Test results — build 2026-11-01-35d76b5
+# Test results — build 2026-11-01-74600d3
+
+**Status: integrated browser-tested candidate.** Not "ready for public release": that still needs Penny's playtest on a
+real iPhone/iPad and an independent review of the science and the new dialogue (docs/SCIENCE.md).
+
+* Source commit `74600d3`; title screen shows `build 2026-11-01-74600d3`. `index.html` SHA-256
+  `e87ada19ebd07696aea59dc5156f9991710a39a4e7f390d471239d6859ca9a30`, reproduced byte for byte from a fresh checkout.
+* What changed since 2026-11-01-35d76b5: `docs/CHANGES.md` items 62–65 (Captain's log, the Playtest stats fix, the dodge
+  marathon, the crew on the title screen).
+
+## Full run: 22 suites, 664 checks passed, 0 failed (`tests/all.sh` exit 0)
+
+As for 35d76b5 below, with `sims.js` now 19 checks (the dodge marathon from Bro's list: a cleared wave starts the next
+by itself and faster; five hits with No-damage on end the run after 1 wave; best 1 saved; story untouched; leaving from
+the run-over screen) and `crew.js` 45 (the Captain's log counts steps, rests and talks; the Playtest stats count all 118
+elements and say where the game is). The title screen with the crew was checked on iPhone SE and iPhone 13 screenshots.
+
+# Previous: build 2026-11-01-35d76b5 (1 November 2026)
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate.** Not "ready for public release": that still needs Penny's playtest on a
 real iPhone/iPad and an independent review of the science and the new dialogue (docs/SCIENCE.md).

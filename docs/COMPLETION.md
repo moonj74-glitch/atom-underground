@@ -101,6 +101,7 @@ the same Shrink Drive used since Phase Zero, run "the other way" (the grow pad).
 | Plant cell expedition | compare cells (mitochondria in both); photosynthesis balance; Tu and Turing cards | flags per step | act3.js |
 | Bacterium expedition | has/hasn't checklist; ribosomes without a nucleus | flags per step | act3.js |
 | Back home (Nov 1) | homecoming: Dad plays the song he saved; Mom, Dad and the Cuddle Fox have after-ending lines; the fox digs up Bro's lost slide; Dad plays requests; H, Na and Ne visit the garden; Drab's crate and Smog's filter grumble | foxSlide + badge in one grant | crew.js |
+| Dodge marathon (Nov 1) | in Bro's sims list: waves until five hits; best kept; badge at wave 10 | marathonBest; badge in one grant | sims.js |
 | Hologram sims (Oct 31) | ask Bro at the station → replay Drab, Smog or the Gloom Machine (the real fight); story untouched | first win per boss: badge + 20 tokens (simDrab / simSmog / simGloom) | sims.js |
 
 No required route ends at "coming soon", a placeholder, an inaccessible exit or an unimplemented boss:

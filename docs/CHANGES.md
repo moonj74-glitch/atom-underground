@@ -181,3 +181,13 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
     its atomic number) and says something in a speech bubble when you arrive somewhere, in its own voice for story
     friends and by family for everyone else.
 61. **Four new outfits**: lab coat, top hat, star cape and a space helmet (a Squish Cosmos classic), 80–150 tokens.
+
+# November 1, evening (build 2026-11-01-74600d3)
+
+62. **Captain's log** at the top of the Journal: time played, steps walked, elements met, shinies, villains beaten,
+    campfire rests and talks, wishes, badges, tokens. Steps are counted in flags.steps (capped at 999,999).
+63. Fix: the **Playtest tab** (and its "Copy notes" text) still said "Element friends: N of 6" and judged the mission by
+    the Phase Zero boss; it now counts all 118 elements and the 18 story friends and says where the game is.
+64. **Bro's dodge marathon** (in the hologram sims): dodge waves that chain and speed up; five hits end the run, even in
+    No-damage mode; the best run is kept (flags.marathonBest) and reaching wave 10 earns a badge.
+65. **The title screen** shows Mom, Dad and Bro under the Captain, the Cuddle Fox and Sodium.
