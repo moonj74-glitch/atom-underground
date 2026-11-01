@@ -85,6 +85,42 @@ const CAMP_TALKS = [
     ['bro', 'You finished a whole family on the periodic table! That’s going on the slide.'],
     ['dad', 'He’s going to need a second slide.'],
     ['bro', '…I have been thinking about a second slide.']] },
+  // middles of the acts and the expeditions (added later; each still keeps to its part of the story)
+  { id: 'ct18', title: 'Twins', when: f => f.minesArrive && !f.drabDone, lines: [
+    ['mom', 'The carbon twins have the same number of protons and different numbers of neutrons. Both are still carbon.'],
+    ['dad', 'Like me and my brother. Same family, different haircuts.'],
+    ['bro', 'You don’t have a brother.'],
+    ['dad', '…It was a hypothetical brother.']] },
+  { id: 'ct19', title: 'Market day', when: f => f.marketArrive && !f.drabDone, lines: [
+    ['bro', 'For the record, I bought nothing at the Material Market.'],
+    ['dad', 'He bought three things.'],
+    ['bro', 'Two things and a gift. The gift doesn’t count.'],
+    ['fox', '(The Cuddle Fox is wearing the gift. It is a very small hat.)']] },
+  { id: 'ct20', title: 'Never lost', when: f => f.worksArrive && !f.smogDone, lines: [
+    ['mom', 'Smog’s logs say atoms disappear in reactions. They don’t. They rearrange into new substances.'],
+    ['bro', 'Atoms: never lost, just rearranged. Like my socks.'],
+    ['dad', 'Your socks are definitely lost.']] },
+  { id: 'ct21', title: 'Chill', when: f => f.springsArrive && !f.smogDone, lines: [
+    ['mom', 'Neutralizing the acidic water helps. Stopping whatever makes it acidic matters even more.'],
+    ['Ca', 'Limestone, at your service.'],
+    ['dad', 'Calcium: the calming element.'],
+    ['Ca', 'I prefer “chill.”']] },
+  { id: 'ct22', title: 'The library', when: f => f.nucArrive && !f.gloomDone, lines: [
+    ['bro', 'A library inside a nucleus. Do they charge late fees?'],
+    ['mom', 'No borrowing at all. The instructions stay in the library; copies go out to do the work.'],
+    ['bro', 'Honestly, a great system.']] },
+  { id: 'ct23', title: 'The nickname', when: f => f.mitoArrive && !f.gloomDone, lines: [
+    ['dad', 'Everybody calls the mitochondria the powerhouse of the cell.'],
+    ['bro', 'Everybody.'],
+    ['mom', 'It’s a fair nickname. Just remember the rest of the cell is busy too.']] },
+  { id: 'ct24', title: 'Overachievers', when: f => f.plantArrive, lines: [
+    ['mom', 'Plant cells have chloroplasts AND mitochondria. Both, working side by side.'],
+    ['dad', 'Overachievers.'],
+    ['bro', 'I respect it.']] },
+  { id: 'ct25', title: 'Small but mighty', when: f => f.bactArrive, lines: [
+    ['bro', 'No nucleus, but it still has DNA. Respect.'],
+    ['dad', 'Small, and it still gets the job done. Like a good fox.'],
+    ['fox', '(The Cuddle Fox agrees completely.)']] },
 ];
 /* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
 function campTalk() {

@@ -32,9 +32,9 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   // the Journal keeps every talk heard, to read again
   await p.click('#hudMenu'); await p.click('.tabs [data-t=journal]'); await p.waitForTimeout(200);
   const jr = await p.textContent('#panel .tabbody');
-  check(/Campfire talks/.test(jr) && /2 of 17 heard/.test(jr) && await p.$('#panel [data-ct=ct1]') && await p.$('#panel [data-ct=ct2]') && !(await p.$('#panel [data-ct=ct3]')), 'Journal: “Campfire talks, 2 of 17 heard”, with the two heard talks to replay');
+  check(/Campfire talks/.test(jr) && new RegExp('2 of ' + (await ev(() => CAMP_TALKS.length)) + ' heard').test(jr) && await p.$('#panel [data-ct=ct1]') && await p.$('#panel [data-ct=ct2]') && !(await p.$('#panel [data-ct=ct3]')), 'Journal: “Campfire talks, 2 of N heard”, with the two heard talks to replay');
   const log = await ev(() => ({ txt: document.querySelector('#panel .caplog') ? document.querySelector('#panel .caplog').innerText : '', steps: +__au.S.flags.steps || 0 }));
-  check(/Steps walked/.test(log.txt) && log.steps > 5 && log.txt.includes(log.steps.toLocaleString()) && /Campfire talks heard\s*2 of 17/.test(log.txt), `Journal: the Captain’s log counts steps (${log.steps}), rests and talks`);
+  check(/Steps walked/.test(log.txt) && log.steps > 5 && log.txt.includes(log.steps.toLocaleString()) && /Campfire talks heard\s*2 of \d+/.test(log.txt), `Journal: the Captain’s log counts steps (${log.steps}), rests and talks`);
   await p.click('#panel [data-ct=ct2]'); await p.waitForTimeout(200);
   const again = await heard();
   check(again.some(([, s]) => /pencil core and a water model/.test(s)), 'replaying “The outpost” from the Journal plays it again');
