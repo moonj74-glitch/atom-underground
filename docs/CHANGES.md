@@ -365,3 +365,15 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      console error. It found none.
 116. **Title screen**: each player's button shows where that game is ("Campaign finished • 19 of 118 elements"), so a
      returning player, or brothers and sisters sharing a device, can see at a glance. Not shown for PIN-locked players.
+
+# November 2, very late (next build)
+
+117. **Bro's element of the day**: after the ending, Bro's hologram panel shows one element per calendar day (its Dex
+     fact, and whether the Captain has met it), a reason to come back tomorrow. All 118 come up in 118 days. Nothing
+     is saved.
+118. **docs/PLAYTEST.md**: a short guide for the real-device playtest (device checks, watching Penny play, jumping to
+     the newest content with a ready-made Save Code, the science review, reporting a problem).
+119. **Fixes from a sixth independent review**: Bro's station menu keeps three choices so it fits the smallest phone at
+     extra-large text; "every hydrogen atom has 1 proton" (was "1 protons", also in the Dex); the title's progress line
+     reads the save the game would load and shows nothing for a save locked with a PIN; the monkey test also opens the
+     Menu and Mom's radio and seeds the game's random numbers; the playtest guide says where the ready-made save starts.
