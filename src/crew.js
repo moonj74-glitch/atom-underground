@@ -231,3 +231,25 @@ function setBuddy(sym) {
   else { S.flags.buddy = e.n; toast(`${e.name} will walk with you.`); }
   buddyFollow(); saveGame();
 }
+
+/* ---------- the walking friend says something on arriving somewhere (a speech bubble; play doesn't stop) ----------
+   Story friends in their own voice; anyone else by family. Personality lines, not lessons. */
+const BUDDY_SAYS = {
+  H: 'I’m the simplest atom there is, and even I think this place is cool.', He: 'Hold on to me. I might float away.',
+  C: 'I could build so many things here.', O: 'Fresh place! Love it.', Ne: 'Darling, the lighting in here is a disaster.',
+  Na: 'Ooh! New place! Can we explore? Can we? Can we?', Cl: 'Hmph. It’ll do.', Ar: 'Calm. Quiet. Nice.',
+  Ga: 'Somebody should make a prediction about this place.', Mg: 'Still magnesium. Just checking.', Cu: 'Anything here need a wire?',
+  Fe: 'Strong. Steady. Exploring.', N: 'Smells a bit like air in here. That’s mostly me.', S: 'For the record, I didn’t make that smell.',
+  Ca: 'Need anything neutralized? Just asking.', Pt: 'Still here. Still exactly the same.', P: 'Somebody has to hold things together.', K: 'In! Out! Sorry. New places make me bouncy.',
+};
+const BUDDY_FAMILY = {
+  alkali: 'Anyone here want an electron? I have a spare!', alkaline: 'Two outer electrons, ready to go!', transition: 'Nice place. Very… sturdy.',
+  post: 'I like it here. Reminds me of home.', metalloid: 'A little bit metal, a little bit not. Like me.', nonmetal: 'Ooh, let’s look around!',
+  halogen: 'I have opinions about this place. Several.', noble: 'Lovely. I won’t react, but it’s lovely.', lanthanide: 'I don’t get out much. This is exciting!',
+  actinide: 'I don’t get out much. This is exciting!',
+};
+const BUBBLE = { text: '', until: 0 };
+function buddyArrive() {
+  const sym = buddySym(); if (!sym || !FOL.some(f => f.kind === 'buddy')) return;
+  BUBBLE.text = BUDDY_SAYS[sym] || BUDDY_FAMILY[BYSYM[sym].cat]; BUBBLE.until = performance.now() + 4200;
+}

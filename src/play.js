@@ -30,6 +30,7 @@ function loadMap(id, x, y, dir) {
     const [fx, fy] = [[x, y + 1], [x - 1, y], [x + 1, y], [x, y - 1]].find(([a, b]) => passable(a, b)) || [x, y];
     ['fox', 'dad'].forEach(kind => FOL.push({ kind, x: fx, y: fy, fx: fx * TS, fy: fy * TS }));
     buddyFollow(); // a friend chosen in the Dex walks behind Dad
+    buddyArrive();
   }
 }
 function cell(x, y) { return (y >= 0 && y < MAPH && x >= 0 && x < MAPW) ? GRID[y][x] : '#'; }
@@ -245,6 +246,7 @@ function drawOverlays(t) {
       dctx.strokeText('!', sx, sy - sc * 3 + b); dctx.fillText('!', sx, sy - sc * 3 + b);
     }
   });
+  fxBubble(dctx, performance.now());
   if (foxSeek && FOL[0]) {
     const [sx, sy] = scr(FOL[0].fx + 8, FOL[0].fy);
     dctx.font = `800 ${Math.round(sc * 6)}px "Baloo 2", system-ui, sans-serif`; dctx.fillStyle = '#ff9ee8'; dctx.strokeStyle = '#1b1030'; dctx.lineWidth = sc * .8;

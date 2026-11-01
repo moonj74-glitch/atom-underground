@@ -426,3 +426,21 @@ function fxBeaten(id) {
   document.body.appendChild(b);
   setTimeout(() => b.remove(), S.set.reduced ? 600 : 1300);
 }
+
+/* a speech bubble over the walking friend (crew.js buddyArrive), drawn at screen resolution so the words stay crisp */
+function fxBubble(c, t) {
+  if (typeof BUBBLE === 'undefined' || !BUBBLE.text || t > BUBBLE.until || MODE !== 'world') return;
+  const b = FOL.find(f => f.kind === 'buddy'); if (!b) return;
+  const sc = CAM.scale, [sx, sy] = scr(b.fx + 8, b.fy - 2), pad = 3 * sc, fs = Math.round(sc * 4.4);
+  c.save(); c.font = `700 ${fs}px "Atkinson Hyperlegible", system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const maxW = c.canvas.width * .62, words = BUBBLE.text.split(' '), lines = [''];
+  words.forEach(w => { const tryL = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + w : w; if (c.measureText(tryL).width > maxW && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = tryL; });
+  const w = Math.max(...lines.map(l => c.measureText(l).width)) + pad * 2, h = lines.length * fs * 1.25 + pad * 1.4;
+  const x = Math.max(4, Math.min(c.canvas.width - w - 4, sx - w / 2)), y = Math.max(4, sy - h - 3 * sc);
+  const fade = Math.min(1, (BUBBLE.until - t) / 400);
+  c.globalAlpha = fade; c.fillStyle = '#ffffff'; c.strokeStyle = '#1b1030'; c.lineWidth = Math.max(1, sc * .6);
+  c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, 3 * sc); else c.rect(x, y, w, h); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(sx - 2 * sc, y + h); c.lineTo(sx, y + h + 3 * sc); c.lineTo(sx + 2 * sc, y + h); c.closePath(); c.fill();
+  c.fillStyle = '#1b1030'; lines.forEach((l, i) => c.fillText(l, x + w / 2, y + pad * .7 + fs * .62 + i * fs * 1.25));
+  c.restore();
+}
