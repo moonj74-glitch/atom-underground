@@ -24,7 +24,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   // ---- locked until the real boss is beaten
   await talkBro();
   const list = await ev(() => [...document.querySelectorAll('#panel [data-sim]')].map(b => ({ id: b.dataset.sim, off: b.disabled, txt: b.innerText })));
-  check(list.length === 3 && list.every(x => !x.off && /first win: badge \+ 20 tokens/.test(x.txt)), 'three sims offered (Drab, Smog, Gloom Machine), each new: “first win: badge + 20 tokens”');
+  check(list.length === 4 && list.every(x => !x.off && /first win: badge \+ 20 tokens/.test(x.txt)), 'four sims offered (the Grayout Eraser, Drab, Smog, the Gloom Machine), each new: “first win: badge + 20 tokens”');
   await ev(() => { __au.closePanel(true); __au.S.flags.gloomDone = false; openSims(); });
   check(await ev(() => document.querySelector('#panel [data-sim=gloom]').disabled && /beat the real one first/.test(document.querySelector('#panel [data-sim=gloom]').innerText)), 'a sim stays locked until its real boss is beaten');
   await ev(() => { __au.S.flags.gloomDone = true; __au.closePanel(true); openSims(); });
@@ -56,6 +56,19 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await p.click('#encSet'); await p.waitForSelector('#panel.on [data-k=leavesim]'); await p.click('#panel [data-k=leavesim]'); await p.waitForTimeout(250); await t.talkThrough();
   const left = await ev(() => ({ mode: __au.MODE, tokens: __au.S.tokens, sim: SIM, gloomSim: __au.S.cos.includes('sim-gloom'), finale: document.querySelector('#credits, .credits') ? 'credits' : '' }));
   check(left.mode === 'world' && left.tokens === after.tokens && left.sim === null && !left.gloomSim, 'Leave the sim: back at the station, no reward, nothing changed');
+
+  // ---- the Grayout Eraser sim (added Nov 2), played with the real buttons
+  const tokE = await ev(() => __au.S.tokens);
+  await talkBro();
+  await p.click('#panel [data-sim=eraser]'); await p.waitForTimeout(200); await t.talkThrough();
+  check(await t.mode() === 'enc' && await ev(() => __au.ENC.def.custom.name() === 'The Grayout Eraser' && SIM && SIM.id === 'eraser'), 'the Eraser sim starts the real Eraser fight');
+  await ev(() => { window.__heard = []; const o = window.say; window.say = (l, a) => { l.forEach(x => window.__heard.push(Array.isArray(x) ? x[1] : x.text)); return o(l, a); }; }); // record every line said from here
+  for (let i = 1; i <= 3; i++) { await t.cmd('scan'); await t.sub(`Scan crate ${i}`); await t.settle(); }
+  for (const n of [26, 29, 31]) { await t.cmd('act'); await p.click('#encSub button >> nth=0'); await t.pick(n); await t.settle(); }
+  for (let i = 0; i < 30 && await t.mode() !== 'world'; i++) { await t.talkThrough(1); await t.closeCards(); await p.waitForTimeout(80); }
+  const linesE = await ev(() => window.__heard);
+  const er = await ev(() => ({ mode: __au.MODE, tokens: __au.S.tokens, cos: __au.S.cos.includes('sim-eraser'), flag: __au.S.flags.simEraser, sim: SIM }));
+  check(er.mode === 'world' && linesE.some(l => /Sim complete/.test(l)) && !linesE.some(l => /pink crumb/.test(l)) && er.cos && er.flag === true && er.tokens === tokE + 20 && er.sim === null, `the Eraser sim won: “Sim complete!”, not the story's ending for the Eraser; badge + 20 tokens (${tokE} → ${er.tokens})`);
 
   // ---- a sim begun in one visit can't take over anything after leaving the game (A → title → A)
   await ev(() => { SIM = { id: 'drab', def: DRAB2_DEF, live: __au.activationScope() }; });

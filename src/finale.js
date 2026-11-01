@@ -100,6 +100,7 @@ function stationTravel() {
    save (grant). While a sim runs, the boss's own victory routine hands over to simWin(); the guard checks the player,
    the loaded game and the encounter, so a stale sim can never take over a real fight. */
 const SIMS = [
+  { id: 'eraser', name: 'The Grayout Eraser', where: 'Gray Factory floor', need: 'eraserDone', flag: 'simEraser', def: () => eraserDef() },
   { id: 'drab', name: 'Director Drab', where: 'Gray Factory', need: 'drabDone', flag: 'simDrab', def: () => DRAB2_DEF },
   { id: 'smog', name: 'Baron Von Smog', where: 'Refinery', need: 'smogDone', flag: 'simSmog', def: () => SMOG_DEF },
   { id: 'gloom', name: 'The Gloom Machine', where: 'Cell Center', need: 'gloomDone', flag: 'simGloom', def: () => GLOOM_DEF },

@@ -488,8 +488,12 @@ defArea('market', {
 /* ===================== DRAB'S GRAY FACTORY ===================== */
 function eraserFight() {
   if (S.flags.eraserDone) return;
+  startEncounter('eraser', eraserDef());
+}
+/* the fight's definition, a fresh one each time (the real fight and Bro's hologram sim) */
+function eraserDef() {
   const crates = [{ n: 26, s: 'Fe' }, { n: 29, s: 'Cu' }, { n: 31, s: 'Ga' }];
-  startEncounter('eraser', {
+  return {
     music: 'boss', pattern: 'flicker', col: '#ff8fb5',
     custom: {
       name: () => 'The Grayout Eraser', art: () => `<span class="sq big">${villainSVG('eraser')}</span>`,
@@ -511,9 +515,10 @@ function eraserFight() {
         if (c === 'mom') return encHint(['The Eraser can rub off a label, but not protons.', 'SCAN each crate, then ACT → Label crate and find its number.', 'Crate 1 has 26 protons (Fe, iron). Crate 2 has 29 (Cu, copper). Crate 3 has 31 (Ga, gallium).']);
       },
     },
-  });
+  };
 }
 function eraserWin() {
+  if (simActive('eraser')) return simWin();
   grant({ flags: { eraserDone: true }, tokens: 10, once: 'eraserReward' }, () => endEncounter(() => say([['eraser', 'My smudges! They don’t WORK on protons!'], ['sign', 'The Grayout Eraser rubs itself into a tiny pink crumb and rolls under a conveyor belt. Defeated.'], ['mom', 'Drab’s control room is at the top of the factory. Rest first if you need to.']], () => { buildEnts(); updateObjective(); })));
 }
 const DRAB2 = { scan: 'Scan Falsifier', jobs: 'Job Assigner', press: 'Stamp Press' };
