@@ -366,3 +366,4 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 .goals li.done b{color:var(--mint)}
 .goals,.quests{list-style:none;padding-left:0}
 .plb{flex-direction:column;gap:0;line-height:1.15}.plb .plsub{font:600 .72rem/1.2 var(--body);opacity:.75}
+.sizes{margin:6px 0 4px}.szr{margin:0 0 8px}.szt{position:relative;height:8px;margin-top:3px;border-radius:4px;background:rgba(255,255,255,.08)}.szt i{position:absolute;top:0;bottom:0;border-radius:4px;min-width:5px}.szt::after{content:'';position:absolute;left:33.33%;top:-3px;bottom:-3px;border-left:1px dashed rgba(255,255,255,.45)}.szax{position:relative;height:1.4em;margin:2px 4px 0 0;font-size:.7em;opacity:.75}.szax span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.szax span:first-child{transform:none}.szax span:last-child{transform:translateX(-100%)}

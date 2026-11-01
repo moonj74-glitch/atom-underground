@@ -514,14 +514,34 @@ function tabJournal(tb) {
     ${campHtml()}
     ${postcardsHtml()}
     <h3>Cell Atlas</h3><p class="tiny muted">Cell parts you’ve repaired or explored.</p><div class="atlas">${ATLAS.map(a => { const got = S.flags[a.flag]; return `<div class="card ${got ? '' : 'no'}"><b>${got ? esc(a.name) : '???'}</b><p class="tiny">${got ? esc(a.desc) : 'Not found yet.'}</p>${got ? `<p class="tiny muted">${esc(a.where)}</p>` : ''}</div>`; }).join('')}</div>
+    ${sizesHtml()}
     <h3>How this game models science</h3>${MODEL_NOTES.map(([t, d]) => `<details><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join('')}`;
   const a = $('[data-k=again]', tb); if (a) a.onclick = () => { const id = $('.relearn', tb).value; closePanel(true); openLesson(id, () => { }); };
   $$('[data-ct]', tb).forEach(b => b.onclick = () => replayCamp(b.dataset.ct, () => openMenu('journal')));
   drawPostcards(tb);
   journalJump(tb);
 }
+/* the Journal's size lineup: every cell the Captain has visited on one ruler, from a micrometer to a meter, where each
+   step is ten times the one before (sizes as on the Shrink Drive screens; see docs/SCIENCE.md) */
+const CELL_SIZES = [
+  { need: 'bactArrive', name: 'Bacterium', lo: 1, hi: 2, text: '1 to 2 µm long', col: '#3ab8a8' },
+  { need: 'yeastArrive', name: 'Yeast cell', lo: 5, hi: 10, text: '5 to 10 µm across', col: '#d0a650' },
+  { need: 'bloodArrive', name: 'Red blood cell', lo: 7, hi: 8, text: '7 to 8 µm across', col: '#d8384e' },
+  { need: 'plantArrive', name: 'Leaf cell', lo: 20, hi: 100, text: '20 to 100 µm long', col: '#3aa84a' },
+  { need: 'cheekArrive', name: 'Cheek cell', lo: 40, hi: 60, text: 'about 40 to 60 µm across', col: '#5a7ae0' },
+  { need: 'pondArrive', name: 'Paramecium', lo: 200, hi: 300, text: '0.2 to 0.3 mm long', col: '#7ac4b8' },
+  { need: 'muscleArrive', name: 'Muscle fiber', lo: 1000, hi: 300000, text: 'millimeters to tens of centimeters long', col: '#b0405a' },
+  { need: 'nerveArrive', name: 'Nerve cell', lo: 500000, hi: 1000000, text: 'its axon down the arm: up to about a meter', col: '#7a5ad0' }];
+const SIZE_TICKS = ['1 µm', '10 µm', '0.1 mm', '1 mm', '1 cm', '10 cm', '1 m'];
+function sizesHtml() {
+  const got = CELL_SIZES.filter(c => S.flags[c.need]); if (!got.length) return '';
+  const at = v => (Math.log10(v) / 6 * 100).toFixed(2);
+  return `<h3>Cell sizes</h3><p class="tiny muted">Every cell you’ve visited, on one ruler (${got.length} of ${CELL_SIZES.length}). Each step along it is ten times bigger than the one before. The dashed line is about the smallest thing you can see without a microscope (0.1 mm).</p>
+    <div class="sizes">${got.map(c => `<div class="szr"><div><b>${esc(c.name)}</b> <span class="tiny muted">${esc(c.text)}</span></div><div class="szt" aria-hidden="true"><i style="left:${at(c.lo)}%;width:${(at(c.hi) - at(c.lo)).toFixed(2)}%;background:${c.col}"></i></div></div>`).join('')}
+    <div class="szax" aria-hidden="true">${SIZE_TICKS.map((l, i) => `<span style="left:${(i / 6 * 100).toFixed(2)}%">${l}</span>`).join('')}</div></div>`;
+}
 /* the Journal grows long after the campaign, so a row of links at the top jumps to each section */
-const JUMP_NAMES = { 'Captain’s log': 'Log', 'Goals': 'Goals', 'Element families': 'Families', 'Side quests': 'Quests', 'Campfire talks': 'Talks', 'How this game models science': 'Science' };
+const JUMP_NAMES = { 'Captain’s log': 'Log', 'Goals': 'Goals', 'Cell sizes': 'Sizes', 'Element families': 'Families', 'Side quests': 'Quests', 'Campfire talks': 'Talks', 'How this game models science': 'Science' };
 function journalJump(tb) {
   const hs = $$('h3', tb); if (hs.length < 4) return;
   const nav = document.createElement('nav'); nav.className = 'jump'; nav.setAttribute('aria-label', 'Journal sections');
