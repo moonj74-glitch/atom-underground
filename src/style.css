@@ -336,3 +336,11 @@ body.reduced .ti-sky i,.ti-sky.still i{animation:none;opacity:.22;bottom:auto;to
 body.reduced #encArt .sq{animation:none}
 @media (prefers-reduced-motion:reduce){#encArt .sq{animation:none}}
 .pt.famdone{box-shadow:inset 0 0 0 2px #ffd23f}
+
+/* postcards in the Journal (crew.js) */
+.cards-pc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:.4em 0 1em}
+.pc{margin:0;background:#fff8ec;color:#2a1b3d;border-radius:8px;padding:6px 6px 8px;box-shadow:0 4px 12px rgba(0,0,0,.35);transform:rotate(-1deg)}
+.pc:nth-child(2n){transform:rotate(1.2deg)}
+.pc canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:4px}
+.pc figcaption{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:.85em}.pc figcaption i{font-style:normal;opacity:.7}
+body.reduced .pc,body.reduced .pc:nth-child(2n){transform:none}

@@ -313,3 +313,39 @@ function momCheckin(idleMs, t) {
   if (idleMs < 90000 || t - CHECKIN.last < 240000 || S.pos.map === 'station' || MODE !== 'world') return;
   CHECKIN.last = t; toast(MOM_CHECKINS[CHECKIN.i++ % MOM_CHECKINS.length], 5200);
 }
+
+/* ---------- postcards: after each victory the Journal gets a pixel snapshot of that place as it looks now, with the
+   crew in it and a short note from one of them. Drawn on demand from the area's own tiles. ---------- */
+const POSTCARDS = [
+  { id: 'town', need: 'bossDone', map: 'town', who: 'mom', note: 'Tag Town, everyone in their own colors again. Even the rocks.' },
+  { id: 'factory', need: 'drabDone', map: 'factory', who: 'bro', note: 'The factory prints name tags in every color now. I asked for a plaid one.' },
+  { id: 'marsh', need: 'smogDone', map: 'marsh', who: 'dad', note: 'Wish you were here. Wait, you WERE here. The marsh is clear!' },
+  { id: 'core', need: 'gloomDone', map: 'core', who: 'mom', note: 'One cell, saved. The earthworm says thanks (probably).' },
+  { id: 'plant', need: 'plantArrive', map: 'plant', who: 'dad', note: 'A leaf cell, all green and busy. I tried to play along with it.' },
+  { id: 'bact', need: 'bactArrive', map: 'bact', who: 'bro', note: 'Tiny, no nucleus, full of DNA. I’m putting it on a slide.' },
+];
+function postcardsHtml() {
+  const got = POSTCARDS.filter(c => S.flags[c.need]);
+  if (!got.length) return '';
+  return `<h3>Postcards</h3><div class="cards-pc">${got.map(c => `<figure class="pc"><canvas data-pc="${c.id}" width="192" height="112" aria-label="Postcard from ${esc((MAPS[c.map] || {}).name || c.map)}"></canvas><figcaption><b>${esc((MAPS[c.map] || {}).name || c.map)}</b><span>${esc(c.note)}<i> — ${esc(whoName(c.who))}</i></span></figcaption></figure>`).join('')}</div>`;
+}
+function drawPostcards(root) {
+  $$('canvas[data-pc]', root).forEach(cv => {
+    const c = POSTCARDS.find(x => x.id === cv.dataset.pc), M = MAPS[c.map]; if (!M) return;
+    const g = areaRows(c.map, S.flags), H = g.length, W = g[0].length, cw = 12, ch = 7;
+    const A = AREAS[c.map], cx = Math.max(0, Math.min(W - cw, Math.round(W / 2 - cw / 2))), cy = Math.max(0, Math.min(H - ch, Math.round(H / 2 - ch / 2)));
+    const lo = document.createElement('canvas'); lo.width = cw * TS; lo.height = ch * TS; const x = lo.getContext('2d');
+    const keepG = GRID, keepW = MAPW, keepH = MAPH; GRID = g; MAPW = W; MAPH = H; // drawTile reads neighbours through cell()
+    try { for (let y = 0; y < ch; y++) for (let xx = 0; xx < cw; xx++) drawTile(x, g[cy + y][cx + xx], cx + xx, cy + y, xx * TS, y * TS, M.theme, 0, cell(cx + xx, cy + y + 1)); }
+    finally { GRID = keepG; MAPW = keepW; MAPH = keepH; }
+    // the crew, posing on the open floor nearest the middle (fox, Captain, Dad side by side)
+    const open = (xx, yy) => yy >= 0 && yy < ch && xx >= 0 && xx < cw && !SOLID.has(g[cy + yy][cx + xx]);
+    let spot = [5, 3], best = 1e9;
+    for (let yy = 0; yy < ch; yy++) for (let xx = 1; xx < cw - 1; xx++) if (open(xx - 1, yy) && open(xx, yy) && open(xx + 1, yy)) { const d = Math.abs(xx - 5.5) + Math.abs(yy - 3) * 1.5; if (d < best) { best = d; spot = [xx, yy]; } }
+    const px = spot[0] * TS, py = spot[1] * TS;
+    drawSprite(x, SPR.personDown, px, py, capPal(), false); fxCrew(x, 'cap', 'down', px, py, false);
+    drawSprite(x, SPR.personDown, px + 16, py, PALS.dad, false); fxCrew(x, 'dad', 'down', px + 16, py, false);
+    drawSprite(x, SPR.fox, px - 15, py + 4, PALS.fox, false);
+    const o = cv.getContext('2d'); o.imageSmoothingEnabled = false; o.drawImage(lo, 0, 0, cv.width, cv.height);
+  });
+}

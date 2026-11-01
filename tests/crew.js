@@ -84,6 +84,10 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   const id2 = await ev(() => __au.S.id);
   await ev(id => { const k = 'atomUnderground.player.' + id, s = JSON.parse(localStorage.getItem(k)); s.pos = { map: 'station', x: 7, y: 6, dir: 'up' }; localStorage.setItem(k, JSON.stringify(s)); }, id2);
   await t.reloadPick();
+  await p.click('#hudMenu'); await p.click('.tabs [data-t=journal]'); await p.waitForTimeout(300);
+  const pcs = await ev(() => [...document.querySelectorAll('#panel .pc canvas')].map(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let lit = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) lit++; return c.dataset.pc + ':' + (lit > c.width * c.height * .9 ? 'drawn' : 'empty'); }).join());
+  check(pcs === 'town:drawn,factory:drawn,marsh:drawn,core:drawn,plant:drawn,bact:drawn', `Journal postcards after the whole campaign: ${pcs}`);
+  await ev(() => __au.closePanel(true));
   check(await t.use(3, 5), 'walked to Mom'); const mom = await heard(); await t.talkThrough();
   check(mom.length && /garden’s greener|radio on|still in your Dex|hologram sims/.test(mom[0][1]), `Mom has something new to say after the ending (“${(mom[0] || [])[1]}”)`);
   check(await ev(() => ENTS.find(e => e.id === 'fox').mark()), 'after the ending the Cuddle Fox has a “!”');
