@@ -416,7 +416,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-01-d3f70c5';
+<script>const BUILD_ID = '2026-11-01-94c5bc6';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -2539,7 +2539,7 @@ function render(t) {
   FOL.forEach(fo => { if (fo.kind !== 'buddy') fxShadow(lctx, Math.round(fo.fx - cx + ox), Math.round(fo.fy - cy + oy), fo.kind === 'fox' ? 10 : 12); });
   if (S.style === 'rockstar') fxShadow(lctx, Math.round(P.fx - cx + ox), Math.round(P.fy - cy + oy), 12);
   fxDust(lctx, t, theme, cx, cy, ox, oy);
-  const AF = AREAS[S.pos.map]; if (AF && AF.fx) AF.fx(lctx, t, cx, cy, ox, oy); // an area's own moving picture on the floor (the nerve signal), under everyone
+  const AF = AREAS[S.pos.map] || MAPS[S.pos.map]; if (AF && AF.fx) AF.fx(lctx, t, cx, cy, ox, oy); // a map's own picture under everyone (the nerve signal, the station's trophy wall)
   // actors sorted by y
   const actors = [];
   ENTS.forEach(e => { if (!e.hidden) actors.push({ y: e.y * TS, draw: () => drawEnt(e, t) }); });
@@ -6626,6 +6626,13 @@ defArea('cheek', {
   hints: f => !f.cheekSortDone ? ['The comparison board is on the left.', 'Plant cells have mitochondria too.', 'Both: nucleus, membrane, mitochondria. Plant: wall, chloroplasts, large vacuole. Cheek: flat and scale-like.'] : !f.cheekStainDone ? ['The stain console is on the right.', 'Without stain, cells are almost see-through.', 'To make the nucleus easy to see: the stain clings to DNA, so the nucleus turns dark blue.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the drop of stain, or to the bacteria.', 'Walk left to the exit.'],
 });
 
+// where the family trips simplify (shown in the Journal's "How this game models science")
+MODEL_NOTES.push(
+  ['Red blood cells', 'The expedition shows a human red blood cell. A mature one in a mammal has no nucleus, but birds, reptiles, amphibians and fish keep the nucleus in theirs.'],
+  ['Muscle fibers', 'The muscle expedition shows skeletal muscle, the kind you move on purpose, with many nuclei in each long cell. Heart muscle and the smooth muscle in your stomach are built differently.'],
+  ['Nerve signals', 'The nerve expedition shows sodium rushing in and potassium flowing out, patch by patch, and chemical messengers crossing the gap. Real signals involve more kinds of channels, and at a few connections the signal crosses electrically instead.'],
+  ['Map sizes', 'Expedition maps are squeezed to fit a screen. A real axon can be a meter long, and a real cell holds far more parts than any map can show.']);
+
 Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });
 Object.assign(LESSON_REVIEW, {
   life: ['<p>Carbon is in living and nonliving things: diamonds, graphite and carbon dioxide have it too. Being carbon doesn’t make something alive. Living things are made of cells, built from carbohydrates, lipids, proteins and nucleic acids, plus water and ions, all working together.</p>'],
@@ -7293,6 +7300,30 @@ function drawPostcards(root) {
     const o = cv.getContext('2d'); o.imageSmoothingEnabled = false; o.drawImage(lo, 0, 0, cv.width, cv.height);
   });
 }
+
+/* ---------- the trophy wall: four picture frames on the station wall between the flowerbeds fill in as mementos are
+   earned (Bro's first slide, the party photo, Bro's cheek slide, the family tour). Facing a frame and pressing A reads
+   it (station SIGNS); the pictures are drawn each frame by MAPS.station.fx. Nothing new is saved. ---------- */
+const TROPHIES = [
+  { x: 6, has: () => !!S.flags.foxSlide, pic: 'slide', text: 'Bro’s first slide, framed: “ATOMS: they’re small.” Still accurate.' },
+  { x: 7, has: () => !!S.flags.partyDone, pic: 'party', text: 'The group photo from Tag Square: “A Noble Evening,” starring the Captain. Neon signed it twice.' },
+  { x: 8, has: () => S.cos.includes('cheekex'), pic: 'cheek', text: 'Bro’s cheek, on a slide, framed: “CELLS: they’re also small.”' },
+  { x: 9, has: () => S.cos.includes('familytour'), pic: 'family', text: 'A collage: Dad’s blood, Dad’s muscle, Mom’s nerve and Bro’s cheek. The family, cell by cell.' },
+];
+TROPHIES.forEach(T => { SIGNS.station[T.x + ',0'] = () => T.has() ? T.text : 'An empty picture frame. Mom is saving this spot for something.'; });
+MAPS.station.fx = (c, t, cx, cy, ox, oy) => {
+  TROPHIES.forEach(T => {
+    const x = T.x * TS - cx + ox + 3, y = -cy + oy + 6, on = T.has();
+    c.fillStyle = on ? '#d8b050' : 'rgba(216,176,80,.35)'; c.fillRect(x, y, 10, 9);
+    c.fillStyle = on ? '#fff8e8' : 'rgba(20,14,40,.6)'; c.fillRect(x + 1, y + 1, 8, 7);
+    if (!on) return;
+    const R = (col, a, b, w, h) => { c.fillStyle = col; c.fillRect(x + 1 + a, y + 1 + b, w, h); };
+    if (T.pic === 'slide') { R('#8a8aa0', 1, 1, 6, 1); R('#b0b0c0', 1, 3, 5, 1); R('#b0b0c0', 1, 5, 4, 1); }
+    if (T.pic === 'party') { R('#3a2a55', 0, 0, 8, 7); [['#ff6a2e', 3, 1], ['#5fd0ff', 1, 3], ['#9b6bff', 5, 3], ['#9fd640', 2, 5], ['#ff5d6c', 6, 5]].forEach(([col, a, b]) => R(col, a, b, 2, 2)); R('#ffd23f', 0, 0, 8, 1); }
+    if (T.pic === 'cheek') { R('#c8d4ff', 1, 1, 6, 5); R('#2a3a9a', 3, 2, 2, 2); }
+    if (T.pic === 'family') { [['#d8384e', 0, 1], ['#e8a0ac', 4, 1], ['#7a70c0', 0, 4], ['#5a6aa8', 4, 4]].forEach(([col, a, b]) => R(col, a, b, 3, 2)); }
+  });
+};
 
 /* ===================== ATOM UNDERGROUND — SIDE QUESTS ===================== */
 /* Three small optional errands, one per act, open once that act's villain is beaten: someone asks the Captain for help,

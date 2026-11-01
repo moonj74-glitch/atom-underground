@@ -1,4 +1,51 @@
-# Test results — build 2026-11-01-d3f70c5
+# Test results — build 2026-11-01-94c5bc6
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `94c5bc6`; title screen shows `build 2026-11-01-94c5bc6`. `index.html` SHA-256
+  `e7f2c1fa1288e7119276a805dafee06a688f170f218d647544d5f5cf0a893989`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-01-94c5bc6 python3 build.py`).
+* What changed since d3f70c5: `docs/CHANGES.md` items 113–114 (a trophy wall at the station; four new notes in "How this game models science").
+
+## Full run: 29 suites, 849 checks passed, 0 failed (35 min 31 s, `tests/all.sh` exit 0)
+
+`flair.js` checks the trophy wall (four empty frames, then Bro's first slide, the party photo, his cheek slide and the family tour; facing the wall and pressing A reads a frame); `blood.js` checks the four new model notes. Other suites as for d3f70c5.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 25 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 51 |
+| side quests | 16 |
+| the party after the ending | 41 |
+| emotes and act title cards | 28 |
+| red blood cell expedition | 24 |
+| muscle fiber expedition | 19 |
+| nerve cell expedition | 24 |
+| cheek cell expedition | 21 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-01-d3f70c5
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 

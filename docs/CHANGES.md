@@ -349,7 +349,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      the station objective says "You've done it all" when nothing is left; the cheek cell gets a size on the Shrink
      Drive screen.
 
-# November 2, later still (next build)
+# November 2, later still (build 2026-11-01-94c5bc6)
 
 113. **A trophy wall at the station**: four picture frames on the wall between the flowerbeds fill in as mementos are
      earned (Bro's first slide, the party photo, Bro's cheek slide, the family tour); facing one and pressing A reads it.
