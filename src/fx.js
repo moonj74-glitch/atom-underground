@@ -131,6 +131,7 @@ function fxKind(theme) {
     case 'cell': case 'nucleus': case 'mito': return f.gloomDone ? 'vesicle:255,225,245' : 'vesicle:180,160,175';
     case 'plant': return 'mote:200,255,170';
     case 'bact': return 'bubble';
+    case 'blood': return 'mote:255,200,210';
   }
   return null;
 }

@@ -386,6 +386,7 @@ const POSTCARDS = [
   { id: 'core', need: 'gloomDone', map: 'core', who: 'mom', note: 'One cell, saved. The earthworm says thanks (probably).' },
   { id: 'plant', need: 'plantArrive', map: 'plant', who: 'dad', note: 'A leaf cell, all green and busy. I tried to play along with it.' },
   { id: 'bact', need: 'bactArrive', map: 'bact', who: 'bro', note: 'Tiny, no nucleus, full of DNA. I’m putting it on a slide.' },
+  { id: 'blood', need: 'bloodArrive', map: 'blood', who: 'dad', note: 'My blood, my cell, my guitar-string injury. Worth it.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];
 function postcardsHtml() {

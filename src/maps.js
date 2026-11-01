@@ -14,10 +14,11 @@ Object.assign(THEMES, {
   mito: { floor: '#7a4a2e', floor2: '#845235', wall: '#2a160a', wallFace: '#4a2a16', line: '#b07a4e' },
   plant: { floor: '#3f6e3a', floor2: '#467842', wall: '#123014', wallFace: '#285a26', line: '#6aa55e' },
   bact: { floor: '#2f6a6e', floor2: '#357478', wall: '#0f2a2c', wallFace: '#1f4c50', line: '#5aa6aa' },
+  blood: { floor: '#7a2a36', floor2: '#84303c', wall: '#3a0c14', wallFace: '#5a1a24', line: '#b85a66' },
   garden: { floor: '#2c3266', floor2: '#343b78', wall: '#141838', wallFace: '#232a5c', line: '#3e4688' },
   gate: { floor: '#3a3a48', floor2: '#424252', wall: '#121218', wallFace: '#2a2a36', line: '#5a5a70' },
 });
-'mZXprvyORnaL~CVDtWQheiM'.split('').forEach(ch => SOLID.add(ch));
+'mZXprvyORnaL~CVDtWQheiMY'.split('').forEach(ch => SOLID.add(ch));
 /* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
 const CELLISH = ['cell', 'nucleus', 'mito'];
 /* an organelle tile that joins its neighbours of the same kind into one body: rounded outer corners and a membrane on
@@ -60,7 +61,12 @@ const TILE_EXT = {
   'n': (c, R, floor, h, t, th) => { const lit = S.flags.gloomDone || th === 'plant' || th === 'bact'; R(th === 'plant' ? '#1e5a20' : th === 'bact' ? '#1f5a5a' : '#5a1c4a', 0, 0, 16, 16); R(lit ? '#ffd76a' : '#a06a90', 0, 3, 16, 2); R(lit ? '#ffd76a' : '#a06a90', 0, 11, 16, 2); for (let i = 0; i < 4; i++) R('#2a0f20', i * 4 + 1, 6, 2, 4); },
   'V': (c, R, floor) => { floor(); R('#5b514b', 6, 6, 4, 10); R(S.flags.smogDone ? '#4ac87a' : '#c0182a', 2, 2, 12, 4); R('#2a221e', 7, 3, 2, 2); },
   't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
-  'W': (c, R, floor, h, t, th) => { R(th === 'plant' ? '#6a8a3a' : '#2a6a5a', 0, 0, 16, 16); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 0, 16, 2); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 8, 16, 2); },
+  'W': (c, R, floor, h, t, th) => {
+    if (th === 'blood') { R('#a8384a', 0, 0, 16, 16); R('#c8586a', 0, 0, 16, 3); R('#8a2a3a', 0, 13, 16, 3); R('#e07a8a', (h * 12 | 0), 1, 3, 1); return; } // a soft membrane, no wall
+    R(th === 'plant' ? '#6a8a3a' : '#2a6a5a', 0, 0, 16, 16); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 0, 16, 2); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 8, 16, 2);
+  },
+  // hemoglobin, packed in: four subunits, each with its iron (gold) in the middle
+  'Y': (c, R, floor, h) => { floor(); for (const [x, y] of [[2, 2], [9, 2], [2, 9], [9, 9]]) { R('#d8384e', x + 1, y, 3, 5); R('#d8384e', x, y + 1, 5, 3); R('#f07888', x + 1, y + 1, 1, 1); R('#ffd76a', x + 2, y + 2, 1, 1); } },
   'Q': (c, R, floor, h, t) => { floor(); R('#1a3c6e', 1, 1, 14, 14); R('#5ae8ff', 3, 3, 10, 10); if (!S.set.reduced) R('#ffffff', 4 + ((t / 200 | 0) % 8), 7, 2, 2); },
   /* the Gloom Machine: riveted gray hulk with blinking red lights; after its defeat it cools down to one green light */
   'M': (c, R, floor, h, t, th) => { const on = !S.flags.gloomDone, k = S.set.reduced ? 0 : (t / 280 | 0) % 3; R('#2a2a34', 0, 0, 16, 16); R('#4a4a58', 1, 1, 14, 14); R('#6a6a7a', 1, 1, 14, 2); R('#1a1a24', 1, 13, 14, 2); R('#8a8a96', 2, 4, 1, 1); R('#8a8a96', 13, 4, 1, 1); R('#8a8a96', 2, 11, 1, 1); R('#8a8a96', 13, 11, 1, 1); R('#3a3a46', 4, 6, 8, 5); if (on) { R(k === (h * 3 | 0) ? '#ff4d4d' : '#7a2020', 5, 7, 2, 2); R(k === ((h * 3 | 0) + 1) % 3 ? '#ffd23f' : '#6a5a20', 9, 7, 2, 2); if (!S.set.reduced && h > .6) R('rgba(160,160,180,.7)', 6 + k, 0, 4, 1); } else R('#4ac87a', 7, 8, 2, 2); },

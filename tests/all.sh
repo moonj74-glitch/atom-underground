@@ -21,6 +21,7 @@ else
   run "side quests" node tests/quests.js
   run "the party after the ending" node tests/party.js
   run "emotes and act title cards" node tests/flair.js
+  run "red blood cell expedition" node tests/blood.js
   run regress node tests/regress.js
   run inputs node tests/inputs.js
   run "campaign from a new game" sh tests/campaign.sh

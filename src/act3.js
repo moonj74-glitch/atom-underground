@@ -74,10 +74,11 @@ function gatePad() {
 }
 function expeditionConsole() {
   const f = S.flags;
-  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell and a bacterium. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
+  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium and a red blood cell. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
   const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells.</p>
-    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil</small></button></div>`, 'lesson', null);
-  $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[to === 'plant' ? 'Plant cell' : 'Bacterium', to === 'plant' ? 'a leaf cell, often 20 to 100 micrometers long' : 'about 1 to 2 micrometers long, much smaller than the earthworm cell']]), () => arriveAt(to, to === 'plant' ? 1 : 1, to === 'plant' ? 7 : 6, 'right')); });
+    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)</small></button></div>`, 'lesson', null);
+  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6] };
+  $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k, T = TRIP[to]; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[T[0], T[1]]]), () => arriveAt(to, 1, T[2], 'right')); });
 }
 defArea('gate', {
   act: 2, name: 'The Carbon Gate', theme: 'gate', arrive: 'gateArrive', need: 'act2Done', camp: { x: 4, y: 10, dir: 'left' },
@@ -601,6 +602,56 @@ defArea('bact', {
   onArrive: () => say([['sign', 'A tiny, crowded space. No nucleus anywhere: the DNA just loops around in the middle.'], ['mom', 'A soil bacterium. Single-celled, and much smaller than the earthworm cell. What does it have? What doesn’t it?']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.bactSortDone) o.push('Fill in the bacterium checklist (west).'); if (!f.bactRiboDone) o.push('Check the ribosome console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
   hints: f => !f.bactSortDone ? ['The checklist console is on the left.', 'Is there a nucleus around the DNA? Are there mitochondria?', 'Has it: ribosomes, DNA, membrane, cell wall. Doesn’t: nucleus, mitochondria.'] : !f.bactRiboDone ? ['The ribosome console is on the right.', 'What builds proteins?', 'Yes: it copies DNA into RNA and its ribosomes build the proteins.'] : ['You’ve seen it all.', 'Walk back out the left side.', 'Take the exit on the left.'],
+});
+
+/* ---------- the third beacon: a red blood cell, from a drop of Dad's blood (he pricked his finger on a guitar string)
+   A mature human red blood cell: no nucleus, no mitochondria, no DNA, packed with hemoglobin, which carries oxygen from
+   the lungs to the body. Optional, after the ending, and not part of the Cell explorer badge (that stays the plant cell
+   and the bacterium). Flags bloodArrive, bloodSortDone, bloodO2Done; the "bloodex" badge comes with whichever of the two
+   activities is finished second, in the same save. ---------- */
+BADGES.bloodex = { icon: '◍', name: 'Red blood cell expedition' };
+function bloodGrant(flag, tokens, once) {
+  const both = flag === 'bloodSortDone' ? S.flags.bloodO2Done : S.flags.bloodSortDone;
+  grant({ flags: { [flag]: true }, tokens, once, cos: both ? ['bloodex'] : [] }, () => {
+    buildEnts(); updateObjective();
+    if (both) say([['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']]);
+  });
+}
+function bloodSort() {
+  if (S.flags.bloodSortDone) return say([['sign', 'RED BLOOD CELL CHECKLIST. Membrane: yes. Hemoglobin: packed full. Nucleus, mitochondria and DNA: gone.']]);
+  sortPuzzle({ eyebrow: 'Red blood cell expedition', title: 'What does a red blood cell keep?', prompt: 'A mature human red blood cell gives up a lot to make room. Sort each part.',
+    bins: [{ id: 'yes', label: 'It has this' }, { id: 'no', label: 'Gone by the time it’s mature' }],
+    items: [{ id: 'a', label: 'Cell membrane', sub: 'flexible enough to squeeze through tiny blood vessels', bin: 'yes' }, { id: 'b', label: 'Hemoglobin', sub: 'the protein that carries oxygen', bin: 'yes' },
+      { id: 'c', label: 'A nucleus', bin: 'no' }, { id: 'd', label: 'Mitochondria', bin: 'no' }, { id: 'e', label: 'DNA', bin: 'no' }],
+    hints: ['Look around: is there a nucleus anywhere? Any mitochondria?', 'A mature human red blood cell keeps its membrane and is packed with hemoglobin. Its nucleus and mitochondria are gone.', 'Has it: membrane, hemoglobin. Gone: nucleus, mitochondria, DNA.'],
+    explain: it => ({ a: 'Every cell has a membrane. This one is flexible enough to squeeze through the narrowest blood vessels.', b: 'It’s packed with hemoglobin: carrying oxygen is its whole job.', c: 'A mature human red blood cell has no nucleus. That leaves more room for hemoglobin.', d: 'No mitochondria! It gets its energy from glycolysis, in the cytoplasm, instead.', e: 'With no nucleus and no mitochondria, a mature red blood cell has no DNA at all. (A bacterium has no nucleus, but it does have DNA.)' })[it.id],
+    success: 'No nucleus, no mitochondria: more room for hemoglobin!',
+    onDone: () => bloodGrant('bloodSortDone', 10, 'bloodSortReward') });
+}
+function bloodOxygen() {
+  if (S.flags.bloodO2Done) return say([['sign', 'Hemoglobin picks up oxygen in the lungs and lets it go in the body’s tissues. Round and round.']]);
+  choicePanel({ eyebrow: 'Red blood cell expedition', title: 'Where does the oxygen go?', prompt: '<p>Each hemoglobin has four iron atoms, and each one can hold an oxygen molecule. Where does a red blood cell pick oxygen up, and where does it drop it off?</p>',
+    choices: [{ label: 'It makes its own oxygen and shares it around', why: 'Red blood cells don’t make oxygen. They carry it.' },
+      { label: 'It picks oxygen up in the body and drops it off in the lungs', why: 'Backwards! Oxygen comes into your body through the lungs.' },
+      { label: 'It picks oxygen up in the lungs and drops it off in the body’s tissues', ok: true, why: 'Right. In the lungs, hemoglobin picks up oxygen; in tissues that are using oxygen, it lets go.' }],
+    hints: ['Where does oxygen get into your body in the first place?', 'You breathe oxygen into your lungs. Cells all over your body use it.', 'It picks oxygen up in the lungs and drops it off in the body’s tissues.'],
+    onDone: () => bloodGrant('bloodO2Done', 5, 'bloodO2Reward') });
+}
+defArea('blood', {
+  act: 'Expedition', name: 'Red Blood Cell Expedition', theme: 'blood', arrive: 'bloodArrive', need: 'gloomDone', camp: { x: 3, y: 9, dir: 'right' },
+  rows: ['WWWWWWWWWWWWWWWWWWWWWWWW', 'W......................W', 'W..YY.....YY.....YY....W', 'W..YY.....YY.....YY....W', 'W....m............m....W', 'W......................W', '>..........s...........W', 'W....YY.........YY.....W', 'W....YY.........YY.....W', 'W.c.......m............W', 'W..YY...........YY.....W', 'W..YY...........YY.....W', 'W......................W', 'WWWWWWWWWWWWWWWWWWWWWWWW'],
+  start: { x: 1, y: 6 },
+  exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
+  signs: { '11,6': 'A HUMAN RED BLOOD CELL, from a drop of Dad’s blood. A single drop holds millions of these.' },
+  use: { '5,4': bloodSort, '18,4': bloodOxygen, '10,9': () => say([['sign', 'A red blood cell is a flexible disc, thinner in the middle, about 7 to 8 micrometers across. It can squeeze through blood vessels narrower than itself.'], ['sign', 'Blood is red because of heme, the iron-holding part of hemoglobin. It’s brightest red when it’s carrying oxygen.']]) },
+  tiles: { W: () => say([['sign', 'The cell membrane. No cell wall here: the membrane bends, so the cell can squeeze through.']]), Y: () => say([['sign', 'Hemoglobin, packed in everywhere. Each one has four little irons, each ready to hold an oxygen.']]) },
+  ents: (f, add) => {
+    add({ id: 'hemo', x: 14, y: 9, spr: 'blob', pal: blobPal('#e0405a', '#ffd0d8'), talk: () => say([['res', 'I’m a hemoglobin! There are millions of us packed in here. Oxygen on in the lungs, oxygen off in the body. Repeat, repeat, repeat.']]) });
+    if (S.friends.Fe && buddySym() !== 'Fe') add({ id: 'bloodFe', x: 8, y: 5, spr: 'blob', pal: blobPal(...FRIENDS.Fe.pix), label: 'Fe', name: FRIENDS.Fe.name, talk: () => say([['Fe', 'This is where I really shine. Every hemoglobin has four of me, and each one of me holds on to an oxygen.']]) });
+  },
+  onArrive: () => say([['sign', 'Everything is red and crowded. No nucleus, no mitochondria: just hemoglobin, packed in wall to wall.'], ['bro', 'This is a red blood cell from Dad. He pricked his finger on a guitar string, so I put a drop on a slide.'], ['dad', 'It was a very small drop. I’m fine. Totally fine.'], ['mom', 'A human red blood cell. Compare it with the earthworm cell: what has it kept, and what has it given up?']], () => updateObjective()),
+  objectives: f => { const o = []; if (!f.bloodSortDone) o.push('Fill in the red blood cell checklist (west).'); if (!f.bloodO2Done) o.push('Answer the oxygen console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
+  hints: f => !f.bloodSortDone ? ['The checklist console is on the left.', 'Is there a nucleus anywhere? Any mitochondria?', 'Has it: membrane, hemoglobin. Gone: nucleus, mitochondria, DNA.'] : !f.bloodO2Done ? ['The oxygen console is on the right.', 'Where do you breathe oxygen in?', 'It picks oxygen up in the lungs and drops it off in the body’s tissues.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the hemoglobin, or to Iron.', 'Walk left to the exit.'],
 });
 
 Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });
