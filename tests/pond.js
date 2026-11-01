@@ -62,7 +62,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   check(await t.use(21, 6), 'walked to the bacterium'); const b = await heard();
   check(b.length && /oral groove/.test(b[0]), 'a bacterium from the rain barrel keeps clear of the oral groove');
   check(await t.use(9, 9), 'walked to Oxygen'); const o = await heard();
-  check(o.length && /^O\|.*two Hydrogens/.test(o[0]), 'Oxygen: “Every bit of water that seeps in has one of me and two Hydrogens”');
+  check(o.length && /^O\|.*two hydrogen atoms/.test(o[0]), 'Oxygen: “Every water molecule that seeps in is one of me and two hydrogen atoms”');
   const lines = await ev(() => 'WASOz'.split('').every(ch => typeof AREAS.pond.tiles[ch] === 'function'));
   check(lines, 'the cilia-fringed edge, the contractile and food vacuoles and both nuclei each have a line');
   check(await ev(e0 => JSON.stringify(EXPLORER) === e0, explorer0), 'the Cell explorer badge rules are unchanged');

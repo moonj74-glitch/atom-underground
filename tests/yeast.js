@@ -61,7 +61,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   check(await t.use(18, 7), 'walked to the sugar'); const sug = await heard();
   check(sug.length && /sugar molecule/.test(sug[0]), 'a sugar molecule from the flour has a word too');
   check(await t.use(11, 9), 'walked to Carbon'); const c = await heard();
-  check(c.length && /^C\|.*two Oxygens/.test(c[0]), 'Carbon: “Every carbon dioxide is one of me and two Oxygens”');
+  check(c.length && /^C\|.*two oxygen atoms/.test(c[0]), 'Carbon: “Every carbon dioxide molecule is one of me and two oxygen atoms”');
   const walls = await ev(() => { const out = {}; for (const ch of 'WUOhe') { const fn = AREAS.yeast.tiles[ch]; out[ch] = typeof fn === 'function'; } return out; });
   check(Object.values(walls).every(Boolean), 'the wall (bud scars), the dough, the nucleus, a mitochondrion and the vacuole each have a line');
   const bud2 = await ev(() => { let lines = []; const o = window.say; window.say = (l, a) => { lines = lines.concat(l.map(x => x[1])); }; AREAS.yeast.tiles.W(26, 6); AREAS.yeast.tiles.W(10, 0); AREAS.yeast.tiles.O(23, 8); window.say = o; return { lines, budO: GRID[8][23] === 'O' }; });

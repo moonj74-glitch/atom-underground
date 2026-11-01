@@ -142,7 +142,7 @@ const CAMP_TALKS = [
     ['dad', 'A franchise.'],
     ['mom', 'I’m framing both. Next to the fox’s muddy postcard.'],
     ['fox', '(The Cuddle Fox sniffs the second slide and sneezes.)']] },
-  { id: 'ct30', title: 'Bread day', when: (f, s) => s.cos.includes('yeastex'), lines: [ // once the yeast trip is finished (the bread is baked)
+  { id: 'ct30', title: 'Bread day', when: (f, s = S) => s.cos.includes('yeastex'), lines: [ // once the yeast trip is finished (the bread is baked)
     ['mom', 'The bread came out lovely. Thank you for checking on the yeast, Captain.'],
     ['dad', 'I had four slices. For science.'],
     ['bro', 'Fun fact: fungi are more closely related to us than to plants.'],
