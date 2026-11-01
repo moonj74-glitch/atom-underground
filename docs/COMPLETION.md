@@ -145,7 +145,9 @@ tests/areas.js checks every area's exits lead to real areas and every console, s
 ## Known limits and open items
 
 * Not yet played on a real iPhone or iPad. Phone-call audio recovery and real-device usability are untested.
-* Penny's playtest has not happened. Difficulty, pacing and reading load are unmeasured.
+* Penny's playtest has not happened. Difficulty, pacing and reading load are unmeasured. Everything added after the
+  ending on Nov 1–2 (the party, the four family expeditions, the hangouts, the trophy wall, the element of the day) has
+  only been played by the automated tests. `docs/PLAYTEST.md` is a short guide for that playtest.
 * Science claims are search-corroborated or textbook-level, not independently reviewed (docs/SCIENCE.md lists
   open questions).
 * Jason's unfinished "but…" about the cast is still open; nothing here resolves it.
