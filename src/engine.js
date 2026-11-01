@@ -131,7 +131,7 @@ function showNews(news, after) {
     if (!n) { if (after) after(); return; }
     if (n.k === 'friend') return openJoin(n.id, S.friends[n.id].shiny, next);
     if (n.k === 'lum') return showLum(n.id, next);
-    if (n.k === 'badge') { toast(`Badge unlocked: ${BADGES[n.id] ? BADGES[n.id].name : OUTFITS[n.id].name}`, 3200); return next(); }
+    if (n.k === 'badge') { toast(BADGES[n.id] ? `Badge unlocked: ${BADGES[n.id].name}` : `New outfit: ${OUTFITS[n.id].name}`, 3200); return next(); }
     if (n.k === 'item') { toast(`Added to your kit: ${ITEMS[n.id].name}`, 3000); return next(); }
     if (n.k === 'tokens') { toast(`+${n.n} Discovery Tokens`, 2600); return next(); }
     next();

@@ -109,10 +109,13 @@ function partyDance() {
 }
 function partyPhoto() {
   PARTY.flash = performance.now(); PARTY.here = true; SFX.ok();
-  grant({ flags: { partyDone: true }, cos: ['party'] }, () => {
+  const gift = !S.cos.includes('partyhat'); // the guest of honor gets a party hat (the same one Bro's workshop sells)
+  if (gift && !S.wear) S.wear = 'partyhat'; // put on straight away unless the Captain is already wearing something
+  grant({ flags: { partyDone: true }, cos: ['party', 'partyhat'] }, () => {
     buildEnts();
     say([['bro', 'Got it! It’s going in your Journal, under Postcards.'],
       ['Ne', 'Bravo, darling! The theater is open every night now, and Tag Town is keeping the decorations up.'],
+      ...(gift ? [['Ne', S.wear === 'partyhat' ? 'And a party hat for the guest of honor. It suits you, darling.' : 'And a party hat for the guest of honor. Bro’s workshop at the factory gate can swap it on whenever you like.']] : []),
       ['dad', 'Best gig I’ve ever played. Don’t tell the station garden.']]);
   });
 }

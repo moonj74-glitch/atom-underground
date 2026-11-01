@@ -78,6 +78,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await t.talkThrough(); await t.closeCards(); await t.talkThrough(); await p.waitForTimeout(200);
   const d1 = await disk();
   check(flash && d1.flags.partyDone === true && d1.cos.includes('party') && d1.cos.filter(c => c === 'party').length === 1, 'the group photo: a camera flash, then partyDone and the “Guest of honor” badge, saved together');
+  check(d1.cos.includes('partyhat') && d1.wear === 'partyhat', `Neon gives the guest of honor a party hat, worn straight away (wearing: ${d1.wear})`);
   check(await ev(() => ENTS.filter(e => e.dance).length === 11 && !ENTS.find(e => e.id === 'partyNe').mark()), 'everyone stays for the rest of the visit; Neon’s “!” is gone');
   check(await t.use(12, 5), 'talked to Neon again'); const ne2 = await lines(); await t.talkThrough();
   check(ne2.some(l => /Bravo/.test(l.text)) && (await disk()).cos.filter(c => c === 'party').length === 1, 'afterwards Neon just says bravo; no second badge');
