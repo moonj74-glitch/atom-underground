@@ -59,17 +59,27 @@ function fxFloor(R, theme, h, tx, ty) {
   }
 }
 
-/* shading where floor meets wall, and a bright edge where water meets land; worked out once per map, not every frame */
+/* shading where floor meets wall; on water, a bright edge where it meets land, foam along the other banks, darker water
+   in the middle of a pool, and now and then a glint on clean water. Worked out once per map, not every frame. */
 const FX_WALL = new Set(['#', 'X']), FX_WATER = new Set(['w', '~', 'e', 'a']);
-const FXE = { grid: null, key: '', top: [], left: [], right: [], water: [] };
-const FX_STYLE = { w1: FXA(.32), w2: FXA(.12), t1: FXD(.26), t2: FXD(.12), l: FXD(.16), r: FXD(.1) };
+const FXE = { grid: null, key: '', top: [], left: [], right: [], water: [], wb: [], wl: [], wr: [], deep: [], glint: [] };
+const FX_STYLE = { w1: FXA(.32), w2: FXA(.12), wb: FXA(.2), ws: FXA(.14), deep: FXD(.1), t1: FXD(.26), t2: FXD(.12), l: FXD(.16), r: FXD(.1) };
 function fxEdgeCache() {
   const key = MAPW + 'x' + MAPH + (S.flags.secretOpen ? 's' : '');
   if (FXE.grid === GRID && FXE.key === key) return FXE;
-  Object.assign(FXE, { grid: GRID, key, top: [], left: [], right: [], water: [] });
+  Object.assign(FXE, { grid: GRID, key, top: [], left: [], right: [], water: [], wb: [], wl: [], wr: [], deep: [], glint: [] });
   for (let y = 0; y < MAPH; y++) for (let x = 0; x < MAPW; x++) {
     const ch = GRID[y][x], px = x * TS, py = y * TS;
-    if (FX_WATER.has(ch)) { const up = cell(x, y - 1); if (!FX_WATER.has(up) && !FX_WALL.has(up)) FXE.water.push(px, py); continue; }
+    if (FX_WATER.has(ch)) {
+      const up = cell(x, y - 1), dn = cell(x, y + 1), lf = cell(x - 1, y), rt = cell(x + 1, y), W = c => FX_WATER.has(c);
+      if (!W(up) && !FX_WALL.has(up)) FXE.water.push(px, py);
+      if (!W(dn)) FXE.wb.push(px, py);
+      if (!W(lf)) FXE.wl.push(px, py);
+      if (!W(rt)) FXE.wr.push(px, py);
+      if (W(up) && W(dn) && W(lf) && W(rt)) FXE.deep.push(px, py);
+      FXE.glint.push(px, py, ch);
+      continue;
+    }
     if (SOLID.has(ch)) continue;
     if (FX_WALL.has(cell(x, y - 1))) FXE.top.push(px, py);
     if (FX_WALL.has(cell(x - 1, y))) FXE.left.push(px, py);
@@ -80,7 +90,20 @@ function fxEdgeCache() {
 function fxEdges(ctx, x0, y0, cx, cy, ox, oy) {
   const E = fxEdgeCache(), dx = ox - cx, dy = oy - cy, V = VIEW * TS;
   const draw = (list, style, x, y, w, h) => { ctx.fillStyle = style; for (let i = 0; i < list.length; i += 2) { const px = list[i] + dx, py = list[i + 1] + dy; if (px > -16 && py > -16 && px < V && py < V) ctx.fillRect(px + x, py + y, w, h); } };
+  draw(E.deep, FX_STYLE.deep, 0, 0, 16, 16);
   draw(E.water, FX_STYLE.w1, 0, 0, 16, 1); draw(E.water, FX_STYLE.w2, 0, 1, 16, 1);
+  draw(E.wb, FX_STYLE.wb, 0, 15, 16, 1); draw(E.wl, FX_STYLE.ws, 0, 0, 1, 16); draw(E.wr, FX_STYLE.ws, 15, 0, 1, 16);
+  if (!S.set.reduced) { // a glint now and then on clean water, each tile on its own rhythm
+    const t = performance.now(), th = MAPS[S.pos.map].theme, clean = { w: true, e: true, '~': recovered(th), a: !!S.flags.springsDone };
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    for (let i = 0; i < E.glint.length; i += 3) {
+      if (!clean[E.glint[i + 2]]) continue;
+      const px = E.glint[i] + dx, py = E.glint[i + 1] + dy; if (px < -16 || py < -16 || px >= V || py >= V) continue;
+      const h = (E.glint[i] * 7 + E.glint[i + 1] * 13) % 2600, k = (t + h * 1.7) % 2600; if (k > 260) continue;
+      const gx = px + 3 + (h % 10), gy = py + 3 + ((h >> 3) % 10);
+      ctx.fillRect(gx, gy, 2, 1); if (k > 80 && k < 180) { ctx.fillRect(gx + 1, gy - 1, 1, 3); ctx.fillRect(gx - 1, gy, 4, 1); }
+    }
+  }
   draw(E.top, FX_STYLE.t1, 0, 0, 16, 2); draw(E.top, FX_STYLE.t2, 0, 2, 16, 2);
   draw(E.left, FX_STYLE.l, 0, 0, 2, 16); draw(E.right, FX_STYLE.r, 14, 0, 2, 16);
 }
