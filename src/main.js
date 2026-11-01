@@ -9,6 +9,7 @@ function toTitle() {
   t.innerHTML = `<div class="ti-sky" aria-hidden="true">${sky}</div><div class="ti-in">
     <div class="logo"><span class="l1">Squish Cosmos</span><span class="l2">ATOM UNDERGROUND</span></div>
     <div class="ti-art">${squish({ id: 'captain' }, { size: 110, bob: true })}${squish(FOX, { size: 84, bob: true })}${squish({ id: 'el', ...FRIENDS.Na.spec }, { size: 70, bob: true })}</div>
+    <div class="ti-crew" aria-label="The crew: Mom, Dad and Bro">${['mom', 'dad', 'bro'].map(w => `<span>${squish({ id: w }, { size: 58 })}<i>${w === 'mom' ? 'Mom' : w === 'dad' ? 'Dad' : 'Bro'}</i></span>`).join('')}</div>
     <p class="tag">The villains got small. Time to follow them all the way down.</p>
     ${STORAGE_OK ? '' : '<p class="bad">This browser isn’t letting the game save (private browsing?). You can still play and use a Save Code to keep progress.</p>'}
     <div class="players">${list.map(p => `<div class="pl"><button class="btn big plb" data-id="${p.id}">${esc(p.name)}${p.pin || p.lock ? ' 🔒' : ''}</button><button class="btn ghost tiny del" data-id="${p.id}" aria-label="Delete ${esc(p.name)}">Delete</button></div>`).join('')}</div>
