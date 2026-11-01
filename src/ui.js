@@ -13,7 +13,12 @@ function setMode(m) {
 
 /* ---------- portraits ---------- */
 function capSquish(o = {}) { return S.style === 'rockstar' ? squish({ id: 'captain' }, o) : squish(CAPTAIN_SQUISH, o); }
-function portrait(who) {
+/* an element squish's mouth follows its line: open for an exclamation, "o" for a question, flat for a trailing "…" */
+function moodMouth(text) {
+  const s = String(text || '').trim().replace(/[”’"')\]]+$/, '');
+  return /!$/.test(s) ? 'open' : /\?$/.test(s) ? 'o' : /…$|\.\.\.$/.test(s) ? 'flat' : null;
+}
+function portrait(who, text) {
   if (who === 'cap') return capSquish();
   if (who === 'dad' || who === 'mom' || who === 'bro') return squish({ id: who });
   if (who === 'fox') return squish(FOX);
@@ -22,7 +27,7 @@ function portrait(who) {
   if (VILLAINS[who]) return `<span class="sq">${villainSVG(VILLAINS[who].art)}</span>`;
   if (who.startsWith('res')) { const tag = who.split(':')[1]; return squish({ id: 'res', shape: 'round', body: tag ? ['#8a8a92', '#d0d0d6'] : ['#ffb86b', '#ffe9cf'], eyes: tag ? 'sleepy' : 'happy', mouth: tag ? 'flat' : 'smile', f: tag ? ['label'] : [], label: tag || '' }); }
   const [k, mod] = who.split(':');
-  if (BYSYM[k]) { const sq = squish({ id: 'el', ...elSpec(k) }); return mod === 'shiny' || (S.friends[k] && S.friends[k].shiny) ? sq.replace('class="sq', 'class="sq shiny') : sq; }
+  if (BYSYM[k]) { const m = moodMouth(text), sq = squish(Object.assign({ id: 'el' }, elSpec(k), m ? { mouth: m } : {})); return mod === 'shiny' || (S.friends[k] && S.friends[k].shiny) ? sq.replace('class="sq', 'class="sq shiny') : sq; }
   return '';
 }
 /* villains who speak in later acts; art comes from the Squish Cosmos villain drawings */
@@ -68,7 +73,7 @@ function dlgNext() {
     return;
   }
   const prev = DLG.cur && DLG.cur.who, l = DLG.q.shift(); DLG.cur = l;
-  const pt = portrait(l.who);
+  const pt = portrait(l.who, l.text);
   // Mom (and Bro, except where he's standing with you) talk over the radio from the station
   const radio = (l.who === 'mom' && S.pos.map !== 'station') || (l.who === 'bro' && !['station', 'gate'].includes(S.pos.map));
   box.className = 'on' + (l.who === 'sign' ? ' sign' : '') + (radio && MODE !== 'title' ? ' radio' : '');
