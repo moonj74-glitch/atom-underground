@@ -180,7 +180,10 @@ function saveStage(f) { return f.finaleDone ? 'Campaign finished' : f.act2Done ?
 /* a line under each player's name on the title: where that game is (not for PIN-locked players; nothing if unreadable) */
 function playerLine(pl) {
   if (pl.pin || pl.lock) return '';
-  try { const s = JSON.parse(lsGet(SKEY(pl.id)) || 'null'); if (!s || !s.flags) return ''; return `${saveStage(s.flags)} • ${Object.keys(s.friends || {}).length} of 118 elements`; } catch (e) { return ''; }
+  const read = k => { try { const s = JSON.parse(lsGet(k)); return validState(s) ? s : null; } catch (e) { return null; } };
+  const s = read(SKEY(pl.id)) || read(BKEY(pl.id)); // the save the game would load (no toast here)
+  if (!s || s.lock) return '';
+  return `${saveStage(s.flags || {})} • ${Object.keys(s.friends || {}).length} of 118 elements`;
 }
 function saveSummary(p) {
   const n = Object.keys(p.friends || {}).length, f = p.flags || {};

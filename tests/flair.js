@@ -114,6 +114,7 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
     for (let i = 0; i < 118; i++) seen.add(dayElement(new Date(2026, 0, 1 + i)).sym);
     const shown = elementOfDay(a), txt = document.querySelector('#panel').textContent; __au.closePanel(true);
     return { ka, kb, kc, all: seen.size, shown, txt, met: !!__au.S.friends[ka] }; });
+  check(await ev(() => { openSims(); const b = document.querySelector('#panel [data-k=eod]'); const ok = !!b && b.textContent.includes(dayElement().name); __au.closePanel(true); return ok; }), 'Bro’s hologram panel has today’s element (his station menu keeps three choices, so it fits small phones)');
   check(eod.ka === eod.kb && eod.ka !== eod.kc && eod.all === 118 && eod.shown === eod.ka && eod.txt.includes('element of the day') && (eod.met ? /You’ve met this one/ : /Not met yet/).test(eod.txt), `Bro's element of the day (${eod.ka} today, ${eod.kc} tomorrow): the same all day, a new one each day, all 118 over 118 days, and whether it's been met`);
 
   // ---- the station's trophy wall
@@ -147,8 +148,11 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
 
   // ---- the title: each player's button says where that game is (PIN-locked players excepted)
   await ev(() => __au.toTitle()); await p.waitForTimeout(400);
-  const lines = await ev(() => { const out = {}; document.querySelectorAll('.plb').forEach(b => { out[b.dataset.id] = (b.querySelector('.plsub') || {}).textContent || ''; }); return { out, locked: playerLine({ id: 'x', lock: 'h' }) }; });
-  check(Object.values(lines.out).some(l => /Campaign finished • \d+ of 118 elements/.test(l)) && lines.locked === '', `the title shows each game's progress under the player's name (${Object.values(lines.out).join(' | ')}); none for a PIN-locked player`);
+  const lines = await ev(() => { const out = {}; document.querySelectorAll('.plb').forEach(b => { out[b.dataset.id] = (b.querySelector('.plsub') || {}).textContent || ''; });
+    const any = __au.plist()[0].id, s = JSON.parse(localStorage.getItem('atomUnderground.player.' + any)); s.lock = 'h'; localStorage.setItem('atomUnderground.player.zzlock', JSON.stringify(s));
+    const savedLock = playerLine({ id: 'zzlock' }); localStorage.removeItem('atomUnderground.player.zzlock');
+    return { out, locked: playerLine({ id: 'x', lock: 'h' }) + savedLock + playerLine({ id: 'nosuchplayer' }) }; });
+  check(Object.values(lines.out).some(l => /Campaign finished • \d+ of 118 elements/.test(l)) && lines.locked === '', `the title shows each game's progress under the player's name (${Object.values(lines.out).join(' | ')}); none for a PIN-locked player (locked in the list or in the save) or an unreadable save`);
   await p.click('.plb >> nth=-1'); await t.waitWorld(5000); await t.talkThrough();
 
   // ---- the Act II title card, on the first arrival in the marsh

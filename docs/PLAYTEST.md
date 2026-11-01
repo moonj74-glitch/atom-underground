@@ -35,16 +35,18 @@ real player can tell us. Allow two or three short sessions rather than one long 
 
 ## The newest content, without replaying the campaign
 
-The source zip has a Save Code for a finished game at `atom-underground-repo/tests/fixtures/act3-complete.txt`.
-Open that file, copy its text, then on the title choose **Load a Save Code**, paste it and start a new player from it.
-Then try:
+The source zip (`atom-underground-source.zip`, sent alongside the site zip) has a Save Code for a finished game at
+`atom-underground-repo/tests/fixtures/act3-complete.txt`. Open that file, copy its text, then on the title choose
+**Load a Save Code**, paste it and load it as a new player. The game opens inside the bacterium expedition: walk out the
+left exit to the Carbon Gate, then rest at Dad's campfire and travel to the Station Garden. Then try:
 
 * **The party**: Mom has a "!" at the station. Tag Town, Tag Square, talk to Neon.
 * **Six expeditions**: step on the station pad → Carbon Gate → the beacons (bottom right). The four new ones are the
   family trips: Dad's blood, Dad's muscle, Mom's nerve and Bro's cheek. Finishing all four earns the family tour badge.
-* **Hologram sims**: talk to Bro at the station (now including the Grayout Eraser).
+* **Hologram sims**: talk to Bro at the station (now including the Grayout Eraser). The same panel has Bro's element
+  of the day.
 * **After the ending**: friends hang out where you met them; Drab's old crate (the Gray Factory's Lost and Found) and
-  Smog's old filter (the refinery) hold letters from far away; the trophy wall above the station flowerbeds fills in.
+  Smog's old filter (the refinery) hold letters from far away; the trophy wall between the station flowerbeds fills in.
 * **Menu → Journal → Goals** lists everything that's left.
 
 ## Science review

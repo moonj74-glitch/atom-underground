@@ -475,7 +475,7 @@ function showFriend(tb, k) {
   const chats = CHATS.filter(c => S.friends[c[0]] && S.friends[c[1]] && (c[0] === k || c[1] === k));
   const D = ELFACTS[k], lab = LAB_RECORDS.includes(k);
   d.innerHTML = `<div class="card"><h3>${e.name} (${e.sym})${f.shiny ? ' <span class="shinytag">✨ shiny</span>' : ''}${lab ? ' <span class="tiny">• lab record (hologram)</span>' : ''}</h3>
-    <p><b>Atomic number ${e.n}</b>: every ${e.name.toLowerCase()} atom has ${e.n} protons. ${fr ? esc(fr.group) : esc(CATS[e.cat].name) + '.'}</p>
+    <p><b>Atomic number ${e.n}</b>: every ${e.name.toLowerCase()} atom has ${e.n} proton${e.n === 1 ? '' : 's'}. ${fr ? esc(fr.group) : esc(CATS[e.cat].name) + '.'}</p>
     ${fr ? `<p>${esc(fr.personality)}</p>` : ''}<p>${esc(info.fact)}</p>
     ${D && D.pred ? '<p class="tiny muted">Some of this element’s properties have never been measured, because only a few atoms have ever been made. Those are predictions.</p>' : ''}
     ${f.shiny ? '<p class="tiny muted">Shiny is a rare color for your collection. It’s the same element with the same protons, not a different isotope.</p>' : ''}

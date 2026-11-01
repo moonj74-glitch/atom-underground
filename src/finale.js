@@ -92,21 +92,21 @@ function homecoming() {
 }
 /* the station after the story: the pad becomes a travel beacon */
 function stationTravel() {
-  say([{ who: 'bro', text: 'Shrink Drive’s warm. Where to, Captain? Or I can load a hologram sim of a boss you’ve beaten.', choices: [{ label: 'Pick a place', fn: openTravel }, { label: 'Hologram sims', fn: openSims }, { label: 'Element of the day', fn: () => elementOfDay() }, { label: 'Not now', fn: () => { } }] }]);
+  say([{ who: 'bro', text: 'Shrink Drive’s warm. Where to, Captain? Or I can load a hologram sim of a boss you’ve beaten.', choices: [{ label: 'Pick a place', fn: openTravel }, { label: 'Hologram sims', fn: openSims }, { label: 'Not now', fn: () => { } }] }]);
 }
 
-/* ---------- Bro's element of the day (after the finale): one element per calendar day, the same all day, a different
+/* ---------- Bro's element of the day (in his hologram panel, after the finale): one element per calendar day, the same all day, a different
    one tomorrow (stepping through the table 37 at a time, so neighbours don't follow each other). Its Dex fact, and
    whether the Captain has met it yet. Nothing is saved. ---------- */
-function dayElement(date) { const d = date || new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); return TABLE[((day * 37) % 118 + 118) % 118]; }
+function dayElement(date) { const d = date || today(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); return TABLE[((day * 37) % 118 + 118) % 118]; }
 function elementOfDay(date) {
   const e = dayElement(date), k = e.sym, met = !!S.friends[k], info = friendInfo(k), D = ELFACTS[k];
   const p = openPanel(`${X}<div class="eyebrow">Bro’s element of the day</div><h2>${esc(e.name)} (${esc(k)})</h2>
     <div class="reveal">${squish(Object.assign({ id: 'el' }, elSpec(k)), { size: 110, bob: true })}</div>
-    <p><b>Atomic number ${e.n}</b>: every ${esc(e.name.toLowerCase())} atom has ${e.n} protons.</p><p>${esc(info.fact)}</p>
+    <p><b>Atomic number ${e.n}</b>: every ${esc(e.name.toLowerCase())} atom has ${e.n} proton${e.n === 1 ? '' : 's'}.</p><p>${esc(info.fact)}</p>
     ${D && D.pred ? '<p class="tiny muted">Some of its properties have never been measured. Those are predictions.</p>' : ''}
     <p class="${met ? 'good' : 'muted'}">${met ? 'You’ve met this one! It’s in your Dex.' : 'Not met yet. ' + esc(dexWhere(k).text)}</p>
-    <p class="tiny muted">A new element every day. Come back tomorrow!</p><div class="row"><button class="btn" data-k="ok">Thanks, Bro</button></div>`, 'lesson', null);
+    <p class="tiny muted">A new element every day. Come back tomorrow!</p><div class="row"><button class="btn" data-k="ok">Close</button></div>`, 'lesson', null);
   $('[data-k=ok]', p).onclick = () => closePanel(true);
   return k;
 }
@@ -130,7 +130,9 @@ function openSims() {
     <p>A hologram replays the fight exactly as it happened: same phases, same science. The real villains stay defeated.</p>
     <div class="opts">${SIMS.map(s => { const ok = S.flags[s.need], won = S.cos.includes('sim-' + s.id); return `<button class="opt" data-sim="${s.id}" ${ok ? '' : 'disabled'}>${esc(s.name)} <small>${esc(s.where)} • ${!ok ? 'beat the real one first' : won ? 'beaten in the sim ◈' : 'first win: badge + 20 tokens'}</small></button>`; }).join('')}</div>
     <h3>Dodge marathon</h3><div class="opts"><button class="opt" data-k="marathon">Waves until five hits<small>Best: ${+S.flags.marathonBest || 0} wave${(+S.flags.marathonBest || 0) === 1 ? '' : 's'}${S.cos.includes('marathon') ? ' ✦' : ' • reach 10 for a badge'}</small></button></div>
-    <p class="tiny muted">Want it tougher? Settings → Challenge → Challenge. Chill, No-damage and Mom’s hints work here too.</p>`, 'lesson', null);
+    <p class="tiny muted">Want it tougher? Settings → Challenge → Challenge. Chill, No-damage and Mom’s hints work here too.</p>
+    <h3>Element of the day</h3><div class="opts"><button class="opt" data-k="eod">${esc(dayElement().name)}<small>a new one every day</small></button></div>`, 'lesson', null);
+  $('[data-k=eod]', p).onclick = () => { closePanel(true); elementOfDay(); };
   $('[data-k=marathon]', p).onclick = () => { closePanel(true); startMarathon(); };
   $$('[data-sim]', p).forEach(b => b.onclick = () => { const s = SIMS.find(x => x.id === b.dataset.sim); closePanel(true); startSim(s); });
 }
