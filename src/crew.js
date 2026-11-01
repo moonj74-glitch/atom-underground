@@ -149,6 +149,12 @@ const CAMP_TALKS = [
     ['dad', 'So the bread is my cousin?'],
     ['bro', 'A very, very distant cousin. And mostly flour.'],
     ['fox', '(The Cuddle Fox is pretending it didn’t eat the crust.)']] },
+  { id: 'ct31', title: 'The rain barrel', when: f => f.pondArrive, lines: [
+    ['dad', 'I put a lid on the rain barrel. Pamela deserves some privacy.'],
+    ['bro', 'Dad, there are probably thousands of paramecia in there.'],
+    ['dad', 'Then they ALL deserve privacy.'],
+    ['mom', 'Water seeps into them all day, and they pump it out all day. That’s dedication.'],
+    ['fox', '(The Cuddle Fox has stopped drinking from the rain barrel. For now.)']] },
 ];
 /* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
 function campTalk() {
@@ -400,9 +406,9 @@ function buddyArrive() {
 function countStep() { S.flags.steps = Math.min(999999, (+S.flags.steps || 0) + 1); }
 function tripDone(id) { // the plant cell and bacterium by their steps, the later trips by their badges
   const f = S.flags;
-  return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : S.cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex', cheek: 'cheekex', yeast: 'yeastex' }[id]);
+  return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : S.cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex', cheek: 'cheekex', yeast: 'yeastex', pond: 'pondex' }[id]);
 }
-const TRIP_IDS = ['plant', 'bact', 'blood', 'muscle', 'nerve', 'cheek', 'yeast'];
+const TRIP_IDS = ['plant', 'bact', 'blood', 'muscle', 'nerve', 'cheek', 'yeast', 'pond'];
 function expeditionsDone() { return TRIP_IDS.filter(tripDone).length; }
 /* the Journal's goals after the story: what's done and what's left, at a glance (nothing here is a new reward) */
 function goalsHtml() {
@@ -450,6 +456,7 @@ const POSTCARDS = [
   { id: 'cheek', need: 'cheekArrive', map: 'cheek', who: 'bro', note: 'My cheek, on a slide. Working title: “CELLS: they’re also small.”' },
   { id: 'nerve', need: 'nerveArrive', map: 'nerve', who: 'bro', note: 'The nerve cell that runs down Mom’s arm. She says she felt us. She did not.' },
   { id: 'yeast', need: 'yeastArrive', map: 'yeast', who: 'mom', note: 'From my bread dough: one yeast cell, budding. The bread came out lovely. Dad had four slices.' },
+  { id: 'pond', need: 'pondArrive', map: 'pond', who: 'dad', note: 'From my rain barrel. I named it Pamela. Bro says you can’t name a paramecium. I did anyway.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];
 function postcardsHtml() {

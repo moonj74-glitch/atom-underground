@@ -20,9 +20,9 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   // ---- the seventh beacon
   check(await t.use(27, 11), 'walked to the expedition beacons');
   const opts = await ev(() => [...document.querySelectorAll('#panel .opt')].map(b => b.dataset.k).join());
-  check(opts === 'plant,bact,blood,muscle,nerve,cheek,yeast', `seven beacons, the last a yeast cell in Mom’s bread dough (${opts})`);
-  const fits = await ev(() => { const b = [...document.querySelectorAll('#panel .opt')].pop(), r = b.getBoundingClientRect(), pr = document.querySelector('#panel').getBoundingClientRect(); return r.width > 0 && r.left >= pr.left - 1 && r.right <= pr.right + 1; });
-  check(fits, 'the seventh button fits the panel');
+  check(opts.startsWith('plant,bact,blood,muscle,nerve,cheek,yeast'), `a beacon for a yeast cell in Mom’s bread dough (${opts})`);
+  const fits = await ev(() => { const b = document.querySelector('#panel .opt[data-k=yeast]'), r = b.getBoundingClientRect(), pr = document.querySelector('#panel').getBoundingClientRect(); return r.width > 0 && r.left >= pr.left - 1 && r.right <= pr.right + 1; });
+  check(fits, 'its button fits the panel');
   await t.panelClick('[data-k=yeast]'); await t.waitMode('dialog', 9000);
   const arrive = await heard();
   const where = await t.where(), d0 = await disk();
@@ -70,7 +70,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   const j = await ev(() => { const c = document.querySelector('#panel canvas[data-pc=yeast]'); let lit = 0; if (c) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i]) lit++; lit /= c.width * c.height; } return { atlas: /Yeast cell/.test(document.querySelector('#panel .atlas').textContent), pc: lit, badge: /Yeast cell expedition/.test(document.querySelector('#panel').textContent), note: [...document.querySelectorAll('#panel details summary')].some(s => /Yeast and bread/.test(s.textContent)) }; });
   check(j.atlas && j.pc > .9 && j.badge && j.note, 'the Journal: a Cell Atlas card, a postcard from Mom, the badge, and a note on where the level simplifies');
   await ev(() => __au.closePanel(true));
-  check(await ev(() => travelSpots().some(s => s.map === 'yeast') && expeditionsDone() >= 3 && TRIP_IDS.length === 7), 'campfire and pad travel include the yeast cell; the Journal counts seven expeditions');
+  check(await ev(() => travelSpots().some(s => s.map === 'yeast') && expeditionsDone() >= 3 && TRIP_IDS.includes('yeast')), 'campfire and pad travel include the yeast cell; the Journal counts it as an expedition');
 
   // ---- after a reload: done stays done, no second reward
   await t.reloadPick();

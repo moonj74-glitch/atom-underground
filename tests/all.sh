@@ -26,6 +26,7 @@ else
   run "nerve cell expedition" node tests/nerve.js
   run "cheek cell expedition" node tests/cheek.js
   run "yeast cell expedition" node tests/yeast.js
+  run "paramecium expedition" node tests/pond.js
   run "monkey: random play on every map" node tests/monkey.js
   run regress node tests/regress.js
   run inputs node tests/inputs.js

@@ -65,7 +65,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   check(old.allFour && old.tours === 1, 'a save that already had the old three-trip family tour badge still hears “all four”, and keeps one badge');
   // the station objective once everything is done
   const obj = await ev(() => { const keep = JSON.stringify({ f: __au.S.flags, fr: __au.S.friends, cos: __au.S.cos, pos: __au.S.pos });
-    QUESTS.forEach(q => __au.S.flags[q.flag] = 3); ['bloodex', 'muscleex', 'nerveex', 'cheekex', 'yeastex'].forEach(b => __au.S.cos.includes(b) || __au.S.cos.push(b)); Object.assign(__au.S.flags, { plantSortDone: true, photoDone: true, bactSortDone: true, bactRiboDone: true });
+    QUESTS.forEach(q => __au.S.flags[q.flag] = 3); ['bloodex', 'muscleex', 'nerveex', 'cheekex', 'yeastex', 'pondex'].forEach(b => __au.S.cos.includes(b) || __au.S.cos.push(b)); Object.assign(__au.S.flags, { plantSortDone: true, photoDone: true, bactSortDone: true, bactRiboDone: true });
     TABLE.forEach(e => { __au.S.friends[e.sym] = __au.S.friends[e.sym] || { shiny: false, at: 1 }; }); __au.S.pos = { map: 'station', x: 7, y: 9, dir: 'up' };
     const all = __au.objectives()[1]; __au.S.flags.qLily = 1; const one = __au.objectives()[1];
     const k = JSON.parse(keep); __au.S.flags = k.f; __au.S.friends = k.fr; __au.S.cos = k.cos; __au.S.pos = k.pos; return { all, one }; });

@@ -74,10 +74,10 @@ function gatePad() {
 }
 function expeditionConsole() {
   const f = S.flags;
-  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell, a cheek cell and a yeast cell. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
+  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell, a cheek cell, a yeast cell and a paramecium. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
   const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells.</p>
-    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="cheek">A cheek cell<small>a swab from inside Bro’s cheek, on a microscope slide${tripDone('cheek') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="yeast">A yeast cell<small>in Mom’s bread dough, rising on the station counter${tripDone('yeast') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
-  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6], cheek: ['Cheek cell', 'a flat cell from inside the mouth, roughly 40 to 60 micrometers across', 6], yeast: ['Yeast cell', 'a single-celled fungus, a few micrometers across', 6] };
+    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="cheek">A cheek cell<small>a swab from inside Bro’s cheek, on a microscope slide${tripDone('cheek') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="yeast">A yeast cell<small>in Mom’s bread dough, rising on the station counter${tripDone('yeast') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="pond">A paramecium<small>in a drop of water from Dad’s rain barrel${tripDone('pond') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
+  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6], cheek: ['Cheek cell', 'a flat cell from inside the mouth, roughly 40 to 60 micrometers across', 6], yeast: ['Yeast cell', 'a single-celled fungus, a few micrometers across', 6], pond: ['Paramecium', 'a single cell about a quarter of a millimeter long', 6] };
   $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k, T = TRIP[to]; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[T[0], T[1]]]), () => arriveAt(to, 1, T[2], 'right')); });
 }
 defArea('gate', {
@@ -98,7 +98,7 @@ defArea('gate', {
   objectives: f => f.gloomDone ? ['Expedition beacons are online (east console).'] : !f.gateDone ? ['Talk to Carbon at the gate.'] : ['Step on the grow pad (east side of the gate).'],
   hints: f => !f.gateDone ? ['Carbon is standing near the middle of the gate.', 'Sort each carbon thing by asking whether it’s made of working cells.', 'Living: earthworm, leaf, bacterium. Nonliving: diamond, graphite, carbon dioxide, coal.']
     : !f.gloomDone ? ['The grow pad is the glowing square on the east side.', 'Walk onto the pad and choose “Grow!”.', 'Walk right along the middle row onto the green pad and pick “Grow!”.']
-      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell, a cheek cell or a yeast cell.'],
+      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick any of the eight: a plant cell, a bacterium, four family trips, a yeast cell or a paramecium.'],
 });
 
 /* ===================== THE MEMBRANE (selective transport) ===================== */
@@ -615,11 +615,13 @@ BADGES.nerveex = { icon: '⚡', name: 'Nerve cell expedition' };
 BADGES.cheekex = { icon: '◌', name: 'Cheek cell expedition (Bro’s cheek)' };
 BADGES.familytour = { icon: '♥', name: 'Family tour: cells from the whole family' };
 BADGES.yeastex = { icon: '◎', name: 'Yeast cell expedition (Mom’s bread)' };
+BADGES.pondex = { icon: '∿', name: 'Paramecium expedition (Dad’s rain barrel)' };
 const TRIPS = {
   blood: { flags: ['bloodSortDone', 'bloodO2Done'], badge: 'bloodex', done: [['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']] },
   muscle: { flags: ['muscleSortDone', 'muscleGoDone'], badge: 'muscleex', done: [['mom', 'Expedition complete! One long cell, lots of mitochondria, and filaments that pull when calcium says go.'], ['dad', 'My arm and I are very proud.']] },
   nerve: { flags: ['nerveOrderDone', 'nerveGapDone'], badge: 'nerveex', done: [['mom', 'Expedition complete! In, out, along and across: that’s how I press a button.'], ['dad', 'And how I play guitar. Nerves and muscles. Teamwork.']] },
   yeast: { flags: ['yeastSortDone', 'yeastRiseDone'], badge: 'yeastex', done: [['mom', 'Expedition complete! A fungus with a wall, a nucleus and a big appetite for sugar. Every bubble in my bread is its carbon dioxide.'], ['dad', 'So the bread’s ready? I’ve been very patient.'], ['fox', '(The Cuddle Fox has been sitting next to the oven for an hour.)']] },
+  pond: { flags: ['pondSortDone', 'pondPumpDone'], badge: 'pondex', done: [['mom', 'Expedition complete! One cell that swims with its cilia, eats through a groove, and pumps out the pond that keeps seeping in.'], ['dad', 'I’m never looking at my rain barrel the same way again.']] },
   cheek: { flags: ['cheekSortDone', 'cheekStainDone'], badge: 'cheekex', done: [['bro', 'My own cheek cell, fully explored! I’m calling this slide “CELLS: they’re also small.”'], ['mom', 'A cheek cell, Captain: nucleus, membrane, mitochondria, and no wall. A plain animal cell, and a very useful one to know.']] },
 };
 const FAMILY_TRIPS = ['blood', 'muscle', 'nerve', 'cheek']; // the family tour: Dad's blood and muscle, Mom's nerve, Bro's cheek
@@ -852,12 +854,57 @@ defArea('yeast', {
   hints: f => !f.yeastSortDone ? ['The comparison board is on the left.', 'Yeast has a wall too, but no chloroplasts.', 'Both: nucleus, mitochondria, wall. Plant: chloroplasts, food from light. Yeast: takes in sugar, budding.'] : !f.yeastRiseDone ? ['The rise console is near the top, east of the vacuole.', 'Look at the dough outside the cell: what are the bubbles made of?', 'The yeast broke down sugar and gave off carbon dioxide gas, and the bubbles got trapped in the dough.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Walk through the narrow gap on the east side, into the bud.', 'Walk left to the exit.'],
 });
 
+/* ---------- the eighth beacon: a paramecium, in a drop of water from Dad's rain barrel in the station garden
+   A single-celled protist about a quarter of a millimeter long (P. caudatum is usually 0.2–0.3 mm): a pellicle covered in
+   thousands of cilia (for swimming and for sweeping food into the oral groove), food vacuoles where swallowed bacteria,
+   algae and yeast are digested, two contractile vacuoles that collect water through star-shaped canals and pump it out
+   (pond water keeps seeping in by osmosis), a large macronucleus and a small micronucleus. No cell wall. It reproduces
+   by splitting in two. Not a family trip. Flags pondArrive, pondSortDone, pondPumpDone. ---------- */
+function pondSort() {
+  if (S.flags.pondSortDone) return say([['sign', 'WHAT IS EACH PART FOR? Food: cilia, the oral groove, food vacuoles. Water: contractile vacuoles and their star-shaped canals. DNA: the macronucleus and the micronucleus.']]);
+  sortPuzzle({ eyebrow: 'Paramecium expedition', title: 'What is each part for?', prompt: 'A paramecium is one cell that swims, eats, and keeps itself from filling up with water. Sort each part by its job.',
+    bins: [{ id: 'food', label: 'Getting food' }, { id: 'water', label: 'Pumping out extra water' }, { id: 'dna', label: 'Holding the DNA' }],
+    items: [{ id: 'a', label: 'Cilia', sub: 'thousands of tiny beating hairs (they also row it along)', bin: 'food' }, { id: 'b', label: 'The oral groove', sub: 'a funnel in its side', bin: 'food' }, { id: 'c', label: 'Food vacuoles', bin: 'food' },
+      { id: 'd', label: 'Contractile vacuoles', bin: 'water' }, { id: 'e', label: 'Star-shaped canals', sub: 'around each contractile vacuole', bin: 'water' },
+      { id: 'f', label: 'The macronucleus', sub: 'the big nucleus', bin: 'dna' }, { id: 'g', label: 'The micronucleus', sub: 'the small nucleus', bin: 'dna' }],
+    hints: ['Look around: where does food go in? Which parts squeeze?', 'Cilia, the oral groove and food vacuoles are about food. The contractile vacuoles and their canals pump water. Both nuclei hold DNA.', 'Food: cilia, oral groove, food vacuoles. Water: contractile vacuoles, canals. DNA: macronucleus, micronucleus.'],
+    explain: it => ({ a: 'Cilia sweep food into the oral groove. They’re how it swims, too.', b: 'The oral groove is where food goes in: the cilia sweep bacteria down it.', c: 'Food vacuoles are bubbles of swallowed food, digested as they travel around the cell.', d: 'Contractile vacuoles fill with extra water, then squeeze it out of the cell.', e: 'The star-shaped canals collect water from all over the cell and pass it to a contractile vacuole.', f: 'The big nucleus holds DNA and runs the cell from day to day.', g: 'The small nucleus holds DNA too: a copy kept for passing on.' })[it.id],
+    success: 'One cell, and it does everything: swims, eats, pumps and runs itself!',
+    onDone: () => tripGrant('pond', 'pondSortDone', 10, 'pondSortReward') });
+}
+function pondPump() {
+  if (S.flags.pondPumpDone) return say([['sign', 'Pond water keeps seeping in, because the inside of the cell has more stuff dissolved in it. The contractile vacuoles keep pumping it back out.']]);
+  choicePanel({ eyebrow: 'Paramecium expedition', title: 'Why does it keep pumping?', prompt: '<p>Every few seconds, each contractile vacuole fills up and squeezes. Why does the paramecium have to pump water out all the time?</p>',
+    choices: [{ label: 'To swim, like a jet', why: 'It swims with its cilia. The pumping is about water, not speed.' },
+      { label: 'To breathe out old air', why: 'Oxygen and carbon dioxide slip straight through the membrane. The pump moves water.' },
+      { label: 'Pond water keeps seeping in, because the inside of the cell has more stuff dissolved in it. Without pumping, it would swell up and could burst', ok: true, why: 'Right! Water moves toward the side with more stuff dissolved in it (that’s osmosis). Pond water keeps seeping in, so the contractile vacuoles keep pumping it back out.' }],
+    hints: ['Pond water is almost all water. What’s inside the cell?', 'Water moves through a membrane toward the side with more stuff dissolved in it.', 'Pond water keeps seeping in, because the inside of the cell has more stuff dissolved in it. Without pumping, it would swell up and could burst.'],
+    onDone: () => tripGrant('pond', 'pondPumpDone', 5, 'pondPumpReward') });
+}
+defArea('pond', {
+  act: 'Expedition', name: 'Paramecium Expedition', theme: 'pond', arrive: 'pondArrive', need: 'gloomDone', camp: { x: 3, y: 10, dir: 'right' },
+  rows: ['WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW', 'WWW.....s...................WW', 'WW..A.........SS........A...WW', 'W.............SS.............W', 'W....m.................m.....W', 'W..........OOOO..............W', '>..........OOOO..z...........W', 'W............................W', 'W......S...........SS........W', 'W..................SS........W', 'WWc.............m...........WW', 'WWW........................WWW', 'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW'],
+  start: { x: 1, y: 6 },
+  exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
+  signs: { '8,1': 'A DROP FROM DAD’S RAIN BARREL, in the station garden. One paramecium, enlarged a great deal. Please keep clear of the food vacuoles.' },
+  use: { '5,4': pondSort, '23,4': pondPump, '16,10': () => say([['sign', 'A paramecium is a single cell about a quarter of a millimeter long: a giant among single cells. It’s a protist: it has a nucleus (two, in fact), but it isn’t a plant, an animal or a fungus.'], ['sign', 'Thousands of cilia beat in waves to row it through the water and sweep bacteria, algae and yeast into its oral groove.'], ['sign', 'When it’s grown big enough, it splits across the middle into two new paramecia. Both nuclei divide too.']]) },
+  tiles: { W: () => say([['sign', 'The outer layer, covered in thousands of tiny hairs called cilia. They beat in waves, like wind across a field of grass. No cell wall here.']]), A: () => say([['sign', 'A contractile vacuole. Its star-shaped canals collect extra water, then it squeezes and pumps the water out of the cell. Over and over.']]), S: () => say([['sign', 'A food vacuole: a bubble of swallowed bacteria and algae, being digested.']]), O: () => say([['sign', 'The macronucleus, the big nucleus. It runs the cell from day to day.']]), z: () => say([['sign', 'The micronucleus, the small nucleus. It keeps a copy of the DNA for passing on.']]) },
+  ents: (f, add) => {
+    add({ id: 'pondbact', x: 21, y: 6, spr: 'blob', pal: blobPal('#8a7a4a', '#e0d4a0'), float: true, talk: () => say([['res', 'I’m a bacterium from the rain barrel. I’m keeping well away from that oral groove, thank you.']]) });
+    if (S.friends.O && buddySym() !== 'O') add({ id: 'pondO', x: 9, y: 9, spr: 'blob', pal: blobPal(...FRIENDS.O.pix), label: 'O', name: FRIENDS.O.name, talk: () => say([['O', 'Every bit of water that seeps in has one of me and two Hydrogens. And every few seconds, out we go again. Rude, but fair.']]) });
+  },
+  onArrive: () => say([['sign', 'A long, slipper-shaped cell, rowing through pond water with thousands of tiny beating hairs.'], ['dad', 'A drop from my rain barrel in the station garden. I collect rainwater for the flowers.'], ['bro', 'And it collected a paramecium! One cell that swims, eats and pumps. It’s a protist.'], ['mom', 'Stay clear of the food vacuoles, Captain. Those bubbles are where it digests its lunch.'], ['dad', 'Noted. Not lunch.']], () => updateObjective()),
+  objectives: f => { const o = []; if (!f.pondSortDone) o.push('Sort the parts at the board (west).'); if (!f.pondPumpDone) o.push('Answer the pump console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
+  hints: f => !f.pondSortDone ? ['The board is on the left.', 'Cilia sweep food in. The contractile vacuoles pump.', 'Food: cilia, oral groove, food vacuoles. Water: contractile vacuoles, canals. DNA: macronucleus, micronucleus.'] : !f.pondPumpDone ? ['The pump console is on the right.', 'Water moves through a membrane toward the side with more stuff dissolved in it.', 'Pond water keeps seeping in, because the inside of the cell has more stuff dissolved in it.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Watch a contractile vacuole fill and squeeze.', 'Walk left to the exit.'],
+});
+
 // where the family trips simplify (shown in the Journal's "How this game models science")
 MODEL_NOTES.push(
   ['Red blood cells', 'The expedition shows a human red blood cell. A mature one in a mammal has no nucleus, but birds, reptiles, amphibians and fish keep the nucleus in theirs.'],
   ['Muscle fibers', 'The muscle expedition shows skeletal muscle, the kind you move on purpose, with many nuclei in each long cell. Heart muscle and the smooth muscle in your stomach are built differently.'],
   ['Nerve signals', 'The nerve expedition shows sodium rushing in and potassium flowing out, patch by patch, and chemical messengers crossing the gap. Real signals involve more kinds of channels, and at a few connections the signal crosses electrically instead.'],
   ['Yeast and bread', 'The yeast expedition shows the carbon dioxide that makes dough rise. Yeast also makes a little alcohol, and in the oven, steam and the heated gas puff the bread up more.'],
+  ['Paramecium', 'The paramecium expedition shows one contractile vacuole near each end and a few food vacuoles. A real one has many food vacuoles at once, and far more cilia than any map can show.'],
   ['Map sizes', 'Expedition maps are squeezed to fit a screen. A real axon can be a meter long, and a real cell holds far more parts than any map can show.']);
 
 Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });

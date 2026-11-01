@@ -16,13 +16,14 @@ Object.assign(THEMES, {
   bact: { floor: '#2f6a6e', floor2: '#357478', wall: '#0f2a2c', wallFace: '#1f4c50', line: '#5aa6aa' },
   blood: { floor: '#7a2a36', floor2: '#84303c', wall: '#3a0c14', wallFace: '#5a1a24', line: '#b85a66' },
   muscle: { floor: '#6a3040', floor2: '#743648', wall: '#2e0e18', wallFace: '#4e1c2a', line: '#b0687a' },
+  pond: { floor: '#3e7c78', floor2: '#44847e', wall: '#12302e', wallFace: '#1e4a46', line: '#9ad8cc' },
   yeast: { floor: '#9a7838', floor2: '#a27e3e', wall: '#3a2808', wallFace: '#5a4012', line: '#e0c070' },
   cheek: { floor: '#5a6aa8', floor2: '#6272b2', wall: '#1e2450', wallFace: '#2e3870', line: '#9aa8e0' },
   nerve: { floor: '#3a3470', floor2: '#40397a', wall: '#14102e', wallFace: '#262058', line: '#7a70c0' },
   garden: { floor: '#2c3266', floor2: '#343b78', wall: '#141838', wallFace: '#232a5c', line: '#3e4688' },
   gate: { floor: '#3a3a48', floor2: '#424252', wall: '#121218', wallFace: '#2a2a36', line: '#5a5a70' },
 });
-'mZXprvyORnaL~CVDtWQheiMYJNEIU'.split('').forEach(ch => SOLID.add(ch));
+'mZXprvyORnaL~CVDtWQheiMYJNEIUASz'.split('').forEach(ch => SOLID.add(ch));
 /* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
 const CELLISH = ['cell', 'nucleus', 'mito'];
 /* an organelle tile that joins its neighbours of the same kind into one body: rounded outer corners and a membrane on
@@ -56,7 +57,7 @@ const TILE_EXT = {
   'y': (c, R, floor, h, t, th) => { floor(); const ok = recovered(th) || th === 'plant' || th === 'garden'; R(ok ? '#3a9a5a' : '#6a6a50', 7, 4, 2, 12); R(ok ? '#5ac87a' : '#8a8a68', 3, 2, 5, 4); R(ok ? '#5ac87a' : '#8a8a68', 8, 5, 5, 4); },
   'O': (c, R, floor, h, t, th, tx, ty) => {
     floor();
-    const col = { yeast: ['#9a6ad0', '#d8c0f8', '#6a40a0'], cheek: ['#203a9a', '#5a7ae0', '#14256a'], nerve: ['#7a5ad0', '#b8a0f0', '#4a3090'], mito: ['#ff8a4a', '#ffc49c', '#c4552a'], plant: ['#3aa84a', '#9ae8a0', '#23803a'], cell: ['#c86ad0', '#f0c0f4', '#9a4aa8'], nucleus: ['#8a6af0', '#d0c4ff', '#5a44c0'], bact: ['#3ab8a8', '#a0f0e8', '#22887a'] }[th] || ['#c86ad0', '#f0c0f4', '#9a4aa8'];
+    const col = { pond: ['#7a6ad8', '#c8c0f8', '#4a3aa0'], yeast: ['#9a6ad0', '#d8c0f8', '#6a40a0'], cheek: ['#203a9a', '#5a7ae0', '#14256a'], nerve: ['#7a5ad0', '#b8a0f0', '#4a3090'], mito: ['#ff8a4a', '#ffc49c', '#c4552a'], plant: ['#3aa84a', '#9ae8a0', '#23803a'], cell: ['#c86ad0', '#f0c0f4', '#9a4aa8'], nucleus: ['#8a6af0', '#d0c4ff', '#5a44c0'], bact: ['#3ab8a8', '#a0f0e8', '#22887a'] }[th] || ['#c86ad0', '#f0c0f4', '#9a4aa8'];
     const b = organelle(R, 'O', tx, ty, col);
     if (th === 'plant') { for (const [gx, gy] of [[3, 4], [9, 8]]) for (let k = 0; k < 3; k++) R(col[1], gx, gy + k * 2, 4, 1); } // grana stacks
     else { R(col[1], 3, b.y0 + 3, 10, 1); R(col[1], 3, b.y0 + 6, 10, 1); if (b.y1 - b.y0 > 10) R(col[1], 3, b.y0 + 9, 10, 1); }
@@ -65,7 +66,17 @@ const TILE_EXT = {
   'n': (c, R, floor, h, t, th) => { const lit = S.flags.gloomDone || th === 'plant' || th === 'bact'; R(th === 'plant' ? '#1e5a20' : th === 'bact' ? '#1f5a5a' : '#5a1c4a', 0, 0, 16, 16); R(lit ? '#ffd76a' : '#a06a90', 0, 3, 16, 2); R(lit ? '#ffd76a' : '#a06a90', 0, 11, 16, 2); for (let i = 0; i < 4; i++) R('#2a0f20', i * 4 + 1, 6, 2, 4); },
   'V': (c, R, floor) => { floor(); R('#5b514b', 6, 6, 4, 10); R(S.flags.smogDone ? '#4ac87a' : '#c0182a', 2, 2, 12, 4); R('#2a221e', 7, 3, 2, 2); },
   't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
-  'W': (c, R, floor, h, t, th) => {
+  'W': (c, R, floor, h, t, th, tx, ty) => {
+    if (th === 'pond') { // the outer layer, fringed with cilia that beat in waves along it (still with Reduce motion)
+      R('#7ac4b8', 0, 0, 16, 16); R('#a0e0d4', 0, 0, 16, 2); R('#5a9a90', 0, 14, 16, 2);
+      const open = (dx, dy) => { const ch = cell(tx + dx, ty + dy); return ch !== 'W' && ch !== '>' && ch !== undefined && ch !== null; }, ph = k => S.set.reduced ? 0 : Math.round(Math.sin(t / 160 - (tx + ty) * .8 - k * .7) * 1.4);
+      for (let k = 0; k < 4; k++) { const p = 2 + k * 4, w = ph(k);
+        if (open(0, 1)) { R('#bfeee4', p, 12, 1, 2); R('#e8fffa', p + w, 14, 1, 2); } // each hair: a fixed root and a tip that sways
+        if (open(0, -1)) { R('#bfeee4', p, 2, 1, 2); R('#e8fffa', p + w, 0, 1, 2); }
+        if (open(1, 0)) { R('#bfeee4', 12, p, 2, 1); R('#e8fffa', 14, p + w, 2, 1); }
+        if (open(-1, 0)) { R('#bfeee4', 2, p, 2, 1); R('#e8fffa', 0, p + w, 2, 1); } }
+      return;
+    }
     if (th === 'yeast') { // a thick wall, with a ring-shaped bud scar here and there
       R('#d0a650', 0, 0, 16, 16); R('#ecc878', 0, 0, 16, 3); R('#a87a30', 0, 13, 16, 3); R('#f8e0a0', (h * 12 | 0), 1, 3, 1);
       if (h > .78) { const x = 3 + (h * 50 | 0) % 8; R('#8a5e22', x + 1, 5, 3, 1); R('#8a5e22', x + 1, 9, 3, 1); R('#8a5e22', x, 6, 1, 3); R('#8a5e22', x + 4, 6, 1, 3); }
@@ -90,6 +101,21 @@ const TILE_EXT = {
   },
   // the gap between two nerve cells, with chemical messengers drifting across it
   'I': (c, R, floor, h, t) => { R('#120e28', 0, 0, 16, 16); for (let i = 0; i < 3; i++) { const k = S.set.reduced ? i * 5 : ((t / 90 | 0) + i * 5 + (h * 16 | 0)) % 14; R('#78f0c6', 1 + k, 3 + i * 5, 2, 2); } },
+  // a contractile vacuole: water gathers in its star-shaped canals, the middle swells, then it squeezes empty
+  'A': (c, R, floor, h, t) => {
+    floor(); const p = S.set.reduced ? .6 : ((t / 2600 + h) % 1), fill = p < .85 ? p / .85 : 0, r = 1 + Math.round(fill * 5), canal = fill < .5 ? .8 : .8 - (fill - .5);
+    const cv = `rgba(200,250,255,${canal.toFixed(2)})`;
+    R(cv, 7, 0, 2, 6); R(cv, 7, 10, 2, 6); R(cv, 0, 7, 6, 2); R(cv, 10, 7, 6, 2); R(cv, 3, 3, 2, 2); R(cv, 11, 3, 2, 2); R(cv, 3, 11, 2, 2); R(cv, 11, 11, 2, 2);
+    R('#5ac0d0', 8 - r - 1, 8 - r, 2 * r + 2, 2 * r); R('#5ac0d0', 8 - r, 8 - r - 1, 2 * r, 2 * r + 2);
+    R('#e8fdff', 8 - r, 8 - r + 1, 2 * r, 2 * r - 2); R('#e8fdff', 8 - r + 1, 8 - r, 2 * r - 2, 2 * r); if (r > 2) R('#ffffff', 8 - r + 1, 8 - r + 1, 2, 1);
+  },
+  // a food vacuole: a round bubble of swallowed bacteria and algae (the tiles join into one bubble)
+  'S': (c, R, floor, h, t, th, tx, ty) => {
+    floor(); const b = organelle(R, 'S', tx, ty, ['#b8dca0', '#e0f4d0', '#6a9a5a']);
+    for (let i = 0; i < 3; i++) { const k = hash(tx * 11 + i * 5, ty * 3 + i); if (k > .7) continue; R(i % 2 ? '#4a9a3a' : '#8a6a3a', Math.max(b.x0 + 2, Math.min(b.x1 - 4, 2 + (k * 97 | 0) % 12)), Math.max(b.y0 + 2, Math.min(b.y1 - 4, 2 + (k * 53 | 0) % 12)), 2, 2); }
+  },
+  // the micronucleus: the small nucleus
+  'z': (c, R, floor) => { floor(); R('#4a3aa0', 4, 5, 8, 6); R('#4a3aa0', 5, 4, 6, 8); R('#8a7af0', 5, 5, 6, 6); R('#c8c0f8', 6, 6, 2, 1); },
   // bread dough outside the yeast cell, full of gas bubbles (some slowly swell and shrink)
   'U': (c, R, floor, h, t) => {
     R(h < .5 ? '#e8d4a4' : '#ecd9ac', 0, 0, 16, 16);
