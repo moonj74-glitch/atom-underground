@@ -26,6 +26,7 @@ const SCREENS = {
   'hologram sims': () => { Object.assign(S.flags, { drabDone: true, smogDone: true, gloomDone: true }); openSims(); },
   'Dad’s song requests': () => dadRequests(),
   'outfits (Bro’s workshop)': () => outfitShop(),
+  'element of the day': () => elementOfDay(new Date(2026, 10, 2)),
 };
 (async () => {
   const report = [];

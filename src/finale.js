@@ -92,7 +92,23 @@ function homecoming() {
 }
 /* the station after the story: the pad becomes a travel beacon */
 function stationTravel() {
-  say([{ who: 'bro', text: 'Shrink Drive’s warm. Where to, Captain? Or I can load a hologram sim of a boss you’ve beaten.', choices: [{ label: 'Pick a place', fn: openTravel }, { label: 'Hologram sims', fn: openSims }, { label: 'Not now', fn: () => { } }] }]);
+  say([{ who: 'bro', text: 'Shrink Drive’s warm. Where to, Captain? Or I can load a hologram sim of a boss you’ve beaten.', choices: [{ label: 'Pick a place', fn: openTravel }, { label: 'Hologram sims', fn: openSims }, { label: 'Element of the day', fn: () => elementOfDay() }, { label: 'Not now', fn: () => { } }] }]);
+}
+
+/* ---------- Bro's element of the day (after the finale): one element per calendar day, the same all day, a different
+   one tomorrow (stepping through the table 37 at a time, so neighbours don't follow each other). Its Dex fact, and
+   whether the Captain has met it yet. Nothing is saved. ---------- */
+function dayElement(date) { const d = date || new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); return TABLE[((day * 37) % 118 + 118) % 118]; }
+function elementOfDay(date) {
+  const e = dayElement(date), k = e.sym, met = !!S.friends[k], info = friendInfo(k), D = ELFACTS[k];
+  const p = openPanel(`${X}<div class="eyebrow">Bro’s element of the day</div><h2>${esc(e.name)} (${esc(k)})</h2>
+    <div class="reveal">${squish(Object.assign({ id: 'el' }, elSpec(k)), { size: 110, bob: true })}</div>
+    <p><b>Atomic number ${e.n}</b>: every ${esc(e.name.toLowerCase())} atom has ${e.n} protons.</p><p>${esc(info.fact)}</p>
+    ${D && D.pred ? '<p class="tiny muted">Some of its properties have never been measured. Those are predictions.</p>' : ''}
+    <p class="${met ? 'good' : 'muted'}">${met ? 'You’ve met this one! It’s in your Dex.' : 'Not met yet. ' + esc(dexWhere(k).text)}</p>
+    <p class="tiny muted">A new element every day. Come back tomorrow!</p><div class="row"><button class="btn" data-k="ok">Thanks, Bro</button></div>`, 'lesson', null);
+  $('[data-k=ok]', p).onclick = () => closePanel(true);
+  return k;
 }
 
 /* ---------- Bro's hologram sims (after the finale) ----------

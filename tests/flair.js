@@ -108,6 +108,14 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
     return out; });
   check(Object.values(res).every(v => v === true), `after the ending six residents talk about the whole journey (${JSON.stringify(res)})`);
 
+  // ---- Bro's element of the day: the same all day, different the next, with whether it's been met
+  const eod = await ev(() => { const a = new Date(2026, 10, 2, 8), b = new Date(2026, 10, 2, 22), c = new Date(2026, 10, 3, 8);
+    const ka = dayElement(a).sym, kb = dayElement(b).sym, kc = dayElement(c).sym, seen = new Set();
+    for (let i = 0; i < 118; i++) seen.add(dayElement(new Date(2026, 0, 1 + i)).sym);
+    const shown = elementOfDay(a), txt = document.querySelector('#panel').textContent; __au.closePanel(true);
+    return { ka, kb, kc, all: seen.size, shown, txt, met: !!__au.S.friends[ka] }; });
+  check(eod.ka === eod.kb && eod.ka !== eod.kc && eod.all === 118 && eod.shown === eod.ka && eod.txt.includes('element of the day') && (eod.met ? /You’ve met this one/ : /Not met yet/).test(eod.txt), `Bro's element of the day (${eod.ka} today, ${eod.kc} tomorrow): the same all day, a new one each day, all 118 over 118 days, and whether it's been met`);
+
   // ---- the station's trophy wall
   const wall = await ev(() => { const keep = { f: Object.assign({}, __au.S.flags), cos: __au.S.cos.slice() };
     const read = () => [6, 7, 8, 9].map(x => SIGNS.station[x + ',0']());
