@@ -41,6 +41,30 @@ function posReachable(map, x, y, flags) {
   return false;
 }
 
+/* ---------- the act title cards: the first time the Captain reaches each act's first area, a banner names the act
+   and its villain for a few seconds. Nothing waits for it (it takes no taps; the arrival talk carries on underneath)
+   and nothing is saved beyond the area's own arrival flag. ---------- */
+const ACT_CARDS = {
+  pass: { n: 'Act I', name: 'The Element Underground', sub: 'Director Drab has stamped the whole Underground gray.', faces: ['gray'] },
+  marsh: { n: 'Act II', name: 'The Reaction Wastes', sub: 'Baron Von Smog’s pollution is spreading.', faces: ['smog'] },
+  membrane: { n: 'Act III', name: 'The Living Layer', sub: 'The Gloom Alliance is slowing a living cell down.', faces: ['fog', 'static', 'junk'] },
+};
+let ACT_CARD_T = 0;
+function actCard(map) {
+  const C = ACT_CARDS[map]; if (!C) return;
+  let el = $('#actcard'); if (!el) { el = document.createElement('div'); el.id = 'actcard'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.innerHTML = `<div class="ac-band"><div class="ac-txt"><span class="ac-num">${esc(C.n)}</span><b class="ac-name">${esc(C.name)}</b><span class="ac-sub">${esc(C.sub)}</span></div><span class="ac-faces">${C.faces.map(f => `<span class="sq">${villainSVG(f)}</span>`).join('')}</span></div>`;
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); SFX.stamp();
+  clearTimeout(ACT_CARD_T); ACT_CARD_T = setTimeout(() => el.classList.remove('on'), 3600);
+}
+function firstArrival(to) { // shared by travel and arriveAt: mark the area reached, show the act card, start its arrival talk
+  const A = AREAS[to];
+  if (!(A && A.arrive && !S.flags[A.arrive])) return false;
+  S.flags[A.arrive] = true; saveGame(); actCard(to);
+  if (A.onArrive) A.onArrive();
+  return true;
+}
+
 /* ---------- travel ---------- */
 function travel(to, x, y, dir, note) {
   if (MODE === 'trans' || !MAPS[to]) return;
@@ -52,8 +76,7 @@ function travel(to, x, y, dir, note) {
     el.classList.remove('on');
     loadMap(to, x, y, dir || 'down'); setMode('world'); music('explore'); updateObjective();
     if (to === 'station' && S.flags.finaleDone && !S.flags.homeSeen && typeof homecoming === 'function') return homecoming();
-    const A = AREAS[to];
-    if (A && A.arrive && !S.flags[A.arrive]) { S.flags[A.arrive] = true; saveGame(); if (A.onArrive) return A.onArrive(); }
+    if (firstArrival(to)) return;
     saveGame();
   }, S.set.reduced ? 500 : 1000);
 }

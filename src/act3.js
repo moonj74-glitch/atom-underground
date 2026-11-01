@@ -40,8 +40,7 @@ function scaleShow(steps, done) {
 }
 function arriveAt(to, x, y, dir) {
   loadMap(to, x, y, dir || 'right'); setMode('world'); music('explore'); updateObjective();
-  const A = AREAS[to];
-  if (A && A.arrive && !S.flags[A.arrive]) { S.flags[A.arrive] = true; saveGame(); if (A.onArrive) return A.onArrive(); }
+  if (firstArrival(to)) return;
   saveGame();
 }
 const GROW_STEPS = [['Atom model', 'about 0.1 nanometer'], ['Molecule', 'about 1 nanometer'], ['Protein', 'about 5 nanometers'], ['Living Layer', 'you’re about the size of a tiny vesicle, inside a cell about 20 micrometers across']];

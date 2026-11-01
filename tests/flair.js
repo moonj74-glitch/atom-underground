@@ -1,6 +1,9 @@
+// Small story and graphics touches.
 // Emotes (src/fx.js fxEmote): every few seconds someone in view shows a little feeling above their head. Pure decoration,
 // so this checks the choices it makes and that it never picks anyone off screen, never the same one twice running, and
 // stays out of dialogue. Set up by loading real Save Codes; the clock is driven by calling fxEmote with chosen times.
+// Act title cards (src/engine.js actCard): the first arrival in each act's first area, through the same travel call the
+// campfire beacons use; the card takes no taps and the arrival talk runs underneath.
 const { start } = require('./lib');
 const fs = require('fs'), path = require('path');
 const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').trim();
@@ -40,5 +43,24 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   check(other.crate === 'dots' && other.villain === 'anger,anger,anger,anger' && other.spark === null, `Drab's crate just goes “…”, a waiting villain gets an angry mark, a sparkle gets nothing (${JSON.stringify(other)})`);
   const still = await ev(() => { __au.S.set.reduced = true; let ok = true; try { for (let k = 0; k < 20; k++) { EMO.next = 0; fxEmote(lctx, 3e7 + k * 900, CAM.x, CAM.y, CAM.ox, CAM.oy); } } catch (e) { ok = false; } __au.S.set.reduced = false; return ok; });
   check(still, 'with Reduce motion emotes still appear, without the pop or fade');
+
+  // ---- the Act II title card, on the first arrival in the marsh
+  await load(code('act1-complete.txt'));
+  const before = await ev(() => ({ act1: __au.S.flags.act1Done, marsh: !!__au.S.flags.marshArrive, camp: __au.AREAS.marsh.camp }));
+  check(before.act1 && !before.marsh, 'Act I is finished and the marsh not reached yet');
+  await ev(c => __au.travel('marsh', c.x, c.y, 'down'), before.camp);
+  await p.waitForSelector('#actcard.on', { timeout: 4000 }); await p.waitForTimeout(700);
+  const card = await ev(() => ({ text: document.querySelector('#actcard').innerText.replace(/\s+/g, ' '), faces: document.querySelectorAll('#actcard .sq svg').length, mode: __au.MODE, who: __au.DLG.cur && __au.DLG.cur.who, pe: getComputedStyle(document.querySelector('#actcard')).pointerEvents }));
+  check(/Act II/i.test(card.text) && /Reaction Wastes/.test(card.text) && card.faces === 1 && card.pe === 'none', `“${card.text}” with Smog's face; it takes no taps`);
+  check(card.mode === 'dialog', 'the marsh arrival talk runs underneath');
+  await t.shot('actcard-2');
+  await t.talkThrough(); await t.closeCards();
+  await p.waitForTimeout(3600);
+  check(await ev(() => !document.querySelector('#actcard').classList.contains('on')), 'the card is gone a few seconds later');
+  const camp = await ev(() => __au.AREAS.marsh.camp);
+  await ev(() => __au.travel('town', 13, 19, 'left')); await t.waitWorld(5000); await t.talkThrough();
+  await ev(c => __au.travel('marsh', c.x, c.y, 'down'), camp); await p.waitForTimeout(1600);
+  check(await ev(() => !document.querySelector('#actcard').classList.contains('on')), 'coming back to the marsh later: no card');
+  check(await ev(() => Object.keys(ACT_CARDS).sort().join() === 'marsh,membrane,pass' && ['pass', 'marsh', 'membrane'].every(m => __au.AREAS[m] && __au.AREAS[m].arrive)), 'there is one card per act, each on an area with its own arrival');
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });
