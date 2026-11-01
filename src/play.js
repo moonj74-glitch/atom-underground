@@ -273,7 +273,7 @@ function objectives() {
   const f = S.flags, o = [];
   const A = AREAS[S.pos.map]; if (A && A.objectives) return A.objectives(f);
   if (S.pos.map === 'station') {
-    if (f.finaleDone) return ['Garden saved! Step on the pad to travel.', 'Optional: expeditions, all 118 elements.'];
+    if (f.finaleDone) { const sq = QUESTS.filter(q => (+f[q.flag] || 0) < 3).length; return ['Garden saved! Step on the pad to travel.', `Optional: expeditions${sq ? `, side quests (${sq} left)` : ''}, all 118 elements.`]; }
     if (!f.stardust) o.push('Talk to Bro at the engineering console.');
     else if (!f.hydrogen) o.push('Say hi to the tiny squish near Bro.');
     else o.push('Step onto the glowing Shrink Drive pad.');
