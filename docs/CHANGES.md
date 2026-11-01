@@ -324,3 +324,12 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 106. **Fixes from a fourth independent review**: the nerve cell's anatomy (its cell body was in the fingertip) and the
      order puzzle's wording (it implied the signal waits for potassium) were corrected before release; the signal's
      glow now sits under the characters.
+107. **Journal: Goals after the story.** Eight goals (the party, side quests, expeditions, hologram sims, Luminary cards,
+     element families, elements met, campfire talks) with what's done, what's left and where to look; a Goals link at
+     the top of the Journal. No new rewards.
+108. **Story fix: where the villains went.** At the end of Act III Bro sends all five villains back to full size, very
+     far from the garden, but afterwards Drab still talked from his crate and Smog from his filter. Now, after the Gloom
+     Machine, the crate and the filter are empty and grumpy letters from far away turn up in them; before it, they still
+     grumble from inside. The credits add "Where are they now?" (still defeated, still grumpy).
+109. Fix found by a full run: the nerve level's gap tile had lost its line, so not every solid tile had something to
+     say (tests/crew.js). The build with that slip (c68c341) was not delivered.
