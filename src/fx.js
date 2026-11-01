@@ -393,7 +393,7 @@ function fxVersus(id, def) {
   const C = def.custom, name = $('#encName').textContent, art = $('#encArt').innerHTML;
   const v = document.createElement('div'); v.className = 'vs' + (S.set.reduced ? ' still' : ''); v.setAttribute('aria-hidden', 'true');
   v.innerHTML = `<div class="vs-side vs-cap">${capSquish()}</div><div class="vs-mid"><b>VS</b><span>${esc(name)}</span></div><div class="vs-side vs-foe">${art}</div>`;
-  el.appendChild(v);
+  el.appendChild(v); SFX.stamp();
   setTimeout(() => v.remove(), S.set.reduced ? 900 : 1500);
 }
 /* Drab's crate and Smog's particle filter (crew.js), after their defeats */
@@ -436,7 +436,7 @@ function fxBeaten(id) {
   const b = document.createElement('div'); b.id = 'beaten'; b.setAttribute('aria-hidden', 'true');
   b.className = S.set.reduced ? 'still' : '';
   b.innerHTML = `<div class="bt-art">${art}</div>${S.set.reduced ? '' : fxBurst(18, ['#ffffff', '#ffd23f', '#9ff3ff', '#ff9ee8'])}`;
-  document.body.appendChild(b);
+  document.body.appendChild(b); SFX.shiny();
   setTimeout(() => b.remove(), S.set.reduced ? 600 : 1300);
 }
 
