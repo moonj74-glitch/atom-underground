@@ -84,6 +84,15 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   // defeated, not redeemed: Drab's crate in the factory and Smog's filter in the refinery grumble, a different line each visit
   const only = await ev(() => { const got = []; crewEnts('factory', {}, e => got.push(e.id)); crewEnts('refinery', {}, e => got.push(e.id)); crewEnts('factory', { drabDone: true }, e => got.push(e.id)); crewEnts('refinery', { smogDone: true }, e => got.push(e.id)); return got.join(); });
   check(only === 'crate,filter', 'the crate and the filter appear only after Drab and Smog are beaten');
+  // the world answers back: every solid tile in every area has something to say, and it changes once the area is won
+  const silent = await ev(() => { const G = new Set('cboxk%TGKBfq*wFHd'.split('')), out = [];
+    for (const [id, A] of Object.entries(__au.AREAS)) areaRows(id, {}).forEach((r, y) => r.forEach((c, x) => { if (!SOLID.has(c) || c === '#' || c === 'X') return; const k = x + ',' + y; if (!((SIGNS[id] || {})[k] || (A.use && A.use[k]) || (A.tiles && A.tiles[c]) || G.has(c) || tileFlavor(c, A.theme))) out.push(id + ':' + c); }));
+    const keep = __au.S.flags.smogDone; __au.S.flags.smogDone = false; const before = tileFlavor('~', 'marsh'); __au.S.flags.smogDone = true; const after = tileFlavor('~', 'marsh'); __au.S.flags.smogDone = keep;
+    return { out, changes: before !== after }; });
+  check(silent.out.length === 0 && silent.changes, 'every solid tile in every area has something to say (and the marsh water reads differently after Smog)');
+  await ev(() => { __au.loadMap('refinery', 2, 8, 'up'); __au.setMode('world'); __au.buildEnts(); });
+  check(await t.use(2, 4), 'walked up to a refinery pipe'); const pipe = await heard(); await t.talkThrough();
+  check(pipe.length && /pipe/.test(pipe[0][1]), `pressing A at a pipe: “${(pipe[0] || [])[1]}”`);
   const visitors = await ev(() => { const a = [], b = []; crewEnts('station', {}, e => a.push(e.id)); crewEnts('station', { homeSeen: true }, e => b.push(e.id)); return { before: a.join(), after: b.join() }; });
   check(visitors.before === '' && visitors.after === 'visitH,visitNa,visitNe', 'after the homecoming, Hydrogen, Sodium and Neon visit the garden');
   for (const [m, x, y, ex, ey, re] of [['factory', 24, 9, 26, 9, /DEFINITELY NOT DIRECTOR DRAB/], ['refinery', 26, 7, 28, 7, /particle filter/]]) {

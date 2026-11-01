@@ -126,6 +126,7 @@ function interact() {
     case 'H': return say([['sign', 'A little house. Someone inside is reading by crystal light.']]);
     case 'd': return say([['sign', signs[key] || 'The station door.']]);
   }
+  const flavor = tileFlavor(c, MAPS[map].theme); if (flavor) say([['sign', flavor]]);
 }
 
 /* ---------- camera + render ---------- */

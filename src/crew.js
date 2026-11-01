@@ -194,3 +194,25 @@ function crewEnts(map, f, add) {
   if (map === 'factory' && f.drabDone) add({ id: 'crate', x: 26, y: 9, spr: 'crate', pal: FX_VPAL.crate, name: 'A crate', talk: () => grumble('crate') });
   if (map === 'refinery' && f.smogDone) add({ id: 'filter', x: 28, y: 7, spr: 'filter', pal: FX_VPAL.filter, name: 'Particle filter', talk: () => grumble('filter') });
 }
+
+/* ---------- the world answers back: pressing A at a decorative tile that had nothing to say now gets a line,
+   which changes once the area is won (gray → colorful after Drab, murky → clearing after Smog). ---------- */
+function tileFlavor(c, theme) {
+  const f = S.flags, ok = recovered(theme);
+  switch (c) {
+    case 'r': return theme === 'factory' ? (f.drabDone ? 'Crates of blank name tags. Somebody has started painting them in every color.' : 'Crates of blank gray name tags, waiting to be stamped.')
+      : theme === 'springs' ? (f.smogDone ? 'A rock by the springs. The acid stain on it is fading.' : 'A rock with a sour-smelling stain. Best not to touch it.') : 'A chunk of rock. Tap, tap. Very solid.';
+    case 'L': return 'A window panel glowing blue. Someone inside waves at you.';
+    case 'm': return theme === 'factory' ? (f.drabDone ? 'A factory machine, printing name tags in every color now.' : 'A stamping machine. Its screen just says GRAY.')
+      : theme === 'mine' ? 'A mine monitor, counting carts as they rattle past.'
+      : theme === 'works' ? (f.smogDone ? 'A reaction monitor. Its logs balance now.' : 'A reaction monitor, full of Smog’s mistakes.')
+      : theme === 'refinery' ? (f.smogDone ? 'Smog’s old control panel. Every light is green.' : 'Smog’s control panel. Most of the buttons say MORE.') : 'A humming machine.';
+    case 'D': return f.drabDone ? 'Drab’s office door, wide open. Inside: a lot of gray paperwork.' : 'Director Drab’s office door. Locked, and very, very gray.';
+    case 'p': return ok ? 'Clean water runs through this pipe now.' : 'A pipe, gurgling with something murky.';
+    case 'y': return ok ? 'Green reeds. A frog sits on one, looking relieved.' : 'Droopy gray reeds. The frogs look worried.';
+    case '~': return ok ? 'The water is clearing. You can almost see the bottom.' : 'Murky water. Definitely don’t drink it.';
+    case 'v': return ok ? 'A smokestack, cold and quiet now.' : 'A smokestack puffing gray smoke.';
+    case 'Z': return CELLISH.includes(theme) ? (f.gloomDone ? 'A broken bit of Gloom machinery. It isn’t going anywhere.' : 'A Gloom Alliance gadget. It looks grumpy about everything.') : 'A striped barrier. It lifts when the way ahead is ready.';
+  }
+  return null;
+}
