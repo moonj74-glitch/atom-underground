@@ -357,3 +357,11 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      their nucleus but birds', reptiles', amphibians' and fish's keep it; the muscle level shows skeletal muscle (heart
      and smooth muscle are built differently); real nerve signals involve more channels, and a few connections pass
      the signal electrically; expedition maps are squeezed to fit a screen.
+
+# November 2, late night (next build)
+
+115. **A new robustness test, tests/monkey.js**: seeded random play on every map, in a game halfway through and in a
+     finished one (arrow keys, A and B, random taps on whatever buttons and choices appear), failing on any page or
+     console error. It found none.
+116. **Title screen**: each player's button shows where that game is ("Campaign finished • 19 of 118 elements"), so a
+     returning player, or brothers and sisters sharing a device, can see at a glance. Not shown for PIN-locked players.
