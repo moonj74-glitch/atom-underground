@@ -137,8 +137,8 @@ const CAMP_TALKS = [
     ['bro', 'So technically, every hint you ever gave us started with sodium rushing in.'],
     ['dad', 'And then potassium flowing out. I was paying attention.'],
     ['fox', '(The Cuddle Fox’s ears twitch. Signal received.)']] },
-  { id: 'ct29', title: 'Two slides', when: f => f.cheekArrive, lines: [
-    ['bro', 'Slide one: “ATOMS: they’re small.” Slide two: “CELLS: they’re also small.” It’s a series now.'],
+  { id: 'ct29', title: 'Two slides', when: f => f.cheekArrive && f.foxSlide, lines: [ // once the fox has dug up slide one
+    ['bro', 'Slide one, the one the fox dug up: “ATOMS: they’re small.” Slide two, my cheek: “CELLS: they’re also small.” It’s a series now.'],
     ['dad', 'A franchise.'],
     ['mom', 'I’m framing both. Next to the fox’s muddy postcard.'],
     ['fox', '(The Cuddle Fox sniffs the second slide and sneezes.)']] },
@@ -440,7 +440,7 @@ const POSTCARDS = [
   { id: 'bact', need: 'bactArrive', map: 'bact', who: 'bro', note: 'Tiny, no nucleus, full of DNA. I’m putting it on a slide.' },
   { id: 'blood', need: 'bloodArrive', map: 'blood', who: 'dad', note: 'My blood, my cell, my guitar-string injury. Worth it.' },
   { id: 'muscle', need: 'muscleArrive', map: 'muscle', who: 'mom', note: 'Inside Dad’s arm. He wanted to play a song. We said no.' },
-  { id: 'cheek', need: 'cheekArrive', map: 'cheek', who: 'bro', note: 'My second slide! I’m calling it “CELLS: they’re also small.”' },
+  { id: 'cheek', need: 'cheekArrive', map: 'cheek', who: 'bro', note: 'My cheek, on a slide. Working title: “CELLS: they’re also small.”' },
   { id: 'nerve', need: 'nerveArrive', map: 'nerve', who: 'bro', note: 'The nerve cell that runs down Mom’s arm. She says she felt us. She did not.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];

@@ -76,8 +76,8 @@ function expeditionConsole() {
   const f = S.flags;
   if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell and a cheek cell. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
   const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells.</p>
-    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="cheek">A cheek cell<small>Bro’s second slide, a swab from inside his cheek${tripDone('cheek') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
-  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6], cheek: ['Cheek cell', 'a flat, scale-like cell from inside the mouth', 6] };
+    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="cheek">A cheek cell<small>a swab from inside Bro’s cheek, on a microscope slide${tripDone('cheek') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
+  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6], cheek: ['Cheek cell', 'a flat cell from inside the mouth, roughly 40 to 60 micrometers across', 6] };
   $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k, T = TRIP[to]; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[T[0], T[1]]]), () => arriveAt(to, 1, T[2], 'right')); });
 }
 defArea('gate', {
@@ -612,21 +612,21 @@ defArea('bact', {
 BADGES.bloodex = { icon: '◍', name: 'Red blood cell expedition' };
 BADGES.muscleex = { icon: '≋', name: 'Muscle fiber expedition' };
 BADGES.nerveex = { icon: '⚡', name: 'Nerve cell expedition' };
-BADGES.cheekex = { icon: '◌', name: 'Cheek cell expedition (Bro’s second slide)' };
-BADGES.familytour = { icon: '♥', name: 'Family tour: Dad’s blood and muscle, Mom’s nerve, Bro’s cheek' };
+BADGES.cheekex = { icon: '◌', name: 'Cheek cell expedition (Bro’s cheek)' };
+BADGES.familytour = { icon: '♥', name: 'Family tour: cells from the whole family' };
 const TRIPS = {
   blood: { flags: ['bloodSortDone', 'bloodO2Done'], badge: 'bloodex', done: [['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']] },
   muscle: { flags: ['muscleSortDone', 'muscleGoDone'], badge: 'muscleex', done: [['mom', 'Expedition complete! One long cell, lots of mitochondria, and filaments that pull when calcium says go.'], ['dad', 'My arm and I are very proud.']] },
   nerve: { flags: ['nerveOrderDone', 'nerveGapDone'], badge: 'nerveex', done: [['mom', 'Expedition complete! In, out, along and across: that’s how I press a button.'], ['dad', 'And how I play guitar. Nerves and muscles. Teamwork.']] },
-  cheek: { flags: ['cheekSortDone', 'cheekStainDone'], badge: 'cheekex', done: [['bro', 'TWO slides! I have TWO slides now! I’m framing them side by side.'], ['mom', 'A cheek cell, Captain: nucleus, membrane, mitochondria, and no wall. A plain animal cell, and a very useful one to know.']] },
+  cheek: { flags: ['cheekSortDone', 'cheekStainDone'], badge: 'cheekex', done: [['bro', 'My own cheek cell, fully explored! I’m calling this slide “CELLS: they’re also small.”'], ['mom', 'A cheek cell, Captain: nucleus, membrane, mitochondria, and no wall. A plain animal cell, and a very useful one to know.']] },
 };
 function tripGrant(trip, flag, tokens, once) {
   const T = TRIPS[trip], both = T.flags.every(k => k === flag || S.flags[k]);
   // finishing the last of the family trips (Dad's blood and muscle, Mom's nerve, Bro's cheek) also earns the family tour badge, in the same save
-  const tour = both && Object.values(TRIPS).every(o => o === T || S.cos.includes(o.badge)) && !S.cos.includes('familytour');
+  const all = both && Object.values(TRIPS).every(o => o === T || S.cos.includes(o.badge)), tour = all && !S.cos.includes('familytour'); // (a save from an earlier build may already have the badge)
   grant({ flags: { [flag]: true }, tokens, once, cos: both ? (tour ? [T.badge, 'familytour'] : [T.badge]) : [] }, () => {
     buildEnts(); updateObjective();
-    if (both) say(T.done.concat(tour ? [['bro', 'That’s all four! Dad’s blood, Dad’s muscle, Mom’s nerve and my cheek. The whole family, cell by cell.'], ['fox', '(The Cuddle Fox would like to volunteer a cell next time.)']] : []));
+    if (both) say(T.done.concat(all ? [['bro', 'That’s all four! Dad’s blood, Dad’s muscle, Mom’s nerve and my cheek. The whole family, cell by cell.'], ['fox', '(The Cuddle Fox would like to volunteer a cell next time.)']] : []));
   });
 }
 const bloodGrant = (flag, tokens, once) => tripGrant('blood', flag, tokens, once);
@@ -762,7 +762,7 @@ defArea('nerve', {
   hints: f => !f.nerveOrderDone ? ['The signal console is in the cell body, on the left.', 'Sodium rushes in first, then potassium flows out to reset that patch; meanwhile the signal moves on.', 'Branches → sodium in → potassium out (reset) → meanwhile, on down the axon → messengers cross the gap.'] : !f.nerveGapDone ? ['Walk down the axon to the far end.', 'Look at the little dots in the gap.', 'Chemical messengers are released, cross the gap and land on the next cell.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to Sodium and Potassium at the end of the axon.', 'Walk left to the exit.'],
 });
 
-/* ---------- the sixth beacon: Bro's second slide, a swab from inside his cheek with a drop of blue stain
+/* ---------- the sixth beacon: Bro's cheek, a swab from inside it on a microscope slide with a drop of blue stain
    A cheek cell: a flat, scale-like animal cell from the lining of the mouth, with a nucleus, membrane and mitochondria,
    and no cell wall, chloroplasts or large central vacuole. The stain clings to DNA, so the nucleus shows up dark; the
    tiny blue dots near the edges are bacteria from his mouth. Flags cheekArrive, cheekSortDone, cheekStainDone. */
@@ -773,8 +773,8 @@ function cheekSort() {
     items: [{ id: 'a', label: 'A nucleus', bin: 'both' }, { id: 'b', label: 'A cell membrane', bin: 'both' }, { id: 'c', label: 'Mitochondria', bin: 'both' },
       { id: 'd', label: 'A cell wall', bin: 'plant' }, { id: 'e', label: 'Chloroplasts', bin: 'plant' }, { id: 'f', label: 'A large central vacuole', bin: 'plant' },
       { id: 'g', label: 'Flat and scale-like', sub: 'lining the inside of the mouth', bin: 'cheek' }],
-    hints: ['Which parts does every plant and animal cell have? Which are only in plants?', 'Both have a nucleus, a membrane and mitochondria. Only plant cells have a wall, chloroplasts and a large central vacuole.', 'Both: nucleus, membrane, mitochondria. Plant: wall, chloroplasts, large vacuole. Cheek: flat and scale-like.'],
-    explain: it => ({ a: 'Both have a nucleus. In the cheek cell it’s the dark blue spot.', b: 'Every cell has a membrane.', c: 'Plant cells have mitochondria too, just like animal cells.', d: 'Only the plant cell has a cell wall. The cheek cell’s edge is just its membrane.', e: 'Chloroplasts are for capturing light: plant cells only.', f: 'The big water-filled sac is a plant cell thing.', g: 'That’s the cheek cell: flat cells that line the inside of your mouth.' })[it.id],
+    hints: ['Which parts do both of these cells have? Which are only in the plant cell?', 'Both have a nucleus, a membrane and mitochondria. Of these two, only the plant cell has a wall, chloroplasts and a large central vacuole.', 'Both: nucleus, membrane, mitochondria. Plant: wall, chloroplasts, large vacuole. Cheek: flat and scale-like.'],
+    explain: it => ({ a: 'Both have a nucleus. In the cheek cell it’s the dark blue spot.', b: 'Every cell has a membrane.', c: 'Plant cells have mitochondria too, just like animal cells.', d: 'Of these two, only the plant cell has a cell wall. The cheek cell’s edge is just its membrane.', e: 'Chloroplasts are for capturing light: plant cells only.', f: 'The big water-filled sac is a plant cell thing.', g: 'That’s the cheek cell: flat cells that line the inside of your mouth.' })[it.id],
     success: 'Plant and animal cells: a lot in common, a few big differences!',
     onDone: () => tripGrant('cheek', 'cheekSortDone', 10, 'cheekSortReward') });
 }
@@ -792,14 +792,14 @@ defArea('cheek', {
   rows: ['WWWWWWWWWWWWWWWWWWWWWWWWWW', 'W...........s............W', 'W....hh..................W', 'W........................W', 'W....m..............m....W', 'W...........OO...........W', '>...........OO...........W', 'W........................W', 'W..................hh....W', 'W......hh................W', 'W.c.............m........W', 'W........................W', 'WWWWWWWWWWWWWWWWWWWWWWWWWW'],
   start: { x: 1, y: 6 },
   exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
-  signs: { '12,1': 'BRO’S SECOND SLIDE: a cheek cell, stained blue. Working title: “CELLS: they’re also small.”' },
+  signs: { '12,1': 'BRO’S CHEEK CELL, on a microscope slide, stained blue. Working title: “CELLS: they’re also small.”' },
   use: { '5,4': cheekSort, '20,4': cheekStain, '16,10': () => say([['sign', 'Cheek cells are flat, scale-like cells that line the inside of your mouth. They wear away all the time, and new ones keep replacing them.'], ['sign', 'The tiny blue dots near the edges are bacteria from Bro’s mouth. Most of them are harmless.'], ['sign', 'A note from Bro: lab stain is for slides, not for drinking.']]) },
-  tiles: { W: () => say([['sign', 'The cheek cell’s membrane. No wall here: that’s a plant thing.']]), O: () => say([['sign', 'The nucleus, stained dark blue. The stain clings to the DNA inside.']]), h: () => say([['sign', 'A mitochondrion. Cheek cells have them too.']]) },
+  tiles: { W: () => say([['sign', 'The cheek cell’s membrane. No wall here: animal cells don’t have one.']]), O: () => say([['sign', 'The nucleus, stained dark blue. The stain clings to the DNA inside.']]), h: () => say([['sign', 'A mitochondrion. Cheek cells have them too.']]) },
   ents: (f, add) => {
     add({ id: 'stain', x: 9, y: 7, spr: 'blob', pal: blobPal('#3a5ad0', '#c0d0ff'), talk: () => say([['res', 'I’m a drop of blue stain! I cling to DNA, so the nucleus gets all the attention. Typical.']]) });
     add({ id: 'mouthbact', x: 22, y: 2, spr: 'blob', pal: blobPal('#3a4ab0', '#a0b0f0'), float: true, talk: () => say([['res', 'We’re bacteria from Bro’s mouth. Don’t worry, most of us are harmless. We just live here.']]) });
   },
-  onArrive: () => say([['sign', 'A wide, flat cell, stained pale blue, with a dark blue nucleus in the middle. Tiny blue dots drift near the edges.'], ['bro', 'Behold: my SECOND slide! I swabbed the inside of my cheek and added one drop of blue stain.'], ['dad', 'Two slides. He’s been waiting his whole life for this.'], ['mom', 'A cheek cell, Captain. Compare it with the plant cell from the garden.']], () => updateObjective()),
+  onArrive: () => say([['sign', 'A wide, flat cell, stained pale blue, with a dark blue nucleus in the middle. Tiny blue dots drift near the edges.'], ['bro', 'Behold: my cheek, on a microscope slide! I swabbed the inside of it and added one drop of blue stain.'], ['dad', 'He’s been waiting all day to say “behold.”'], ['mom', 'A cheek cell, Captain. Compare it with the plant cell from the garden.']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.cheekSortDone) o.push('Compare the cells at the board (west).'); if (!f.cheekStainDone) o.push('Answer the stain console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
   hints: f => !f.cheekSortDone ? ['The comparison board is on the left.', 'Plant cells have mitochondria too.', 'Both: nucleus, membrane, mitochondria. Plant: wall, chloroplasts, large vacuole. Cheek: flat and scale-like.'] : !f.cheekStainDone ? ['The stain console is on the right.', 'Without stain, cells are almost see-through.', 'To make the nucleus easy to see: the stain clings to DNA, so the nucleus turns dark blue.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the drop of stain, or to the bacteria.', 'Walk left to the exit.'],
 });

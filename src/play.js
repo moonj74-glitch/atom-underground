@@ -281,7 +281,7 @@ function objectives() {
   const po = partyObjective(f); if (po) return po;
   if (S.pos.map === 'station') {
     if (f.partyAsk && !f.partyDone) return ['Tag Town is throwing you a party! Step on the pad and pick Tag Town.'];
-    if (f.finaleDone) { const sq = QUESTS.filter(q => (+f[q.flag] || 0) < 3).length, ex = TRIP_IDS.length - expeditionsDone(); return ['Garden saved! Step on the pad to travel.', `Optional: ${[sq ? `side quests (${sq} left)` : '', ex ? `expeditions (${ex} left)` : ''].filter(Boolean).join(', ') || 'more elements to meet'}. Menu → Journal → Goals shows everything.`]; }
+    if (f.finaleDone) { const sq = QUESTS.filter(q => (+f[q.flag] || 0) < 3).length, ex = TRIP_IDS.length - expeditionsDone(), el = 118 - Object.keys(S.friends).length; const left = [sq ? `side quests (${sq} left)` : '', ex ? `expeditions (${ex} left)` : '', el > 0 ? `elements (${el} left)` : ''].filter(Boolean); return ['Garden saved! Step on the pad to travel.', left.length ? `Optional: ${left.join(', ')}. Menu → Journal → Goals shows everything.` : 'You’ve done it all, Captain! Menu → Journal → Goals has the full list.']; }
     if (!f.stardust) o.push('Talk to Bro at the engineering console.');
     else if (!f.hydrogen) o.push('Say hi to the tiny squish near Bro.');
     else o.push('Step onto the glowing Shrink Drive pad.');
