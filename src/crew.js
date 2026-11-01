@@ -137,6 +137,11 @@ const CAMP_TALKS = [
     ['bro', 'So technically, every hint you ever gave us started with sodium rushing in.'],
     ['dad', 'And then potassium flowing out. I was paying attention.'],
     ['fox', '(The Cuddle Fox’s ears twitch. Signal received.)']] },
+  { id: 'ct29', title: 'Two slides', when: f => f.cheekArrive, lines: [
+    ['bro', 'Slide one: “ATOMS: they’re small.” Slide two: “CELLS: they’re also small.” It’s a series now.'],
+    ['dad', 'A franchise.'],
+    ['mom', 'I’m framing both. Next to the fox’s muddy postcard.'],
+    ['fox', '(The Cuddle Fox sniffs the second slide and sneezes.)']] },
 ];
 /* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
 function campTalk() {
@@ -388,15 +393,16 @@ function buddyArrive() {
 function countStep() { S.flags.steps = Math.min(999999, (+S.flags.steps || 0) + 1); }
 function tripDone(id) { // the plant cell and bacterium by their steps, the three family trips by their badges
   const f = S.flags;
-  return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : S.cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex' }[id]);
+  return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : S.cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex', cheek: 'cheekex' }[id]);
 }
-function expeditionsDone() { return ['plant', 'bact', 'blood', 'muscle', 'nerve'].filter(tripDone).length; }
+const TRIP_IDS = ['plant', 'bact', 'blood', 'muscle', 'nerve', 'cheek'];
+function expeditionsDone() { return TRIP_IDS.filter(tripDone).length; }
 /* the Journal's goals after the story: what's done and what's left, at a glance (nothing here is a new reward) */
 function goalsHtml() {
   const f = S.flags; if (!f.finaleDone) return '';
   const fam = Object.keys(CATS), sims = SIMS.filter(s => S.cos.includes('sim-' + s.id)).length, quests = QUESTS.filter(q => qStage(q) === 3).length;
   const G = [['Throw a party in Tag Town', +!!f.partyDone, 1, 'Talk to Mom at the station after the homecoming.'], ['Side quests', quests, QUESTS.length, 'Look for a “!” in Tag Town, the marsh and the membrane.'],
-    ['Expeditions', expeditionsDone(), 5, 'The beacons at the Carbon Gate.'], ['Hologram sims won', sims, SIMS.length, 'Ask Bro at the station.'],
+    ['Expeditions', expeditionsDone(), TRIP_IDS.length, 'The beacons at the Carbon Gate.'], ['Hologram sims won', sims, SIMS.length, 'Ask Bro at the station.'],
     ['Luminary cards', S.lums.length, LUMS.length, 'Scientists → tap a locked card for a clue.'], ['Element families complete', fam.filter(c => S.cos.includes('fam-' + c)).length, fam.length, 'Wild sparkles and the wish pool.'],
     ['Elements met', Object.keys(S.friends).length, 118, 'Wild sparkles everywhere, and the wish pool.'], ['Campfire talks heard', CAMP_TALKS.filter(c => f[c.id]).length, CAMP_TALKS.length, 'Rest at a campfire.']];
   const done = G.filter(([, a, b]) => a >= b).length;
@@ -406,7 +412,7 @@ function logHtml() {
   const f = S.flags, mins = Math.round(S.playMs / 60000), met = Object.keys(S.friends).length, shiny = Object.values(S.friends).filter(x => x.shiny).length;
   const bosses = ['bossDone', 'drabDone', 'smogDone', 'gloomDone'].filter(k => f[k]).length, talks = CAMP_TALKS.filter(c => f[c.id]).length;
   const rows = [['Time played', mins < 60 ? `${mins} min` : `${Math.floor(mins / 60)} h ${mins % 60} min`], ['Steps walked', (+f.steps || 0).toLocaleString()], ['Elements met', `${met} of 118`],
-    ['Shiny friends', shiny], ['Villains beaten', `${bosses} of 4`], ['Expeditions finished', `${expeditionsDone()} of 5`], ['Campfire rests', +f.rests || 0], ['Campfire talks heard', `${talks} of ${CAMP_TALKS.length}`],
+    ['Shiny friends', shiny], ['Villains beaten', `${bosses} of 4`], ['Expeditions finished', `${expeditionsDone()} of ${TRIP_IDS.length}`], ['Campfire rests', +f.rests || 0], ['Campfire talks heard', `${talks} of ${CAMP_TALKS.length}`],
     ['Wishes made', S.wishes || 0], ['Badges', S.cos.filter(c => BADGES[c]).length], ['Discovery Tokens', S.tokens]];
   return `<h3>Captain’s log</h3><dl class="caplog">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>`;
 }
@@ -434,6 +440,7 @@ const POSTCARDS = [
   { id: 'bact', need: 'bactArrive', map: 'bact', who: 'bro', note: 'Tiny, no nucleus, full of DNA. I’m putting it on a slide.' },
   { id: 'blood', need: 'bloodArrive', map: 'blood', who: 'dad', note: 'My blood, my cell, my guitar-string injury. Worth it.' },
   { id: 'muscle', need: 'muscleArrive', map: 'muscle', who: 'mom', note: 'Inside Dad’s arm. He wanted to play a song. We said no.' },
+  { id: 'cheek', need: 'cheekArrive', map: 'cheek', who: 'bro', note: 'My second slide! I’m calling it “CELLS: they’re also small.”' },
   { id: 'nerve', need: 'nerveArrive', map: 'nerve', who: 'bro', note: 'The nerve cell that runs down Mom’s arm. She says she felt us. She did not.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];

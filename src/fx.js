@@ -134,6 +134,7 @@ function fxKind(theme) {
     case 'blood': return 'mote:255,200,210';
     case 'muscle': return 'mote:255,220,180';
     case 'nerve': return 'mote:200,220,255';
+    case 'cheek': return 'mote:120,150,255';
   }
   return null;
 }

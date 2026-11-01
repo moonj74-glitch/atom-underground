@@ -281,7 +281,7 @@ function objectives() {
   const po = partyObjective(f); if (po) return po;
   if (S.pos.map === 'station') {
     if (f.partyAsk && !f.partyDone) return ['Tag Town is throwing you a party! Step on the pad and pick Tag Town.'];
-    if (f.finaleDone) { const sq = QUESTS.filter(q => (+f[q.flag] || 0) < 3).length, ex = 5 - expeditionsDone(); return ['Garden saved! Step on the pad to travel.', `Optional: ${[sq ? `side quests (${sq} left)` : '', ex ? `expeditions (${ex} left)` : ''].filter(Boolean).join(', ') || 'more elements to meet'}. Menu → Journal → Goals shows everything.`]; }
+    if (f.finaleDone) { const sq = QUESTS.filter(q => (+f[q.flag] || 0) < 3).length, ex = TRIP_IDS.length - expeditionsDone(); return ['Garden saved! Step on the pad to travel.', `Optional: ${[sq ? `side quests (${sq} left)` : '', ex ? `expeditions (${ex} left)` : ''].filter(Boolean).join(', ') || 'more elements to meet'}. Menu → Journal → Goals shows everything.`]; }
     if (!f.stardust) o.push('Talk to Bro at the engineering console.');
     else if (!f.hydrogen) o.push('Say hi to the tiny squish near Bro.');
     else o.push('Step onto the glowing Shrink Drive pad.');
@@ -308,7 +308,7 @@ function worldHints() {
   if (S.pos.map === 'station') {
     if (f.homeSeen && !f.partyAsk) return ['I have news for you, Captain! Come and find me.', 'I’m by my console on the left side of the station.', 'Walk to me at the top left of the station, face me and press A.'];
     if (f.partyAsk && !f.partyDone) return ['Tag Town is throwing you a party!', 'Step on the glowing pad and pick Tag Town.', 'Walk onto the glowing pad in the middle, choose “Pick a place”, then “Tag Town”.'];
-    if (f.finaleDone) return ['Step on the glowing pad to travel anywhere you’ve been.', 'The Carbon Gate has expedition beacons: a plant cell, a bacterium, a red blood cell, a muscle fiber and a nerve cell. Wild spots everywhere still turn up new elements.', 'Check Menu → Dex to see which elements you haven’t met yet, and where to look.'];
+    if (f.finaleDone) return ['Step on the glowing pad to travel anywhere you’ve been.', 'The Carbon Gate has expedition beacons: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell and a cheek cell. Wild spots everywhere still turn up new elements.', 'Check Menu → Dex to see which elements you haven’t met yet, and where to look.'];
     if (!f.stardust) return ['Bro is standing by the blue console on the right side of the station.', 'Walk up next to Bro so you’re facing him, then press A to talk.', 'Use the arrows to walk right until you reach Bro, then press A. He’ll teach you about stardust.'];
     if (!f.hydrogen) return ['There’s a tiny light-blue squish floating near Bro.', 'Walk up to Hydrogen and press A. That starts your first encounter.', 'Face Hydrogen, press A, then pick SCAN, then ACT → Invite it along.'];
     return ['The Shrink Drive pad is the glowing square in the middle.', 'Walk onto any of the four glowing tiles.', 'Walk down and to the middle of the room and step on the green pad.'];

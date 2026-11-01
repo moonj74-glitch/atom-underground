@@ -24,6 +24,7 @@ else
   run "red blood cell expedition" node tests/blood.js
   run "muscle fiber expedition" node tests/muscle.js
   run "nerve cell expedition" node tests/nerve.js
+  run "cheek cell expedition" node tests/cheek.js
   run regress node tests/regress.js
   run inputs node tests/inputs.js
   run "campaign from a new game" sh tests/campaign.sh
