@@ -40,7 +40,8 @@ The source zip (`atom-underground-source.zip`, sent alongside the site zip) has 
 **Load a Save Code**, paste it and load it as a new player. The game opens inside the bacterium expedition: walk out the
 left exit to the Carbon Gate, then rest at Dad's campfire and travel to the Station Garden. Then try:
 
-* **The party**: Mom has a "!" at the station. Tag Town, Tag Square, talk to Neon.
+* **The party**: Mom has a "!" at the station. Tag Town, Tag Square, talk to Neon. Afterwards, the theater door
+  (Tag Square) offers an encore.
 * **Six expeditions**: step on the station pad → Carbon Gate → the beacons (bottom right). The four new ones are the
   family trips: Dad's blood, Dad's muscle, Mom's nerve and Bro's cheek. Finishing all four earns the family tour badge.
 * **Hologram sims**: talk to Bro at the station (now including the Grayout Eraser). The same panel has Bro's element
