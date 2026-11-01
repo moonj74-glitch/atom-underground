@@ -280,3 +280,31 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
     the first map after the party no longer leaves out a friend; choosing a hangout friend in the Dex updates the map at
     once; the act title card sits under the dialogue box; Copper and Iron hang out where they were met. The act card
     also stacks its villain faces under the text on narrow screens.
+
+# November 2, evening (next build)
+
+95. **The crew notice the Captain's outfit**: after the ending, Mom, Dad and Bro each have a line for every one of the
+    eight outfits, once per outfit each time the game is opened.
+96. **Residents after the ending**: Tag Town's three residents, the marsh frog, the Works' worker and the cell itself
+    each have a word about the whole journey.
+97. **The story's frame**: a Prologue card when a new game starts ("The Station Garden", with Drab and Smog) and an
+    Epilogue card at the homecoming ("Back at Full Size", with the crew), in the same style as the act title cards.
+98. **A fourth hologram sim: the Grayout Eraser.** Bro's list now replays every boss; the first win earns its badge
+    and 20 Discovery Tokens, once, and never changes the story.
+99. **A new level: the Red Blood Cell Expedition**, a third Carbon Gate beacon after the ending: a human red blood cell
+    from a drop of Dad's blood (he pricked his finger on a guitar string). Hemoglobin packed in everywhere (each with its
+    four irons), a soft membrane and no wall. Two activities: what a mature red blood cell keeps and has given up (no
+    nucleus, no mitochondria, no DNA, unlike a bacterium, which has DNA), and where it picks up and drops off oxygen.
+    An information console, Iron ("every hemoglobin has four of me") and a hemoglobin resident. 15 tokens and a badge;
+    a Cell Atlas card and a postcard from Dad. The Cell explorer badge still needs only the plant cell and the
+    bacterium.
+100. **Campfire talk 26, "Dad's finger"**, after the red blood cell expedition.
+101. **A new level: the Muscle Fiber Expedition**, a fourth Carbon Gate beacon: inside Dad's strumming arm (he can't
+     feel a thing; Mom asks him not to strum). Striped myofibrils, mitochondria between them, several nuclei. Two
+     activities: muscle fiber, red blood cell or both, and what makes a fiber contract (calcium ions released inside it;
+     filaments pulling with ATP). An information console, Calcium ("telling muscles when to squeeze"), a myosin. 15
+     tokens and a badge; a Cell Atlas card, a postcard from Mom, campfire talk 27 ("Strong arm").
+102. **Fixes from a third independent review**: a mature red blood cell has no ribosomes either (the checklist, the
+     information console, the Cell Atlas and the bacterium lines no longer say every cell has them); Bro's homecoming
+     line and Mom's hints name all four beacons; the Cell explorer recovery message names the consoles that confirm it;
+     panel titles keep clear of the close button on narrow phones.

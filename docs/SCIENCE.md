@@ -230,6 +230,38 @@ teaches.
 **Organelle pictures (Nov 2):** mitochondria are drawn with an outer membrane and folded inner membranes (cristae);
 chloroplasts with stacks of thylakoids (grana). Pictures only, no text. TB (OS-B ch. 4.3).
 
+**Residents and outfits after the ending (Nov 2):** personality lines. The only science: the Works' worker, "same atoms
+in, same atoms out" (atoms are conserved in a reaction; TB, Act II balancing). The crew's outfit lines have none.
+
+## Red Blood Cell Expedition (Nov 2)
+
+| Claim | Where | Source | Status |
+|---|---|---|---|
+| A mature human red blood cell has no nucleus and no mitochondria (and so no DNA); it makes its ATP by glycolysis | checklist and its explanations; Cell Atlas | OS-B ch. 40.2 | SC (Nov 2): mature mammalian RBCs lack nucleus, mitochondria and ribosomes and rely on glycolysis for ATP (University of Saskatchewan vet clinical pathology text; a 2024 Cell Metabolism abstract) |
+| Hemoglobin carries oxygen; it has four iron-containing hemes, each able to hold one O₂ | oxygen console; Iron's line; hemoglobin tiles | OS-B ch. 39–40 | SC (Nov 2): tetramer of two α and two β chains, each with an iron-containing heme that reversibly binds oxygen (JoVE, Sophia) |
+| Picks up oxygen in the lungs, releases it in tissues that use it | oxygen console | OS-B ch. 39 | TB |
+| A flexible disc, thinner in the middle, about 7 to 8 µm across; squeezes through vessels narrower than itself | information console | OS-B ch. 40.2 | SC (Nov 2): biconcave, typically 7–8 µm (one source 6.5–8.8 µm); squeezes through capillaries of about 5 µm (histology references) |
+| Blood is red because of heme; brightest red when carrying oxygen | information console | | SC (Nov 2): oxyhemoglobin gives arterial blood its bright red; oxygen-poor blood is darker red |
+| A single drop of blood holds millions of red blood cells | sign | | TB (an understatement: a drop holds hundreds of millions) |
+| A mature red blood cell has no ribosomes, so it can't make new proteins or divide; it lasts about four months and the bone marrow keeps making new ones | checklist; information console; Cell Atlas | OS-B ch. 40.2 | SC (Nov 2) for the missing ribosomes (see the first row); the lifespan (about 120 days) and bone-marrow origin are TB |
+| Ribosomes are in "almost every kind of cell" (was "every kind of cell") | Cell Atlas; bacterium lines | | Corrected Nov 2 after an independent review |
+
+**Campfire talk ct26 (Nov 2):** Bro, "millions of red blood cells in one drop" (TB, an understatement); Mom, "no nucleus,
+no mitochondria; they give up almost everything to carry oxygen" (SC, see the red blood cell rows above).
+
+## Muscle Fiber Expedition (Nov 2)
+
+| Claim | Where | Source | Status |
+|---|---|---|---|
+| A skeletal muscle fiber is one long cell with many nuclei, formed when many cells join (fuse) | comparison board; tiles; Cell Atlas | OS-B ch. 38.4 | SC (Nov 2): multinucleate because fibers form when individual muscle cells fuse (study notes and JoVE) |
+| Muscle fibers have lots of mitochondria because contraction uses a lot of ATP | comparison board; mitochondria tiles | OS-B ch. 38.4 | SC (Nov 2); varies by fiber type (slow fibers have the most) |
+| A red blood cell makes all its ATP by glycolysis; a working muscle fiber makes most of its ATP in its mitochondria | comparison board | OS-B ch. 7, 38.4 | SC for the red blood cell (see above); TB for muscle (fast, intense work leans more on glycolysis) |
+| A nerve signal leads to calcium ions released inside the fiber; filaments slide, each myosin pull powered by ATP; calcium pumped away, the fiber relaxes | signal console; myosin's line; Calcium's line | OS-B ch. 38.4 | SC (Nov 2): calcium released from the sarcoplasmic reticulum triggers contraction; ATP binding and hydrolysis drive each cross-bridge cycle; calcium is actively pumped back (study notes) |
+| The stripes are filaments in repeating units; thin filaments slide past thick ones and each unit shortens | information console; myofibril tiles | OS-B ch. 38.4 | SC (Nov 2): A bands (thick) keep their length while I bands and the H zone shorten (sliding filament references) |
+| One fiber can be centimeters long, one of the longest cells in the body | information console | | TB (nerve cells can be longer, so "one of the longest") |
+
+**Campfire talk ct27 (Nov 2):** Mom, "calcium says go, and ATP pays for every pull" (SC, see the muscle rows above).
+
 ## Walking-friend arrival lines (Nov 1; personality lines, for the independent check)
 
 | Line | Fact in it | Status |
