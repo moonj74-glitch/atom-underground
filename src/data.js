@@ -58,7 +58,6 @@ const FRIENDS = {
     spec: { shape: 'round', body: ['#9fd640', '#f1ffd2'], eyes: 'grumpy', mouth: 'flat', f: ['swirl', 'label'], label: 'Cl' },
     pix: ['#9fd640', '#e6ffb0'], pattern: 'reach' },
 };
-const FRIEND_ORDER = ['H', 'C', 'O', 'Ne', 'Na', 'Cl'];
 
 const FOX = { id: 'cuddlefox', name: 'Cuddle Fox', shape: 'round', body: ['#ff9a5c', '#ffeadb'], eyes: 'star', mouth: 'w', f: ['halo', 'foxtail', 'foxears', 'muzzle', 'forestar', 'sparkle'], glow: '#ffc6ec' };
 const CAPTAIN_SQUISH = { id: 'captain-blob', name: 'Captain', shape: 'round', body: 'captain', eyes: 'star', mouth: 'smile', f: ['helmet', 'headphones'] };
