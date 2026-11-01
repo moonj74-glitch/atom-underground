@@ -227,7 +227,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 77. Fix found by a full run: in the dodge marathon a real hazard hit plus later hits could push the count past five
     ("hits left -1"); hits after a run is over, or outside a dodge, are now ignored.
 
-# November 2 (next build)
+# November 2 (build 2026-11-01-45ef433)
 
 78. **Dex facts: all 118 checked** (three web-search passes, Nov 2). No fact was found false; nine were reworded to be
     more exact: vanadium, bromine, cadmium, xenon, cesium, mercury, astatine, radium and tennessine

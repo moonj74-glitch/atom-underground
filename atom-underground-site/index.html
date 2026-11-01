@@ -397,7 +397,7 @@ body.reduced .pc,body.reduced .pc:nth-child(2n){transform:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-01-9194294';
+<script>const BUILD_ID = '2026-11-01-45ef433';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -982,7 +982,7 @@ const ELFACTS = {
   Ca: { fact: 'Calcium is a metal, but you mostly meet it in compounds: calcium phosphate in bones and teeth, and calcium carbonate in seashells, chalk and limestone.' },
   Sc: { fact: 'Scandium is a light metal. Small amounts make aluminium alloys stronger, for parts like some bike frames.' },
   Ti: { fact: 'Titanium is strong, light and resists corrosion, so it’s used in airplanes and artificial joints. Titanium dioxide is the white pigment in many paints.' },
-  V: { fact: 'Vanadium is added to steel to make tough tools. It is named after Vanadís, another name for the Norse goddess Freyja, because its compounds come in so many colors.' },
+  V: { fact: 'Vanadium is added to steel to make tough tools. It is named after Vanadís, another name for the Norse goddess Freyja, because its compounds come in so many beautiful colors (Vanadís was a goddess of beauty).' },
   Cr: { fact: 'Chromium makes shiny chrome plating, and it’s the key ingredient that keeps stainless steel from rusting. Its name comes from the Greek word for color.' },
   Mn: { fact: 'Manganese makes steel stronger. People and many other living things need a tiny amount of it.' },
   Fe: { fact: 'Iron is the main ingredient in steel. It is one of the few elements a magnet strongly attracts, along with cobalt and nickel. Iron in your blood helps carry oxygen.' },
@@ -994,7 +994,7 @@ const ELFACTS = {
   Ge: { fact: 'Germanium is a metalloid. Mendeleev predicted it too, as “eka-silicon,” and it was found in 1886. Early transistors were made of germanium.' },
   As: { fact: 'Arsenic is a toxic metalloid. In some places it gets into groundwater, so drinking water is tested for it. Small amounts are used in some electronics.' },
   Se: { fact: 'Selenium conducts electricity better in light than in the dark, which made it useful in early light sensors. People need a tiny amount in their diet.' },
-  Br: { fact: 'Bromine is one of only two elements that are liquid at room temperature (the other is mercury). It’s a dark red-brown liquid with a strong smell.' },
+  Br: { fact: 'Bromine is one of only two elements that are liquid at normal room temperature (the other is mercury). It’s a dark red-brown liquid with a strong smell.' },
   Kr: { fact: 'Krypton is a noble gas that glows whitish in an electric discharge tube. From 1960 to 1983, the official length of a meter was defined using light from krypton atoms.' },
   Rb: { fact: 'Rubidium is a soft alkali metal that melts at about 39 °C, a little above body temperature. Rubidium atoms are used in some precise atomic clocks.' },
   Sr: { fact: 'Strontium compounds give fireworks their bright red color.' },
@@ -1007,14 +1007,14 @@ const ELFACTS = {
   Rh: { fact: 'Rhodium is one of the rarest and most expensive metals. It is used in car catalytic converters to help break down harmful exhaust gases.' },
   Pd: { fact: 'Palladium is a platinum-group metal used in catalytic converters. It can soak up large amounts of hydrogen gas.' },
   Ag: { fact: 'Silver conducts electricity and heat better than any other metal. Its symbol, Ag, comes from argentum, the Latin word for silver.' },
-  Cd: { fact: 'Cadmium was used in rechargeable nickel–cadmium batteries and bright yellow paints. It’s toxic, so its use is now limited.' },
+  Cd: { fact: 'Cadmium is used in rechargeable nickel–cadmium batteries and bright yellow paints. It’s toxic, so many countries now limit its use.' },
   In: { fact: 'Indium is soft enough to scratch with a fingernail. Indium tin oxide makes the clear, electrically conductive coating on many touch screens.' },
   Sn: { fact: 'Mixed with copper, tin makes bronze, used for thousands of years. Tin cans are actually steel coated with a thin layer of tin.' },
   Sb: { fact: 'Antimony is a metalloid. Its mineral stibnite was used in ancient eye makeup, and antimony compounds help some materials resist fire.' },
   Te: { fact: 'Tellurium is a rare metalloid used in some solar panels. Its name comes from tellus, Latin for Earth.' },
   I: { fact: 'Iodine is a halogen. Your body uses a tiny amount to make thyroid hormones, which is why iodine is added to some table salt.' },
-  Xe: { fact: 'Xenon glows blue in electric lamps. In 1962, chemists made a xenon compound, showing that noble gases can react under the right conditions.' },
-  Cs: { fact: 'Cesium is an alkali metal that melts at about 28 °C. Since 1967, the official second has been defined using vibrations of cesium atoms.' },
+  Xe: { fact: 'Xenon glows blue when electricity passes through it, and xenon lamps make bright camera flashes. In 1962, chemists made a xenon compound, showing that noble gases can react under the right conditions.' },
+  Cs: { fact: 'Cesium is an alkali metal that melts at about 28 °C. Since 1967, the official second has been defined by counting the steady microwave “ticks” of cesium atoms.' },
   Ba: { fact: 'Barium compounds give fireworks a green color. Doctors use a barium drink to make the stomach show up clearly on X-rays.' },
   La: { fact: 'Lanthanum gives its name to the lanthanides. It is used in some camera lenses and in batteries for some hybrid cars.' },
   Ce: { fact: 'Cerium is the most common of the lanthanides. It is in the “flint” of lighters and in powders used to polish glass.' },
@@ -1039,15 +1039,15 @@ const ELFACTS = {
   Ir: { fact: 'Iridium is extremely resistant to corrosion. An iridium-rich clay layer found around the world helped scientists link a giant asteroid impact to the end of the dinosaurs.' },
   Pt: { fact: 'Platinum is a precious metal and a catalyst: it speeds up reactions without being used up. Catalytic converters use it to help clean car exhaust.' },
   Au: { fact: 'Gold doesn’t rust or tarnish, so ancient gold objects still shine. Some of the universe’s gold was probably made when neutron stars collided.' },
-  Hg: { fact: 'Mercury is the only metal that is liquid at room temperature. It’s toxic, so old mercury thermometers have mostly been replaced.' },
+  Hg: { fact: 'Mercury is the only metal that is liquid at normal room temperature. It’s toxic, so old mercury thermometers have mostly been replaced.' },
   Tl: { fact: 'Thallium is a soft, toxic metal. It was discovered in 1861 by the bright green line in its light, and its name comes from the Greek for a green shoot.' },
   Pb: { fact: 'Lead is soft and dense. It was once used in water pipes and paint, but it’s toxic, so those uses have been phased out in many countries. Its symbol Pb comes from plumbum, Latin for lead.' },
   Bi: { fact: 'Bismuth forms colorful, stair-step crystals. It is very slightly radioactive, but its natural form decays so slowly that it lasts far longer than the age of the universe.' },
   Po: { fact: 'Polonium was discovered by Marie and Pierre Curie in 1898 and named after Poland, Marie’s home country. It is highly radioactive.' },
-  At: { fact: 'Astatine is the rarest naturally occurring element in Earth’s crust. A visible piece has never been seen, because the heat from its own radioactivity would vaporize it.' },
+  At: { fact: 'Astatine is usually called the rarest naturally occurring element in Earth’s crust. Only tiny specks have ever been made, and scientists think a visible piece would vaporize from the heat of its own radioactivity.' },
   Rn: { fact: 'Radon is a radioactive noble gas that can seep up from the ground into basements, so many homes are tested for it.' },
   Fr: { fact: 'Francium is so radioactive that its longest-lasting form has a half-life of about 22 minutes. Marguerite Perey discovered it in 1939, one of the last elements found in nature.' },
-  Ra: { fact: 'Radium was discovered by Marie and Pierre Curie in 1898. It was once used to make glowing watch dials, before people understood how dangerous its radiation is.' },
+  Ra: { fact: 'Radium was discovered by Marie and Pierre Curie in 1898. It was once used to make glowing watch dials, and its radiation badly harmed many of the workers who painted them.' },
   Ac: { fact: 'Actinium gives its name to the actinides. In the dark, a sample glows pale blue: its radiation makes the air around it glow.' },
   Th: { fact: 'Thorium is radioactive but decays very slowly. It has been studied as a possible nuclear fuel, and it’s named after Thor, the Norse god of thunder.' },
   Pa: { fact: 'Protactinium is a rare radioactive element. Its name means “before actinium,” because it breaks down to form actinium.' },
@@ -1076,7 +1076,7 @@ const ELFACTS = {
   Fl: { fact: 'Flerovium is named after the Flerov Laboratory in Dubna, Russia. Scientists are still testing predictions about how it behaves.', pred: true },
   Mc: { fact: 'Moscovium is named after the Moscow region of Russia.', pred: true },
   Lv: { fact: 'Livermorium is named after Lawrence Livermore National Laboratory in California, which helped discover it.', pred: true },
-  Ts: { fact: 'Tennessine is named after Tennessee, home to labs and universities that helped make it. It sits in the halogen column, but its chemistry is mostly predicted.', pred: true },
+  Ts: { fact: 'Tennessine is named after Tennessee, home to labs and universities that helped make it. It sits in the halogen column, but its chemistry has only been predicted, never tested.', pred: true },
   Og: { fact: 'Oganesson is named after physicist Yuri Oganessian. Only a few atoms have ever been made. It sits with the noble gases, but calculations suggest it may not behave much like them.', pred: true },
 };
 const srcFor = sym => `https://periodic-table.rsc.org/element/${BYSYM[sym].n}/${BYSYM[sym].name.replace('Aluminum', 'Aluminium')}`;
@@ -1140,7 +1140,7 @@ const SOLID = new Set('#*%wHTFGscboxkfqKBd'.split(''));
 const SIGNS = {
   station: { '7,10': 'Station door. Not today, Captain: the trouble is inside matter.', '8,10': 'Station door. Not today, Captain: the trouble is inside matter.' },
   town: {
-    '4,5': 'NEON’S THEATER. Tonight: “A Noble Evening.” (Show canceled until further notice.)',
+    '4,5': () => S.flags.partyDone ? 'NEON’S THEATER. Every night: “A Noble Evening.” (Back by popular demand.)' : S.flags.partyAsk ? 'NEON’S THEATER. Tonight, in Tag Square: “A Noble Evening,” starring the Captain!' : 'NEON’S THEATER. Tonight: “A Noble Evening.” (Show canceled until further notice.)',
     '24,6': 'GRAYOUT CORP. OUTPOST. Keep out. Keep gray. Keep identical.',
     '14,16': 'Welcome to TAG TOWN. Everyone here wears a name tag. (Please wear your real one.)',
     '11,10': 'TAG SQUARE. Lost your name? Drab says you never had one. Drab is wrong.',
@@ -1462,17 +1462,27 @@ function fxFloor(R, theme, h, tx, ty) {
   }
 }
 
-/* shading where floor meets wall, and a bright edge where water meets land; worked out once per map, not every frame */
+/* shading where floor meets wall; on water, a bright edge where it meets land, foam along the other banks, darker water
+   in the middle of a pool, and now and then a glint on clean water. Worked out once per map, not every frame. */
 const FX_WALL = new Set(['#', 'X']), FX_WATER = new Set(['w', '~', 'e', 'a']);
-const FXE = { grid: null, key: '', top: [], left: [], right: [], water: [] };
-const FX_STYLE = { w1: FXA(.32), w2: FXA(.12), t1: FXD(.26), t2: FXD(.12), l: FXD(.16), r: FXD(.1) };
+const FXE = { grid: null, key: '', top: [], left: [], right: [], water: [], wb: [], wl: [], wr: [], deep: [], glint: [] };
+const FX_STYLE = { w1: FXA(.32), w2: FXA(.12), wb: FXA(.2), ws: FXA(.14), deep: FXD(.1), t1: FXD(.26), t2: FXD(.12), l: FXD(.16), r: FXD(.1) };
 function fxEdgeCache() {
   const key = MAPW + 'x' + MAPH + (S.flags.secretOpen ? 's' : '');
   if (FXE.grid === GRID && FXE.key === key) return FXE;
-  Object.assign(FXE, { grid: GRID, key, top: [], left: [], right: [], water: [] });
+  Object.assign(FXE, { grid: GRID, key, top: [], left: [], right: [], water: [], wb: [], wl: [], wr: [], deep: [], glint: [] });
   for (let y = 0; y < MAPH; y++) for (let x = 0; x < MAPW; x++) {
     const ch = GRID[y][x], px = x * TS, py = y * TS;
-    if (FX_WATER.has(ch)) { const up = cell(x, y - 1); if (!FX_WATER.has(up) && !FX_WALL.has(up)) FXE.water.push(px, py); continue; }
+    if (FX_WATER.has(ch)) {
+      const up = cell(x, y - 1), dn = cell(x, y + 1), lf = cell(x - 1, y), rt = cell(x + 1, y), W = c => FX_WATER.has(c);
+      if (!W(up) && !FX_WALL.has(up)) FXE.water.push(px, py);
+      if (!W(dn)) FXE.wb.push(px, py);
+      if (!W(lf)) FXE.wl.push(px, py);
+      if (!W(rt)) FXE.wr.push(px, py);
+      if (W(up) && W(dn) && W(lf) && W(rt)) FXE.deep.push(px, py);
+      FXE.glint.push(px, py, ch);
+      continue;
+    }
     if (SOLID.has(ch)) continue;
     if (FX_WALL.has(cell(x, y - 1))) FXE.top.push(px, py);
     if (FX_WALL.has(cell(x - 1, y))) FXE.left.push(px, py);
@@ -1483,7 +1493,20 @@ function fxEdgeCache() {
 function fxEdges(ctx, x0, y0, cx, cy, ox, oy) {
   const E = fxEdgeCache(), dx = ox - cx, dy = oy - cy, V = VIEW * TS;
   const draw = (list, style, x, y, w, h) => { ctx.fillStyle = style; for (let i = 0; i < list.length; i += 2) { const px = list[i] + dx, py = list[i + 1] + dy; if (px > -16 && py > -16 && px < V && py < V) ctx.fillRect(px + x, py + y, w, h); } };
+  draw(E.deep, FX_STYLE.deep, 0, 0, 16, 16);
   draw(E.water, FX_STYLE.w1, 0, 0, 16, 1); draw(E.water, FX_STYLE.w2, 0, 1, 16, 1);
+  draw(E.wb, FX_STYLE.wb, 0, 15, 16, 1); draw(E.wl, FX_STYLE.ws, 0, 0, 1, 16); draw(E.wr, FX_STYLE.ws, 15, 0, 1, 16);
+  if (!S.set.reduced) { // a glint now and then on clean water, each tile on its own rhythm
+    const t = performance.now(), th = MAPS[S.pos.map].theme, clean = { w: true, e: true, '~': recovered(th), a: !!S.flags.springsDone };
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    for (let i = 0; i < E.glint.length; i += 3) {
+      if (!clean[E.glint[i + 2]]) continue;
+      const px = E.glint[i] + dx, py = E.glint[i + 1] + dy; if (px < -16 || py < -16 || px >= V || py >= V) continue;
+      const h = (E.glint[i] * 7 + E.glint[i + 1] * 13) % 2600, k = (t + h * 1.7) % 2600; if (k > 260) continue;
+      const gx = px + 3 + (h % 10), gy = py + 3 + ((h >> 3) % 10);
+      ctx.fillRect(gx, gy, 2, 1); if (k > 80 && k < 180) { ctx.fillRect(gx + 1, gy - 1, 1, 3); ctx.fillRect(gx - 1, gy, 4, 1); }
+    }
+  }
   draw(E.top, FX_STYLE.t1, 0, 0, 16, 2); draw(E.top, FX_STYLE.t2, 0, 2, 16, 2);
   draw(E.left, FX_STYLE.l, 0, 0, 2, 16); draw(E.right, FX_STYLE.r, 14, 0, 2, 16);
 }
@@ -1591,6 +1614,7 @@ function fxLight(c, t, theme, cx, cy, ox, oy) {
     const L = FX_GLOW[ch]; if (L) glow(x * TS + 8, y * TS + 8, L[0], L[1], L[2]);
   }
   ENTS.forEach(e => { if (!e.hidden && e.spr === 'spark') glow(e.x * TS + 8, e.y * TS + 8, e.event ? '255,210,63' : '200,255,240', 1.3, true, .24); });
+  partyGlows(glow);
   c.restore();
 }
 
@@ -1871,6 +1895,14 @@ function fxTwinkle(ctx, x, y, t) {
   if (k % 2) return;
   const [sx, sy] = spots[k / 2];
   ctx.fillStyle = '#fff6c4'; ctx.fillRect(x + sx, y + sy - 1, 1, 3); ctx.fillRect(x + sx - 1, y + sy, 3, 1);
+}
+
+/* quest characters (quests.js) get a look of their own: the painter's beret, the frog's eyes, the vesicle's membrane */
+function fxQuestLook(ctx, id, x, y) {
+  const R = (c, a, b, w, h) => { ctx.fillStyle = c; ctx.fillRect(x + a, y + b, w, h); };
+  if (id === 'qg-stamp') { R('#7a3bb0', 4, -1, 8, 2); R('#7a3bb0', 3, 0, 10, 1); R('#5a2a88', 11, -2, 2, 1); R('#ffd23f', 13, 8, 2, 2); R('#78f0c6', 13, 10, 2, 1); }
+  if (id === 'qg-lily') { R('#5ac87a', 3, -1, 4, 3); R('#5ac87a', 9, -1, 4, 3); R('#ffffff', 4, -1, 2, 2); R('#ffffff', 10, -1, 2, 2); R('#1b1030', 5, 0, 1, 1); R('#1b1030', 11, 0, 1, 1); }
+  if (id === 'qg-tag') { ctx.fillStyle = 'rgba(255,224,240,.75)'; [[5, -1, 6, 1], [3, 0, 2, 1], [11, 0, 2, 1], [1, 2, 1, 2], [14, 2, 1, 2], [0, 4, 1, 6], [15, 4, 1, 6]].forEach(([a, b, w, h]) => ctx.fillRect(x + a, y + b, w, h)); }
 }
 
 /* ===================== ATOM UNDERGROUND — CORE (state, saves, audio, voice, input) ===================== */
@@ -2261,7 +2293,7 @@ function buildEnts() {
   ENTS = [];
   const add = e => ENTS.push(Object.assign({ solid: true, bob: 0 }, e));
   if (map === 'station') {
-    add({ id: 'mom', x: 3, y: 5, spr: 'person', pal: PALS.mom, dir: 'down', name: 'Mom', talk: talkMomStation });
+    add({ id: 'mom', x: 3, y: 5, spr: 'person', pal: PALS.mom, dir: 'down', name: 'Mom', talk: talkMomStation, mark: () => f.homeSeen && !f.partyAsk });
     add({ id: 'bro', x: 12, y: 5, spr: 'person', pal: PALS.bro, dir: 'down', name: 'Bro', talk: talkBro, mark: () => f.intro && !f.stardust });
     add({ id: 'dad', x: 10, y: 9, spr: 'person', pal: PALS.dad, dir: 'left', name: 'Dad', talk: talkDadStation });
     add({ id: 'fox', x: 4, y: 9, spr: 'fox', pal: PALS.fox, name: 'Cuddle Fox', talk: foxFind, mark: () => f.finaleDone && !f.foxSlide });
@@ -2281,6 +2313,7 @@ function buildEnts() {
   if (A && A.ents) A.ents(f, add);
   crewEnts(map, f, add);
   questEnts(map, f, add);
+  partyEnts(map, f, add);
 }
 /* a pixel squish for any element, in its friend colors if it has them */
 function elBlob(sym) { const F = FRIENDS[sym]; return blobPal(...(F ? F.pix : catPix(sym))); }
@@ -2391,9 +2424,11 @@ function render(t) {
   FOL.forEach(fo => actors.push({ y: fo.fy, draw: () => drawFollower(fo, t) }));
   actors.push({ y: P.fy, draw: () => drawPlayer(t) });
   actors.sort((a, b) => a.y - b.y).forEach(a => a.draw());
+  fxParty(lctx, t, cx, cy, ox, oy); // bunting, lanterns and confetti after the ending (party.js)
   fxIdle(lctx, t, cx, cy, ox, oy);
   fxParticles(lctx, t, theme, cx, cy, ox, oy);
   fxLight(lctx, t, theme, cx, cy, ox, oy);
+  partyFlash(lctx, t);
   // upscale
   dctx.imageSmoothingEnabled = false;
   dctx.clearRect(0, 0, DC.width, DC.height);
@@ -2403,7 +2438,7 @@ function render(t) {
 function scr(x, y) { return [(x - CAM.x + CAM.ox) * CAM.scale, (y - CAM.y + CAM.oy) * CAM.scale]; }
 function drawPlayer(t) {
   const x = Math.round(P.fx - CAM.x + CAM.ox), y = Math.round(P.fy - CAM.y + CAM.oy);
-  const bob = P.moving ? (P.frame ? -1 : 0) : 0;
+  const bob = (P.moving ? (P.frame ? -1 : 0) : 0) - partyHop(t, 0);
   if (S.style === 'rockstar') {
     const rows = P.dir === 'up' ? SPR.personUp : P.dir === 'down' ? SPR.personDown : SPR.personSide;
     drawSprite(lctx, fxWalk(rows, fxPose()), x, y + bob, capPal(), P.dir === 'left');
@@ -2418,13 +2453,14 @@ function drawPlayer(t) {
   drawOutfit(x, y, bob);
 }
 function drawFollower(fo, t) {
-  const x = Math.round(fo.fx - CAM.x + CAM.ox), y = Math.round(fo.fy - CAM.y + CAM.oy);
+  if (fo.kind === 'buddy' && partyCrewHere() && PARTY_GUESTS.some(g => g.k === fo.sym)) return; // a walking friend who is a party guest joins the crowd
+  const x = Math.round(fo.fx - CAM.x + CAM.ox), y = Math.round(fo.fy - CAM.y + CAM.oy) - partyHop(t, fo.kind === 'fox' ? 2 : fo.kind === 'dad' ? 1 : 3);
   if (fo.kind === 'buddy') { const F = FRIENDS[fo.sym], dy = 2 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 260 + 1))); drawSprite(lctx, SPR.blob, x, y + dy, blobPal(...(F ? F.pix : catPix(fo.sym))), false); fxFamily(lctx, fo.sym, x, y + dy); if (S.friends[fo.sym] && S.friends[fo.sym].shiny) fxTwinkle(lctx, x, y + dy, t); return; }
-  if (fo.kind === 'fox') drawSprite(lctx, SPR.fox, x, y + 3 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 200))), PALS.fox, fo.fx > P.fx);
+  if (fo.kind === 'fox') { const fy = y + 3 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 200))); drawSprite(lctx, SPR.fox, x, fy, PALS.fox, fo.fx > P.fx); if (partyCrewHere()) partyHat(lctx, x, fy); }
   else { const dir = fo.fx < P.fx - 4 ? 'right' : fo.fx > P.fx + 4 ? 'left' : fo.fy > P.fy ? 'up' : 'down', flip = dir === 'left'; drawSprite(lctx, dir === 'right' || dir === 'left' ? SPR.personSide : dir === 'up' ? SPR.personUp : SPR.personDown, x, y, PALS.dad, flip); fxCrew(lctx, 'dad', dir, x, y, flip); }
 }
 function drawEnt(e, t) {
-  const x = e.x * TS - CAM.x + CAM.ox, y = e.y * TS - CAM.y + CAM.oy;
+  const x = e.x * TS - CAM.x + CAM.ox, y = e.y * TS - CAM.y + CAM.oy - (e.dance ? partyHop(t, e.x * .7 + e.y * 1.3) : 0);
   if (e.spr === 'person') { const rows = e.dir === 'up' ? SPR.personUp : e.dir === 'down' ? SPR.personDown : SPR.personSide; drawSprite(lctx, rows, x, y, e.pal, e.dir === 'left'); fxCrew(lctx, e.id, e.dir, x, y, e.dir === 'left'); }
   else if (e.spr === 'fox') drawSprite(lctx, SPR.fox, x, y + 3, e.pal, false);
   else if (e.spr === 'blob') {
@@ -2433,6 +2469,7 @@ function drawEnt(e, t) {
     drawSprite(lctx, SPR.blob, x + dx, y + dy, e.pal, false);
     if (fxBlink(t, e.x * 977 + e.y * 331)) { lctx.fillStyle = e.pal.l; lctx.fillRect(x + dx + 4, y + dy + 5, 2, 1); lctx.fillRect(x + dx + 10, y + dy + 5, 2, 1); }
     if (e.label && !e.tag) fxFamily(lctx, e.label, x + dx, y + dy);
+    if (e.id && e.id.startsWith('qg-')) fxQuestLook(lctx, e.id, x + dx, y + dy);
     if (e.holo) { lctx.fillStyle = 'rgba(120,240,255,.35)'; lctx.fillRect(x + 2, y + 4 + ((t / 120 | 0) % 10), 12, 1); }
   }
   else if (e.spr === 'spark') {
@@ -2489,8 +2526,10 @@ function loop(t) {
 function objectives() {
   const f = S.flags, o = [];
   const A = AREAS[S.pos.map]; if (A && A.objectives) return A.objectives(f);
+  const po = partyObjective(f); if (po) return po;
   if (S.pos.map === 'station') {
-    if (f.finaleDone) return ['Garden saved! Step on the pad to travel.', 'Optional: expeditions, all 118 elements.'];
+    if (f.partyAsk && !f.partyDone) return ['Tag Town is throwing you a party! Step on the pad and pick Tag Town.'];
+    if (f.finaleDone) { const sq = QUESTS.filter(q => (+f[q.flag] || 0) < 3).length; return ['Garden saved! Step on the pad to travel.', `Optional: expeditions${sq ? `, side quests (${sq} left)` : ''}, all 118 elements.`]; }
     if (!f.stardust) o.push('Talk to Bro at the engineering console.');
     else if (!f.hydrogen) o.push('Say hi to the tiny squish near Bro.');
     else o.push('Step onto the glowing Shrink Drive pad.');
@@ -2557,7 +2596,7 @@ function stationIntro() {
 }
 function introEnd() { return [['bro', 'Good news: I built a Shrink Drive. Bad news: I’ve only tested it on a sandwich. Come talk to me when you’re ready.']]; }
 function introDone() { S.flags.intro = true; saveGame(); updateObjective(); }
-function talkMomStation() { if (S.flags.finaleDone) return say([['mom', crewAfter('mom')]]); say([['mom', S.flags.hydrogen ? 'Mission Control is ready. I’ll be on the radio the whole time. Tap the radio button if you want help.' : 'Your brother’s been waiting all morning to show you that Shrink Drive.']]); }
+function talkMomStation() { if (S.flags.homeSeen && !S.flags.partyAsk) return partyInvite(); if (S.flags.finaleDone) return say([['mom', crewAfter('mom')]]); say([['mom', S.flags.hydrogen ? 'Mission Control is ready. I’ll be on the radio the whole time. Tap the radio button if you want help.' : 'Your brother’s been waiting all morning to show you that Shrink Drive.']]); }
 function talkBro() {
   const f = S.flags;
   if (!f.intro) return stationIntro();
@@ -2792,9 +2831,9 @@ const VILLAINS = {
 function whoName(who) {
   const [k, mod] = who.split(':');
   if (k === 'cap') return 'Captain ' + S.name;
-  if (k === 'mom') return S.pos.map === 'town' ? 'Mom • radio' : 'Mom';
+  if (k === 'mom') return S.pos.map === 'town' && !partyCrewHere() ? 'Mom • radio' : 'Mom';
   if (k === 'dad') return 'Dad';
-  if (k === 'bro') return S.pos.map === 'town' ? 'Bro • radio' : 'Bro';
+  if (k === 'bro') return S.pos.map === 'town' && !partyCrewHere() ? 'Bro • radio' : 'Bro';
   if (k === 'fox') return 'Cuddle Fox';
   if (k === 'drab') return 'Director Drab';
   if (k === 'res') return mod ? `Resident (tag: “${mod}”)` : 'Resident';
@@ -6583,21 +6622,29 @@ function foxFind() {
 }
 
 /* ---------- defeated, not redeemed: after their fights, Drab's crate (in the factory's Lost and Found) and Smog's own
-   particle filter (in the refinery) grumble when you talk to them. They stay where the story left them. ---------- */
+   particle filter (in the refinery) grumble when you talk to them. They stay where the story left them, and they were
+   not invited to the party. ---------- */
 const GRUMBLES = {
   crate: { first: 'A crate labeled “DEFINITELY NOT DIRECTOR DRAB,” shelved in the factory’s Lost and Found. It sighs.', who: 'drab', lines: [
     'This crate is empty. Move along. Nothing gray to see here.',
     'Is it… COLORFUL out there now? Disgusting. Wonderful. No. Disgusting.',
     'I am a crate. Crates have no opinions about name tags. None. Whatsoever.',
-    'If you see the Grayout Eraser, tell it I said… nothing. Crates don’t talk.'] },
+    'If you see the Grayout Eraser, tell it I said… nothing. Crates don’t talk.'],
+    party: 'I heard there was a party in Tag Square. With COLORS. And real NAME TAGS. I wasn’t invited. Good. Crates don’t dance.' },
   filter: { first: 'Smog’s own particle filter. It works perfectly. Something inside is coughing politely.', who: 'smog', lines: [
     'Mmmf! It’s so CLEAN in here. I hate it.',
     'Do you know how many particles this thing catches? ALL of MINE.',
     'I’d like to file a complaint about the air quality. It’s far too good.',
-    'Fine! You win! Again! Now please stop visiting, it’s embarrassing.'] },
+    'Fine! You win! Again! Now please stop visiting, it’s embarrassing.'],
+    party: 'A party? With lanterns? Do you know how much smoke a lantern can… oh. Clean lanterns. Of course they are.' },
 };
 const GRUMBLE_I = { crate: 0, filter: 0 };
-function grumble(k) { const G = GRUMBLES[k]; say([['sign', G.first], [G.who, G.lines[GRUMBLE_I[k]++ % G.lines.length]]]); }
+const GRUMBLE_PARTY = {}; // after the party (party.js), each grumbles about it once per visit to the game
+function grumble(k) {
+  const G = GRUMBLES[k], party = S.flags.partyDone && !GRUMBLE_PARTY[k];
+  if (party) GRUMBLE_PARTY[k] = true;
+  say([['sign', G.first], [G.who, party ? G.party : G.lines[GRUMBLE_I[k]++ % G.lines.length]]]);
+}
 /* after the homecoming, three of the first friends visit the recovered garden */
 const GARDEN_VISITORS = [
   { k: 'H', x: 6, y: 3, line: 'So THIS is the garden we saved. It’s enormous from up here!' },
@@ -6713,22 +6760,23 @@ function drawPostcards(root) {
   $$('canvas[data-pc]', root).forEach(cv => {
     const c = POSTCARDS.find(x => x.id === cv.dataset.pc), M = MAPS[c.map]; if (!M) return;
     const g = areaRows(c.map, S.flags), H = g.length, W = g[0].length, cw = 12, ch = 7;
-    const A = AREAS[c.map], cx = Math.max(0, Math.min(W - cw, Math.round(W / 2 - cw / 2))), cy = Math.max(0, Math.min(H - ch, Math.round(H / 2 - ch / 2)));
+    const cx = c.at ? c.at[0] : Math.max(0, Math.min(W - cw, Math.round(W / 2 - cw / 2))), cy = c.at ? c.at[1] : Math.max(0, Math.min(H - ch, Math.round(H / 2 - ch / 2)));
     const lo = document.createElement('canvas'); lo.width = cw * TS; lo.height = ch * TS; const x = lo.getContext('2d');
     const keepG = GRID, keepW = MAPW, keepH = MAPH; GRID = g; MAPW = W; MAPH = H; // drawTile reads neighbours through cell()
     try { for (let y = 0; y < ch; y++) for (let xx = 0; xx < cw; xx++) drawTile(x, g[cy + y][cx + xx], cx + xx, cy + y, xx * TS, y * TS, M.theme, 0, cell(cx + xx, cy + y + 1)); }
     finally { GRID = keepG; MAPW = keepW; MAPH = keepH; }
     // the crew, posing on the open floor nearest the middle (fox, Captain, Dad side by side)
     const open = (xx, yy) => yy >= 0 && yy < ch && xx >= 0 && xx < cw && !SOLID.has(g[cy + yy][cx + xx]);
-    let spot = [5, 3], best = 1e9;
-    const bud = buddySym(), need = bud ? 2 : 1; // with a walking friend, room for one more on the right
-    for (let yy = 0; yy < ch; yy++) for (let xx = 1; xx < cw - need; xx++) if (open(xx - 1, yy) && open(xx, yy) && open(xx + 1, yy) && (!bud || open(xx + 2, yy))) { const d = Math.abs(xx - 5.5) + Math.abs(yy - 3) * 1.5; if (d < best) { best = d; spot = [xx, yy]; } }
+    let spot = c.spot || [5, 3], best = c.spot ? -1 : 1e9; // a postcard can fix where the crew stand
+    const bud = (s => s && !(c.guests && c.guests.includes(s)) ? s : null)(buddySym()), need = bud ? 2 : 1; // with a walking friend, room for one more on the right
+    if (!c.spot) for (let yy = 0; yy < ch; yy++) for (let xx = 1; xx < cw - need; xx++) if (open(xx - 1, yy) && open(xx, yy) && open(xx + 1, yy) && (!bud || open(xx + 2, yy))) { const d = Math.abs(xx - 5.5) + Math.abs(yy - 3) * 1.5; if (d < best) { best = d; spot = [xx, yy]; } }
     const px = spot[0] * TS, py = spot[1] * TS;
     if (S.style === 'rockstar') { drawSprite(x, SPR.personDown, px, py, capPal(), false); x.fillStyle = '#ff7fbf'; x.fillRect(px + 2, py + 5, 2, 3); x.fillRect(px + 12, py + 5, 2, 3); fxCrew(x, 'cap', 'down', px, py, false); }
     else { const [m, l] = CAPTAIN_COLORS[S.color] || CAPTAIN_COLORS.pink; drawSprite(x, SPR.blob, px, py + 2, blobPal(m, l), false); x.fillStyle = '#ffffff'; x.fillRect(px + 4, py + 1, 8, 2); }
     drawSprite(x, SPR.personDown, px + 16, py, PALS.dad, false); fxCrew(x, 'dad', 'down', px + 16, py, false);
     drawSprite(x, SPR.fox, px - 15, py + 4, PALS.fox, false);
     if (bud) { const F = FRIENDS[bud]; drawSprite(x, SPR.blob, px + 32, py + 2, blobPal(...(F ? F.pix : catPix(bud))), false); fxFamily(x, bud, px + 32, py + 2); }
+    if (c.extra) c.extra(x, cx, cy, px, py); // anything else in the picture (party.js: the guests)
     const o = cv.getContext('2d'); o.imageSmoothingEnabled = false; o.drawImage(lo, 0, 0, cv.width, cv.height);
   });
 }
@@ -6798,6 +6846,215 @@ function questPortrait(id) {
   return squish({ id: 'res', shape: q.giver.who === 'frog' ? 'wide' : q.giver.who === 'vesicle' ? 'small' : 'round', body: q.giver.pal, eyes: 'happy', mouth: q.giver.who === 'frog' ? 'w' : 'smile' });
 }
 function questName(id) { const q = QUESTS.find(x => x.id === id); return q ? q.giver.name : ''; }
+
+/* ===================== ATOM UNDERGROUND — THE PARTY ===================== */
+/* After the homecoming, Mom passes on an invitation: Neon is putting the show back on in Tag Town, “A Noble Evening”,
+   and the Captain is the guest of honor. Tag Square gets bunting and paper lanterns; friends from all three acts come,
+   and so do Mom and Bro, in person (Dad and the Cuddle Fox walk with the Captain as always; the fox gets a party hat). Talking to Neon starts the show: a few words from the guests, Dad plays something to
+   dance to, everybody dances, Bro takes a group photo (a Journal postcard) and the Captain gets the “Guest of honor”
+   badge, once. Saved as flags.partyAsk and flags.partyDone. The guests and the crew stay until the Captain leaves
+   Tag Town (PARTY.here, not saved); the decorations stay for good.
+   The villains are not invited: they were defeated, not redeemed. Character dialogue; the only science in it repeats
+   what the game already teaches (lantern flames need oxygen; a catalyst isn't used up; iron in blood helps carry
+   oxygen; hydrogen dates from the very beginning). */
+BADGES.party = { icon: '✦', name: 'Guest of honor' };
+const PARTY = { here: false, dance: 0, flash: 0 };
+const PARTY_DANCE_MS = 9000;
+/* Tag Square, with an aisle up column 12 so the Captain can walk straight up to Neon at (12, 5) */
+const PARTY_GUESTS = [
+  { k: 'Ne', x: 12, y: 5, host: true,
+    after: 'Bravo, darling. Bravo! The theater is open every night now. Come back anytime.' },
+  { k: 'H', x: 10, y: 6,
+    chat: 'I’ve been to a lot of parties. The first one was the beginning of the universe. This one has better snacks.',
+    show: 'I’m the smallest guest here, and I came the farthest. All the way from the very beginning!',
+    after: 'Best party since the Big Bang. And I would know.' },
+  { k: 'C', x: 9, y: 6,
+    chat: 'I built the stage. Well, I linked up with a lot of helpers. Linking up is what I do best.',
+    after: 'The stage held. I never doubted it for a second.' },
+  { k: 'O', x: 14, y: 6,
+    chat: 'I wasn’t going to come. Then Neon explained there’d be lanterns, and lantern flames need oxygen. So really, I’m essential.',
+    show: 'Every lantern flame in this square is burning with my help. You’re welcome, everybody!',
+    after: 'I’m staying until the last lantern goes out. Professionally.' },
+  { k: 'Na', x: 10, y: 8,
+    chat: 'Look, look! My REAL name tag! Na! Sodium! Do you want it? No, wait, I need it. Do you want a snack instead?',
+    show: 'I’m wearing my real name tag tonight! Sodium! Na! Nobody stamped it gray!',
+    after: 'Best. Party. Ever. I gave away eleven snacks!' },
+  { k: 'Cl', x: 11, y: 8,
+    chat: 'The music’s too quiet, the lanterns are too yellow, and this is the best night of my life. Don’t tell anyone.',
+    show: 'And I’m standing next to Sodium on purpose this time. Nobody made us.',
+    after: 'Fine. It was a good party. I have notes, but it was good.' },
+  { k: 'Pt', x: 14, y: 7,
+    chat: 'I helped the party planning go faster. And look at me: not used up at all. Catalysts never are.',
+    after: 'I’ll leave exactly the way I arrived. Sparkly.' },
+  { k: 'K', x: 13, y: 8,
+    chat: 'In, out, in, out! Sorry, I’m dancing. I’ve been dancing since the cell woke up.',
+    after: 'My feet are tired. Do I have feet? Something is tired.' },
+  { k: 'Fe', x: 15, y: 8,
+    chat: 'In your blood I help carry oxygen. Tonight I’m carrying the snack table. Same energy.',
+    after: 'The snack table is still standing. So am I. Steady.' },
+];
+const PARTY_CREW = [
+  { id: 'pmom', who: 'mom', x: 14, y: 5, spr: 'person', name: 'Mom',
+    chat: 'First time Bro has shrunk me. It’s much nicer than talking to you through a radio.',
+    after: 'We’ll head home in a bit. Stay as long as you like, Captain.' },
+  { id: 'pbro', who: 'bro', x: 10, y: 5, spr: 'person', name: 'Bro',
+    chat: 'I shrank the whole family to get here. Mom was very calm about it. The sandwich was not.',
+    after: 'Got the photo! It’s in your Journal, under Postcards.' },
+];
+const partyOn = f => !!f.partyAsk && (!f.partyDone || PARTY.here);
+const partyGuests = () => PARTY_GUESTS.filter(g => S.friends[g.k]);
+/* the crew are at the party in person, so Mom and Bro aren't “on the radio” there */
+const partyCrewHere = () => S.pos.map === 'town' && partyOn(S.flags);
+
+/* ---------- the invitation (talking to Mom at the station after the homecoming) ---------- */
+function partyInvite() {
+  S.flags.partyAsk = true; saveGame();
+  say([['mom', 'Captain, a message just came in over the radio. From Tag Town!'],
+    ['mom', 'Neon is putting the show back on: “A Noble Evening.” And you’re the guest of honor.'],
+    ['bro', 'A party? In Tag Square? I’m coming. I’ll bring snacks. Regular-sized snacks.'],
+    ['dad', 'I’ll bring the guitar. Obviously.'],
+    ['fox', '(The Cuddle Fox’s ears go straight up. It heard “party.”)'],
+    ['mom', 'We’ll all meet you there, in person this time. Step on the pad and pick Tag Town.']],
+  () => { buildEnts(); updateObjective(); toast('Invitation: “A Noble Evening” in Tag Town', 3000); });
+}
+
+/* ---------- Tag Square: who is there ---------- */
+function partyEnts(map, f, add) {
+  if (map !== 'town') { PARTY.here = false; return; }
+  if (!partyOn(f)) return;
+  const done = !!f.partyDone;
+  partyGuests().forEach(g => add({ id: 'party' + g.k, x: g.x, y: g.y, spr: 'blob', pal: blobPal(...FRIENDS[g.k].pix), label: g.k, float: g.k === 'H', name: FRIENDS[g.k].name, dance: true,
+    talk: g.host ? partyHost : () => say([[g.k, done ? g.after : g.chat]]), mark: g.host ? () => !S.flags.partyDone : undefined }));
+  PARTY_CREW.forEach(c => add({ id: c.id, x: c.x, y: c.y, spr: c.spr, pal: PALS[c.who], dir: 'down', name: c.name, dance: true,
+    talk: () => say([[c.who, done ? c.after : c.chat]]) }));
+}
+function partyHost() {
+  if (S.flags.partyDone) return say([['Ne', PARTY_GUESTS[0].after]]);
+  say([{ who: 'Ne', text: 'Darling, you made it! Everyone’s here. Shall we start the show?', choices: [
+    { label: 'Start the show!', fn: partyShow },
+    { label: 'Mingle first', fn: () => say([['Ne', 'Of course. Say hello to everyone, darling. The stage will wait for its star.']]) }] }]);
+}
+function partyShow() {
+  const lines = [['Ne', 'Places, everyone! The guest of honor is here!'],
+    ['Ne', 'Tag Town proudly presents, back by popular demand: “A Noble Evening,” starring the Captain!']];
+  partyGuests().forEach(g => { if (g.show) lines.push([g.k, g.show]); });
+  lines.push(['fox', '(The Cuddle Fox is wearing a tiny party hat. Nobody knows where it found a party hat.)'],
+    ['mom', 'You gave Tag Town its names back, cleared the air in the Reaction Wastes and got a whole cell working again. I’m so proud of you, Captain.'],
+    ['dad', 'And now, ladies and gentlemen and elements… something to dance to!']);
+  say(lines, partyDance);
+}
+function partyDance() {
+  const played = playRequest('turca'); // Mozart's Rondo alla turca (public domain); the Music setting is not changed
+  PARTY.dance = performance.now();
+  const has = k => S.friends[k], moves = [];
+  if (has('H')) moves.push('Hydrogen bobs up and down');
+  if (has('Na') && has('Cl')) moves.push('Sodium and Chlorine do a very close two-step');
+  if (has('K')) moves.push('Potassium goes in, out, in, out');
+  moves.push('the Cuddle Fox spins in circles');
+  const list = moves.length > 1 ? moves.slice(0, -1).join('. ') + '. And ' + moves[moves.length - 1] : moves[0];
+  say([['sign', played ? 'Dad plays Mozart’s fast one, and everybody dances.' : 'The music is off, so Dad hums and everybody claps the beat.'],
+    ['sign', list[0].toUpperCase() + list.slice(1) + '.'],
+    ['bro', 'Group photo! Everybody squish in. Captain, front and center!']], partyPhoto);
+}
+function partyPhoto() {
+  PARTY.flash = performance.now(); PARTY.here = true; SFX.ok();
+  grant({ flags: { partyDone: true }, cos: ['party'] }, () => {
+    buildEnts();
+    say([['bro', 'Got it! It’s going in your Journal, under Postcards.'],
+      ['Ne', 'Bravo, darling! The theater is open every night now, and Tag Town is keeping the decorations up.'],
+      ['dad', 'Best gig I’ve ever played. Don’t tell the station garden.']]);
+  });
+}
+function partyObjective(f) {
+  if (S.pos.map === 'town' && f.partyAsk && !f.partyDone) return ['The party is in Tag Square (northwest)! Talk to Neon to start the show.'];
+  return null;
+}
+
+/* ---------- decorations: bunting and paper lanterns over Tag Square from the invitation on ---------- */
+/* strings hang from the theater roof to the rock, and from the rock to the old factory (tile coordinates) */
+const PARTY_STRINGS = [[8.95, 4.15, 13, 3.55], [16, 3.55, 23, 4.15]];
+const PARTY_COLS = ['#ff7fbf', '#ffd23f', '#78f0c6', '#6fe8ff', '#c39bff', '#ff9a5a'];
+const partyDecor = () => S.pos.map === 'town' && !!S.flags.partyAsk;
+function partyLanterns() { // world pixel positions of the lanterns, every few tiles along each string
+  const out = [];
+  PARTY_STRINGS.forEach(([x1, y1, x2, y2], si) => {
+    const n = Math.max(2, Math.round((x2 - x1) / 1.4));
+    for (let i = 1; i < n; i++) { const u = i / n, sag = .55; out.push([(x1 + (x2 - x1) * u) * TS, (y1 + (y2 - y1) * u + sag * 4 * u * (1 - u)) * TS + 3]); }
+  });
+  return out;
+}
+function fxParty(c, t, cx, cy, ox, oy) {
+  if (!partyDecor()) return;
+  const still = S.set.reduced, X = wx => Math.round(wx - cx + ox), Y = wy => Math.round(wy - cy + oy);
+  PARTY_STRINGS.forEach(([x1, y1, x2, y2], si) => {
+    const sag = .55, steps = Math.round((x2 - x1) * TS / 5);
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps, wx = (x1 + (x2 - x1) * u) * TS, wy = (y1 + (y2 - y1) * u + sag * 4 * u * (1 - u)) * TS;
+      c.fillStyle = '#3a2a55'; c.fillRect(X(wx), Y(wy), 5, 1); // the string
+      if (i === steps) break;
+      const sway = still ? 0 : Math.round(Math.sin(t / 500 + i * .9 + si) * .8);
+      c.fillStyle = PARTY_COLS[(i + si * 2) % PARTY_COLS.length]; // a little pennant
+      c.fillRect(X(wx) + 1, Y(wy) + 1, 3, 1); c.fillRect(X(wx) + 1 + (sway > 0 ? 1 : 0), Y(wy) + 2, 2, 1); c.fillRect(X(wx) + 2 + sway, Y(wy) + 3, 1, 1);
+    }
+  });
+  partyLanterns().forEach(([wx, wy], i) => {
+    const sx = X(wx), sy = Y(wy);
+    c.fillStyle = '#3a2a55'; c.fillRect(sx, sy - 2, 1, 2);
+    c.fillStyle = i % 2 ? '#ff9a5a' : '#ffd23f'; c.fillRect(sx - 2, sy, 5, 4);
+    c.fillStyle = '#fff3c4'; c.fillRect(sx - 1, sy + 1, 3, 2);
+    c.fillStyle = 'rgba(58,42,85,.6)'; c.fillRect(sx - 2, sy + 4, 5, 1);
+  });
+  // confetti while everybody dances
+  const e = t - PARTY.dance;
+  if (!still && PARTY.dance && e >= 0 && e < PARTY_DANCE_MS) {
+    const V = VIEW * TS, fade = e > PARTY_DANCE_MS - 1500 ? (PARTY_DANCE_MS - e) / 1500 : 1;
+    c.globalAlpha = Math.max(0, fade);
+    for (let i = 0; i < 46; i++) {
+      const x = (i * 53 + Math.round(Math.sin(e / 400 + i) * 6)) % V, y = (Math.round(e / (14 + i % 5)) + i * 71) % (V + 20) - 10;
+      c.fillStyle = PARTY_COLS[i % PARTY_COLS.length]; c.fillRect(x, y, (e / 120 + i) % 4 < 2 ? 2 : 1, 2);
+    }
+    c.globalAlpha = 1;
+  }
+}
+/* warm light from each lantern (called by fxLight with its glow helper) */
+function partyGlows(glow) { if (partyDecor()) partyLanterns().forEach(([wx, wy], i) => glow(wx, wy + 2, i % 2 ? '255,170,110' : '255,214,120', .75, true, .2)); }
+/* everybody bounces while the music plays (nothing moves with Reduce motion) */
+function partyHop(t, seed) {
+  if (!PARTY.dance || S.set.reduced) return 0;
+  const e = t - PARTY.dance; if (e < 0 || e > PARTY_DANCE_MS) return 0;
+  return Math.round(Math.abs(Math.sin(e / 150 + seed)) * 3);
+}
+/* the Cuddle Fox's party hat, between its ears (x, y: where the fox sprite is drawn) */
+function partyHat(c, x, y) {
+  c.fillStyle = '#ff7fbf'; c.fillRect(x + 6, y + 2, 5, 1); c.fillStyle = '#ffd23f'; c.fillRect(x + 7, y + 1, 3, 1);
+  c.fillStyle = '#ff7fbf'; c.fillRect(x + 8, y, 1, 1); c.fillStyle = '#ffffff'; c.fillRect(x + 8, y - 1, 1, 1);
+}
+/* the camera flash for the group photo: a soft white fade (skipped with Reduce motion) */
+function partyFlash(c, t) {
+  if (!PARTY.flash || S.set.reduced) return;
+  const e = t - PARTY.flash; if (e < 0 || e > 500) return;
+  c.fillStyle = `rgba(255,255,255,${(.55 * (1 - e / 500)).toFixed(3)})`; c.fillRect(0, 0, VIEW * TS, VIEW * TS);
+}
+
+/* ---------- the group photo, drawn for the Journal's postcards ---------- */
+function partyPostcard(x, cx, cy, px, py) {
+  const W = 12 * TS, H = 7 * TS, X = wx => Math.round(wx - cx * TS), Y = wy => Math.round(wy - cy * TS);
+  PARTY_STRINGS.forEach(([x1, y1, x2, y2], si) => {
+    const sag = .55, steps = Math.round((x2 - x1) * TS / 5);
+    for (let i = 0; i < steps; i++) {
+      const u = i / steps, sx = X((x1 + (x2 - x1) * u) * TS), sy = Y((y1 + (y2 - y1) * u + sag * 4 * u * (1 - u)) * TS);
+      if (sx < -5 || sy < -4 || sx > W || sy > H) continue;
+      x.fillStyle = '#3a2a55'; x.fillRect(sx, sy, 5, 1);
+      x.fillStyle = PARTY_COLS[(i + si * 2) % PARTY_COLS.length]; x.fillRect(sx + 1, sy + 1, 3, 1); x.fillRect(sx + 1, sy + 2, 2, 1); x.fillRect(sx + 2, sy + 3, 1, 1);
+    }
+  });
+  partyGuests().forEach(g => { const px = X(g.x * TS), py = Y(g.y * TS) + 2; drawSprite(x, SPR.blob, px, py, blobPal(...FRIENDS[g.k].pix), false); fxFamily(x, g.k, px, py); });
+  PARTY_CREW.forEach(c => { const qx = X(c.x * TS), qy = Y(c.y * TS); drawSprite(x, SPR.personDown, qx, qy, PALS[c.who], false); fxCrew(x, c.who, 'down', qx, qy, false); });
+  partyHat(x, px - 15, py + 4); // the fox (drawn with the Captain and Dad) keeps its hat on
+  // the confetti in the photo is frozen mid-air
+  for (let i = 0; i < 26; i++) { x.fillStyle = PARTY_COLS[i % PARTY_COLS.length]; x.fillRect((i * 53) % W, (i * 37 + 11) % H, 2, 2); }
+}
+POSTCARDS.push({ id: 'party', need: 'partyDone', map: 'town', who: 'Ne', note: '“A Noble Evening,” starring the Captain. Encore! Encore!', at: [6, 3], spot: [6, 6], extra: partyPostcard, guests: PARTY_GUESTS.map(g => g.k) });
 
 /* ===================== ATOM UNDERGROUND — TITLE, PLAYERS, BOOT ===================== */
 function toTitle() {
@@ -6898,7 +7155,7 @@ function newPlayer() {
 function startGame() {
   ACT_GEN++; VIEW_GEN++;
   $('#title').hidden = true;
-  foxSeek = null; for (const k in HINTSTEP) delete HINTSTEP[k]; // don't carry the last player's fox chase or hint level over
+  foxSeek = null; for (const k in HINTSTEP) delete HINTSTEP[k]; Object.assign(PARTY, { here: false, dance: 0, flash: 0 }); // don't carry the last player's fox chase or hint level over
   applySettings(); ac();
   loadMap(S.pos.map, S.pos.x, S.pos.y, S.pos.dir);
   repairState();

@@ -1,4 +1,60 @@
-# Test results — build 2026-11-01-9194294
+# Test results — build 2026-11-01-45ef433
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `45ef433`; title screen shows `build 2026-11-01-45ef433`. `index.html` SHA-256
+  `13ff550f4b7065e2767dbcceec599076bfda09d5355a8915426df23d5d417a54`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-01-45ef433 python3 build.py`).
+* What changed since 9194294: `docs/CHANGES.md` items 78–83 (all 118 Dex facts checked, nine reworded; quest
+  characters' looks; side quests in the after-ending objective; the party after the ending; the villains' party
+  grumbles; water).
+* Known small issues in this build, found afterwards by an independent review and fixed for the next build (CHANGES
+  item 90): at the party Mom and Bro are drawn without their own look and their lines keep the radio styling; a walking
+  friend who is a party guest gets a speech bubble behind Dad; the villains' party grumble isn't reset for a second
+  player in the same page; Mom's hints don't mention the party; the theater door still says the show stars Neon.
+
+## Full run: 24 suites, 720 checks passed, 0 failed (32 min 6 s, `tests/all.sh` exit 0)
+
+New suite `party.js` (34 checks: Mom's "!" and invitation, saved; the station objective; the pad to Tag Town; nine
+friends and Mom and Bro on open floor, reachable, sharing no tile, Neon with a "!"; bunting and lanterns; talking to
+Sodium and to Mom in person; "Mingle first" saves nothing; the show, the dance with a bounce, nothing saved before the
+photo; the photo saves partyDone and the badge together, once; everyone stays for the visit; after-party lines; the
+Journal postcard drawn and the badge listed; a walking friend who is a guest isn't drawn twice in the photo; after a
+reload the crowd has gone and the decorations and theater sign stay; Reduce motion stops the bouncing; the villains'
+party grumbles once; starting a game clears the party). `crew.js` is now 50 (Mom's first word after the homecoming is
+the invitation; then her after-ending lines). Other suites as for 9194294. The water was checked in screenshots.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 22 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 50 |
+| side quests | 14 |
+| the party after the ending | 34 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-01-9194294
+
+Kept as the record for that build; the build above superseded it.
+
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 
