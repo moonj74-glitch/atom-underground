@@ -347,7 +347,7 @@ function fxIdle(ctx, t, cx, cy, ox, oy) {
   FOL.forEach(fo => {
     const x = Math.round(fo.fx - cx + ox), y = Math.round(fo.fy - cy + oy);
     if (fo.kind === 'fox') pix(FX_HEART, x + 6, y - 2 - rise, '255,127,191');
-    else pix(FX_NOTE, x + 11, y - 3 - rise, '255,214,120');
+    else if (fo.kind === 'dad') pix(FX_NOTE, x + 11, y - 3 - rise, '255,214,120');
   });
 }
 

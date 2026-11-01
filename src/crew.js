@@ -216,3 +216,18 @@ function tileFlavor(c, theme) {
   }
   return null;
 }
+
+/* ---------- a friend walks with you: pick any element you've met in the Dex and it follows behind Dad ----------
+   Saved as its atomic number in flags.buddy (a number, like other counters); ignored if that friend isn't met. */
+function buddySym() { const n = +S.flags.buddy, e = n >= 1 && n <= 118 ? TABLE[n - 1] : null; return e && S.friends[e.sym] ? e.sym : null; }
+function buddyFollow() {
+  for (let i = FOL.length - 1; i >= 0; i--) if (FOL[i].kind === 'buddy') FOL.splice(i, 1);
+  const sym = buddySym(); if (!sym || !FOL.length) return;
+  const last = FOL[FOL.length - 1]; FOL.push({ kind: 'buddy', sym, x: last.x, y: last.y, fx: last.fx, fy: last.fy });
+}
+function setBuddy(sym) {
+  const e = BYSYM[sym]; if (!e || !S.friends[sym]) return;
+  if (S.flags.buddy === e.n) { delete S.flags.buddy; toast(`${e.name} waves and heads back to the Dex.`); }
+  else { S.flags.buddy = e.n; toast(`${e.name} will walk with you.`); }
+  buddyFollow(); saveGame();
+}

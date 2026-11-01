@@ -40,6 +40,22 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   check(await t.mode() === 'panel' && await ev(() => !!document.querySelector('#panel [data-ct]')), 'and returns to the Journal');
   await ev(() => __au.closePanel(true));
 
+  // ---- a friend walks with you (Dex → a friend → Walk with me), saved, following behind Dad, kept across a reload
+  const openNa = async () => { await p.click('#hudMenu'); await p.click('.tabs [data-t=dex]'); await p.waitForTimeout(150); await p.click('#panel .tabbody [data-v=all]'); await p.waitForTimeout(150); await p.click('#panel .fr[data-k=Na]'); await p.waitForTimeout(150); };
+  await openNa(); await p.click('#panel [data-k=buddy]'); await p.waitForTimeout(150);
+  const b1 = await ev(id => ({ label: document.querySelector('#panel [data-k=buddy]').textContent, fol: FOL.map(f => f.kind + (f.sym || '')).join(), disk: JSON.parse(localStorage.getItem('atomUnderground.player.' + id)).flags.buddy }), id);
+  check(b1.fol === 'fox,dad,buddyNa' && b1.disk === 11 && /Stop walking together/.test(b1.label), 'Dex → Sodium → “Walk with me”: Sodium follows behind Dad, saved (buddy = 11)');
+  await ev(() => __au.closePanel(true));
+  for (const k of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowDown']) { await p.keyboard.down(k); await p.waitForTimeout(170); await p.keyboard.up(k); await p.waitForTimeout(120); }
+  await p.waitForTimeout(300);
+  check(await ev(() => { const b = FOL.find(f => f.kind === 'buddy'), tr = P.trail[2]; return !!(b && tr && b.x === tr.x && b.y === tr.y); }), 'walking: Sodium keeps to the trail, two steps behind Dad');
+  await t.reloadPick();
+  check(await ev(() => FOL.map(f => f.kind + (f.sym || '')).join()) === 'fox,dad,buddyNa', 'after a reload Sodium is still walking with you');
+  await openNa(); await p.click('#panel [data-k=buddy]'); await p.waitForTimeout(150);
+  const b2 = await ev(id => ({ fol: FOL.map(f => f.kind).join(), disk: JSON.parse(localStorage.getItem('atomUnderground.player.' + id)).flags.buddy }), id);
+  check(b2.fol === 'fox,dad' && b2.disk === undefined, '“Stop walking together”: Sodium heads back to the Dex');
+  await ev(() => __au.closePanel(true));
+
   // ---- talk windows and friend lines (read from the talk list)
   const win = await ev(() => {
     const next = (flags, cos = []) => (CAMP_TALKS.find(c => !flags[c.id] && c.when(flags, { cos })) || {}).id;
