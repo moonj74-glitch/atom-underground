@@ -118,7 +118,7 @@ const MARATHON_DEF = {
   music: 'battle',
   custom: {
     name: () => 'Bro’s dodge marathon', art: () => portrait('bro'),
-    meter: () => { const D = ENC.data; return `<span class="tiny">Wave ${(D.wave || 0) + 1} • hits left ${5 - (D.hits || 0)} • best ${+S.flags.marathonBest || 0}</span>`; },
+    meter: () => { const D = ENC.data; return `<span class="tiny">Wave ${(D.wave || 0) + 1} • hits left ${Math.max(0, 5 - (D.hits || 0))} • best ${+S.flags.marathonBest || 0}</span>`; },
     start: () => { Object.assign(ENC.data, { wave: 0, hits: 0, over: false }); encMeter(); say([['bro', 'Welcome to the dodge marathon! Waves keep coming, faster every time. Five hits and the run is over. Ready?']], () => encChoose('Tap ACT to start the first wave.')); },
     pattern: () => MARATHON_PATTERNS[(ENC.data.wave || 0) % MARATHON_PATTERNS.length],
     after: () => {
@@ -127,7 +127,7 @@ const MARATHON_DEF = {
       D.wave++; encMeter(); setTimeout(() => { if (ENC.def === MARATHON_DEF && ENC.state === 'choose' && MODE === 'enc' && !D.over) marathonWave(); }, 900);
       return `Wave ${D.wave} cleared! Wave ${D.wave + 1} is coming…`;
     },
-    onHit: () => { const D = ENC.data; D.hits = (D.hits || 0) + 1; encMeter(); if (D.hits >= 5) arenaFail(); },
+    onHit: () => { const D = ENC.data; if (D.over || ENC.state !== 'dodge') return; D.hits = (D.hits || 0) + 1; encMeter(); if (D.hits >= 5) arenaFail(); },
     onFail: () => marathonOver(),
     command: c => {
       if (c === 'act') return marathonWave();
