@@ -58,7 +58,7 @@ function fxGranules(R, h, h2, a) {
   for (let i = 0; i < 2; i++) { const k = hash((h * 977 | 0) + i * 17, (h2 * 619 | 0)); if (k > .55) continue; const x = 1 + (k * 23 | 0) % 12, y = 1 + (k * 151 | 0) % 12; R(c, x + 1, y, 1, 3); R(c, x, y + 1, 3, 1); }
 }
 /* cobbled paths on a map's plain floor (ground only: nobody is blocked), as runs of tiles [x1, y1, x2, y2]. Tag Town's
-   join the pad to the theater, the market, Tag Square and the bridge. PATH_MAP names the map being drawn when that
+   join the pad to the theater, the old Grayout outpost, Tag Square and the bridge. PATH_MAP names the map being drawn when that
    isn't the one the Captain is on (postcards). */
 const PATHS = { town: [[15, 5, 15, 17], [6, 5, 26, 5], [10, 11, 20, 11], [22, 11, 26, 11]] }, PATH_SET = {};
 let PATH_MAP = null;
