@@ -91,6 +91,9 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   const back = await ev(() => ({ map: __au.S.pos.map, crowd: ENTS.filter(e => e.dance).length, decor: partyDecor(), sign: SIGNS.town['4,5'](), obj: document.querySelector('#objective').textContent }));
   check(back.map === 'town' && back.crowd === 0 && back.decor && /popular demand/.test(back.sign) && !/party/.test(back.obj), `after a reload in Tag Town: guests gone, bunting up, the theater sign says “${back.sign}”`);
   check(await ev(() => { PARTY.dance = performance.now(); let on = 0; for (let k = 0; k < 30; k++) on = Math.max(on, partyHop(PARTY.dance + k * 37, 1)); __au.S.set.reduced = true; let off = 0; for (let k = 0; k < 30; k++) off = Math.max(off, partyHop(PARTY.dance + k * 37, 1)); __au.S.set.reduced = false; PARTY.dance = 0; return on > 0 && off === 0; }), 'with Reduce motion nobody bounces (and there is no flash or confetti)');
+  // the villains weren't invited, and they've heard about it (once; then their usual grumbles)
+  const gr = await ev(() => { const out = []; for (const k of ['crate', 'filter']) for (let i = 0; i < 2; i++) { grumble(k); out.push(__au.DLG.q.map(l => l.who + '|' + l.text).concat([__au.DLG.cur.who + '|' + __au.DLG.cur.text]).join(' / ')); __au.DLG.q = []; document.querySelector('#dlg').classList.remove('on'); __au.setMode('world'); } return out; });
+  check(/drab\|I heard there was a party/.test(gr[0]) && !/party/.test(gr[1].split(' / ').filter(s => s.startsWith('drab')).join()) && /smog\|A party\? With lanterns/.test(gr[2]) && !/A party/.test(gr[3]), 'Drab’s crate and Smog’s filter each grumble about the party once (defeated, not invited)');
   // a different player loaded afterwards never inherits this party
   check(await ev(() => { PARTY.here = true; __au.startGame(); return PARTY.here === false && PARTY.dance === 0; }), 'starting a game clears the party crowd, dance and flash');
   await t.done();

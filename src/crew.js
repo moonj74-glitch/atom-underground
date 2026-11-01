@@ -204,21 +204,29 @@ function foxFind() {
 }
 
 /* ---------- defeated, not redeemed: after their fights, Drab's crate (in the factory's Lost and Found) and Smog's own
-   particle filter (in the refinery) grumble when you talk to them. They stay where the story left them. ---------- */
+   particle filter (in the refinery) grumble when you talk to them. They stay where the story left them, and they were
+   not invited to the party. ---------- */
 const GRUMBLES = {
   crate: { first: 'A crate labeled “DEFINITELY NOT DIRECTOR DRAB,” shelved in the factory’s Lost and Found. It sighs.', who: 'drab', lines: [
     'This crate is empty. Move along. Nothing gray to see here.',
     'Is it… COLORFUL out there now? Disgusting. Wonderful. No. Disgusting.',
     'I am a crate. Crates have no opinions about name tags. None. Whatsoever.',
-    'If you see the Grayout Eraser, tell it I said… nothing. Crates don’t talk.'] },
+    'If you see the Grayout Eraser, tell it I said… nothing. Crates don’t talk.'],
+    party: 'I heard there was a party in Tag Square. With COLORS. And real NAME TAGS. I wasn’t invited. Good. Crates don’t dance.' },
   filter: { first: 'Smog’s own particle filter. It works perfectly. Something inside is coughing politely.', who: 'smog', lines: [
     'Mmmf! It’s so CLEAN in here. I hate it.',
     'Do you know how many particles this thing catches? ALL of MINE.',
     'I’d like to file a complaint about the air quality. It’s far too good.',
-    'Fine! You win! Again! Now please stop visiting, it’s embarrassing.'] },
+    'Fine! You win! Again! Now please stop visiting, it’s embarrassing.'],
+    party: 'A party? With lanterns? Do you know how much smoke a lantern can… oh. Clean lanterns. Of course they are.' },
 };
 const GRUMBLE_I = { crate: 0, filter: 0 };
-function grumble(k) { const G = GRUMBLES[k]; say([['sign', G.first], [G.who, G.lines[GRUMBLE_I[k]++ % G.lines.length]]]); }
+const GRUMBLE_PARTY = {}; // after the party (party.js), each grumbles about it once per visit to the game
+function grumble(k) {
+  const G = GRUMBLES[k], party = S.flags.partyDone && !GRUMBLE_PARTY[k];
+  if (party) GRUMBLE_PARTY[k] = true;
+  say([['sign', G.first], [G.who, party ? G.party : G.lines[GRUMBLE_I[k]++ % G.lines.length]]]);
+}
 /* after the homecoming, three of the first friends visit the recovered garden */
 const GARDEN_VISITORS = [
   { k: 'H', x: 6, y: 3, line: 'So THIS is the garden we saved. It’s enormous from up here!' },
