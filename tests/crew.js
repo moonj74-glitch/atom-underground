@@ -81,5 +81,14 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   const opts = await ev(() => (__au.DLG.cur && __au.DLG.cur.choices || []).map(c => c.label));
   check(opts.includes('Rest') && opts.includes('Travel') && opts.includes('Ask Dad for a song'), `the campfire offers: ${opts.join(' / ')}`);
   await t.choose('Not now');
+  // defeated, not redeemed: Drab's crate in the factory and Smog's filter in the refinery grumble, a different line each visit
+  const only = await ev(() => { const got = []; crewEnts('factory', {}, e => got.push(e.id)); crewEnts('refinery', {}, e => got.push(e.id)); crewEnts('factory', { drabDone: true }, e => got.push(e.id)); crewEnts('refinery', { smogDone: true }, e => got.push(e.id)); return got.join(); });
+  check(only === 'crate,filter', 'the crate and the filter appear only after Drab and Smog are beaten');
+  for (const [m, x, y, ex, ey, re] of [['factory', 24, 9, 26, 9, /DEFINITELY NOT DIRECTOR DRAB/], ['refinery', 26, 7, 28, 7, /particle filter/]]) {
+    await ev(([m, x, y]) => { __au.loadMap(m, x, y, 'right'); __au.setMode('world'); __au.buildEnts(); }, [m, x, y]);
+    const said = [];
+    for (let i = 0; i < 2; i++) { check(await t.use(ex, ey), `walked up to it in the ${m}`); const l = await heard(); await t.talkThrough(); said.push(l); }
+    check(re.test(said[0][0][1]) && ['drab', 'smog'].includes(said[0][1][0]) && said[0][1][1] !== said[1][1][1], `${m}: it grumbles, and says something different the second time (“${said[1][1][1]}”)`);
+  }
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });

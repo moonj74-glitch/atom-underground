@@ -58,6 +58,7 @@ function buildEnts() {
   }
   const A = AREAS[map];
   if (A && A.ents) A.ents(f, add);
+  crewEnts(map, f, add);
 }
 /* a pixel squish for any element, in its friend colors if it has them */
 function elBlob(sym) { const F = FRIENDS[sym]; return blobPal(...(F ? F.pix : catPix(sym))); }
@@ -156,7 +157,7 @@ function render(t) {
   }
   fxEdges(lctx, x0, y0, cx, cy, ox, oy);
   // shadows first, so nobody's shadow falls across someone standing above them
-  ENTS.forEach(e => { if (!e.hidden && FX_SHADOWED.has(e.spr)) fxShadow(lctx, e.x * TS - cx + ox, e.y * TS - cy + oy, e.spr === 'fox' ? 10 : 12); });
+  ENTS.forEach(e => { if (!e.hidden && FX_SHADOWED.has(e.spr)) fxShadow(lctx, e.x * TS - cx + ox, e.y * TS - cy + oy + (FX_SHADOW_DY[e.spr] || 0), e.spr === 'fox' ? 10 : 12); });
   FOL.forEach(fo => fxShadow(lctx, Math.round(fo.fx - cx + ox), Math.round(fo.fy - cy + oy), fo.kind === 'fox' ? 10 : 12));
   if (S.style === 'rockstar') fxShadow(lctx, Math.round(P.fx - cx + ox), Math.round(P.fy - cy + oy), 12);
   // actors sorted by y

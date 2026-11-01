@@ -378,3 +378,17 @@ function fxVersus(id, def) {
   el.appendChild(v);
   setTimeout(() => v.remove(), S.set.reduced ? 900 : 1500);
 }
+/* Drab's crate and Smog's particle filter (crew.js), after their defeats */
+Object.assign(SPR, {
+  crate: ['................', '................', '..dddddddddddd..', '..dbbbbbbbbbbd..', '..dbllllllllbd..', '..dbkkkkkkklbd..', '..dbllllllllbd..', '..dbbbbbbbbbbd..',
+    '..dddddddddddd..', '..dbbbbbbbbbbd..', '..dbbbbbbbbbbd..', '..dbbbbbbbbbbd..', '..dddddddddddd..', '................', '................', '................'],
+  filter: ['................', '.....gggggg.....', '....gmmmmmmg....', '...gmhmhmhmhg...', '...gmmmmmmmmg...', '...gmhrhmhrhg...', '...gmmmmmmmmg...', '...gmhmhmhmhg...',
+    '...gmmmmmmmmg...', '...gmhmhmhmhg...', '...gmmmmmmmmg...', '....gggggggg....', '.....d....d.....', '....dd....dd....', '................', '................'],
+});
+Object.assign(FX_VPAL, {
+  crate: { d: '#5a3a20', b: '#a8744e', l: '#f4f1ea', k: '#8a8a92' },
+  filter: { g: '#6a6a7a', m: '#9a9aa6', h: '#c8c8d0', r: '#ff4050', d: '#4a4a58' },
+});
+FX_SHADOWED.add('crate'); FX_SHADOWED.add('filter');
+/* sprites whose feet are higher than a person's get their shadow raised to meet them */
+const FX_SHADOW_DY = { eraser: -2, fog: -3, static: -2, junk: -2, crate: -2, filter: -1 };

@@ -166,3 +166,24 @@ function foxFind() {
     ['dad', 'Frame it, Bro.'],
     ['fox', '(Proud fox noises.)']], () => grant({ flags: { foxSlide: true }, cos: ['slide'] }));
 }
+
+/* ---------- defeated, not redeemed: after their fights, Drab's crate (in the factory's Lost and Found) and Smog's own
+   particle filter (in the refinery) grumble when you talk to them. They stay where the story left them. ---------- */
+const GRUMBLES = {
+  crate: { first: 'A crate labeled “DEFINITELY NOT DIRECTOR DRAB,” shelved in the factory’s Lost and Found. It sighs.', who: 'drab', lines: [
+    'This crate is empty. Move along. Nothing gray to see here.',
+    'Is it… COLORFUL out there now? Disgusting. Wonderful. No. Disgusting.',
+    'I am a crate. Crates have no opinions about name tags. None. Whatsoever.',
+    'If you see the Grayout Eraser, tell it I said… nothing. Crates don’t talk.'] },
+  filter: { first: 'Smog’s own particle filter. It works perfectly. Something inside is coughing politely.', who: 'smog', lines: [
+    'Mmmf! It’s so CLEAN in here. I hate it.',
+    'Do you know how many particles this thing catches? ALL of MINE.',
+    'I’d like to file a complaint about the air quality. It’s far too good.',
+    'Fine! You win! Again! Now please stop visiting, it’s embarrassing.'] },
+};
+const GRUMBLE_I = { crate: 0, filter: 0 };
+function grumble(k) { const G = GRUMBLES[k]; say([['sign', G.first], [G.who, G.lines[GRUMBLE_I[k]++ % G.lines.length]]]); }
+function crewEnts(map, f, add) {
+  if (map === 'factory' && f.drabDone) add({ id: 'crate', x: 26, y: 9, spr: 'crate', pal: FX_VPAL.crate, name: 'A crate', talk: () => grumble('crate') });
+  if (map === 'refinery' && f.smogDone) add({ id: 'filter', x: 28, y: 7, spr: 'filter', pal: FX_VPAL.filter, name: 'Particle filter', talk: () => grumble('filter') });
+}
