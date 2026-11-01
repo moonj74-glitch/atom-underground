@@ -151,15 +151,20 @@ const FX_SPR = {};
 function fxSprite(id, paint) { if (!FX_SPR[id]) { const cv = document.createElement('canvas'); cv.width = cv.height = 128; paint(cv.getContext('2d'), 128); FX_SPR[id] = cv; } return FX_SPR[id]; }
 const fxGlowSpr = rgb => fxSprite('g' + rgb, (c, n) => { const g = c.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(0, 0, n, n); });
 const fxEdgeSpr = () => fxSprite('edge', (c, n) => { const g = c.createRadialGradient(n / 2, n / 2, n * .14, n / 2, n / 2, n / 2); g.addColorStop(0, 'rgba(8,4,24,0)'); g.addColorStop(1, 'rgba(8,4,24,1)'); c.fillStyle = g; c.fillRect(0, 0, n, n); });
+const FX_VIG = {};
+function fxVignette(V, dark) {
+  const k = V + ':' + dark.toFixed(3);
+  if (!FX_VIG[k]) { const cv = document.createElement('canvas'); cv.width = cv.height = V; const g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.globalAlpha = dark; g.drawImage(fxEdgeSpr(), -V * .6, -V * .6, V * 2.2, V * 2.2); FX_VIG[k] = cv; }
+  return FX_VIG[k];
+}
 /* drawn on the small pixel canvas before it is enlarged, so light costs almost nothing and keeps the pixel look */
 function fxLight(c, t, theme, cx, cy, ox, oy) {
   const V = VIEW * TS;
   let dark = FX_DARK[theme] || .12;
   if ((theme === 'factory' && S.flags.drabDone) || (theme === 'refinery' && S.flags.smogDone)) dark *= .5;
   c.save(); c.imageSmoothingEnabled = true;
-  // darker toward the edges, centered on the Captain (the ring picture covers twice the view, so it never shows a seam)
-  const px = P.fx + 8 - cx + ox, py = P.fy + 8 - cy + oy;
-  c.globalAlpha = dark; c.drawImage(fxEdgeSpr(), px - V * 1.1, py - V * 1.1, V * 2.2, V * 2.2);
+  // darker toward the edges of the view (the camera keeps the Captain near the middle); drawn once per darkness level
+  c.drawImage(fxVignette(V, dark), 0, 0);
   // glows
   c.globalCompositeOperation = 'lighter';
   const x0 = Math.floor(cx / TS), y0 = Math.floor(cy / TS), still = S.set.reduced;
