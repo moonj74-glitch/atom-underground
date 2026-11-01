@@ -489,7 +489,7 @@ const ATLAS = [
   { flag: 'transportDone', name: 'Cell membrane', desc: 'A thin, oily double layer with protein channels, carriers and pumps. It decides what gets in and out.', where: 'Animal, plant and bacterial cells' },
   { flag: 'fogDone', name: 'Cytoplasm', desc: 'The jelly-like inside of a cell, where many jobs happen, including the first steps of breaking down glucose.', where: 'Animal, plant and bacterial cells' },
   { flag: 'copyDone', name: 'Nucleus', desc: 'Holds most of the cell’s DNA behind a double envelope with pores. (Mitochondria keep a little DNA of their own.)', where: 'Animal and plant cells (not bacteria)' },
-  { flag: 'proteinDone', name: 'Ribosomes and rough ER', desc: 'Ribosomes read RNA and build proteins. Many sit on the rough endoplasmic reticulum.', where: 'Ribosomes: every kind of cell' },
+  { flag: 'proteinDone', name: 'Ribosomes and rough ER', desc: 'Ribosomes read RNA and build proteins. Many sit on the rough endoplasmic reticulum.', where: 'Ribosomes: almost every kind of cell (a mature red blood cell has lost its own)' },
   { flag: 'deliverDone', name: 'Golgi and vesicles', desc: 'The Golgi tags and sorts proteins; vesicles carry them where they’re needed.', where: 'Animal and plant cells' },
   { flag: 'junkDone', name: 'Lysosome', desc: 'A recycling center that breaks worn-out parts into reusable building blocks.', where: 'Animal cells (plants use their vacuole for some of this)' },
   { flag: 'respDone', name: 'Mitochondrion', desc: 'Releases energy from food molecules and captures it in ATP.', where: 'Animal and plant cells (not bacteria)' },
@@ -497,7 +497,7 @@ const ATLAS = [
   { flag: 'plantSortDone', name: 'Cell wall and central vacuole', desc: 'A tough outer wall and a big water-filled sac that keep a plant cell firm.', where: 'Plant cells (bacteria have their own kind of wall)' },
   { flag: 'bactSortDone', name: 'Nucleoid', desc: 'The region where a bacterium’s DNA sits, with no envelope around it.', where: 'Bacteria' },
   { flag: 'muscleSortDone', name: 'Muscle fiber', desc: 'One long cell with many nuclei and lots of mitochondria, packed with protein filaments that slide to make it contract.', where: 'Skeletal muscle (Dad’s forearm)' },
-  { flag: 'bloodSortDone', name: 'Red blood cell', desc: 'A flexible disc packed with hemoglobin, which carries oxygen. A mature one has no nucleus and no mitochondria.', where: 'Human blood' },
+  { flag: 'bloodSortDone', name: 'Red blood cell', desc: 'A flexible disc packed with hemoglobin, which carries oxygen. A mature one has no nucleus, no mitochondria and no ribosomes.', where: 'Human blood' },
 ];
 function tabJournal(tb) {
   const L = S.lessons.map(id => `<li><b>${esc(LESSONS[id].title)}</b> ✓</li>`).join('') || '<li class="muted">No lessons yet.</li>';

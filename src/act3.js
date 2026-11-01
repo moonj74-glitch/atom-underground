@@ -98,7 +98,7 @@ defArea('gate', {
   objectives: f => f.gloomDone ? ['Expedition beacons are online (east console).'] : !f.gateDone ? ['Talk to Carbon at the gate.'] : ['Step on the grow pad (east side of the gate).'],
   hints: f => !f.gateDone ? ['Carbon is standing near the middle of the gate.', 'Sort each carbon thing by asking whether it’s made of working cells.', 'Living: earthworm, leaf, bacterium. Nonliving: diamond, graphite, carbon dioxide, coal.']
     : !f.gloomDone ? ['The grow pad is the glowing square on the east side.', 'Walk onto the pad and choose “Grow!”.', 'Walk right along the middle row onto the green pad and pick “Grow!”.']
-      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick a plant cell or a bacterium.'],
+      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick a plant cell, a bacterium, a red blood cell or a muscle fiber.'],
 });
 
 /* ===================== THE MEMBRANE (selective transport) ===================== */
@@ -511,7 +511,7 @@ function bactCheck() {
     items: [{ id: 'a', label: 'Ribosomes', bin: 'yes' }, { id: 'b', label: 'DNA', sub: 'loose in a region called the nucleoid', bin: 'yes' }, { id: 'c', label: 'Cell membrane', bin: 'yes' }, { id: 'd', label: 'Cell wall', sub: 'most bacteria have one', bin: 'yes' },
       { id: 'e', label: 'A nucleus', bin: 'no' }, { id: 'f', label: 'Mitochondria', bin: 'no' }],
     hints: ['Look for a nuclear envelope around the DNA. Is there one?', 'Bacteria have DNA, ribosomes, a membrane and usually a wall. They have no nucleus and no mitochondria.', 'Has it: ribosomes, DNA, membrane, cell wall. Doesn’t: nucleus, mitochondria.'],
-    explain: it => ({ a: 'Bacteria have ribosomes: every living cell needs them to build proteins.', b: 'Bacteria do have DNA. It just isn’t inside a nucleus.', c: 'Every cell, bacteria included, has a cell membrane.', d: 'Most bacteria have a cell wall outside the membrane.', e: 'There’s no envelope around this DNA: no nucleus.', f: 'Bacteria have no mitochondria. They make ATP using their own cell membrane.' })[it.id],
+    explain: it => ({ a: 'Bacteria have ribosomes: a cell needs them to build its proteins.', b: 'Bacteria do have DNA. It just isn’t inside a nucleus.', c: 'Every cell, bacteria included, has a cell membrane.', d: 'Most bacteria have a cell wall outside the membrane.', e: 'There’s no envelope around this DNA: no nucleus.', f: 'Bacteria have no mitochondria. They make ATP using their own cell membrane.' })[it.id],
     success: 'Ribosomes everywhere! But no nucleus and no mitochondria.',
     onDone: () => { const first = learn('cells'); grant({ flags: { bactSortDone: true }, tokens: first ? 10 : 5, once: 'bactSortReward' }, () => expeditionCheck('bactSortDone')); } });
 }
@@ -559,7 +559,7 @@ function explorerCheck(via, flag) {
   const live = activationScope();
   const { kind, next } = explorerCandidate(S, via);
   if (!next) {
-    if (via === 'load' && kind === 'unpaid') setTimeout(() => { if (live()) toast('Your Cell explorer badge wasn’t saved last time. Play any expedition console again to confirm it.', 5200); }, 4300);
+    if (via === 'load' && kind === 'unpaid') setTimeout(() => { if (live()) toast('Your Cell explorer badge wasn’t saved last time. Play the plant cell or bacterium consoles again to confirm it.', 5200); }, 4300);
     return { kind, applied: false };
   }
   const bad = stateError(next);
@@ -597,7 +597,7 @@ defArea('bact', {
   exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
   signs: { '11,6': 'A SOIL BACTERIUM. About 1 to 2 micrometers long: you could line up 10 or more across the earthworm cell.' },
   use: { '5,4': bactCheck, '18,4': bactRibosome, '10,9': () => say([['sign', 'Many soil bacteria help gardens: they break down dead leaves and recycle nutrients for plants.']]) },
-  tiles: { W: () => say([['sign', 'The bacterium’s cell wall, outside its cell membrane.']]), i: () => say([['sign', 'The bacterium’s DNA, in a region called the nucleoid. There’s no envelope around it: no nucleus.']]), R: () => say([['sign', 'Ribosomes. Bacteria have them too: every living cell needs them to build proteins.']]) },
+  tiles: { W: () => say([['sign', 'The bacterium’s cell wall, outside its cell membrane.']]), i: () => say([['sign', 'The bacterium’s DNA, in a region called the nucleoid. There’s no envelope around it: no nucleus.']]), R: () => say([['sign', 'Ribosomes. Bacteria have them too: a cell needs them to build its proteins.']]) },
   ents: (f, add) => { add({ id: 'bres', x: 14, y: 7, spr: 'blob', pal: blobPal('#3ab8a8', '#a0f0e8'), talk: () => say([['res', 'Small? Sure. Simple? Ha! We’ve been around for billions of years.']]) }); add(wildSpot('bact', 7, 6)); add(wildSpot('bact', 16, 2)); },
   onArrive: () => say([['sign', 'A tiny, crowded space. No nucleus anywhere: the DNA just loops around in the middle.'], ['mom', 'A soil bacterium. Single-celled, and much smaller than the earthworm cell. What does it have? What doesn’t it?']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.bactSortDone) o.push('Fill in the bacterium checklist (west).'); if (!f.bactRiboDone) o.push('Check the ribosome console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
@@ -621,13 +621,13 @@ function tripGrant(trip, flag, tokens, once) {
 }
 const bloodGrant = (flag, tokens, once) => tripGrant('blood', flag, tokens, once);
 function bloodSort() {
-  if (S.flags.bloodSortDone) return say([['sign', 'RED BLOOD CELL CHECKLIST. Membrane: yes. Hemoglobin: packed full. Nucleus, mitochondria and DNA: gone.']]);
+  if (S.flags.bloodSortDone) return say([['sign', 'RED BLOOD CELL CHECKLIST. Membrane: yes. Hemoglobin: packed full. Nucleus, mitochondria, DNA and ribosomes: gone.']]);
   sortPuzzle({ eyebrow: 'Red blood cell expedition', title: 'What does a red blood cell keep?', prompt: 'A mature human red blood cell gives up a lot to make room. Sort each part.',
     bins: [{ id: 'yes', label: 'It has this' }, { id: 'no', label: 'Gone by the time it’s mature' }],
     items: [{ id: 'a', label: 'Cell membrane', sub: 'flexible enough to squeeze through tiny blood vessels', bin: 'yes' }, { id: 'b', label: 'Hemoglobin', sub: 'the protein that carries oxygen', bin: 'yes' },
-      { id: 'c', label: 'A nucleus', bin: 'no' }, { id: 'd', label: 'Mitochondria', bin: 'no' }, { id: 'e', label: 'DNA', bin: 'no' }],
-    hints: ['Look around: is there a nucleus anywhere? Any mitochondria?', 'A mature human red blood cell keeps its membrane and is packed with hemoglobin. Its nucleus and mitochondria are gone.', 'Has it: membrane, hemoglobin. Gone: nucleus, mitochondria, DNA.'],
-    explain: it => ({ a: 'Every cell has a membrane. This one is flexible enough to squeeze through the narrowest blood vessels.', b: 'It’s packed with hemoglobin: carrying oxygen is its whole job.', c: 'A mature human red blood cell has no nucleus. That leaves more room for hemoglobin.', d: 'No mitochondria! It gets its energy from glycolysis, in the cytoplasm, instead.', e: 'With no nucleus and no mitochondria, a mature red blood cell has no DNA at all. (A bacterium has no nucleus, but it does have DNA.)' })[it.id],
+      { id: 'c', label: 'A nucleus', bin: 'no' }, { id: 'd', label: 'Mitochondria', bin: 'no' }, { id: 'e', label: 'DNA', bin: 'no' }, { id: 'f', label: 'Ribosomes', bin: 'no' }],
+    hints: ['Look around: is there a nucleus anywhere? Any mitochondria?', 'A mature human red blood cell keeps its membrane and is packed with hemoglobin. Its nucleus, mitochondria and ribosomes are gone.', 'Has it: membrane, hemoglobin. Gone: nucleus, mitochondria, DNA, ribosomes.'],
+    explain: it => ({ a: 'Every cell has a membrane. This one is flexible enough to squeeze through the narrowest blood vessels.', b: 'It’s packed with hemoglobin: carrying oxygen is its whole job.', c: 'A mature human red blood cell has no nucleus. That leaves more room for hemoglobin.', d: 'No mitochondria! It gets its energy from glycolysis, in the cytoplasm, instead.', e: 'With no nucleus and no mitochondria, a mature red blood cell has no DNA at all. (A bacterium has no nucleus, but it does have DNA.)', f: 'A mature red blood cell has lost its ribosomes too, so it can’t make new proteins. It makes do with the hemoglobin it already has.' })[it.id],
     success: 'No nucleus, no mitochondria: more room for hemoglobin!',
     onDone: () => bloodGrant('bloodSortDone', 10, 'bloodSortReward') });
 }
@@ -646,7 +646,7 @@ defArea('blood', {
   start: { x: 1, y: 6 },
   exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
   signs: { '11,6': 'A HUMAN RED BLOOD CELL, from a drop of Dad’s blood. A single drop holds millions of these.' },
-  use: { '5,4': bloodSort, '18,4': bloodOxygen, '10,9': () => say([['sign', 'A red blood cell is a flexible disc, thinner in the middle, about 7 to 8 micrometers across. It can squeeze through blood vessels narrower than itself.'], ['sign', 'Blood is red because of heme, the iron-holding part of hemoglobin. It’s brightest red when it’s carrying oxygen.']]) },
+  use: { '5,4': bloodSort, '18,4': bloodOxygen, '10,9': () => say([['sign', 'A red blood cell is a flexible disc, thinner in the middle, about 7 to 8 micrometers across. It can squeeze through blood vessels narrower than itself.'], ['sign', 'Blood is red because of heme, the iron-holding part of hemoglobin. It’s brightest red when it’s carrying oxygen.'], ['sign', 'With no nucleus and no ribosomes, a mature red blood cell can’t divide or make new proteins. It lasts about four months; your bone marrow makes new ones all the time.']]) },
   tiles: { W: () => say([['sign', 'The cell membrane. No cell wall here: the membrane bends, so the cell can squeeze through.']]), Y: () => say([['sign', 'Hemoglobin, packed in everywhere. Each one has four little irons, each ready to hold an oxygen.']]) },
   ents: (f, add) => {
     add({ id: 'hemo', x: 14, y: 9, spr: 'blob', pal: blobPal('#e0405a', '#ffd0d8'), talk: () => say([['res', 'I’m a hemoglobin! There are millions of us packed in here. Oxygen on in the lungs, oxygen off in the body. Repeat, repeat, repeat.']]) });
@@ -654,7 +654,7 @@ defArea('blood', {
   },
   onArrive: () => say([['sign', 'Everything is red and crowded. No nucleus, no mitochondria: just hemoglobin, packed in wall to wall.'], ['bro', 'This is a red blood cell from Dad. He pricked his finger on a guitar string, so I put a drop on a slide.'], ['dad', 'It was a very small drop. I’m fine. Totally fine.'], ['mom', 'A human red blood cell. Compare it with the earthworm cell: what has it kept, and what has it given up?']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.bloodSortDone) o.push('Fill in the red blood cell checklist (west).'); if (!f.bloodO2Done) o.push('Answer the oxygen console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
-  hints: f => !f.bloodSortDone ? ['The checklist console is on the left.', 'Is there a nucleus anywhere? Any mitochondria?', 'Has it: membrane, hemoglobin. Gone: nucleus, mitochondria, DNA.'] : !f.bloodO2Done ? ['The oxygen console is on the right.', 'Where do you breathe oxygen in?', 'It picks oxygen up in the lungs and drops it off in the body’s tissues.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the hemoglobin, or to Iron.', 'Walk left to the exit.'],
+  hints: f => !f.bloodSortDone ? ['The checklist console is on the left.', 'Is there a nucleus anywhere? Any mitochondria?', 'Has it: membrane, hemoglobin. Gone: nucleus, mitochondria, DNA, ribosomes.'] : !f.bloodO2Done ? ['The oxygen console is on the right.', 'Where do you breathe oxygen in?', 'It picks oxygen up in the lungs and drops it off in the body’s tissues.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the hemoglobin, or to Iron.', 'Walk left to the exit.'],
 });
 
 /* ---------- the fourth beacon: a muscle fiber in Dad's forearm (the one that strums the guitar)

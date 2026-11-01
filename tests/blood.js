@@ -31,7 +31,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
 
   // ---- what a mature red blood cell keeps (DNA deliberately wrong first)
   check(await t.use(5, 4), 'walked to the checklist console');
-  const sortIt = { a: 'yes', b: 'yes', c: 'no', d: 'no', e: 'yes' };
+  const sortIt = { a: 'yes', b: 'yes', c: 'no', d: 'no', e: 'yes', f: 'no' };
   for (const [k, bin] of Object.entries(sortIt)) { await p.click(`.card2[data-id=${k}]`); await p.click(`.binh[data-b=${bin}]`); }
   await p.click('[data-k=check]'); await p.waitForTimeout(150);
   check(/no DNA at all/.test(await p.textContent('#panel .fb')), '“it keeps its DNA” is corrected: no nucleus and no mitochondria means no DNA (unlike a bacterium)');
@@ -50,7 +50,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
 
   // ---- the rest of the cell
   check(await t.use(10, 9), 'walked to the information console'); const info = await heard();
-  check(info.some(l => /7 to 8 micrometers/.test(l)) && info.some(l => /heme/.test(l)), 'the information console: size and shape, and why blood is red');
+  check(info.some(l => /7 to 8 micrometers/.test(l)) && info.some(l => /heme/.test(l)) && info.some(l => /can’t divide or make new proteins/.test(l)), 'the information console: size and shape, why blood is red, and why it can’t divide or make proteins');
   check(await t.use(8, 5), 'walked to Iron'); const fe = await heard();
   check(fe.length && /^Fe\|.*four of me/.test(fe[0]), 'Iron is here: “Every hemoglobin has four of me”');
   check(await t.use(14, 9), 'walked to a hemoglobin'); const hb = await heard();
@@ -61,6 +61,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await p.click('#hudMenu'); await p.click('.tabs [data-t=journal]'); await p.waitForTimeout(300);
   const j = await ev(() => { const c = document.querySelector('#panel canvas[data-pc=blood]'); let lit = 0; if (c) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i]) lit++; lit /= c.width * c.height; } return { atlas: /Red blood cell/.test(document.querySelector('#panel .atlas').textContent), pc: lit, badge: /Red blood cell expedition/.test(document.querySelector('#panel').textContent) }; });
   check(j.atlas && j.pc > .9 && j.badge, 'the Journal: a Cell Atlas card, a postcard from Dad, and the badge');
+  check(await ev(() => ATLAS.some(a => /almost every kind of cell/.test(a.where)) && !ATLAS.some(a => /: every kind of cell/.test(a.where)) && ATLAS.some(a => a.flag === 'bloodSortDone' && /no ribosomes/.test(a.desc))), 'the Cell Atlas no longer says every kind of cell has ribosomes; the red blood cell card says it has none');
   await ev(() => __au.closePanel(true));
   check(await ev(() => travelSpots().some(s => s.map === 'blood')), 'campfire and pad travel now include the red blood cell');
 

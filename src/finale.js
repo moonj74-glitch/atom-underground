@@ -84,7 +84,7 @@ function homecoming() {
       const played = playRequest('ode');
       say([['dad', played ? 'Beethoven’s Ode to Joy. For the Captain.' : 'Music’s off, so I’ll hum it. Hmm-hmm-hmmm, hmm-hmm-hmmm…'],
       ['fox', 'The Cuddle Fox flops down in the flowers, very pleased with everybody.'],
-      ['bro', 'The Shrink Drive pad can take you back to anywhere we’ve been. And the expedition beacons at the Carbon Gate are online now: a plant cell and a bacterium.'],
+      ['bro', 'The Shrink Drive pad can take you back to anywhere we’ve been. And the expedition beacons at the Carbon Gate are online now: a plant cell, a bacterium, a red blood cell and a muscle fiber.'],
       ['mom', 'There are still elements out there to meet, Captain. All 118 of them. And a few Luminary cards you might have missed.']], () => updateObjective());
     });
   }, S.set.reduced ? 500 : 1200);
