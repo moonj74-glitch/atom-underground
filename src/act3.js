@@ -74,10 +74,10 @@ function gatePad() {
 }
 function expeditionConsole() {
   const f = S.flags;
-  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell, a cheek cell, a yeast cell and a paramecium. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
+  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell, a cheek cell, a yeast cell, a paramecium and the Captain’s own skin. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
   const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells.</p>
-    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="cheek">A cheek cell<small>a swab from inside Bro’s cheek, on a microscope slide${tripDone('cheek') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="yeast">A yeast cell<small>in Mom’s bread dough, rising on the station counter${tripDone('yeast') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="pond">A paramecium<small>in a drop of water from Dad’s rain barrel${tripDone('pond') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
-  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6], cheek: ['Cheek cell', 'a flat cell from inside the mouth, roughly 40 to 60 micrometers across', 6], yeast: ['Yeast cell', 'a single-celled fungus, about 5 to 10 micrometers across', 6], pond: ['Paramecium', 'a single cell about a quarter of a millimeter long', 6] };
+    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="cheek">A cheek cell<small>a swab from inside Bro’s cheek, on a microscope slide${tripDone('cheek') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="yeast">A yeast cell<small>in Mom’s bread dough, rising on the station counter${tripDone('yeast') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="pond">A paramecium<small>in a drop of water from Dad’s rain barrel${tripDone('pond') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="skin">The Captain’s skin<small>a tiny patch from the back of the Captain’s hand, bottom layer to top${tripDone('skin') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
+  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6], cheek: ['Cheek cell', 'a flat cell from inside the mouth, roughly 40 to 60 micrometers across', 6], yeast: ['Yeast cell', 'a single-celled fungus, about 5 to 10 micrometers across', 6], pond: ['Paramecium', 'a single cell about a quarter of a millimeter long', 6], skin: ['The Captain’s skin', 'its outer layer, about a tenth of a millimeter thick', 6] };
   $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k, T = TRIP[to]; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[T[0], T[1]]]), () => arriveAt(to, 1, T[2], 'right')); });
 }
 defArea('gate', {
@@ -98,7 +98,7 @@ defArea('gate', {
   objectives: f => f.gloomDone ? ['Expedition beacons are online (east console).'] : !f.gateDone ? ['Talk to Carbon at the gate.'] : ['Step on the grow pad (east side of the gate).'],
   hints: f => !f.gateDone ? ['Carbon is standing near the middle of the gate.', 'Sort each carbon thing by asking whether it’s made of working cells.', 'Living: earthworm, leaf, bacterium. Nonliving: diamond, graphite, carbon dioxide, coal.']
     : !f.gloomDone ? ['The grow pad is the glowing square on the east side.', 'Walk onto the pad and choose “Grow!”.', 'Walk right along the middle row onto the green pad and pick “Grow!”.']
-      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick any of the eight: a plant cell, a bacterium, four family trips, a yeast cell or a paramecium.'],
+      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick any of the nine: a plant cell, a bacterium, four family trips, a yeast cell, a paramecium or the Captain’s skin.'],
 });
 
 /* ===================== THE MEMBRANE (selective transport) ===================== */
@@ -616,12 +616,14 @@ BADGES.cheekex = { icon: '◌', name: 'Cheek cell expedition (Bro’s cheek)' };
 BADGES.familytour = { icon: '♥', name: 'Family tour: cells from the whole family' };
 BADGES.yeastex = { icon: '◎', name: 'Yeast cell expedition (Mom’s bread)' };
 BADGES.pondex = { icon: '∿', name: 'Paramecium expedition (Dad’s rain barrel)' };
+BADGES.skinex = { icon: '▤', name: 'Skin expedition (the Captain’s)' };
 const TRIPS = {
   blood: { flags: ['bloodSortDone', 'bloodO2Done'], badge: 'bloodex', done: [['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']] },
   muscle: { flags: ['muscleSortDone', 'muscleGoDone'], badge: 'muscleex', done: [['mom', 'Expedition complete! One long cell, lots of mitochondria, and filaments that pull when calcium says go.'], ['dad', 'My arm and I are very proud.']] },
   nerve: { flags: ['nerveOrderDone', 'nerveGapDone'], badge: 'nerveex', done: [['mom', 'Expedition complete! In, out, along and across: that’s how I press a button.'], ['dad', 'And how I play guitar. Nerves and muscles. Teamwork.']] },
   yeast: { flags: ['yeastSortDone', 'yeastRiseDone'], badge: 'yeastex', done: [['mom', 'Expedition complete! A fungus with a wall, a nucleus and a big appetite for sugar. Its carbon dioxide is what puffs up the bubbles in my bread.'], ['dad', 'So the bread’s ready? I’ve been very patient.'], ['fox', '(The Cuddle Fox’s nose is twitching. It can smell the oven from here.)']] },
   pond: { flags: ['pondSortDone', 'pondPumpDone'], badge: 'pondex', done: [['mom', 'Expedition complete! One cell that swims with its cilia, eats through a groove, and pumps out the pond that keeps seeping in.'], ['dad', 'I’m never looking at my rain barrel the same way again.']] },
+  skin: { flags: ['skinOrderDone', 'skinSunDone'], badge: 'skinex', done: [['mom', 'Expedition complete! New cells at the bottom, tough flat ones at the top, and melanin keeping watch over the DNA.'], ['bro', 'And that’s everyone in the crew, cell by cell. The Captain’s on the family collage now.']] },
   cheek: { flags: ['cheekSortDone', 'cheekStainDone'], badge: 'cheekex', done: [['bro', 'My own cheek cell, fully explored! I’m calling this slide “CELLS: they’re also small.”'], ['mom', 'A cheek cell, Captain: nucleus, membrane, mitochondria, and no wall. A plain animal cell, and a very useful one to know.']] },
 };
 const FAMILY_TRIPS = ['blood', 'muscle', 'nerve', 'cheek']; // the family tour: Dad's blood and muscle, Mom's nerve, Bro's cheek
@@ -899,6 +901,49 @@ defArea('pond', {
   hints: f => !f.pondSortDone ? ['The board is on the left.', 'Cilia sweep food in. The contractile vacuoles pump.', 'Food: cilia, oral groove, food vacuoles. Water: contractile vacuoles, canals. DNA: macronucleus, micronucleus.'] : !f.pondPumpDone ? ['The pump console is on the right.', 'Water moves through a membrane toward the side with more stuff dissolved in it.', 'Pond water keeps seeping in, because the inside of the cell has more stuff dissolved in it.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Watch a contractile vacuole fill and squeeze.', 'Walk left to the exit.'],
 });
 
+/* ---------- the ninth beacon: the Captain's own skin, a tiny patch from the back of the hand, bottom layer to top
+   The epidermis: new cells are made when cells in the bottom layer divide; they're pushed up, fill with keratin and
+   flatten, lose their nucleus and die, and the tough, flat dead scales on top flake off (tens of thousands a minute) as
+   new ones come up from below; the layer renews every few weeks. Melanocytes at the bottom hand melanin to the cells
+   around them, and it gathers over each nucleus like an umbrella, soaking up much of the sun's ultraviolet light. Not one
+   of the family-tour trips, but it puts the Captain on the trophy wall's family collage. Flags skinArrive, skinOrderDone,
+   skinSunDone. ---------- */
+function skinOrder() {
+  if (S.flags.skinOrderDone) return say([['sign', 'THE LIFE OF A SKIN CELL: made at the bottom → pushed up → fills with keratin and flattens → loses its nucleus and dies → flakes off the top.']]);
+  orderPuzzle({ eyebrow: 'Skin expedition', title: 'The life of a skin cell', prompt: 'Put a skin cell’s life in order, from the bottom layer to the very top.',
+    steps: ['A cell in the bottom layer divides, and a new skin cell is made', 'Newer cells form beneath it and push it upward', 'It fills up with tough keratin and gets flatter', 'It loses its nucleus and dies, becoming a flat, tough scale', 'It flakes off the surface, and a cell from below takes its place'],
+    hints: ['It starts in the bottom layer and ends at the very top.', 'On the way up, it fills with keratin and flattens. Only near the top does it lose its nucleus.', 'Made at the bottom → pushed up → keratin, flatter → no nucleus, dead → flakes off.'],
+    explain: i => ['It starts at the bottom, where cells divide.', 'Next it’s pushed upward by newer cells beneath it.', 'On the way up it fills with keratin and flattens.', 'Near the top it loses its nucleus and dies: a flat, tough scale.', 'Last of all, it flakes off the surface.'][i],
+    success: 'From the bottom to the top in a few weeks!',
+    onDone: () => tripGrant('skin', 'skinOrderDone', 10, 'skinOrderReward') });
+}
+function skinSun() {
+  if (S.flags.skinSunDone) return say([['sign', 'Melanin gathers over the nucleus and soaks up much of the sun’s ultraviolet light before it reaches the DNA.']]);
+  choicePanel({ eyebrow: 'Skin expedition', title: 'The umbrella', prompt: '<p>In the skin cells near the bottom, dark melanin gathers in a cap right on top of each nucleus. Why there?</p>',
+    choices: [{ label: 'To color the skin, and that’s all', why: 'Melanin does give skin its color, but sitting over the nucleus is about protection.' },
+      { label: 'It’s food the cell is saving for later', why: 'Melanin isn’t food. It’s a pigment: it soaks up light.' },
+      { label: 'It soaks up ultraviolet light from the sun, like an umbrella over the DNA in the nucleus', ok: true, why: 'Right! Melanin soaks up much of the sun’s ultraviolet light before it reaches the DNA. It can’t stop all of it, which is why shade and sunscreen still matter.' }],
+    hints: ['What’s inside the nucleus that’s worth protecting?', 'Melanin is a dark pigment. Dark things soak up light.', 'It soaks up ultraviolet light from the sun, like an umbrella over the DNA in the nucleus.'],
+    onDone: () => tripGrant('skin', 'skinSunDone', 5, 'skinSunReward') });
+}
+defArea('skin', {
+  act: 'Expedition', name: 'Skin Expedition', theme: 'skin', arrive: 'skinArrive', need: 'gloomDone', camp: { x: 3, y: 10, dir: 'right' },
+  rows: ['111111111111111111111111111111', '11..11..11..11..11..11..11..11', '1.......s....m...............1', '1.22..22..22..22..22..22..22.1', '1.22..22..22..22..22..22..22.1', '1............................1', '>............................1', '1.33..33..44..33..33..33..33.1', '1.33..33..44..33..33..33..33.1', '1............................1', '1.c.........m..........m.....1', '1............................1', '999999999999999999999999999999'],
+  start: { x: 1, y: 6 },
+  exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
+  signs: { '8,2': 'THE CAPTAIN’S SKIN, the back of the hand, its outer layer from bottom to top. Enlarged a great deal. No tickling.' },
+  use: { '13,2': skinOrder, '12,10': skinSun, '23,10': () => say([['sign', 'Your skin’s outer layer renews itself every few weeks: new cells start at the bottom and work their way up.'], ['sign', 'The top layer is dead, flat cells packed with keratin: tough and waterproof. You shed tens of thousands of them every minute, and never notice.'], ['sign', 'Melanin is made by melanocytes, the cells with long arms in the bottom layer. They hand it out to the skin cells around them.']]) },
+  tiles: { '1': () => say([['sign', 'Flat, dead skin cells, packed with keratin and stacked like roof tiles: a tough, waterproof shield. They’ll flake off soon.']]), '2': () => say([['sign', 'Skin cells on their way up, filling with keratin and getting flatter. Each still has its nucleus, with a cap of melanin on top.']]), '3': () => say([['sign', 'Cells in the bottom layer. When one divides, a new skin cell starts its trip to the top.']]), '4': () => say([['sign', 'A melanocyte: it makes melanin and reaches out with long arms to hand it to the skin cells around it.']]), '9': () => say([['sign', 'The bottom of the outer layer. Below it is the dermis, with blood vessels that bring food and oxygen.']]) },
+  ents: (f, add) => {
+    add({ id: 'deadcell', x: 2, y: 1, spr: 'blob', pal: blobPal('#e8d8c8', '#fff4ea'), talk: () => say([['res', 'I’m a flat, dead skin cell at the top. Don’t be sad! This is my job: tough, waterproof, on guard. Any day now, I’ll flake off.']]) });
+    add({ id: 'melanin', x: 9, y: 7, spr: 'blob', pal: blobPal('#5a3a2a', '#a07858'), talk: () => say([['res', 'I’m a melanin granule. My job: sit on top of a nucleus and soak up sunlight. Basically, I’m a tiny umbrella.']]) });
+    if (S.friends.S && buddySym() !== 'S') add({ id: 'skinS', x: 20, y: 5, spr: 'blob', pal: blobPal(...FRIENDS.S.pix), label: 'S', name: FRIENDS.S.name, talk: () => say([['S', 'Keratin gets some of its toughness from bonds between my atoms. Hair and nails have even more of them. Finally, some respect.']]) });
+  },
+  onArrive: () => say([['sign', 'Layers of cells, stacked like a wall: rounder ones at the bottom, flatter ones higher up, and flat, tough scales on top.'], ['bro', 'The family tour missed someone. Everyone’s cells, except the Captain’s!'], ['mom', 'A tiny patch of skin from the back of the Captain’s hand, from the bottom layer to the top.'], ['dad', 'Don’t worry, Captain. You lose thousands of these every minute. You won’t miss a few.']], () => updateObjective()),
+  objectives: f => { const o = []; if (!f.skinOrderDone) o.push('Answer the console at the top (north).'); if (!f.skinSunDone) o.push('Answer the console near the melanocyte (south).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
+  hints: f => !f.skinOrderDone ? ['The console is in the top corridor, under the flat cells.', 'Cells start at the bottom and end at the top.', 'Made at the bottom → pushed up → keratin, flatter → no nucleus, dead → flakes off.'] : !f.skinSunDone ? ['The console is in the bottom corridor, near the dark cell with long arms.', 'What’s inside the nucleus that’s worth protecting from sunlight?', 'It soaks up ultraviolet light from the sun, like an umbrella over the DNA in the nucleus.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the melanin granule, or the flat cell at the top.', 'Walk left to the exit.'],
+});
+
 // where the family trips simplify (shown in the Journal's "How this game models science")
 MODEL_NOTES.push(
   ['Red blood cells', 'The expedition shows a human red blood cell. A mature one in a mammal has no nucleus, but birds, reptiles, amphibians and fish keep the nucleus in theirs.'],
@@ -906,6 +951,7 @@ MODEL_NOTES.push(
   ['Nerve signals', 'The nerve expedition shows sodium rushing in and potassium flowing out, patch by patch, and chemical messengers crossing the gap. Real signals involve more kinds of channels, and at a few connections the signal crosses electrically instead.'],
   ['Yeast and bread', 'The yeast expedition shows the carbon dioxide that makes dough rise. Yeast also makes about as much alcohol, most of which bakes off, and in the oven, steam and the heated gas puff the bread up more. The bubbles themselves start as tiny pockets of air worked in by kneading.'],
   ['Paramecium', 'The paramecium expedition shows one contractile vacuole near each end and a few food vacuoles. A real one has many food vacuoles at once, and far more cilia than any map can show.'],
+  ['Skin', 'The skin expedition shows a few layers of cells with corridors to walk through. Real skin cells are tightly joined, with many more layers, and the outer layer’s thickness varies a lot over the body.'],
   ['Map sizes', 'Expedition maps are squeezed to fit a screen. A real axon can be a meter long, and a real cell holds far more parts than any map can show.']);
 
 Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });

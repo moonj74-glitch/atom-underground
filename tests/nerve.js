@@ -19,7 +19,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   // ---- into Mom's fingertip
   check(await t.use(27, 11), 'walked to the expedition beacons');
   const marks = await ev(() => [...document.querySelectorAll('#panel .opt')].map(b => b.dataset.k + (/finished ✓/.test(b.textContent) ? '✓' : '')).join());
-  check(marks === 'plant✓,bact✓,blood,muscle,nerve,cheek,yeast,pond', `the beacons mark the expeditions already finished (${marks})`);
+  check(marks === 'plant✓,bact✓,blood,muscle,nerve,cheek,yeast,pond,skin', `the beacons mark the expeditions already finished (${marks})`);
   await t.panelClick('[data-k=nerve]'); await t.waitMode('dialog', 9000);
   const arrive = await heard();
   const where = await t.where(), d0 = await disk();

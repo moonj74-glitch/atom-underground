@@ -51,6 +51,7 @@ const FLOOR_DECOR = {
   cheek: (R, h, h2) => fxGranules(R, h, h2, .13),
   yeast: (R, h, h2) => fxGranules(R, h, h2, .14),
   pond: (R, h, h2) => fxGranules(R, h, h2, .1),
+  skin: (R, h, h2) => { if (h2 < .3) R('rgba(255,220,210,.12)', 2 + (h * 61 | 0) % 11, 3 + (h2 * 97 | 0) % 10, 2, 1); },
 };
 FLOOR_DECOR.garden = FLOOR_DECOR.station;
 /* small round specks in a cell's cytoplasm (texture only; not meant as any particular structure) */
@@ -168,6 +169,7 @@ function fxKind(theme) {
     case 'cheek': return 'mote:120,150,255';
     case 'yeast': return 'bubble';
     case 'pond': return 'mote:200,255,240';
+    case 'skin': return 'mote:255,230,220';
   }
   return null;
 }

@@ -20,9 +20,9 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   // ---- the eighth beacon
   check(await t.use(27, 11), 'walked to the expedition beacons');
   const opts = await ev(() => [...document.querySelectorAll('#panel .opt')].map(b => b.dataset.k).join());
-  check(opts === 'plant,bact,blood,muscle,nerve,cheek,yeast,pond', `eight beacons, the last a paramecium from Dad’s rain barrel (${opts})`);
+  check(opts.startsWith('plant,bact,blood,muscle,nerve,cheek,yeast,pond'), `a beacon for a paramecium from Dad’s rain barrel (${opts})`);
   const fits = await ev(() => { const b = document.querySelector('#panel .opt[data-k=pond]'), r = b.getBoundingClientRect(), pr = document.querySelector('#panel').getBoundingClientRect(); return r.width > 0 && r.left >= pr.left - 1 && r.right <= pr.right + 1; });
-  check(fits, 'the eighth button fits the panel');
+  check(fits, 'its button fits the panel');
   await t.panelClick('[data-k=pond]'); await t.waitMode('dialog', 9000);
   const arrive = await heard();
   const where = await t.where(), d0 = await disk();
@@ -72,7 +72,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   const j = await ev(() => { const c = document.querySelector('#panel canvas[data-pc=pond]'); let lit = 0; if (c) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i]) lit++; lit /= c.width * c.height; } return { atlas: /Paramecium/.test(document.querySelector('#panel .atlas').textContent), pc: lit, badge: /Paramecium expedition/.test(document.querySelector('#panel').textContent), note: [...document.querySelectorAll('#panel details summary')].some(s => /^Paramecium/.test(s.textContent)) }; });
   check(j.atlas && j.pc > .9 && j.badge && j.note, 'the Journal: a Cell Atlas card, a postcard from Dad, the badge, and a note on where the level simplifies');
   await ev(() => __au.closePanel(true));
-  check(await ev(() => travelSpots().some(s => s.map === 'pond') && TRIP_IDS.length === 8), 'campfire and pad travel include the paramecium; the Journal counts eight expeditions');
+  check(await ev(() => travelSpots().some(s => s.map === 'pond') && TRIP_IDS.includes('pond')), 'campfire and pad travel include the paramecium; the Journal counts it as an expedition');
 
   // ---- after a reload: done stays done, no second reward
   await t.reloadPick();

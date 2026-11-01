@@ -155,6 +155,11 @@ const CAMP_TALKS = [
     ['dad', 'Then they ALL deserve privacy.'],
     ['mom', 'Water seeps into them all day, and they pump it out all day. That’s dedication.'],
     ['fox', '(The Cuddle Fox has stopped drinking from the rain barrel. For now.)']] },
+  { id: 'ct32', title: 'Sunscreen', when: (f, s = S) => s.cos.includes('skinex'), lines: [ // once the skin trip is finished
+    ['mom', 'Now you know why I keep handing out sunscreen.'],
+    ['dad', 'Melanin does its best. Sunscreen backs it up.'],
+    ['bro', 'And a hat. Hats are underrated.'],
+    ['fox', '(The Cuddle Fox is lying in the shade. It knew all along.)']] },
 ];
 /* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
 function campTalk() {
@@ -406,9 +411,9 @@ function buddyArrive() {
 function countStep() { S.flags.steps = Math.min(999999, (+S.flags.steps || 0) + 1); }
 function tripDone(id) { // the plant cell and bacterium by their steps, the later trips by their badges
   const f = S.flags;
-  return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : S.cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex', cheek: 'cheekex', yeast: 'yeastex', pond: 'pondex' }[id]);
+  return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : S.cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex', cheek: 'cheekex', yeast: 'yeastex', pond: 'pondex', skin: 'skinex' }[id]);
 }
-const TRIP_IDS = ['plant', 'bact', 'blood', 'muscle', 'nerve', 'cheek', 'yeast', 'pond'];
+const TRIP_IDS = ['plant', 'bact', 'blood', 'muscle', 'nerve', 'cheek', 'yeast', 'pond', 'skin'];
 function expeditionsDone() { return TRIP_IDS.filter(tripDone).length; }
 /* the Journal's goals after the story: what's done and what's left, at a glance (nothing here is a new reward) */
 function goalsHtml() {
@@ -457,6 +462,7 @@ const POSTCARDS = [
   { id: 'nerve', need: 'nerveArrive', map: 'nerve', who: 'bro', note: 'The nerve cell that runs down Mom’s arm. She says she felt us. She did not.' },
   { id: 'yeast', need: 'yeastArrive', map: 'yeast', who: 'mom', at: [14, 3], note: 'From my bread dough: one yeast cell, budding. Dad keeps asking if the bread is ready.' },
   { id: 'pond', need: 'pondArrive', map: 'pond', who: 'dad', note: 'From my rain barrel. I named it Pamela. Bro says you can’t name a paramecium. I did anyway.' },
+  { id: 'skin', need: 'skinArrive', map: 'skin', who: 'bro', note: 'The Captain’s skin, layer by layer. The family collage is finally complete.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];
 function postcardsHtml() {
@@ -496,9 +502,9 @@ const TROPHIES = [
   { x: 6, has: () => !!S.flags.foxSlide, pic: 'slide', text: 'Bro’s first slide, framed: “ATOMS: they’re small.” Still accurate.' },
   { x: 7, has: () => !!S.flags.partyDone, pic: 'party', text: 'The group photo from Tag Square: “A Noble Evening,” starring the Captain. Neon signed it twice.' },
   { x: 8, has: () => S.cos.includes('cheekex'), pic: 'cheek', text: 'Bro’s cheek, on a slide, framed: “CELLS: they’re also small.”' },
-  { x: 9, has: () => S.cos.includes('familytour'), pic: 'family', text: 'A collage: Dad’s blood, Dad’s muscle, Mom’s nerve and Bro’s cheek. The family, cell by cell.' },
+  { x: 9, has: () => S.cos.includes('familytour'), pic: 'family', text: () => S.cos.includes('skinex') ? 'A collage: Dad’s blood, Dad’s muscle, Mom’s nerve, Bro’s cheek and the Captain’s skin. The whole crew, cell by cell.' : 'A collage: Dad’s blood, Dad’s muscle, Mom’s nerve and Bro’s cheek. The family, cell by cell.' },
 ];
-TROPHIES.forEach(T => { SIGNS.station[T.x + ',0'] = () => T.has() ? T.text : 'An empty picture frame. Mom is saving this spot for something.'; });
+TROPHIES.forEach(T => { SIGNS.station[T.x + ',0'] = () => T.has() ? (typeof T.text === 'function' ? T.text() : T.text) : 'An empty picture frame. Mom is saving this spot for something.'; });
 MAPS.station.fx = (c, t, cx, cy, ox, oy) => {
   TROPHIES.forEach(T => {
     const x = T.x * TS - cx + ox + 3, y = -cy + oy + 6, on = T.has();

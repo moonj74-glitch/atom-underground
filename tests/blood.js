@@ -20,7 +20,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   // ---- the beacons offer a third trip
   check(await t.use(27, 11), 'walked to the expedition beacons');
   const opts = await ev(() => [...document.querySelectorAll('#panel .opt')].map(b => b.dataset.k).join());
-  check(opts === 'plant,bact,blood,muscle,nerve,cheek,yeast,pond', `eight beacons: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell, a cheek cell, a yeast cell and a paramecium (${opts})`);
+  check(opts === 'plant,bact,blood,muscle,nerve,cheek,yeast,pond,skin', `nine beacons: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell, a cheek cell, a yeast cell, a paramecium and the Captain’s skin (${opts})`);
   await t.panelClick('[data-k=blood]'); await t.waitMode('dialog', 9000);
   const arrive = await heard();
   const where = await t.where(), d0 = await disk();

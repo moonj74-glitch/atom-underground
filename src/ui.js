@@ -496,6 +496,7 @@ const ATLAS = [
   { flag: 'photoDone', name: 'Chloroplast', desc: 'Captures light energy and stores it in sugar (photosynthesis).', where: 'Plant cells (not animal cells)' },
   { flag: 'plantSortDone', name: 'Cell wall and central vacuole', desc: 'A tough outer wall and a big water-filled sac that keep a plant cell firm.', where: 'Plant cells (bacteria and fungi have their own kinds of wall)' },
   { flag: 'bactSortDone', name: 'Nucleoid', desc: 'The region where a bacterium’s DNA sits, with no envelope around it.', where: 'Bacteria' },
+  { flag: 'skinOrderDone', name: 'Skin cells', desc: 'Made in the bottom layer of the skin, pushed up, filled with keratin and flattened, then a tough, dead scale that flakes off. Melanin sits over each nucleus like an umbrella.', where: 'Your skin (the Captain’s)' },
   { flag: 'pondSortDone', name: 'Paramecium', desc: 'A single-celled protist from pond water: two nuclei, food vacuoles, contractile vacuoles that pump out extra water, and thousands of cilia for swimming and feeding. No cell wall.', where: 'In pond water (Dad’s rain barrel)' },
   { flag: 'yeastSortDone', name: 'Yeast cell', desc: 'A single-celled fungus: nucleus, mitochondria, a vacuole and a tough cell wall (not made of cellulose), but no chloroplasts. It takes in sugar and makes new cells by budding.', where: 'In bread dough (Mom’s)' },
   { flag: 'cheekSortDone', name: 'Cheek cell', desc: 'A flat, scale-like animal cell from the lining of the mouth: nucleus, membrane, mitochondria, and no cell wall.', where: 'Inside your cheek (Bro’s)' },

@@ -131,7 +131,7 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   // ---- the Journal's section links
   await p.click('#hudMenu'); await p.click('.tabs [data-t=journal]'); await p.waitForTimeout(300);
   const goals = await ev(() => { const h = [...document.querySelectorAll('#panel h3')].find(x => x.textContent === 'Goals'); return h ? { items: h.nextElementSibling.nextElementSibling.querySelectorAll('li').length, text: h.parentElement.querySelector('.goals').textContent } : null; });
-  check(goals && goals.items === 8 && /Expeditions/.test(goals.text) && /of 8/.test(goals.text) && /Hologram sims won/.test(goals.text), `after the ending the Journal lists 8 goals with what's left and where to look (${goals && goals.items})`);
+  check(goals && goals.items === 8 && /Expeditions/.test(goals.text) && /of 9/.test(goals.text) && /Hologram sims won/.test(goals.text), `after the ending the Journal lists 8 goals with what's left and where to look (${goals && goals.items})`);
   const jump = await ev(() => ({ links: [...document.querySelectorAll('#panel .jump button')].map(b => b.textContent), h3: document.querySelectorAll('#panel h3').length }));
   await p.click('#panel .jump button:has-text("Postcards")'); await p.waitForTimeout(900);
   const landed = await ev(() => { const h = [...document.querySelectorAll('#panel h3')].find(x => x.textContent === 'Postcards'), r = h.getBoundingClientRect(); return r.top >= -2 && r.top < innerHeight / 3; });
