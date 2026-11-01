@@ -74,10 +74,10 @@ function gatePad() {
 }
 function expeditionConsole() {
   const f = S.flags;
-  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium and a red blood cell. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
+  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell and a muscle fiber. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
   const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells.</p>
-    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)</small></button></div>`, 'lesson', null);
-  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6] };
+    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)</small></button></div>`, 'lesson', null);
+  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6] };
   $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k, T = TRIP[to]; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[T[0], T[1]]]), () => arriveAt(to, 1, T[2], 'right')); });
 }
 defArea('gate', {
@@ -610,13 +610,16 @@ defArea('bact', {
    and the bacterium). Flags bloodArrive, bloodSortDone, bloodO2Done; the "bloodex" badge comes with whichever of the two
    activities is finished second, in the same save. ---------- */
 BADGES.bloodex = { icon: '◍', name: 'Red blood cell expedition' };
-function bloodGrant(flag, tokens, once) {
-  const both = flag === 'bloodSortDone' ? S.flags.bloodO2Done : S.flags.bloodSortDone;
-  grant({ flags: { [flag]: true }, tokens, once, cos: both ? ['bloodex'] : [] }, () => {
-    buildEnts(); updateObjective();
-    if (both) say([['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']]);
-  });
+BADGES.muscleex = { icon: '≋', name: 'Muscle fiber expedition' };
+const TRIPS = {
+  blood: { flags: ['bloodSortDone', 'bloodO2Done'], badge: 'bloodex', done: [['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']] },
+  muscle: { flags: ['muscleSortDone', 'muscleGoDone'], badge: 'muscleex', done: [['mom', 'Expedition complete! One long cell, lots of mitochondria, and filaments that pull when calcium says go.'], ['dad', 'My arm and I are very proud.']] },
+};
+function tripGrant(trip, flag, tokens, once) {
+  const T = TRIPS[trip], both = T.flags.every(k => k === flag || S.flags[k]);
+  grant({ flags: { [flag]: true }, tokens, once, cos: both ? [T.badge] : [] }, () => { buildEnts(); updateObjective(); if (both) say(T.done); });
 }
+const bloodGrant = (flag, tokens, once) => tripGrant('blood', flag, tokens, once);
 function bloodSort() {
   if (S.flags.bloodSortDone) return say([['sign', 'RED BLOOD CELL CHECKLIST. Membrane: yes. Hemoglobin: packed full. Nucleus, mitochondria and DNA: gone.']]);
   sortPuzzle({ eyebrow: 'Red blood cell expedition', title: 'What does a red blood cell keep?', prompt: 'A mature human red blood cell gives up a lot to make room. Sort each part.',
@@ -652,6 +655,49 @@ defArea('blood', {
   onArrive: () => say([['sign', 'Everything is red and crowded. No nucleus, no mitochondria: just hemoglobin, packed in wall to wall.'], ['bro', 'This is a red blood cell from Dad. He pricked his finger on a guitar string, so I put a drop on a slide.'], ['dad', 'It was a very small drop. I’m fine. Totally fine.'], ['mom', 'A human red blood cell. Compare it with the earthworm cell: what has it kept, and what has it given up?']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.bloodSortDone) o.push('Fill in the red blood cell checklist (west).'); if (!f.bloodO2Done) o.push('Answer the oxygen console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
   hints: f => !f.bloodSortDone ? ['The checklist console is on the left.', 'Is there a nucleus anywhere? Any mitochondria?', 'Has it: membrane, hemoglobin. Gone: nucleus, mitochondria, DNA.'] : !f.bloodO2Done ? ['The oxygen console is on the right.', 'Where do you breathe oxygen in?', 'It picks oxygen up in the lungs and drops it off in the body’s tissues.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the hemoglobin, or to Iron.', 'Walk left to the exit.'],
+});
+
+/* ---------- the fourth beacon: a muscle fiber in Dad's forearm (the one that strums the guitar)
+   A skeletal muscle fiber: one long cell with many nuclei (it formed when many cells fused) and lots of mitochondria,
+   packed with protein filaments that slide past each other when calcium ions are released inside it, each pull powered
+   by ATP. Optional, after the ending; not part of the Cell explorer badge. Flags muscleArrive, muscleSortDone,
+   muscleGoDone; the "muscleex" badge with whichever activity is finished second. ---------- */
+function muscleSort() {
+  if (S.flags.muscleSortDone) return say([['sign', 'MUSCLE OR BLOOD? Muscle fiber: many nuclei, lots of mitochondria. Red blood cell: no nucleus, packed with hemoglobin. Both: a membrane, and ATP.']]);
+  sortPuzzle({ eyebrow: 'Muscle fiber expedition', title: 'Muscle fiber, red blood cell, or both?', prompt: 'Two very different cells from the same body. Sort each feature.',
+    bins: [{ id: 'muscle', label: 'Muscle fiber' }, { id: 'rbc', label: 'Red blood cell' }, { id: 'both', label: 'Both' }],
+    items: [{ id: 'a', label: 'Lots of mitochondria', bin: 'muscle' }, { id: 'b', label: 'Many nuclei', sub: 'one long cell, made when many cells joined together', bin: 'muscle' },
+      { id: 'c', label: 'No nucleus at all', bin: 'rbc' }, { id: 'd', label: 'Packed with hemoglobin', bin: 'rbc' },
+      { id: 'e', label: 'A cell membrane', bin: 'both' }, { id: 'f', label: 'Uses ATP for energy', bin: 'both' }],
+    hints: ['Which cell needs a lot of energy to pull? Which one gave up almost everything to carry oxygen?', 'A skeletal muscle fiber has many nuclei and lots of mitochondria. A mature red blood cell has no nucleus and is packed with hemoglobin.', 'Muscle: lots of mitochondria, many nuclei. Red blood cell: no nucleus, hemoglobin. Both: membrane, ATP.'],
+    explain: it => ({ a: 'Pulling takes a lot of ATP, so muscle fibers have lots of mitochondria. A mature red blood cell has none.', b: 'A skeletal muscle fiber forms when many cells join together, so it ends up with many nuclei.', c: 'It’s the mature red blood cell that has no nucleus. This muscle fiber has many.', d: 'Hemoglobin is the red blood cell’s job. (Muscle has its own oxygen-holding protein, but it isn’t packed with hemoglobin.)', e: 'Every cell has a membrane.', f: 'Both use ATP. A red blood cell makes all of its ATP by glycolysis; a working muscle fiber makes most of its ATP in its mitochondria.' })[it.id],
+    success: 'Same body, very different cells!',
+    onDone: () => tripGrant('muscle', 'muscleSortDone', 10, 'muscleSortReward') });
+}
+function muscleGo() {
+  if (S.flags.muscleGoDone) return say([['sign', 'Nerve signal in, calcium out, filaments pull. Calcium pumped away, muscle relaxes.']]);
+  choicePanel({ eyebrow: 'Muscle fiber expedition', title: 'What makes it squeeze?', prompt: '<p>A signal from a nerve reaches this muscle fiber. What happens inside the fiber to make it contract?</p>',
+    choices: [{ label: 'The nuclei squeeze the fiber shorter', why: 'The nuclei hold the fiber’s DNA. They don’t do the pulling.' },
+      { label: 'Calcium ions are released inside the fiber, and protein filaments use ATP to pull past each other', ok: true, why: 'Right! The calcium lets the filaments grab on, and ATP powers every pull. When the calcium is pumped away again, the fiber relaxes.' },
+      { label: 'The fiber quickly grows new cells to make itself bigger', why: 'A contraction takes a fraction of a second. No new cells: the filaments inside slide past each other.' }],
+    hints: ['Look at the stripes: they’re bundles of protein filaments.', 'Something released inside the fiber lets the filaments grab on, and each pull costs energy.', 'Calcium ions are released inside the fiber, and protein filaments use ATP to pull past each other.'],
+    onDone: () => tripGrant('muscle', 'muscleGoDone', 5, 'muscleGoReward') });
+}
+defArea('muscle', {
+  act: 'Expedition', name: 'Muscle Fiber Expedition', theme: 'muscle', arrive: 'muscleArrive', need: 'gloomDone', camp: { x: 3, y: 9, dir: 'right' },
+  rows: ['WWWWWWWWWWWWWWWWWWWWWWWW', 'W....N.........N.......W', 'W.JJJJJJJ....JJJJJJJJ..W', 'W....hh........hh......W', 'W.JJJJJJJ....JJJJJJJJ..W', 'W.....m..........m.....W', '>..........s...........W', 'W.JJJJJJJ....JJJJJJJJ..W', 'W....hh........hh......W', 'W.c.......m............W', 'W.JJJJJJJ....JJJJJJJJ..W', 'W....N..........N......W', 'W......................W', 'WWWWWWWWWWWWWWWWWWWWWWWW'],
+  start: { x: 1, y: 6 },
+  exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
+  signs: { '11,6': 'A MUSCLE FIBER in Dad’s forearm: the one that strums the guitar. Please do not strum.' },
+  use: { '6,5': muscleSort, '17,5': muscleGo, '10,9': () => say([['sign', 'The stripes are protein filaments, lined up in repeating units. When the muscle contracts, the thin filaments slide past the thick ones and every unit gets shorter.'], ['sign', 'One muscle fiber is a single cell, and it can be centimeters long: one of the longest cells in your body.']]) },
+  tiles: { W: () => say([['sign', 'The muscle fiber’s membrane. A nerve signal arrives here first.']]), J: () => say([['sign', 'A bundle of protein filaments, striped light and dark. They slide past each other when the muscle contracts.']]), N: () => say([['sign', 'One of this fiber’s many nuclei, tucked against the membrane.']]), h: () => say([['sign', 'A mitochondrion. Muscle fibers need lots of them: every pull costs ATP.']]) },
+  ents: (f, add) => {
+    add({ id: 'myo', x: 19, y: 9, spr: 'blob', pal: blobPal('#c86ad0', '#f4d0f8'), talk: () => say([['res', 'I’m a myosin! I grab, I pull, I let go. Every pull costs one ATP. Worth it.']]) });
+    if (S.friends.Ca && buddySym() !== 'Ca') add({ id: 'muscleCa', x: 14, y: 6, spr: 'blob', pal: blobPal(...FRIENDS.Ca.pix), label: 'Ca', name: FRIENDS.Ca.name, talk: () => say([['Ca', 'Bones are my main job. My side job: telling muscles when to squeeze. Big responsibility.']]) });
+  },
+  onArrive: () => say([['sign', 'Long striped bundles run from one end to the other, with rows of mitochondria between them and a nucleus here and there.'], ['bro', 'We’re inside a muscle fiber in Dad’s forearm. The one that strums the guitar. The Shrink Drive is totally harmless, I promise.'], ['dad', 'I can’t feel a thing. Should I play something? I’ll play something.'], ['mom', 'Please don’t strum while the Captain is inside your arm.'], ['mom', 'One muscle fiber is one long cell, Captain. Let’s see what makes it different.']], () => updateObjective()),
+  objectives: f => { const o = []; if (!f.muscleSortDone) o.push('Compare the cells at the board (west).'); if (!f.muscleGoDone) o.push('Answer the signal console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
+  hints: f => !f.muscleSortDone ? ['The comparison board is on the left.', 'Which cell needs a lot of energy? Which gave up its nucleus?', 'Muscle: lots of mitochondria, many nuclei. Red blood cell: no nucleus, hemoglobin. Both: membrane, ATP.'] : !f.muscleGoDone ? ['The signal console is on the right.', 'Something released inside the fiber lets the filaments grab on.', 'Calcium ions are released inside the fiber, and protein filaments use ATP to pull past each other.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the myosin, or to Calcium.', 'Walk left to the exit.'],
 });
 
 Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });

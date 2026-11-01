@@ -127,6 +127,11 @@ const CAMP_TALKS = [
     ['mom', 'No nucleus, no mitochondria. They give up almost everything to carry oxygen.'],
     ['dad', 'Very noble. Like me, donating my finger to science.'],
     ['fox', '(The Cuddle Fox licks Dad’s finger, just to be sure.)']] },
+  { id: 'ct27', title: 'Strong arm', when: f => f.muscleArrive, lines: [
+    ['dad', 'So my arm is full of tiny filaments pulling on each other. That explains the guitar solos.'],
+    ['bro', 'It explains nothing about the guitar solos.'],
+    ['mom', 'Calcium says go, and ATP pays for every pull. That’s every move you make, Captain.'],
+    ['fox', '(The Cuddle Fox flexes. Nobody knows which muscles it is using.)']] },
 ];
 /* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
 function campTalk() {
@@ -393,6 +398,7 @@ const POSTCARDS = [
   { id: 'plant', need: 'plantArrive', map: 'plant', who: 'dad', note: 'A leaf cell, all green and busy. I tried to play along with it.' },
   { id: 'bact', need: 'bactArrive', map: 'bact', who: 'bro', note: 'Tiny, no nucleus, full of DNA. I’m putting it on a slide.' },
   { id: 'blood', need: 'bloodArrive', map: 'blood', who: 'dad', note: 'My blood, my cell, my guitar-string injury. Worth it.' },
+  { id: 'muscle', need: 'muscleArrive', map: 'muscle', who: 'mom', note: 'Inside Dad’s arm. He wanted to play a song. We said no.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];
 function postcardsHtml() {

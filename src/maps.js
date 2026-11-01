@@ -15,10 +15,11 @@ Object.assign(THEMES, {
   plant: { floor: '#3f6e3a', floor2: '#467842', wall: '#123014', wallFace: '#285a26', line: '#6aa55e' },
   bact: { floor: '#2f6a6e', floor2: '#357478', wall: '#0f2a2c', wallFace: '#1f4c50', line: '#5aa6aa' },
   blood: { floor: '#7a2a36', floor2: '#84303c', wall: '#3a0c14', wallFace: '#5a1a24', line: '#b85a66' },
+  muscle: { floor: '#6a3040', floor2: '#743648', wall: '#2e0e18', wallFace: '#4e1c2a', line: '#b0687a' },
   garden: { floor: '#2c3266', floor2: '#343b78', wall: '#141838', wallFace: '#232a5c', line: '#3e4688' },
   gate: { floor: '#3a3a48', floor2: '#424252', wall: '#121218', wallFace: '#2a2a36', line: '#5a5a70' },
 });
-'mZXprvyORnaL~CVDtWQheiMY'.split('').forEach(ch => SOLID.add(ch));
+'mZXprvyORnaL~CVDtWQheiMYJN'.split('').forEach(ch => SOLID.add(ch));
 /* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
 const CELLISH = ['cell', 'nucleus', 'mito'];
 /* an organelle tile that joins its neighbours of the same kind into one body: rounded outer corners and a membrane on
@@ -62,9 +63,17 @@ const TILE_EXT = {
   'V': (c, R, floor) => { floor(); R('#5b514b', 6, 6, 4, 10); R(S.flags.smogDone ? '#4ac87a' : '#c0182a', 2, 2, 12, 4); R('#2a221e', 7, 3, 2, 2); },
   't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
   'W': (c, R, floor, h, t, th) => {
-    if (th === 'blood') { R('#a8384a', 0, 0, 16, 16); R('#c8586a', 0, 0, 16, 3); R('#8a2a3a', 0, 13, 16, 3); R('#e07a8a', (h * 12 | 0), 1, 3, 1); return; } // a soft membrane, no wall
+    if (th === 'blood' || th === 'muscle') { R('#a8384a', 0, 0, 16, 16); R('#c8586a', 0, 0, 16, 3); R('#8a2a3a', 0, 13, 16, 3); R('#e07a8a', (h * 12 | 0), 1, 3, 1); return; } // a soft membrane, no wall
     R(th === 'plant' ? '#6a8a3a' : '#2a6a5a', 0, 0, 16, 16); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 0, 16, 2); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 8, 16, 2);
   },
+  // a myofibril: protein filaments in repeating units, dark (thick filaments) and light (thin only), joined end to end
+  'J': (c, R, floor, h, t, th, tx, ty) => {
+    floor(); const u = cell(tx, ty - 1) === 'J', d = cell(tx, ty + 1) === 'J', y0 = u ? 0 : 3, y1 = d ? 16 : 13;
+    R('#e8a0ac', 0, y0, 16, y1 - y0); R('#b0405a', 3, y0, 10, y1 - y0); R('#8a2a40', 6, y0, 4, y1 - y0); R('#5a1a28', 0, y0, 1, y1 - y0);
+    if (!u) R('rgba(255,255,255,.25)', 0, y0, 16, 1); if (!d) R('rgba(0,0,0,.25)', 0, y1 - 1, 16, 1);
+  },
+  // one of a muscle fiber's many nuclei
+  'N': (c, R, floor) => { floor(); R('#7a5ad0', 3, 4, 10, 8); R('#7a5ad0', 2, 5, 12, 6); R('#a890f0', 4, 5, 4, 2); R('#4a3090', 9, 8, 2, 2); },
   // hemoglobin, packed in: four subunits, each with its iron (gold) in the middle
   'Y': (c, R, floor, h) => { floor(); for (const [x, y] of [[2, 2], [9, 2], [2, 9], [9, 9]]) { R('#d8384e', x + 1, y, 3, 5); R('#d8384e', x, y + 1, 5, 3); R('#f07888', x + 1, y + 1, 1, 1); R('#ffd76a', x + 2, y + 2, 1, 1); } },
   'Q': (c, R, floor, h, t) => { floor(); R('#1a3c6e', 1, 1, 14, 14); R('#5ae8ff', 3, 3, 10, 10); if (!S.set.reduced) R('#ffffff', 4 + ((t / 200 | 0) % 8), 7, 2, 2); },
