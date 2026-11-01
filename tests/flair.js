@@ -137,6 +137,12 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   await p.evaluate(() => document.querySelector('#panel .credits').scrollTop = 0); await t.shot('credits-cast');
   await ev(() => __au.closePanel(true));
 
+  // ---- the title: each player's button says where that game is (PIN-locked players excepted)
+  await ev(() => __au.toTitle()); await p.waitForTimeout(400);
+  const lines = await ev(() => { const out = {}; document.querySelectorAll('.plb').forEach(b => { out[b.dataset.id] = (b.querySelector('.plsub') || {}).textContent || ''; }); return { out, locked: playerLine({ id: 'x', lock: 'h' }) }; });
+  check(Object.values(lines.out).some(l => /Campaign finished • \d+ of 118 elements/.test(l)) && lines.locked === '', `the title shows each game's progress under the player's name (${Object.values(lines.out).join(' | ')}); none for a PIN-locked player`);
+  await p.click('.plb >> nth=-1'); await t.waitWorld(5000); await t.talkThrough();
+
   // ---- the Act II title card, on the first arrival in the marsh
   await load(code('act1-complete.txt'));
   const before = await ev(() => ({ act1: __au.S.flags.act1Done, marsh: !!__au.S.flags.marshArrive, camp: __au.AREAS.marsh.camp }));
