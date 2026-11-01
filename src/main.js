@@ -5,7 +5,8 @@ function toTitle() {
   $('#enc').classList.remove('on'); $('#dlg').classList.remove('on'); $('#panel').className = '';
   const list = plist();
   const t = $('#title'); t.hidden = false;
-  t.innerHTML = `<div class="ti-in">
+  const sky = ['H', 'He', 'C', 'O', 'Ne', 'Na', 'Cl', 'Fe', 'Cu', 'Au', 'K', 'P', 'Og', 'N'].map((s, i) => { const c = ['#78f0c6', '#ff9ee8', '#ffd23f', '#6fe8ff', '#c39bff'][i % 5]; return `<i style="--x:${(i * 37 + 7) % 94}%;--y:${(i * 53 + 11) % 90}%;--f:${12 + (i * 7) % 12}px;--c:${c};--d:${14 + (i * 5) % 11}s;--dl:-${(i * 2.3).toFixed(1)}s">${s}</i>`; }).join('');
+  t.innerHTML = `<div class="ti-sky" aria-hidden="true">${sky}</div><div class="ti-in">
     <div class="logo"><span class="l1">Squish Cosmos</span><span class="l2">ATOM UNDERGROUND</span></div>
     <div class="ti-art">${squish({ id: 'captain' }, { size: 110, bob: true })}${squish(FOX, { size: 84, bob: true })}${squish({ id: 'el', ...FRIENDS.Na.spec }, { size: 70, bob: true })}</div>
     <p class="tag">The villains got small. Time to follow them all the way down.</p>

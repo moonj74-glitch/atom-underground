@@ -67,10 +67,13 @@ function dlgNext() {
     if (after) after();
     return;
   }
-  const l = DLG.q.shift(); DLG.cur = l;
+  const prev = DLG.cur && DLG.cur.who, l = DLG.q.shift(); DLG.cur = l;
   const pt = portrait(l.who);
-  box.className = 'on' + (l.who === 'sign' ? ' sign' : '') + ((l.who === 'mom' || l.who === 'bro') && S.pos.map === 'town' ? ' radio' : '');
-  $('#dlgPortrait').innerHTML = pt; $('#dlgPortrait').style.display = pt ? '' : 'none';
+  // Mom (and Bro, except where he's standing with you) talk over the radio from the station
+  const radio = (l.who === 'mom' && S.pos.map !== 'station') || (l.who === 'bro' && !['station', 'gate'].includes(S.pos.map));
+  box.className = 'on' + (l.who === 'sign' ? ' sign' : '') + (radio && MODE !== 'title' ? ' radio' : '');
+  const pp = $('#dlgPortrait'); pp.innerHTML = pt; pp.style.display = pt ? '' : 'none';
+  if (pt && l.who !== prev) { pp.classList.remove('talkpop'); void pp.offsetWidth; pp.classList.add('talkpop'); } // a new speaker bounces in
   $('#dlgName').textContent = whoName(l.who);
   $('#dlgChoices').innerHTML = '';
   DLG.full = l.text; DLG.shown = 0; DLG.typing = true;

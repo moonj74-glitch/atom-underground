@@ -283,3 +283,15 @@ body.reduced .burst{display:none}
 .famrow span{display:flex;flex-direction:column;align-items:center;min-width:42px;padding:4px 6px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,210,63,.45)}
 .famrow b{font-size:1.05em}.famrow i{font-style:normal;font-size:.72em;opacity:.75}
 .fams li.done b{color:#ffd23f}.badges .bi{display:inline-block;min-width:1.4em;text-align:center}
+
+/* a new speaker's portrait bounces in (ui.js dlgNext) */
+#dlgPortrait.talkpop{animation:talkpop .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes talkpop{0%{transform:scale(.82) translateY(4px)}100%{transform:none}}
+body.reduced #dlgPortrait.talkpop{animation:none}
+/* title screen: element symbols drift up behind the logo (main.js toTitle) */
+#title .ti-sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#title .ti-in{position:relative;z-index:1}
+.ti-sky i{position:absolute;bottom:-40px;left:var(--x);font:700 var(--f) "Space Mono",ui-monospace,monospace;font-style:normal;color:var(--c);opacity:0;text-shadow:0 0 10px var(--c);animation:tisky var(--d) linear var(--dl) infinite}
+@keyframes tisky{0%{transform:translateY(0);opacity:0}12%{opacity:.3}85%{opacity:.2}100%{transform:translateY(-118vh);opacity:0}}
+body.reduced .ti-sky i,.ti-sky.still i{animation:none;opacity:.22;bottom:auto;top:var(--y)}
+@media (prefers-reduced-motion:reduce){.ti-sky i{animation:none;opacity:.22;bottom:auto;top:var(--y)}}
