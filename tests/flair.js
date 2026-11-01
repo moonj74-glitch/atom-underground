@@ -57,19 +57,29 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
       ((A && A.exits) || []).forEach(ex => { if (!reach(ex.x, ex.y)) bad.push(`${m}: exit ${ex.x},${ex.y} blocked`); });
       ENTS.forEach(e => { if (!reach(e.x, e.y)) bad.push(`${m}: ${e.id} can't be reached`); });
       ENTS.filter(e => e.id.startsWith('hang')).forEach(e => { seen.push(e.id.slice(4)); if (SOLID.has(GRID[e.y][e.x])) bad.push(`${m}: ${e.id} not on floor`); });
+      // every console, sign, door or gate that could be used without the hangouts can still be used with them
+      const keep = ENTS.slice(); ENTS.splice(0, ENTS.length, ...keep.filter(e => !e.id.startsWith('hang')));
+      const q2 = [[__au.P.x, __au.P.y]], vis2 = new Set([__au.P.x + ',' + __au.P.y]);
+      while (q2.length) { const [x, y] = q2.shift(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (nx < 0 || ny < 0 || nx >= W || ny >= H || vis2.has(k) || !__au.passable(nx, ny)) continue; vis2.add(k); q2.push([nx, ny]); } }
+      ENTS.splice(0, ENTS.length, ...keep);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = GRID[y][x]; if (!SOLID.has(c) || c === '#' || c === 'X') continue; const before = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => vis2.has((x + dx) + ',' + (y + dy))), after = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => vis.has((x + dx) + ',' + (y + dy))); if (before && !after) bad.push(`${m}: the ${c} at ${x},${y} can't be used any more`); }
     }
     return { bad, seen: seen.sort().join() };
   });
-  check(!hang.bad.length && hang.seen === 'Ar,C,Ca,Cl,Cu,Fe,Ga,He,K,Mg,N,O,P,Pt,S', `15 friends hang out in 9 areas, on open floor, reachable, blocking no exit or character (${hang.seen})${hang.bad.length ? ': ' + hang.bad.join('; ') : ''}`);
+  check(!hang.bad.length && hang.seen === 'Ar,C,Ca,Cl,Cu,Fe,Ga,He,K,Mg,N,O,P,Pt,S', `15 friends hang out in 9 areas, on open floor, reachable, blocking no exit, character, console, sign or gate (${hang.seen})${hang.bad.length ? ': ' + hang.bad.join('; ') : ''}`);
   await ev(() => { __au.loadMap('market', 15, 12, 'up'); __au.setMode('world'); __au.buildEnts(); }); await p.waitForTimeout(200);
-  check(await t.use(16, 9), 'walked to Iron in the market'); await p.waitForTimeout(150);
+  check(await t.use(12, 6), 'walked to Iron in the market, where it was met'); await p.waitForTimeout(150);
   const fe = await ev(() => __au.DLG.cur && [__au.DLG.cur.who, __au.DLG.cur.text]); await t.talkThrough();
   check(fe && fe[0] === 'Fe' && /wrong job tag/.test(fe[1]), `Iron has something to say about the market (“${fe && fe[1]}”)`);
   const rules = await ev(() => { const ids = (map, fl) => { const a = []; hangoutEnts(map, fl, e => a.push(e.id)); return a.join(); };
     const all = ids('market', __au.S.flags), early = ids('market', Object.assign({}, __au.S.flags, { finaleDone: false }));
     __au.S.flags.buddy = 26; const walking = ids('market', __au.S.flags); delete __au.S.flags.buddy;
     const pa = Object.assign({}, __au.S.flags, { partyAsk: true, partyDone: false }), party = ids('town', pa) + '|' + ids('market', pa);
-    return { all, early, walking, party }; });
+    __au.S.pos.map = 'market'; PARTY.here = true; const after = ids('market', Object.assign({}, __au.S.flags, { partyAsk: true, partyDone: true })); PARTY.here = false;
+    return { all, early, walking, party, after }; });
+  check(rules.after === 'hangCu,hangFe,hangN', 'right after the party (the crowd still counted as in Tag Town), the market already has Iron back');
+  const pick = await ev(() => { setBuddy('Fe'); const a = ENTS.some(e => e.id === 'hangFe'); setBuddy('Fe'); const b = ENTS.some(e => e.id === 'hangFe'); return !a && b; });
+  check(pick, 'choosing Iron in the Dex while it hangs out here: it steps out to walk with you at once, and back when it goes home');
   check(rules.all === 'hangCu,hangFe,hangN' && rules.early === '' && rules.walking === 'hangCu,hangN' && rules.party === '|hangCu,hangN', `only after the ending; never the friend walking with you; not while they're at the party: Carbon, Oxygen and Chlorine leave Tag Town's streets for Tag Square, Iron leaves the market (${JSON.stringify(rules)})`);
 
   // ---- standing still: hearts from the fox at first, then a nap
@@ -105,6 +115,7 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   const card = await ev(() => ({ text: document.querySelector('#actcard').innerText.replace(/\s+/g, ' '), faces: document.querySelectorAll('#actcard .sq svg').length, mode: __au.MODE, who: __au.DLG.cur && __au.DLG.cur.who, pe: getComputedStyle(document.querySelector('#actcard')).pointerEvents }));
   check(/Act II/i.test(card.text) && /Reaction Wastes/.test(card.text) && card.faces === 1 && card.pe === 'none', `“${card.text}” with Smog's face; it takes no taps`);
   check(card.mode === 'dialog', 'the marsh arrival talk runs underneath');
+  check(await ev(() => +getComputedStyle(document.querySelector('#actcard')).zIndex < +getComputedStyle(document.querySelector('#dlg')).zIndex), 'the dialogue box stays on top of the card');
   await t.shot('actcard-2');
   await t.talkThrough(); await t.closeCards();
   await p.waitForTimeout(3600);

@@ -131,9 +131,11 @@ function showNews(news, after) {
     if (!n) { if (after) after(); return; }
     if (n.k === 'friend') return openJoin(n.id, S.friends[n.id].shiny, next);
     if (n.k === 'lum') return showLum(n.id, next);
-    if (n.k === 'badge') { toast(BADGES[n.id] ? `Badge unlocked: ${BADGES[n.id].name}` : `New outfit: ${OUTFITS[n.id].name}`, 3200); return next(); }
-    if (n.k === 'item') { toast(`Added to your kit: ${ITEMS[n.id].name}`, 3000); return next(); }
-    if (n.k === 'tokens') { toast(`+${n.n} Discovery Tokens`, 2600); return next(); }
+    const line = x => x.k === 'badge' ? (BADGES[x.id] ? `Badge unlocked: ${BADGES[x.id].name}` : `New outfit: ${OUTFITS[x.id].name}`) : x.k === 'item' ? `Added to your kit: ${ITEMS[x.id].name}` : x.k === 'tokens' ? `+${x.n} Discovery Tokens` : '';
+    if (line(n)) { // a toast replaces the one before, so news in a row is shown in one toast
+      const all = [line(n)]; while (q.length && line(q[0])) all.push(line(q.shift()));
+      toast(all.join(' • '), 2600 + 700 * (all.length - 1)); return next();
+    }
     next();
   };
   next();

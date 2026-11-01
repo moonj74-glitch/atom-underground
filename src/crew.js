@@ -238,13 +238,13 @@ const GARDEN_VISITORS = [
 const FRIEND_HANGOUTS = [
   { k: 'C', map: 'town', x: 14, y: 4, line: 'Neon’s theater glows every night now. I like to stand here and think about all the ways I could link up. There are a LOT.' },
   { k: 'O', map: 'town', x: 26, y: 11, line: 'The well has water again. I’m the middle of every water molecule in it, you know. Every single one.' },
-  { k: 'Cl', map: 'town', x: 26, y: 5, line: 'Real names on every tag in Tag Town. I still have opinions about the paint colors. Good opinions, mostly.' },
+  { k: 'Cl', map: 'town', x: 27, y: 8, line: 'Real names on every tag in Tag Town. I still have opinions about the paint colors. Good opinions, mostly.' },
   { k: 'He', map: 'pass', x: 14, y: 6, line: 'The Pass is all sorted now! I still float a little when I’m happy, which is always. Have you ever thought about being a balloon?' },
   { k: 'Ar', map: 'pass', x: 17, y: 8, line: 'Nobody wears my tag but me now. I find that extremely calming. I find most things extremely calming.' },
   { k: 'Ga', map: 'pass', x: 12, y: 8, line: 'Predicted before anyone found me, and right where the gap said I’d be. I like to come back and stand near my spot.' },
   { k: 'Mg', map: 'mines', x: 15, y: 7, line: 'The carts run on time now! Did I ever tell you I lost two electrons once? I did? It’s still a good story.' },
-  { k: 'Cu', map: 'market', x: 14, y: 9, line: 'Every stall has its right job now. Mine is connecting things, and I’m extremely good at it.' },
-  { k: 'Fe', map: 'market', x: 16, y: 9, line: 'I stood here for weeks with the wrong job tag. Now I just stand here. Steadily.' },
+  { k: 'Cu', map: 'market', x: 8, y: 5, line: 'Every stall has its right job now. Mine is connecting things, and I’m extremely good at it.' },
+  { k: 'Fe', map: 'market', x: 12, y: 6, line: 'I stood here for weeks with the wrong job tag. Now I just stand here. Steadily.' },
   { k: 'N', map: 'market', x: 14, y: 7, line: 'Mostly I hang around in the air. Today I’m hanging around the market. Same thing, more snacks.' },
   { k: 'S', map: 'marsh', x: 14, y: 9, line: 'The marsh smells fine now, and everyone STILL looks at me. Sulfur this, sulfur that.' },
   { k: 'Pt', map: 'works', x: 15, y: 8, line: 'I drop by the Works to speed something up now and then. Then I leave exactly as I arrived. It’s my thing.' },
@@ -301,7 +301,7 @@ function setBuddy(sym) {
   const e = BYSYM[sym]; if (!e || !S.friends[sym]) return;
   if (S.flags.buddy === e.n) { delete S.flags.buddy; toast(`${e.name} waves and heads back to the Dex.`); }
   else { S.flags.buddy = e.n; toast(`${e.name} will walk with you.`); }
-  buddyFollow(); saveGame();
+  buddyFollow(); buildEnts(); saveGame(); // (a friend hanging out here now walks with you instead)
 }
 
 /* ---------- the walking friend says something on arriving somewhere (a speech bubble; play doesn't stop) ----------

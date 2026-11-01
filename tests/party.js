@@ -75,6 +75,8 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   check(!(await disk()).flags.partyDone, 'nothing is saved before the photo');
   for (let i = 0; i < 20 && await t.mode() === 'dialog' && !await ev(() => PARTY.flash > 0); i++) { await t.talkThrough(1); await p.waitForTimeout(80); }
   const flash = await ev(() => PARTY.flash > 0); await p.waitForTimeout(120); await t.shot('party-photo');
+  const toastNow = await p.textContent('#toast');
+  check(/Guest of honor/.test(toastNow) && /Party hat/.test(toastNow), `one toast announces both the badge and the hat (“${toastNow}”)`);
   await t.talkThrough(); await t.closeCards(); await t.talkThrough(); await p.waitForTimeout(200);
   const d1 = await disk();
   check(flash && d1.flags.partyDone === true && d1.cos.includes('party') && d1.cos.filter(c => c === 'party').length === 1, 'the group photo: a camera flash, then partyDone and the “Guest of honor” badge, saved together');

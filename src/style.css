@@ -348,7 +348,7 @@ body.reduced .pc,body.reduced .pc:nth-child(2n){transform:none}
 .quests li.done b{color:var(--mint)}
 
 /* act title cards (engine.js actCard): a banner across the world for a few seconds; it takes no taps */
-#actcard{position:fixed;left:0;right:0;top:30%;z-index:70;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .35s}
+#actcard{position:fixed;left:0;right:0;top:20%;z-index:25;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .35s}
 #actcard.on{opacity:1}
 #actcard .ac-band{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;max-width:600px;padding:12px 40px;border-top:2px solid var(--butter);border-bottom:2px solid var(--butter);background:linear-gradient(90deg,rgba(11,8,32,0),rgba(11,8,32,.94) 14%,rgba(11,8,32,.94) 86%,rgba(11,8,32,0));transform:translateX(-36px);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 #actcard.on .ac-band{transform:none}

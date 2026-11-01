@@ -52,7 +52,7 @@ const PARTY_CREW = [
     chat: 'I shrank the whole family to get here. Mom was very calm about it. The sandwich was not.',
     after: 'Got the photo! It’s in your Journal, under Postcards.' },
 ];
-const partyOn = f => !!f.partyAsk && (!f.partyDone || PARTY.here);
+const partyOn = f => !!f.partyAsk && (!f.partyDone || (PARTY.here && S.pos.map === 'town'));
 const partyGuests = () => PARTY_GUESTS.filter(g => S.friends[g.k]);
 /* the crew are at the party in person, so Mom and Bro aren't “on the radio” there */
 const partyCrewHere = () => S.pos.map === 'town' && partyOn(S.flags);
