@@ -370,7 +370,7 @@ const FX_SHADOWED = new Set(['person', 'villain', 'fox', 'eraser', 'fog', 'stati
 
 /* ---------- idle moments: stand still for a few seconds and Dad strums (a little note) and the Cuddle Fox sends up a
    heart. Only in the world, only while nobody moves; off with Reduce motion. ---------- */
-const FX_HEART = ['.x.x.', 'xxxxx', '.xxx.', '..x..'], FX_NOTE = ['..xx', '..x.', '..x.', 'xxx.', 'xx..'];
+const FX_HEART = ['.x.x.', 'xxxxx', '.xxx.', '..x..'], FX_NOTE = ['..xx', '..x.', '..x.', 'xxx.', 'xx..'], FX_Z = ['xxx', '.x.', 'xxx'];
 function fxIdle(ctx, t, cx, cy, ox, oy) {
   if (!FX.idleSeen || t - FX.idleSeen > 250) FX.idle = t; // the map wasn't drawn for a while: start counting again
   FX.idleSeen = t;
@@ -386,7 +386,10 @@ function fxIdle(ctx, t, cx, cy, ox, oy) {
   const pix = (rows, x, y, rgb) => { ctx.fillStyle = `rgba(${rgb},${a.toFixed(2)})`; rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === 'x') ctx.fillRect(x + i, y + j, 1, 1); }); };
   FOL.forEach(fo => {
     const x = Math.round(fo.fx - cx + ox), y = Math.round(fo.fy - cy + oy);
-    if (fo.kind === 'fox') pix(FX_HEART, x + 6, y - 2 - rise, '255,127,191');
+    if (fo.kind === 'fox') { // hearts at first; after half a minute of standing still, the fox naps
+      if (t - FX.idle < 30000) pix(FX_HEART, x + 6, y - 2 - rise, '255,127,191');
+      else { pix(FX_Z, x + 10, y - rise, '200,220,255'); if (ph > .4) pix(FX_Z, x + 13, y - 5 - rise, '200,220,255'); }
+    }
     else if (fo.kind === 'dad') pix(FX_NOTE, x + 11, y - 3 - rise, '255,214,120');
   });
 }

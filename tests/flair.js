@@ -44,6 +44,14 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   const still = await ev(() => { __au.S.set.reduced = true; let ok = true; try { for (let k = 0; k < 20; k++) { EMO.next = 0; fxEmote(lctx, 3e7 + k * 900, CAM.x, CAM.y, CAM.ox, CAM.oy); } } catch (e) { ok = false; } __au.S.set.reduced = false; return ok; });
   check(still, 'with Reduce motion emotes still appear, without the pop or fade');
 
+  // ---- standing still: hearts from the fox at first, then a nap
+  const nap = await ev(() => {
+    const look = idleFor => { const used = new Set(), c = { set fillStyle(v) { this._s = v; }, get fillStyle() { return this._s; }, fillRect() { used.add(this._s.replace(/,[\d.]+\)$/, ')')); } };
+      const now = performance.now(); FX.idle = now - idleFor; FX.idleSeen = now - 10; fxIdle(c, now, CAM.x, CAM.y, CAM.ox, CAM.oy); return [...used].join(' '); };
+    return { awake: look(6300), asleep: look(31300), mode: __au.MODE };
+  });
+  check(/255,127,191/.test(nap.awake) && !/200,220,255/.test(nap.awake) && /200,220,255/.test(nap.asleep) && !/255,127,191/.test(nap.asleep), `after 5 s still the fox shows a heart; after 30 s it naps (z z z)`);
+
   // ---- the credits' cast line-up (the finished campaign has met every story friend)
   await ev(() => credits(() => { })); await p.waitForTimeout(300);
   const cast = await ev(() => [...document.querySelectorAll('#panel canvas.cast')].map(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let lit = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) lit++; return [c.dataset.cast, lit]; }));
