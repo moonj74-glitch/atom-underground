@@ -334,7 +334,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 109. Fix found by a full run: the nerve level's gap tile had lost its line, so not every solid tile had something to
      say (tests/crew.js). The build with that slip (c68c341) was not delivered.
 
-# November 2, late (next build)
+# November 2, late (build 2026-11-01-d3f70c5)
 
 110. After the ending, the station objective counts the side quests and expeditions left and points to Journal → Goals.
 111. **A new level: the Cheek Cell Expedition** (a sixth Carbon Gate beacon): Bro swabs the inside of his cheek, puts it

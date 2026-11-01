@@ -1,4 +1,51 @@
-# Test results — build 2026-11-01-a7bcaac
+# Test results — build 2026-11-01-d3f70c5
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `d3f70c5`; title screen shows `build 2026-11-01-d3f70c5`. `index.html` SHA-256
+  `e9add8c3e99e3caa5354f6d2cbdebddf674ef750a5240c323849d020e111a5e4`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-01-d3f70c5 python3 build.py`).
+* What changed since a7bcaac: `docs/CHANGES.md` items 110–112 (the station objective counting what's left; a fourth new level, the cheek cell on Bro's microscope slide, which completes the family tour; fixes from a fifth independent review).
+
+## Full run: 29 suites, 846 checks passed, 0 failed (35 min 23 s, `tests/all.sh` exit 0)
+
+New suite `cheek.js` (21 checks: the arrival; the comparison board with mitochondria deliberately misplaced and corrected; the stain question with a wrong answer explained and nothing saved; the badge with the second activity; the information console, the drop of stain and the mouth bacteria; campfire talk 29 only after the fox has dug up Bro's first slide; a save that already had the three-trip family tour still hears "all four" with one badge; the station objective with nothing left and with one quest left; the Journal; a reload with no second reward). `blood.js` and `nerve.js` now expect six beacons and four family trips; `areas.js` covers 19 areas. Other suites as for a7bcaac.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 25 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 51 |
+| side quests | 16 |
+| the party after the ending | 41 |
+| emotes and act title cards | 26 |
+| red blood cell expedition | 23 |
+| muscle fiber expedition | 19 |
+| nerve cell expedition | 24 |
+| cheek cell expedition | 21 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-01-a7bcaac
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 
