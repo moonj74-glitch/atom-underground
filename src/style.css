@@ -311,3 +311,12 @@ body.reduced .ti-sky i,.ti-sky.still i{animation:none;opacity:.22;bottom:auto;to
 @keyframes vspop{from{transform:scale(2.6);opacity:0}to{transform:none;opacity:1}}
 #enc .vs.still,#enc .vs.still *{animation:none!important}
 @media (prefers-reduced-motion:reduce){#enc .vs,#enc .vs *{animation:none!important}}
+
+/* a beaten villain shrinks away over the map (fx.js fxBeaten) */
+#beaten{position:fixed;left:50%;top:32%;width:0;height:0;z-index:60;pointer-events:none}
+#beaten .bt-art{position:absolute;left:-90px;top:-90px;width:180px;height:180px;display:flex;align-items:center;justify-content:center;animation:beaten 1.25s ease-in forwards}
+#beaten .bt-art .sq{--s:150px}
+@keyframes beaten{0%{transform:none;filter:none;opacity:1}10%{transform:translateX(-10px) rotate(-6deg)}20%{transform:translateX(10px) rotate(6deg)}30%{transform:translateX(-8px) rotate(-4deg);filter:brightness(3)}
+  40%{transform:translateX(6px);filter:brightness(1)}55%{transform:scale(1.08)}100%{transform:scale(0) rotate(200deg);opacity:0}}
+#beaten.still .bt-art{animation:none;opacity:.0}
+@media (prefers-reduced-motion:reduce){#beaten{display:none}}

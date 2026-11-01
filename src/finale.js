@@ -103,4 +103,4 @@ function simWin() {
     ['bro', `Sim complete! The ${s.name} hologram fizzles out. You still remember every move, Captain.`],
     ['mom', 'Same science, second time faster. That’s what practice is for.']], () => { buildEnts(); updateObjective(); })));
 }
-function simLeave() { SIM = null; endEncounter(() => say([['bro', 'Sim stopped. The hologram will be here whenever you want another go.']])); }
+function simLeave() { SIM = null; FX.leaving = true; endEncounter(() => say([['bro', 'Sim stopped. The hologram will be here whenever you want another go.']])); }

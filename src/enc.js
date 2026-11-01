@@ -180,6 +180,7 @@ function encHint(hints) {
   encResult(`<b>Mom • ${lab}</b><br>${esc(hints[Math.min(lv, hints.length - 1)])}<br><span class="tiny muted">Asking for help never costs you anything.</span>`, null);
 }
 function endEncounter(after) {
+  fxBeaten(ENC.id);
   speakStop(); AR.haz = []; ENC.state = 'done';
   $('#enc').classList.remove('on'); $('#encNext').hidden = true; $('#encCmds').hidden = false; setMode('world'); music('explore'); updateHud();
   if (after) after();

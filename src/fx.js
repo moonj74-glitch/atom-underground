@@ -412,3 +412,17 @@ function fxDust(ctx, t, theme, cx, cy, ox, oy) {
     ctx.fillStyle = fxRGBA(rgb, .55 * (1 - k)); ctx.fillRect(x - 1 - Math.round(k * 2), y, 2, 1); ctx.fillRect(x + 1 + Math.round(k * 2), y, 2, 1);
   });
 }
+
+/* ---------- a beaten villain shakes, flashes and shrinks away over the map as the victory scene starts ----------
+   An overlay only: the encounter ends on time underneath and taps pass through. Not when leaving a hologram sim. */
+function fxBeaten(id) {
+  const key = String(id || '').replace(/^sim-/, '');
+  if (!FX_VS.includes(key) || FX.leaving) { FX.leaving = false; return; }
+  const art = $('#encArt').innerHTML; if (!art) return;
+  const old = $('#beaten'); if (old) old.remove();
+  const b = document.createElement('div'); b.id = 'beaten'; b.setAttribute('aria-hidden', 'true');
+  b.className = S.set.reduced ? 'still' : '';
+  b.innerHTML = `<div class="bt-art">${art}</div>${S.set.reduced ? '' : fxBurst(18, ['#ffffff', '#ffd23f', '#9ff3ff', '#ff9ee8'])}`;
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), S.set.reduced ? 600 : 1300);
+}
