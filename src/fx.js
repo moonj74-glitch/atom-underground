@@ -49,7 +49,15 @@ function fxGranules(R, h, h2, a) {
   const c = FXA(a);
   for (let i = 0; i < 2; i++) { const k = hash((h * 977 | 0) + i * 17, (h2 * 619 | 0)); if (k > .55) continue; const x = 1 + (k * 23 | 0) % 12, y = 1 + (k * 151 | 0) % 12; R(c, x + 1, y, 1, 3); R(c, x, y + 1, 3, 1); }
 }
-function fxFloor(R, theme, h, tx, ty) { const f = FLOOR_DECOR[theme]; if (f) f(R, h, hash(tx * 7 + 3, ty * 13 + 11)); }
+function fxFloor(R, theme, h, tx, ty) {
+  const f = FLOOR_DECOR[theme]; if (f) f(R, h, hash(tx * 7 + 3, ty * 13 + 11));
+  // inside a cell: faint fibres that run on across the floor (texture only)
+  if (CELLISH.includes(theme) || theme === 'plant' || theme === 'bact') {
+    const a = S.flags.gloomDone || theme === 'plant' || theme === 'bact' ? .1 : .065;
+    if ((tx - ty) % 9 === 0) for (let i = 0; i < 16; i += 2) R(FXA(a), i, i, 2, 1);
+    if ((tx + ty) % 11 === 0) for (let i = 0; i < 16; i += 2) R(FXA(a), 15 - i, i, 1, 2);
+  }
+}
 
 /* shading where floor meets wall, and a bright edge where water meets land; worked out once per map, not every frame */
 const FX_WALL = new Set(['#', 'X']), FX_WATER = new Set(['w', '~', 'e', 'a']);
@@ -340,6 +348,11 @@ const FX_SHADOWED = new Set(['person', 'villain', 'fox', 'eraser', 'fog', 'stati
    heart. Only in the world, only while nobody moves; off with Reduce motion. ---------- */
 const FX_HEART = ['.x.x.', 'xxxxx', '.xxx.', '..x..'], FX_NOTE = ['..xx', '..x.', '..x.', 'xxx.', 'xx..'];
 function fxIdle(ctx, t, cx, cy, ox, oy) {
+  if (!S.set.reduced && MUS.want === 'camp' && MODE === 'dialog') { // Dad plays during a campfire rest
+    FOL.forEach((fo, i) => { if (fo.kind !== 'dad') return; const ph = (t % 1600) / 1600, x = Math.round(fo.fx - cx + ox), y = Math.round(fo.fy - cy + oy);
+      ctx.fillStyle = fxRGBA('255,214,120', ph < .8 ? 1 : (1 - ph) * 5); FX_NOTE.forEach((r, j) => { for (let k = 0; k < r.length; k++) if (r[k] === 'x') ctx.fillRect(x + 11 + Math.round(Math.sin(ph * 6) * 2) + k, y - 3 - Math.round(ph * 9) + j, 1, 1); }); });
+    return;
+  }
   if (!FX.idle || P.moving || MODE !== 'world' || Object.values(KEYS).some(Boolean)) { FX.idle = t; return; }
   if (S.set.reduced || t - FX.idle < 5000) return;
   const ph = ((t - FX.idle - 5000) % 2600) / 2600, rise = Math.round(ph * 7), a = ph < .15 ? ph / .15 : ph > .75 ? (1 - ph) / .25 : 1;
