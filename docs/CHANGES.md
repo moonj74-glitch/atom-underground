@@ -169,3 +169,15 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 50. New `tests/crew.js` (campfire talks through real rests, their windows and friend lines, the Journal replay, the station
     crew after the ending, the fox's find, a song request that really plays, the grumbling crate and filter, the garden visitors); `devices.js` also checks Dad's
     song list.
+
+# November 1, later (build 2026-11-01-35d76b5)
+
+58. **A beaten villain shakes, flashes and shrinks away** over the map as its defeat scene starts (an overlay; the
+    encounter ends on time underneath; not when leaving a hologram sim).
+59. **The world answers back**: every decorative tile in every area (rocks, crates of blank tags, machines, pipes, reeds,
+    polluted water, smokestacks, barriers, Drab's office door) has a line when you press A, and the line changes once
+    the area is won.
+60. **A friend walks with you**: in the Dex, any element you've met can "Walk with me". It follows behind Dad (saved as
+    its atomic number) and says something in a speech bubble when you arrive somewhere, in its own voice for story
+    friends and by family for everyone else.
+61. **Four new outfits**: lab coat, top hat, star cape and a space helmet (a Squish Cosmos classic), 80–150 tokens.

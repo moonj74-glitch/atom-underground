@@ -172,6 +172,17 @@ appear there; plant and bacterial cells appear only on the post-story expedition
 | ct12 Dad | the cell stores the energy in sugar in ATP, with the mitochondria doing most of that work | TB; worded so it doesn't undo the game's correction that the first steps happen in the cytoplasm |
 | Dad, twinkle | Mozart wrote a set of variations on the tune | matches the credits (K. 265, about 1781–82); TB |
 
+## Walking-friend arrival lines (Nov 1; personality lines, for the independent check)
+
+| Line | Fact in it | Status |
+|---|---|---|
+| Hydrogen: "the simplest atom there is" | one proton, one electron | TB |
+| Nitrogen: "Smells a bit like air in here. That's mostly me." | air is mostly nitrogen | TB |
+| any alkali metal: "Anyone here want an electron? I have a spare!" | alkali metals readily give up one outer electron | TB |
+| any alkaline earth metal: "Two outer electrons, ready to go!" | group 2: two outer electrons | TB |
+| any noble gas: "I won't react" | noble gases are generally unreactive (correction-table wording kept in spirit: a joke, not a rule) | TB |
+| any metalloid: "A little bit metal, a little bit not" | metalloids have properties between metals and nonmetals | TB |
+
 ## Friend chats added Oct 31 (character dialogue; science in them needs the independent check)
 
 These are jokes between characters, not lessons, but the facts inside them should still be right.

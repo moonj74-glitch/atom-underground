@@ -122,6 +122,8 @@ tests/areas.js checks every area's exits lead to real areas and every console, s
 * Friend chats: 24 Dex chats (18 added Oct 31), so every story friend has at least one. tests/families.js.
 * Campfire talks (Nov 1): 17 crew conversations, one per rest in story order (flags ct1–ct17); the Journal replays
   the ones heard. Tested in tests/crew.js.
+* A walking friend (Nov 1): Dex → any element met → Walk with me; it follows behind Dad and comments on arrival.
+  Four new outfits (80–150 tokens). Tested in tests/crew.js.
 * Element quiz (Oct 31): Dex → Element quiz, ten questions about elements already met (symbol, name, protons,
   family). A perfect round earns a badge once; the best score is kept. Tested in tests/quiz.js.
 * No story step checks tokens, sparkle finds or lab records. Tokens are spent only at the wish pool, the lab

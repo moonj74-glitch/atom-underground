@@ -1,4 +1,29 @@
-# Test results — build 2026-11-01-501113c
+# Test results — build 2026-11-01-35d76b5
+
+**Status: integrated browser-tested candidate.** Not "ready for public release": that still needs Penny's playtest on a
+real iPhone/iPad and an independent review of the science and the new dialogue (docs/SCIENCE.md).
+
+* Source commit `35d76b5`; title screen shows `build 2026-11-01-35d76b5`. `index.html` SHA-256
+  `3d78204bf76ad7a28aa1950cb184983943f29309b3f9377243fec80e64b8f691`, reproduced byte for byte from a fresh checkout.
+* What changed since 2026-11-01-501113c: `docs/CHANGES.md` items 58–61 (the beaten-villain animation, every tile has a
+  line, the walking friend and its arrival bubble, four new outfits).
+
+## Full run: 22 suites, 657 checks passed, 0 failed (30 min 45 s, `tests/all.sh` exit 0)
+
+As for 501113c below, with `crew.js` now 43 checks: also the walking friend through the Dex with real taps (chosen,
+saved as its atomic number, two steps behind Dad on the trail, still there after a reload, sent back), its arrival
+line, every story friend and every family having an arrival line, every solid tile in every area having a line (and
+the marsh water reading differently after Smog), a real A-press at a refinery pipe, and buying the Top hat in the
+outfit shop with real taps (tokens spent, worn, saved). Other counts unchanged: runner 6, areas 1, saves 26, explorer
+24, content 14, families 13, sims 14, offline 5, quiz 8, regress 8, inputs 1, campaign 205, Act I–III 167, devices 8,
+storage 9, older suites 105. The new looks (beaten-villain overlay, outfits from every side, the walking friend and
+its bubble) were checked in screenshots.
+
+Not established: real-device play, sound and speed; Penny's reaction; the science and the new dialogue's facts.
+
+# Previous: build 2026-11-01-501113c (1 November 2026)
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate.** Not "ready for public release": that still needs Penny's playtest on
 a real iPhone/iPad and an independent review of the science, including the new dialogue (docs/SCIENCE.md).
