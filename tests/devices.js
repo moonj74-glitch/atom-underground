@@ -1,5 +1,5 @@
 // New screens on small and large devices, at normal and extra-large text: every campaign activity, the biggest
-// encounter menus, the ending, the Dex and the Journal. Focused test: the #autest hook opens each screen directly.
+// encounter menus, the ending, the Dex and the Journal, the outfit shop and the act title card. Focused test: the #autest hook opens each screen directly.
 // For each screen: no sideways page overflow (only the periodic table scrolls sideways, by design),
 // and every button can be scrolled to and tapped (the element at its center is the button itself).
 // Also: keyboard-only completion of a puzzle, and a dodge round pausing when the page is hidden (app switch).
@@ -25,6 +25,7 @@ const SCREENS = {
   'element quiz': () => { ['H', 'He', 'Li', 'Be', 'Na', 'Mg'].forEach(k => S.friends[k] = S.friends[k] || { shiny: false, at: 1 }); openQuiz(() => { }); },
   'hologram sims': () => { Object.assign(S.flags, { drabDone: true, smogDone: true, gloomDone: true }); openSims(); },
   'Dad’s song requests': () => dadRequests(),
+  'outfits (Bro’s workshop)': () => outfitShop(),
 };
 (async () => {
   const report = [];
@@ -64,7 +65,12 @@ const SCREENS = {
     const enc = await ev(() => { const box = document.querySelector('#encSub'), out = []; box.querySelectorAll('button').forEach(b => { b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!(e && (e === b || b.contains(e)))) out.push(b.innerText.split('\n')[0]); }); return { n: box.querySelectorAll('button').length, out }; });
     if (enc.out.length) bad.push(`Gloom Machine ACT list: can’t tap ${enc.out.join(', ')}`);
     if (text === 'xl' && label.startsWith('iPhone SE')) await t.shot('dev-se-xl-gloom-act');
-    check(bad.length === 0, `${label}, ${text === 'xl' ? 'extra-large' : 'normal'} text: ${Object.keys(SCREENS).length} screens + the ${enc.n}-button Gloom Machine menu fit and every button can be tapped` + (bad.length ? '\n    ' + bad.join('\n    ') : ''));
+    // the act title card (Act III has the longest line and three faces): inside the screen, nothing cut off
+    await ev(() => { __au.closePanel(true); __au.DLG.q = []; __au.setMode('world'); actCard('membrane'); }); await p.waitForTimeout(800);
+    const card = await ev(() => { const b = document.querySelector('#actcard.on .ac-band'); if (!b) return 'not shown'; const r = b.getBoundingClientRect(), cut = [...b.querySelectorAll('*')].filter(e => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0).map(e => e.className); return r.left < -1 || r.right > innerWidth + 1 ? 'wider than the screen' : cut.length ? 'cut off: ' + cut.join(', ') : ''; });
+    if (card) bad.push(`act title card: ${card}`);
+    if (text === 'xl' && label.startsWith('iPhone SE')) await t.shot('dev-se-xl-actcard');
+    check(bad.length === 0, `${label}, ${text === 'xl' ? 'extra-large' : 'normal'} text: ${Object.keys(SCREENS).length} screens + the ${enc.n}-button Gloom Machine menu fit and every button can be tapped; the act title card fits` + (bad.length ? '\n    ' + bad.join('\n    ') : ''));
     report.push([label, text, bad.length]);
     await t.done();
   }

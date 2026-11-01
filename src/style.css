@@ -361,3 +361,4 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 .credits canvas.cast{display:block;width:min(100%,420px);margin:.3em auto;image-rendering:pixelated}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:.1em 0 .7em}.jump button{min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--deep);color:var(--ink);font:700 .85rem/1 var(--body);cursor:pointer}.jump button:focus-visible{outline:2px solid var(--butter);outline-offset:2px}
 #panel h3{scroll-margin-top:12px}
+@media (max-width:520px){#actcard .ac-band{flex-direction:column;gap:6px;text-align:center;padding:12px 24px}#actcard .ac-txt{align-items:center}#actcard .ac-faces .sq{--s:44px}}
