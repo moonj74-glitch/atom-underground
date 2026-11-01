@@ -442,3 +442,9 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      fats between the dead cells do the waterproofing; the melanin granule is on its way to a nucleus; the paramecium
      and skin postcards show the cilia and the layers; the family collage picture gets the Captain's swatch; the wall
      the yeast bud shares with its mother counts as the mother's.
+129. **The Journal's "Cell sizes" ruler**: every cell the Captain has visited on one ruler from a micrometer to a meter,
+     where each step is ten times the one before: a bacterium, a yeast cell, a red blood cell, a leaf cell, a cheek
+     cell, a paramecium, a muscle fiber and a nerve cell with its axon. A dashed line marks about the smallest thing you
+     can see without a microscope (0.1 mm), and a Sizes link jumps there. Nothing is saved. Tested in tests/yeast.js.
+130. **A full run caught a slip in the paramecium fix**: its sign's text was still on the old spot after the map gained
+     its ring of pond water (tests/areas.js). Fixed before release; that run was stopped.

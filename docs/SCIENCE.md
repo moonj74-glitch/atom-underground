@@ -346,6 +346,15 @@ more channel types in reality, and some synapses are electrical (TB); map sizes 
 | Below the outer layer is the dermis, with blood vessels bringing food and oxygen | base tile | | TB |
 | The map's corridors between cells | model note | | SIM: real skin cells are tightly joined |
 
+## The Journal's cell-size ruler (Nov 2)
+
+| Claim | Where | Source | Status |
+|---|---|---|---|
+| Sizes of the bacterium, yeast, red blood cell, leaf cell, cheek cell and paramecium | ruler rows | | As in each expedition's rows above |
+| A muscle fiber is millimeters to tens of centimeters long | ruler row | | SC (Nov 2): fibers in long muscles such as the sartorius have been estimated at 20 cm or more (one anatomical study says 35–45 cm); short muscles' fibers are millimeters long |
+| A nerve cell's axon down the arm can be up to about a meter long | ruler row | | TB (matches the model note "a real axon can be a meter long") |
+| About the smallest thing you can see without a microscope is 0.1 mm | ruler note | | SC (Nov 2), loosely: the commonly cited limit is about 0.1 mm under good conditions; it varies with eyesight, contrast and light |
+
 ## Walking-friend arrival lines (Nov 1; personality lines, for the independent check)
 
 | Line | Fact in it | Status |
