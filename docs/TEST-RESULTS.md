@@ -1,4 +1,58 @@
-# Test results — build 2026-11-01-45ef433
+# Test results — build 2026-11-01-e41eacb
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `e41eacb`; title screen shows `build 2026-11-01-e41eacb`. `index.html` SHA-256
+  `06bcbd6abacc66a866f4d007a49f7d7307ff263e02feb59cea036cc04bc9e950`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-01-e41eacb python3 build.py`).
+* What changed since 45ef433: `docs/CHANGES.md` items 84–94 (emotes, act title cards, the painter's polka dots, the
+  credits' cast line-up, the fox's nap, 15 friends hanging out after the ending, fixes from two independent reviews, a
+  party hat for the guest of honor, joined-up organelles, Journal section links).
+
+## Full run: 25 suites, 751 checks passed, 0 failed (32 min 46 s, `tests/all.sh` exit 0)
+
+New suite `flair.js` (22 checks: emote choices for gray, happy, villain and crate characters; 60 picks always on screen
+and never the same twice running; none during dialogue; Reduce motion; the 15 hangouts on open floor, reachable,
+blocking no exit, character, console, sign or gate (this check fails on the spot that blocked the factory gate);
+a real conversation with Iron; the hangout rules (after the ending only, not the walking friend, not while at the
+party, right after the party); choosing a hangout friend in the Dex; the fox's hearts and nap; the Journal's section
+links; the credits' cast; the Act II card on the first marsh arrival, under the dialogue box, gone after a few
+seconds and not repeated). `party.js` is now 41 (the review fixes and the party hat, one combined toast),
+`quests.js` 16 (the painter's polka dots), `devices.js` also checks the act title card and the outfit shop on every
+device and text size. Other suites as for 45ef433.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 22 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 50 |
+| side quests | 16 |
+| the party after the ending | 41 |
+| emotes and act title cards | 22 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-01-45ef433
+
+Kept as the record for that build; the build above superseded it.
+
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 

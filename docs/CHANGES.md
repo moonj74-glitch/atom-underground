@@ -249,7 +249,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 83. **Water**: foam along the banks, darker water in the middle of a pool, and an occasional glint on clean water (the
     marsh only glints once it's cleaned up; none with Reduce motion).
 
-# November 2, later (next build)
+# November 2, later (build 2026-11-01-e41eacb)
 
 84. **Emotes**: every few seconds someone in view shows a little feeling above their head: hearts, notes and sparkles
     from happy squishes, a sweat drop from gray-tagged or worried ones, an angry mark from a villain who is waiting for
