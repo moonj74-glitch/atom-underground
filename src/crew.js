@@ -372,9 +372,11 @@ function buddyArrive() {
 /* ---------- the Captain's log: a few numbers about this game, at the top of the Journal ----------
    Steps are counted in flags.steps (capped well inside what a save allows). */
 function countStep() { S.flags.steps = Math.min(999999, (+S.flags.steps || 0) + 1); }
-function expeditionsDone() { // the plant cell and bacterium by their steps, the three family trips by their badges
-  const f = S.flags; return [f.plantSortDone && f.photoDone, f.bactSortDone && f.bactRiboDone, ...['bloodex', 'muscleex', 'nerveex'].map(b => S.cos.includes(b))].filter(Boolean).length;
+function tripDone(id) { // the plant cell and bacterium by their steps, the three family trips by their badges
+  const f = S.flags;
+  return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : S.cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex' }[id]);
 }
+function expeditionsDone() { return ['plant', 'bact', 'blood', 'muscle', 'nerve'].filter(tripDone).length; }
 function logHtml() {
   const f = S.flags, mins = Math.round(S.playMs / 60000), met = Object.keys(S.friends).length, shiny = Object.values(S.friends).filter(x => x.shiny).length;
   const bosses = ['bossDone', 'drabDone', 'smogDone', 'gloomDone'].filter(k => f[k]).length, talks = CAMP_TALKS.filter(c => f[c.id]).length;
