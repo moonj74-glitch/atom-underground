@@ -320,3 +320,8 @@ body.reduced .ti-sky i,.ti-sky.still i{animation:none;opacity:.22;bottom:auto;to
   40%{transform:translateX(6px);filter:brightness(1)}55%{transform:scale(1.08)}100%{transform:scale(0) rotate(200deg);opacity:0}}
 #beaten.still .bt-art{animation:none;opacity:.0}
 @media (prefers-reduced-motion:reduce){#beaten{display:none}}
+
+/* the Captain's log in the Journal (crew.js logHtml) */
+.caplog{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:.4em 0 1em}
+.caplog div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px 8px}
+.caplog dt{font-size:.75em;opacity:.75}.caplog dd{margin:0;font:800 1.15em/1.2 var(--display);color:var(--butter)}

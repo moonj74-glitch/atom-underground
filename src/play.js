@@ -92,6 +92,7 @@ function updateWorld(dt) {
   S.playMs += dt * 1000;
 }
 function onStep(x, y) {
+  countStep();
   const map = S.pos.map, c = cell(x, y);
   if (checkExit(x, y)) return;
   if (map === 'station' && c === 'P') stepPad();

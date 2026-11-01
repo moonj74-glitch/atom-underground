@@ -497,7 +497,7 @@ const ATLAS = [
 ];
 function tabJournal(tb) {
   const L = S.lessons.map(id => `<li><b>${esc(LESSONS[id].title)}</b> ✓</li>`).join('') || '<li class="muted">No lessons yet.</li>';
-  tb.innerHTML = `<h2>Journal</h2><h3>Lessons</h3><ul class="plain">${L}</ul>
+  tb.innerHTML = `<h2>Journal</h2>${logHtml()}<h3>Lessons</h3><ul class="plain">${L}</ul>
     ${S.lessons.length ? `<div class="row"><select class="relearn">${S.lessons.map(id => `<option value="${id}">${esc(LESSONS[id].title)}</option>`).join('')}</select><button class="btn ghost" data-k="again">Replay lesson</button></div>` : ''}
     <h3>Kit</h3><ul class="plain">${S.items.map(i => `<li><b>${ITEMS[i].name}</b>: ${esc(ITEMS[i].desc)}${S.tested[i] !== undefined ? ` <em>Tested: ${S.tested[i] ? 'conducts' : 'insulator'}.</em>` : ''}</li>`).join('')}</ul>
     ${badgesHtml()}
@@ -624,11 +624,11 @@ function wireFeedback(root) {
 function tabNotes(tb) {
   const mins = Math.round(S.playMs / 60000);
   tb.innerHTML = `<h2>Playtest notes</h2>${feedbackBlock()}
-    <h3>Stats</h3><ul class="plain"><li>Time played: about ${mins} minute${mins === 1 ? '' : 's'}</li><li>Element friends: ${Object.keys(S.friends).length} of 6 (${FRIEND_ORDER.filter(k => S.friends[k] && S.friends[k].shiny).length} shiny)</li><li>Lessons: ${S.lessons.length} of ${Object.keys(LESSONS).length}</li><li>Wishes made: ${S.wishes}</li><li>Mission: ${S.flags.bossDone ? 'complete' : 'in progress'}</li></ul>
+    <h3>Stats</h3><ul class="plain"><li>Time played: about ${mins} minute${mins === 1 ? '' : 's'}</li><li>Elements met: ${Object.keys(S.friends).length} of 118 (${Object.values(S.friends).filter(x => x.shiny).length} shiny); story friends ${STORY_FRIENDS.filter(k => S.friends[k]).length} of ${STORY_FRIENDS.length}</li><li>Lessons: ${S.lessons.length} of ${Object.keys(LESSONS).length}</li><li>Wishes made: ${S.wishes}</li><li>Where: ${esc(saveSummary(S).split('. ').slice(1).join('. ').replace(/\.$/, ''))}</li></ul>
     <div class="row"><button class="btn ghost" data-k="copy">Copy notes</button></div>`;
   wireFeedback(tb);
   $('[data-k=copy]', tb).onclick = async () => {
-    const txt = `Atom Underground playtest (${S.name})\nWants more: ${S.feedback.more.join(', ') || '(none picked)'}\nNotes: ${S.feedback.note || '(none)'}\nTime: ${mins} min | Friends ${Object.keys(S.friends).length}/6 | Lessons ${S.lessons.length}/${Object.keys(LESSONS).length} | Wishes ${S.wishes} | Mission ${S.flags.bossDone ? 'complete' : 'in progress'}`;
+    const txt = `Atom Underground playtest (${S.name})\nWants more: ${S.feedback.more.join(', ') || '(none picked)'}\nNotes: ${S.feedback.note || '(none)'}\nTime: ${mins} min | Elements ${Object.keys(S.friends).length}/118 | Lessons ${S.lessons.length}/${Object.keys(LESSONS).length} | Wishes ${S.wishes} | ${saveSummary(S).split('. ').slice(1).join('. ').replace(/\.$/, '')}`;
     try { await navigator.clipboard.writeText(txt); toast('Notes copied.'); } catch (e) { toast('Couldn’t copy here. Notes are saved with this player.'); }
   };
 }
