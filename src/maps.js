@@ -42,7 +42,7 @@ function organelle(R, ch, tx, ty, col) {
 function skinCell(R, ch, tx, ty, col, nuc, keratin) {
   const T = THEMES.skin; R(hash(tx, ty) < .5 ? T.floor : T.floor2, 0, 0, 16, 16);
   const b = organelle(R, ch, tx, ty, col), cx = b.r ? 16 : 0, cy = b.d ? 16 : 0;
-  const box = (x0, y0, x1, y1, cl) => { x0 = Math.max(x0, b.x0 + 1); y0 = Math.max(y0, b.y0 + 1); x1 = Math.min(x1, b.x1 - 1); y1 = Math.min(y1, b.y1 - 1); if (x1 > x0 && y1 > y0) R(cl, x0, y0, x1 - x0, y1 - y0); };
+  const box = (x0, y0, x1, y1, cl) => { x0 = Math.max(x0, b.l ? 0 : b.x0 + 1); y0 = Math.max(y0, b.u ? 0 : b.y0 + 1); x1 = Math.min(x1, b.r ? 16 : b.x1 - 1); y1 = Math.min(y1, b.d ? 16 : b.y1 - 1); if (x1 > x0 && y1 > y0) R(cl, x0, y0, x1 - x0, y1 - y0); }; // clipped to the cell, seamless across its own tiles
   if (keratin) for (let i = 0; i < 3; i++) box(2 + i * 5, 3 + i * 3, 6 + i * 5, 4 + i * 3, 'rgba(160,90,80,.45)');
   box(cx - 6, cy - 4, cx + 6, cy + 5, nuc); box(cx - 4, cy - 2, cx + 1, cy, 'rgba(255,255,255,.25)'); // the nucleus
   box(cx - 5, cy - 7, cx + 5, cy - 4, '#5a3a2a'); box(cx - 3, cy - 8, cx + 3, cy - 7, '#5a3a2a'); // its melanin cap
