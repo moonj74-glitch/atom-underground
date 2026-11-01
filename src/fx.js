@@ -345,3 +345,23 @@ function fxIdle(ctx, t, cx, cy, ox, oy) {
     else pix(FX_NOTE, x + 11, y - 3 - rise, '255,214,120');
   });
 }
+
+/* ---------- a small family feature on element squishes shown with their symbol (never on a disguised, tagged one:
+   that would give away the identification puzzle). Echoes the Dex art: noble-gas halo, alkali curl, alkaline-earth
+   sparkle, metal shine, metalloid dots, nonmetal bubble, halogen wisp, orbit dots for the lanthanides/actinides. */
+const FX_FAM = {
+  noble: [['#fff3a8', 6, -2, 4, 1], ['#fff3a8', 5, -1, 1, 1], ['#fff3a8', 10, -1, 1, 1]],
+  alkali: [['#e6dcff', 8, -2, 2, 1], ['#e6dcff', 9, -1, 1, 1], ['#e6dcff', 7, -1, 1, 1]],
+  alkaline: [['#ffffff', 13, 0, 1, 3], ['#ffffff', 12, 1, 3, 1]],
+  transition: [['rgba(255,255,255,.8)', 3, 11, 1, 1], ['rgba(255,255,255,.8)', 4, 10, 1, 1], ['rgba(255,255,255,.55)', 5, 9, 1, 1]],
+  post: [['rgba(255,255,255,.8)', 3, 11, 1, 1], ['rgba(255,255,255,.55)', 4, 10, 1, 1]],
+  metalloid: [['#f2e9cc', 5, 10, 1, 1], ['#f2e9cc', 7, 10, 1, 1], ['#f2e9cc', 9, 10, 1, 1]],
+  nonmetal: [['#d6fff0', 12, -2, 2, 1], ['#d6fff0', 11, -1, 1, 1], ['#d6fff0', 14, -1, 1, 1], ['#d6fff0', 12, 0, 2, 1]],
+  halogen: [['#f6ffd2', 12, -2, 1, 1], ['#f6ffd2', 13, -1, 1, 1], ['#f6ffd2', 12, 0, 1, 1]],
+  lanthanide: [['#dcf6ff', 0, 6, 1, 1], ['#dcf6ff', 15, 9, 1, 1]],
+  actinide: [['#ffdada', 0, 6, 1, 1], ['#ffdada', 15, 9, 1, 1]],
+};
+function fxFamily(ctx, sym, x, y) {
+  const e = BYSYM[sym]; if (!e) return;
+  for (const [c, rx, ry, w, h] of FX_FAM[e.cat] || []) { ctx.fillStyle = c; ctx.fillRect(x + rx, y + ry, w, h); }
+}
