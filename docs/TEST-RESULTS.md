@@ -1,4 +1,50 @@
-# Test results — build 2026-11-01-f1fa482
+# Test results — build 2026-11-01-a7bcaac
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `a7bcaac`; title screen shows `build 2026-11-01-a7bcaac`. `index.html` SHA-256
+  `7ca482066a106bbc303865357cb66f57be869639f152b152e5c23601e8f5448e`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-01-a7bcaac python3 build.py`).
+* What changed since f1fa482: `docs/CHANGES.md` items 103–109 (a third new level, the nerve cell expedition; the family tour badge and expeditions in the Captain's log; finished trips marked on the beacons; fixes from a fourth independent review, including the nerve cell's anatomy; the Journal's Goals; the villains' letters from far away after the Gloom Machine and the credits' "Where are they now?"; a fix found by a full run). A run on the build before this one (c68c341) failed one check in `crew.js` (the gap tile in the nerve level had lost its line); it was stopped, fixed and not delivered.
+
+## Full run: 28 suites, 825 checks passed, 0 failed (34 min 55 s, `tests/all.sh` exit 0)
+
+New suite `nerve.js` (24 checks: the beacons marking finished trips; the arrival; the signal flashing in at least four places along the axon; the order puzzle with potassium-before-sodium corrected; the gap question with a wrong answer explained and nothing saved; the badge with the second activity; the family tour badge saved with the last family trip's badge and the Captain's log counting 5 of 5; the information console; Sodium, Potassium and a chemical messenger; campfire talk 28; the Journal; a reload with no second reward). `crew.js` checks the villains grumbling from the crate and filter before the Gloom Machine and the letters after it; `flair.js` checks the Journal's 8 goals; `areas.js` covers 18 areas. Other suites as for f1fa482.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 25 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 51 |
+| side quests | 16 |
+| the party after the ending | 41 |
+| emotes and act title cards | 26 |
+| red blood cell expedition | 23 |
+| muscle fiber expedition | 19 |
+| nerve cell expedition | 24 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-01-f1fa482
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 

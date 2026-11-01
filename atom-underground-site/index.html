@@ -380,6 +380,8 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 #panel h3{scroll-margin-top:12px}
 @media (max-width:520px){#actcard .ac-band{flex-direction:column;gap:6px;text-align:center;padding:12px 24px}#actcard .ac-txt{align-items:center}#actcard .ac-faces .sq{--s:44px}}
 .close~.eyebrow,.close~h2{padding-right:46px}
+.goals li.done b{color:var(--mint)}
+.goals,.quests{list-style:none;padding-left:0}
 </style>
 </head>
 <body data-mode="title">
@@ -414,7 +416,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-01-f1fa482';
+<script>const BUILD_ID = '2026-11-01-a7bcaac';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -1382,10 +1384,11 @@ Object.assign(THEMES, {
   bact: { floor: '#2f6a6e', floor2: '#357478', wall: '#0f2a2c', wallFace: '#1f4c50', line: '#5aa6aa' },
   blood: { floor: '#7a2a36', floor2: '#84303c', wall: '#3a0c14', wallFace: '#5a1a24', line: '#b85a66' },
   muscle: { floor: '#6a3040', floor2: '#743648', wall: '#2e0e18', wallFace: '#4e1c2a', line: '#b0687a' },
+  nerve: { floor: '#3a3470', floor2: '#40397a', wall: '#14102e', wallFace: '#262058', line: '#7a70c0' },
   garden: { floor: '#2c3266', floor2: '#343b78', wall: '#141838', wallFace: '#232a5c', line: '#3e4688' },
   gate: { floor: '#3a3a48', floor2: '#424252', wall: '#121218', wallFace: '#2a2a36', line: '#5a5a70' },
 });
-'mZXprvyORnaL~CVDtWQheiMYJN'.split('').forEach(ch => SOLID.add(ch));
+'mZXprvyORnaL~CVDtWQheiMYJNEI'.split('').forEach(ch => SOLID.add(ch));
 /* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
 const CELLISH = ['cell', 'nucleus', 'mito'];
 /* an organelle tile that joins its neighbours of the same kind into one body: rounded outer corners and a membrane on
@@ -1419,7 +1422,7 @@ const TILE_EXT = {
   'y': (c, R, floor, h, t, th) => { floor(); const ok = recovered(th) || th === 'plant' || th === 'garden'; R(ok ? '#3a9a5a' : '#6a6a50', 7, 4, 2, 12); R(ok ? '#5ac87a' : '#8a8a68', 3, 2, 5, 4); R(ok ? '#5ac87a' : '#8a8a68', 8, 5, 5, 4); },
   'O': (c, R, floor, h, t, th, tx, ty) => {
     floor();
-    const col = { mito: ['#ff8a4a', '#ffc49c', '#c4552a'], plant: ['#3aa84a', '#9ae8a0', '#23803a'], cell: ['#c86ad0', '#f0c0f4', '#9a4aa8'], nucleus: ['#8a6af0', '#d0c4ff', '#5a44c0'], bact: ['#3ab8a8', '#a0f0e8', '#22887a'] }[th] || ['#c86ad0', '#f0c0f4', '#9a4aa8'];
+    const col = { nerve: ['#7a5ad0', '#b8a0f0', '#4a3090'], mito: ['#ff8a4a', '#ffc49c', '#c4552a'], plant: ['#3aa84a', '#9ae8a0', '#23803a'], cell: ['#c86ad0', '#f0c0f4', '#9a4aa8'], nucleus: ['#8a6af0', '#d0c4ff', '#5a44c0'], bact: ['#3ab8a8', '#a0f0e8', '#22887a'] }[th] || ['#c86ad0', '#f0c0f4', '#9a4aa8'];
     const b = organelle(R, 'O', tx, ty, col);
     if (th === 'plant') { for (const [gx, gy] of [[3, 4], [9, 8]]) for (let k = 0; k < 3; k++) R(col[1], gx, gy + k * 2, 4, 1); } // grana stacks
     else { R(col[1], 3, b.y0 + 3, 10, 1); R(col[1], 3, b.y0 + 6, 10, 1); if (b.y1 - b.y0 > 10) R(col[1], 3, b.y0 + 9, 10, 1); }
@@ -1429,6 +1432,7 @@ const TILE_EXT = {
   'V': (c, R, floor) => { floor(); R('#5b514b', 6, 6, 4, 10); R(S.flags.smogDone ? '#4ac87a' : '#c0182a', 2, 2, 12, 4); R('#2a221e', 7, 3, 2, 2); },
   't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
   'W': (c, R, floor, h, t, th) => {
+    if (th === 'nerve') { R('#4a3c8a', 0, 0, 16, 16); R('#6a5cb0', 0, 0, 16, 3); R('#30285e', 0, 13, 16, 3); R('#9a8ae0', (h * 12 | 0), 1, 3, 1); return; }
     if (th === 'blood' || th === 'muscle') { R('#a8384a', 0, 0, 16, 16); R('#c8586a', 0, 0, 16, 3); R('#8a2a3a', 0, 13, 16, 3); R('#e07a8a', (h * 12 | 0), 1, 3, 1); return; } // a soft membrane, no wall
     R(th === 'plant' ? '#6a8a3a' : '#2a6a5a', 0, 0, 16, 16); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 0, 16, 2); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 8, 16, 2);
   },
@@ -1438,6 +1442,14 @@ const TILE_EXT = {
     R('#e8a0ac', 0, y0, 16, y1 - y0); R('#b0405a', 3, y0, 10, y1 - y0); R('#8a2a40', 6, y0, 4, y1 - y0); R('#5a1a28', 0, y0, 1, y1 - y0);
     if (!u) R('rgba(255,255,255,.25)', 0, y0, 16, 1); if (!d) R('rgba(0,0,0,.25)', 0, y1 - 1, 16, 1);
   },
+  // myelin wrapped around an axon: pale segments, rounded where a gap (a node) comes next
+  'E': (c, R, floor, h, t, th, tx, ty) => {
+    floor(); const l = cell(tx - 1, ty) === 'E', r = cell(tx + 1, ty) === 'E';
+    R('#efe6c8', l ? 0 : 2, 3, 16 - (l ? 0 : 2) - (r ? 0 : 2), 10); R('#efe6c8', l ? 0 : 1, 4, 16 - (l ? 0 : 1) - (r ? 0 : 1), 8);
+    R('#fffaf0', l ? 0 : 3, 4, 16 - (l ? 0 : 3) - (r ? 0 : 3), 2); R('#c8bc98', l ? 0 : 2, 11, 16 - (l ? 0 : 2) - (r ? 0 : 2), 1);
+  },
+  // the gap between two nerve cells, with chemical messengers drifting across it
+  'I': (c, R, floor, h, t) => { R('#120e28', 0, 0, 16, 16); for (let i = 0; i < 3; i++) { const k = S.set.reduced ? i * 5 : ((t / 90 | 0) + i * 5 + (h * 16 | 0)) % 14; R('#78f0c6', 1 + k, 3 + i * 5, 2, 2); } },
   // one of a muscle fiber's many nuclei
   'N': (c, R, floor) => { floor(); R('#7a5ad0', 3, 4, 10, 8); R('#7a5ad0', 2, 5, 12, 6); R('#a890f0', 4, 5, 4, 2); R('#4a3090', 9, 8, 2, 2); },
   // hemoglobin, packed in: four subunits, each with its iron (gold) in the middle
@@ -1597,6 +1609,7 @@ function fxKind(theme) {
     case 'bact': return 'bubble';
     case 'blood': return 'mote:255,200,210';
     case 'muscle': return 'mote:255,220,180';
+    case 'nerve': return 'mote:200,220,255';
   }
   return null;
 }
@@ -2523,6 +2536,7 @@ function render(t) {
   FOL.forEach(fo => { if (fo.kind !== 'buddy') fxShadow(lctx, Math.round(fo.fx - cx + ox), Math.round(fo.fy - cy + oy), fo.kind === 'fox' ? 10 : 12); });
   if (S.style === 'rockstar') fxShadow(lctx, Math.round(P.fx - cx + ox), Math.round(P.fy - cy + oy), 12);
   fxDust(lctx, t, theme, cx, cy, ox, oy);
+  const AF = AREAS[S.pos.map]; if (AF && AF.fx) AF.fx(lctx, t, cx, cy, ox, oy); // an area's own moving picture on the floor (the nerve signal), under everyone
   // actors sorted by y
   const actors = [];
   ENTS.forEach(e => { if (!e.hidden) actors.push({ y: e.y * TS, draw: () => drawEnt(e, t) }); });
@@ -2662,7 +2676,7 @@ function worldHints() {
   if (S.pos.map === 'station') {
     if (f.homeSeen && !f.partyAsk) return ['I have news for you, Captain! Come and find me.', 'I’m by my console on the left side of the station.', 'Walk to me at the top left of the station, face me and press A.'];
     if (f.partyAsk && !f.partyDone) return ['Tag Town is throwing you a party!', 'Step on the glowing pad and pick Tag Town.', 'Walk onto the glowing pad in the middle, choose “Pick a place”, then “Tag Town”.'];
-    if (f.finaleDone) return ['Step on the glowing pad to travel anywhere you’ve been.', 'The Carbon Gate has expedition beacons: a plant cell, a bacterium, a red blood cell and a muscle fiber. Wild spots everywhere still turn up new elements.', 'Check Menu → Dex to see which elements you haven’t met yet, and where to look.'];
+    if (f.finaleDone) return ['Step on the glowing pad to travel anywhere you’ve been.', 'The Carbon Gate has expedition beacons: a plant cell, a bacterium, a red blood cell, a muscle fiber and a nerve cell. Wild spots everywhere still turn up new elements.', 'Check Menu → Dex to see which elements you haven’t met yet, and where to look.'];
     if (!f.stardust) return ['Bro is standing by the blue console on the right side of the station.', 'Walk up next to Bro so you’re facing him, then press A to talk.', 'Use the arrows to walk right until you reach Bro, then press A. He’ll teach you about stardust.'];
     if (!f.hydrogen) return ['There’s a tiny light-blue squish floating near Bro.', 'Walk up to Hydrogen and press A. That starts your first encounter.', 'Face Hydrogen, press A, then pick SCAN, then ACT → Invite it along.'];
     return ['The Shrink Drive pad is the glowing square in the middle.', 'Walk onto any of the four glowing tiles.', 'Walk down and to the middle of the room and step on the green pad.'];
@@ -3396,12 +3410,13 @@ const ATLAS = [
   { flag: 'photoDone', name: 'Chloroplast', desc: 'Captures light energy and stores it in sugar (photosynthesis).', where: 'Plant cells (not animal cells)' },
   { flag: 'plantSortDone', name: 'Cell wall and central vacuole', desc: 'A tough outer wall and a big water-filled sac that keep a plant cell firm.', where: 'Plant cells (bacteria have their own kind of wall)' },
   { flag: 'bactSortDone', name: 'Nucleoid', desc: 'The region where a bacterium’s DNA sits, with no envelope around it.', where: 'Bacteria' },
+  { flag: 'nerveOrderDone', name: 'Nerve cell', desc: 'A cell body with the nucleus, branches that pick up signals, and a long axon that sends them on. A signal is sodium rushing in and potassium flowing out, patch by patch.', where: 'Nerves (the one that moves Mom’s radio-button finger)' },
   { flag: 'muscleSortDone', name: 'Muscle fiber', desc: 'One long cell with many nuclei and lots of mitochondria, packed with protein filaments that slide to make it contract.', where: 'Skeletal muscle (Dad’s forearm)' },
   { flag: 'bloodSortDone', name: 'Red blood cell', desc: 'A flexible disc packed with hemoglobin, which carries oxygen. A mature one has no nucleus, no mitochondria and no ribosomes.', where: 'Human blood' },
 ];
 function tabJournal(tb) {
   const L = S.lessons.map(id => `<li><b>${esc(LESSONS[id].title)}</b> ✓</li>`).join('') || '<li class="muted">No lessons yet.</li>';
-  tb.innerHTML = `<h2>Journal</h2>${logHtml()}<h3>Lessons</h3><ul class="plain">${L}</ul>
+  tb.innerHTML = `<h2>Journal</h2>${logHtml()}${goalsHtml()}<h3>Lessons</h3><ul class="plain">${L}</ul>
     ${S.lessons.length ? `<div class="row"><select class="relearn">${S.lessons.map(id => `<option value="${id}">${esc(LESSONS[id].title)}</option>`).join('')}</select><button class="btn ghost" data-k="again">Replay lesson</button></div>` : ''}
     <h3>Kit</h3><ul class="plain">${S.items.map(i => `<li><b>${ITEMS[i].name}</b>: ${esc(ITEMS[i].desc)}${S.tested[i] !== undefined ? ` <em>Tested: ${S.tested[i] ? 'conducts' : 'insulator'}.</em>` : ''}</li>`).join('')}</ul>
     ${badgesHtml()}
@@ -3416,7 +3431,7 @@ function tabJournal(tb) {
   journalJump(tb);
 }
 /* the Journal grows long after the campaign, so a row of links at the top jumps to each section */
-const JUMP_NAMES = { 'Captain’s log': 'Log', 'Element families': 'Families', 'Side quests': 'Quests', 'Campfire talks': 'Talks', 'How this game models science': 'Science' };
+const JUMP_NAMES = { 'Captain’s log': 'Log', 'Goals': 'Goals', 'Element families': 'Families', 'Side quests': 'Quests', 'Campfire talks': 'Talks', 'How this game models science': 'Science' };
 function journalJump(tb) {
   const hs = $$('h3', tb); if (hs.length < 4) return;
   const nav = document.createElement('nav'); nav.className = 'jump'; nav.setAttribute('aria-label', 'Journal sections');
@@ -5877,10 +5892,10 @@ function gatePad() {
 }
 function expeditionConsole() {
   const f = S.flags;
-  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell and a muscle fiber. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
+  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell, a muscle fiber and a nerve cell. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
   const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells.</p>
-    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)</small></button></div>`, 'lesson', null);
-  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6] };
+    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
+  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6] };
   $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k, T = TRIP[to]; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[T[0], T[1]]]), () => arriveAt(to, 1, T[2], 'right')); });
 }
 defArea('gate', {
@@ -5901,7 +5916,7 @@ defArea('gate', {
   objectives: f => f.gloomDone ? ['Expedition beacons are online (east console).'] : !f.gateDone ? ['Talk to Carbon at the gate.'] : ['Step on the grow pad (east side of the gate).'],
   hints: f => !f.gateDone ? ['Carbon is standing near the middle of the gate.', 'Sort each carbon thing by asking whether it’s made of working cells.', 'Living: earthworm, leaf, bacterium. Nonliving: diamond, graphite, carbon dioxide, coal.']
     : !f.gloomDone ? ['The grow pad is the glowing square on the east side.', 'Walk onto the pad and choose “Grow!”.', 'Walk right along the middle row onto the green pad and pick “Grow!”.']
-      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick a plant cell, a bacterium, a red blood cell or a muscle fiber.'],
+      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick a plant cell, a bacterium, a red blood cell, a muscle fiber or a nerve cell.'],
 });
 
 /* ===================== THE MEMBRANE (selective transport) ===================== */
@@ -6414,13 +6429,21 @@ defArea('bact', {
    activities is finished second, in the same save. ---------- */
 BADGES.bloodex = { icon: '◍', name: 'Red blood cell expedition' };
 BADGES.muscleex = { icon: '≋', name: 'Muscle fiber expedition' };
+BADGES.nerveex = { icon: '⚡', name: 'Nerve cell expedition' };
+BADGES.familytour = { icon: '♥', name: 'Family tour: Dad’s blood and muscle, Mom’s nerve' };
 const TRIPS = {
   blood: { flags: ['bloodSortDone', 'bloodO2Done'], badge: 'bloodex', done: [['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']] },
   muscle: { flags: ['muscleSortDone', 'muscleGoDone'], badge: 'muscleex', done: [['mom', 'Expedition complete! One long cell, lots of mitochondria, and filaments that pull when calcium says go.'], ['dad', 'My arm and I are very proud.']] },
+  nerve: { flags: ['nerveOrderDone', 'nerveGapDone'], badge: 'nerveex', done: [['mom', 'Expedition complete! In, out, along and across: that’s how I press a button.'], ['dad', 'And how I play guitar. Nerves and muscles. Teamwork.']] },
 };
 function tripGrant(trip, flag, tokens, once) {
   const T = TRIPS[trip], both = T.flags.every(k => k === flag || S.flags[k]);
-  grant({ flags: { [flag]: true }, tokens, once, cos: both ? [T.badge] : [] }, () => { buildEnts(); updateObjective(); if (both) say(T.done); });
+  // finishing the last of the three family trips also earns the family tour badge, in the same save
+  const tour = both && Object.values(TRIPS).every(o => o === T || S.cos.includes(o.badge)) && !S.cos.includes('familytour');
+  grant({ flags: { [flag]: true }, tokens, once, cos: both ? (tour ? [T.badge, 'familytour'] : [T.badge]) : [] }, () => {
+    buildEnts(); updateObjective();
+    if (both) say(T.done.concat(tour ? [['bro', 'That’s all three! Dad’s blood, Dad’s muscle and Mom’s nerve. The whole family, cell by cell.'], ['fox', '(The Cuddle Fox would like to volunteer a cell next time.)']] : []));
+  });
 }
 const bloodGrant = (flag, tokens, once) => tripGrant('blood', flag, tokens, once);
 function bloodSort() {
@@ -6503,6 +6526,58 @@ defArea('muscle', {
   hints: f => !f.muscleSortDone ? ['The comparison board is on the left.', 'Which cell needs a lot of energy? Which gave up its nucleus?', 'Muscle: lots of mitochondria, many nuclei. Red blood cell: no nucleus, hemoglobin. Both: membrane, ATP.'] : !f.muscleGoDone ? ['The signal console is on the right.', 'Something released inside the fiber lets the filaments grab on.', 'Calcium ions are released inside the fiber, and protein filaments use ATP to pull past each other.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the myosin, or to Calcium.', 'Walk left to the exit.'],
 });
 
+/* ---------- the fifth beacon: the nerve cell that tells Mom's radio-button finger to press. Its cell body sits near
+   her spine and its axon runs down her arm to a muscle fiber (the map skips most of that length). A cell body with the
+   nucleus, a long axon wrapped in myelin, and a terminal across a tiny gap from the muscle fiber. A
+   signal: sodium ions rush in, potassium ions flow out, patch by patch down the axon; at the end, chemical messengers
+   cross the gap. (The fast reset is potassium flowing out; the ATP-powered pump keeps the ions ready over time.)
+   Optional, after the ending. Flags nerveArrive, nerveOrderDone, nerveGapDone; the "nerveex" badge with the second. */
+const NERVE_NODES = [9, 12, 16, 20, 22]; // where the signal flashes: the start of the axon, the gaps in the myelin, the end
+function nerveOrder() {
+  if (S.flags.nerveOrderDone) return say([['sign', 'A NERVE SIGNAL: branches → sodium rushes in → potassium flows out to reset that patch → meanwhile, on down the axon → messengers across the gap.']]);
+  orderPuzzle({ eyebrow: 'Nerve cell expedition', title: 'Send a signal', prompt: 'Put a nerve signal in order, from the moment it arrives to the moment it’s passed on.',
+    steps: ['A signal reaches the nerve cell’s branches', 'In one patch of the axon, sodium channels open and sodium ions rush in', 'In that same patch, potassium channels open and potassium ions flow out, resetting it', 'Meanwhile the rushing sodium has set off the next patch, and the next, so the signal travels down the axon', 'At the end, chemical messengers cross a tiny gap to the next cell'],
+    hints: ['It starts at the branches and ends at the next cell.', 'Follow one patch of the axon first: sodium rushes in, then potassium flows out to reset it. Meanwhile, the signal has already moved on.', 'Branches → sodium in → potassium out (reset) → meanwhile, on down the axon → messengers cross the gap.'],
+    explain: i => ['It starts where the signal comes in: the branches.', 'First, sodium channels open and sodium rushes in.', 'Right after sodium rushes in, potassium channels open and potassium flows out, resetting that patch.', 'Meanwhile the rushing sodium has set off the next patch, so the signal moves along.', 'At the very end, the signal is passed on as chemical messengers.'][i],
+    success: 'Signal sent! In, out, and on down the axon.',
+    onDone: () => tripGrant('nerve', 'nerveOrderDone', 10, 'nerveOrderReward') });
+}
+function nerveGap() {
+  if (S.flags.nerveGapDone) return say([['sign', 'The messengers drift across the gap and land on the next cell. Signal passed on.']]);
+  choicePanel({ eyebrow: 'Nerve cell expedition', title: 'Across the gap', prompt: '<p>The signal has reached the end of the axon. Across a tiny gap is the next cell: a muscle fiber in Mom’s arm. How does the signal get across?</p>',
+    choices: [{ label: 'The two cells are joined into one, so there’s no real gap', why: 'There is a gap, even if it’s tiny. The muscle fiber’s membrane is right over there.' },
+      { label: 'Chemical messengers are released, cross the gap and land on the next cell', ok: true, why: 'Right! The messengers drift across and land on the muscle fiber, which starts a signal of its own: calcium is released inside it, and it pulls. That’s a button press!' },
+      { label: 'The axon grows until it reaches the next cell', why: 'The axon doesn’t grow for every signal. The messengers do the crossing.' }],
+    hints: ['Look at the little dots drifting across the gap.', 'For the trip across, the signal changes from moving ions to moving chemicals.', 'Chemical messengers are released, cross the gap and land on the next cell.'],
+    onDone: () => tripGrant('nerve', 'nerveGapDone', 5, 'nerveGapReward') });
+}
+defArea('nerve', {
+  act: 'Expedition', name: 'Nerve Cell Expedition', theme: 'nerve', arrive: 'nerveArrive', need: 'gloomDone', camp: { x: 3, y: 10, dir: 'right' },
+  rows: ['WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW', 'W......s.WWWWWWWWWWWWW....WIWW', 'W........WWWWWWWWWWWWW....WIWW', 'W..OO....WWWWWWWWWWWWW..m.WIWW', 'W..OO....EEEWEEEWEEEWE....WIWW', 'W.........................WIWW', '>.........................WIWW', 'W.........................WIWW', 'W........EEEWEEEWEEEWE....WIWW', 'W......m.WWWWWWWWWWWWW....WIWW', 'W.c......WWWWWWWWWWWWW.m..WIWW', 'W........WWWWWWWWWWWWW....WIWW', 'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW'],
+  start: { x: 1, y: 6 },
+  exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
+  signs: { '7,1': 'A NERVE CELL. Its cell body sits near Mom’s spine; its axon runs all the way down her arm. Signals travel this way →' },
+  use: { '7,9': nerveOrder, '24,3': nerveGap, '23,10': () => say([['sign', 'The pale bands around the axon are myelin. The signal skips from gap to gap between them, which makes it much faster.'], ['sign', 'Some axons are very long: this one runs from near Mom’s spine down her arm, and the ones that reach from the bottom of your spine to your toes can be about a meter long. Each is part of a single cell!'], ['sign', 'Between signals, the sodium-potassium pump uses ATP to keep sodium mostly outside and potassium mostly inside, ready for the next one.']]) },
+  tiles: { W: () => say([['sign', 'The nerve cell’s membrane, full of channels that let ions through when a signal comes. At the far end, a tiny gap separates it from a muscle fiber.']]), E: () => say([['sign', 'Myelin: pale, fatty wrapping around the axon. The signal skips between its gaps.']]), I: () => say([['sign', 'The tiny gap between this nerve cell and a muscle fiber. Chemical messengers drift across it.']]), O: () => say([['sign', 'The nerve cell’s nucleus, in the cell body.']]) },
+  ents: (f, add) => {
+    add({ id: 'messenger', x: 23, y: 4, spr: 'blob', pal: blobPal('#78f0c6', '#d7fff0'), float: true, talk: () => say([['res', 'I’m a chemical messenger! I wait at the end of the axon, then I float across the gap to the muscle fiber. Very important. Very small.']]) });
+    const bud = buddySym();
+    if (S.friends.Na && bud !== 'Na') add({ id: 'nerveNa', x: 24, y: 6, spr: 'blob', pal: blobPal(...FRIENDS.Na.pix), label: 'Na', name: FRIENDS.Na.name, talk: () => say([['Na', 'Every signal starts with ME rushing in! In! In! Then the pump sends me back out so I can do it again.']]) });
+    if (S.friends.K && bud !== 'K') add({ id: 'nerveK', x: 24, y: 8, spr: 'blob', pal: blobPal(...FRIENDS.K.pix), label: 'K', name: FRIENDS.K.name, talk: () => say([['K', 'And right after Sodium rushes in, I flow out. In, out, in, out: I told you I never stay still.']]) });
+  },
+  // the signal, flashing from gap to gap down the axon (none with Reduce motion)
+  fx: (c, t, cx, cy, ox, oy) => {
+    if (S.set.reduced) return;
+    const ph = (t % 2600) / 2600, k = Math.floor(ph * NERVE_NODES.length), a = 1 - (ph * NERVE_NODES.length - k);
+    const x = NERVE_NODES[k] * TS + 8 - cx + ox, y = 6 * TS + 8 - cy + oy;
+    c.fillStyle = `rgba(255,240,160,${(.35 * a).toFixed(2)})`; c.fillRect(x - 7, y - 7, 14, 14);
+    c.fillStyle = `rgba(255,250,210,${(.9 * a).toFixed(2)})`; c.fillRect(x - 2, y - 2, 4, 4); c.fillRect(x - 4, y - 1, 8, 2); c.fillRect(x - 1, y - 4, 2, 8);
+  },
+  onArrive: () => say([['sign', 'A big round cell body on the left, and a long, narrow axon stretching away to the right, wrapped in pale bands.'], ['bro', 'This is the nerve cell that tells Mom’s radio-button finger to press. Its cell body is up near her spine, and its axon runs all the way down her arm to a muscle.'], ['bro', 'The real axon is way longer than this. The Shrink Drive is skipping most of it.'], ['mom', 'I can feel you in there. No, I can’t. I’m imagining it.'], ['dad', 'Send a signal, Mom! Press the button!'], ['mom', 'Not while the Captain is inside it. Captain, follow the signal: from the cell body, down the axon, to the very end.']], () => updateObjective()),
+  objectives: f => { const o = []; if (!f.nerveOrderDone) o.push('Send a signal at the console (cell body, west).'); if (!f.nerveGapDone) o.push('Cross the gap at the far end of the axon (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
+  hints: f => !f.nerveOrderDone ? ['The signal console is in the cell body, on the left.', 'Sodium rushes in first, then potassium flows out to reset that patch; meanwhile the signal moves on.', 'Branches → sodium in → potassium out (reset) → meanwhile, on down the axon → messengers cross the gap.'] : !f.nerveGapDone ? ['Walk down the axon to the far end.', 'Look at the little dots in the gap.', 'Chemical messengers are released, cross the gap and land on the next cell.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to Sodium and Potassium at the end of the axon.', 'Walk left to the exit.'],
+});
+
 Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });
 Object.assign(LESSON_REVIEW, {
   life: ['<p>Carbon is in living and nonliving things: diamonds, graphite and carbon dioxide have it too. Being carbon doesn’t make something alive. Living things are made of cells, built from carbohydrates, lipids, proteins and nucleic acids, plus water and ions, all working together.</p>'],
@@ -6548,6 +6623,7 @@ function credits(done) {
   const p = openPanel(`<div class="eyebrow">Squish Cosmos</div><h2>Atom Underground</h2><div class="credits">
     <h3>Starring</h3><canvas class="cast" data-cast="crew" width="300" height="56" aria-hidden="true"></canvas><p>The Captain (that’s you)</p><p>Mom, on the radio</p><p>Dad, with his guitar</p><p>Bro, with the Shrink Drive</p><p>The Cuddle Fox</p><p>…and ${n} element friends</p>
     <h3>Villains</h3><canvas class="cast" data-cast="villains" width="300" height="22" aria-hidden="true"></canvas><p>Director Drab • Baron Von Smog • the Gloom Alliance: Fog, Static and Junk</p>
+    <h3>Where are they now?</h3><p>The Grayout Eraser: a tiny pink crumb under a conveyor belt in the Gray Factory</p><p>Director Drab: back at full size, very far away, in a gray room he painted himself</p><p>Baron Von Smog: back at full size, very far away, complaining about the clean air</p><p>Fog, Static and Junk: back at full size, very far away. Still defeated.</p>
     <h3>Your adventure</h3><p>${(+S.flags.steps || 0).toLocaleString()} steps • ${(m => m + (m === 1 ? ' minute' : ' minutes'))(Math.max(1, Math.round(S.playMs / 60000)))} • ${n} elements met • ${CAMP_TALKS.filter(c => S.flags[c.id]).length} campfire talks</p>
     <h3>Special thanks</h3><p>One earthworm, and one particular cell inside it</p><p>Bro’s one slide</p>
     <h3>Scientists on the Luminary cards</h3><p>${LUMS.map(l => esc(l.name)).join(' • ')}</p>
@@ -6598,7 +6674,7 @@ function homecoming() {
       const played = playRequest('ode');
       say([['dad', played ? 'Beethoven’s Ode to Joy. For the Captain.' : 'Music’s off, so I’ll hum it. Hmm-hmm-hmmm, hmm-hmm-hmmm…'],
       ['fox', 'The Cuddle Fox flops down in the flowers, very pleased with everybody.'],
-      ['bro', 'The Shrink Drive pad can take you back to anywhere we’ve been. And the expedition beacons at the Carbon Gate are online now: a plant cell, a bacterium, a red blood cell and a muscle fiber.'],
+      ['bro', 'The Shrink Drive pad can take you back to anywhere we’ve been. And the expedition beacons at the Carbon Gate are online now: a plant cell, a bacterium, a red blood cell, a muscle fiber and a nerve cell.'],
       ['mom', 'There are still elements out there to meet, Captain. All 118 of them. And a few Luminary cards you might have missed.']], () => updateObjective());
     });
   }, S.set.reduced ? 500 : 1200);
@@ -6828,6 +6904,11 @@ const CAMP_TALKS = [
     ['bro', 'It explains nothing about the guitar solos.'],
     ['mom', 'Calcium says go, and ATP pays for every pull. That’s every move you make, Captain.'],
     ['fox', '(The Cuddle Fox flexes. Nobody knows which muscles it is using.)']] },
+  { id: 'ct28', title: 'Pressing buttons', when: f => f.nerveArrive, lines: [
+    ['mom', 'Every time I press the radio button, a signal runs down a nerve cell just like that one.'],
+    ['bro', 'So technically, every hint you ever gave us started with sodium rushing in.'],
+    ['dad', 'And then potassium flowing out. I was paying attention.'],
+    ['fox', '(The Cuddle Fox’s ears twitch. Signal received.)']] },
 ];
 /* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
 function campTalk() {
@@ -6937,28 +7018,42 @@ function foxFind() {
 }
 
 /* ---------- defeated, not redeemed: after their fights, Drab's crate (in the factory's Lost and Found) and Smog's own
-   particle filter (in the refinery) grumble when you talk to them. They stay where the story left them, and they were
-   not invited to the party. ---------- */
+   particle filter (in the refinery) grumble when you talk to them. After the Gloom Machine, Bro sends the villains back
+   to full size, very far from the garden (act3.js), so from then on the crate and the filter are empty and grumpy letters
+   from far away turn up in them instead. They were not invited to the party. ---------- */
 const GRUMBLES = {
   crate: { first: 'A crate labeled “DEFINITELY NOT DIRECTOR DRAB,” shelved in the factory’s Lost and Found. It sighs.', who: 'drab', lines: [
     'This crate is empty. Move along. Nothing gray to see here.',
     'Is it… COLORFUL out there now? Disgusting. Wonderful. No. Disgusting.',
     'I am a crate. Crates have no opinions about name tags. None. Whatsoever.',
     'If you see the Grayout Eraser, tell it I said… nothing. Crates don’t talk.'],
-    party: 'I heard there was a party in Tag Square. With COLORS. And real NAME TAGS. I wasn’t invited. Good. Crates don’t dance.' },
+    party: 'I heard there was a party in Tag Square. With COLORS. And real NAME TAGS. I wasn’t invited. Good. Crates don’t dance.',
+    away: 'Drab’s old crate, labeled “DEFINITELY NOT DIRECTOR DRAB,” sits empty in the Lost and Found. Since Bro sent the villains far away, gray letters keep turning up inside it.', letters: [
+    'Dear Captain. I am at full size, very far away, in a gray room I painted myself. It is perfect. Do not visit.',
+    'Dear Captain. Someone sent me a postcard of Tag Town in COLOR. I have filed it under “Never.”',
+    'Dear Captain. I am being ordinary, quietly, as planned. It is going well. This letter is not a cry for help.',
+    'Dear Captain. If the Grayout Eraser ever rolls out from under that conveyor belt, tell it I said… nothing.'],
+    partyLetter: 'Dear Captain. I heard there was a party in Tag Town. With COLORS. I was not invited. Good. I would not have come.' },
   filter: { first: 'Smog’s own particle filter. It works perfectly. Something inside is coughing politely.', who: 'smog', lines: [
     'Mmmf! It’s so CLEAN in here. I hate it.',
     'Do you know how many particles this thing catches? ALL of MINE.',
     'I’d like to file a complaint about the air quality. It’s far too good.',
     'Fine! You win! Again! Now please stop visiting, it’s embarrassing.'],
+    away: 'Smog’s old particle filter, empty and spotless. Since Bro sent the villains far away, sooty notes keep turning up inside it.', letters: [
+    'Dear Captain. I am back at full size and the air here is TERRIBLY clean. Someone planted trees. On purpose.',
+    'Dear Captain. I tried to start a smoke club. Nobody came. They were all outside, breathing.',
+    'Dear Captain. I would like to file a complaint about the air quality. It is far too good. —B. v. S.',
+    'Dear Captain. Fine! You win! Again! Please stop reading my letters, it’s embarrassing.'],
+    partyLetter: 'Dear Captain. A party? With lanterns? Do you know how much smoke a lantern can… oh. Clean lanterns. Of course.',
     party: 'A party? With lanterns? Do you know how much smoke a lantern can… oh. Clean lanterns. Of course they are.' },
 };
 const GRUMBLE_I = { crate: 0, filter: 0 };
 const GRUMBLE_PARTY = {}; // after the party (party.js), each grumbles about it once per visit to the game
 function grumble(k) {
-  const G = GRUMBLES[k], party = S.flags.partyDone && !GRUMBLE_PARTY[k];
+  const G = GRUMBLES[k], party = S.flags.partyDone && !GRUMBLE_PARTY[k], away = !!S.flags.gloomDone; // after the Gloom Machine: letters
   if (party) GRUMBLE_PARTY[k] = true;
-  say([['sign', G.first], [G.who, party ? G.party : G.lines[GRUMBLE_I[k]++ % G.lines.length]]]);
+  const L = away ? G.letters : G.lines;
+  say([['sign', away ? G.away : G.first], [G.who, party ? (away ? G.partyLetter : G.party) : L[GRUMBLE_I[k]++ % L.length]]]);
 }
 /* after the homecoming, three of the first friends visit the recovered garden */
 const GARDEN_VISITORS = [
@@ -7063,11 +7158,27 @@ function buddyArrive() {
 /* ---------- the Captain's log: a few numbers about this game, at the top of the Journal ----------
    Steps are counted in flags.steps (capped well inside what a save allows). */
 function countStep() { S.flags.steps = Math.min(999999, (+S.flags.steps || 0) + 1); }
+function tripDone(id) { // the plant cell and bacterium by their steps, the three family trips by their badges
+  const f = S.flags;
+  return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : S.cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex' }[id]);
+}
+function expeditionsDone() { return ['plant', 'bact', 'blood', 'muscle', 'nerve'].filter(tripDone).length; }
+/* the Journal's goals after the story: what's done and what's left, at a glance (nothing here is a new reward) */
+function goalsHtml() {
+  const f = S.flags; if (!f.finaleDone) return '';
+  const fam = Object.keys(CATS), sims = SIMS.filter(s => S.cos.includes('sim-' + s.id)).length, quests = QUESTS.filter(q => qStage(q) === 3).length;
+  const G = [['Throw a party in Tag Town', +!!f.partyDone, 1, 'Talk to Mom at the station after the homecoming.'], ['Side quests', quests, QUESTS.length, 'Look for a “!” in Tag Town, the marsh and the membrane.'],
+    ['Expeditions', expeditionsDone(), 5, 'The beacons at the Carbon Gate.'], ['Hologram sims won', sims, SIMS.length, 'Ask Bro at the station.'],
+    ['Luminary cards', S.lums.length, LUMS.length, 'Scientists → tap a locked card for a clue.'], ['Element families complete', fam.filter(c => S.cos.includes('fam-' + c)).length, fam.length, 'Wild sparkles and the wish pool.'],
+    ['Elements met', Object.keys(S.friends).length, 118, 'Wild sparkles everywhere, and the wish pool.'], ['Campfire talks heard', CAMP_TALKS.filter(c => f[c.id]).length, CAMP_TALKS.length, 'Rest at a campfire.']];
+  const done = G.filter(([, a, b]) => a >= b).length;
+  return `<h3>Goals</h3><p class="tiny muted">${done} of ${G.length} complete. Everything after the story is optional.</p><ul class="plain goals">${G.map(([name, a, b, how]) => `<li class="${a >= b ? 'done' : ''}"><b>${a >= b ? '✓' : '○'} ${esc(name)}</b> <span class="muted">${b > 1 ? `${a} of ${b}` : a >= b ? 'done' : 'not yet'}${a >= b ? '' : ` • ${esc(how)}`}</span></li>`).join('')}</ul>`;
+}
 function logHtml() {
   const f = S.flags, mins = Math.round(S.playMs / 60000), met = Object.keys(S.friends).length, shiny = Object.values(S.friends).filter(x => x.shiny).length;
   const bosses = ['bossDone', 'drabDone', 'smogDone', 'gloomDone'].filter(k => f[k]).length, talks = CAMP_TALKS.filter(c => f[c.id]).length;
   const rows = [['Time played', mins < 60 ? `${mins} min` : `${Math.floor(mins / 60)} h ${mins % 60} min`], ['Steps walked', (+f.steps || 0).toLocaleString()], ['Elements met', `${met} of 118`],
-    ['Shiny friends', shiny], ['Villains beaten', `${bosses} of 4`], ['Campfire rests', +f.rests || 0], ['Campfire talks heard', `${talks} of ${CAMP_TALKS.length}`],
+    ['Shiny friends', shiny], ['Villains beaten', `${bosses} of 4`], ['Expeditions finished', `${expeditionsDone()} of 5`], ['Campfire rests', +f.rests || 0], ['Campfire talks heard', `${talks} of ${CAMP_TALKS.length}`],
     ['Wishes made', S.wishes || 0], ['Badges', S.cos.filter(c => BADGES[c]).length], ['Discovery Tokens', S.tokens]];
   return `<h3>Captain’s log</h3><dl class="caplog">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>`;
 }
@@ -7095,6 +7206,7 @@ const POSTCARDS = [
   { id: 'bact', need: 'bactArrive', map: 'bact', who: 'bro', note: 'Tiny, no nucleus, full of DNA. I’m putting it on a slide.' },
   { id: 'blood', need: 'bloodArrive', map: 'blood', who: 'dad', note: 'My blood, my cell, my guitar-string injury. Worth it.' },
   { id: 'muscle', need: 'muscleArrive', map: 'muscle', who: 'mom', note: 'Inside Dad’s arm. He wanted to play a song. We said no.' },
+  { id: 'nerve', need: 'nerveArrive', map: 'nerve', who: 'bro', note: 'The nerve cell that runs down Mom’s arm. She says she felt us. She did not.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];
 function postcardsHtml() {

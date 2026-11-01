@@ -309,7 +309,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      line and Mom's hints name all four beacons; the Cell explorer recovery message names the consoles that confirm it;
      panel titles keep clear of the close button on narrow phones.
 
-# November 2, night (next build)
+# November 2, night (build 2026-11-01-a7bcaac)
 
 103. **A new level: the Nerve Cell Expedition**, a fifth Carbon Gate beacon: the nerve cell that tells Mom's
      radio-button finger to press (its cell body near her spine, its axon down her arm to a muscle fiber; the Shrink
