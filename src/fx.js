@@ -188,6 +188,7 @@ function fxLight(c, t, theme, cx, cy, ox, oy) {
     const L = FX_GLOW[ch]; if (L) glow(x * TS + 8, y * TS + 8, L[0], L[1], L[2]);
   }
   ENTS.forEach(e => { if (!e.hidden && e.spr === 'spark') glow(e.x * TS + 8, e.y * TS + 8, e.event ? '255,210,63' : '200,255,240', 1.3, true, .24); });
+  partyGlows(glow);
   c.restore();
 }
 

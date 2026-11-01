@@ -57,7 +57,7 @@ const SOLID = new Set('#*%wHTFGscboxkfqKBd'.split(''));
 const SIGNS = {
   station: { '7,10': 'Station door. Not today, Captain: the trouble is inside matter.', '8,10': 'Station door. Not today, Captain: the trouble is inside matter.' },
   town: {
-    '4,5': 'NEON’S THEATER. Tonight: “A Noble Evening.” (Show canceled until further notice.)',
+    '4,5': () => S.flags.partyDone ? 'NEON’S THEATER. Every night: “A Noble Evening.” (Back by popular demand.)' : S.flags.partyAsk ? 'NEON’S THEATER. Tonight, in Tag Square: “A Noble Evening,” starring the Captain!' : 'NEON’S THEATER. Tonight: “A Noble Evening.” (Show canceled until further notice.)',
     '24,6': 'GRAYOUT CORP. OUTPOST. Keep out. Keep gray. Keep identical.',
     '14,16': 'Welcome to TAG TOWN. Everyone here wears a name tag. (Please wear your real one.)',
     '11,10': 'TAG SQUARE. Lost your name? Drab says you never had one. Drab is wrong.',

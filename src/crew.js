@@ -334,22 +334,23 @@ function drawPostcards(root) {
   $$('canvas[data-pc]', root).forEach(cv => {
     const c = POSTCARDS.find(x => x.id === cv.dataset.pc), M = MAPS[c.map]; if (!M) return;
     const g = areaRows(c.map, S.flags), H = g.length, W = g[0].length, cw = 12, ch = 7;
-    const A = AREAS[c.map], cx = Math.max(0, Math.min(W - cw, Math.round(W / 2 - cw / 2))), cy = Math.max(0, Math.min(H - ch, Math.round(H / 2 - ch / 2)));
+    const cx = c.at ? c.at[0] : Math.max(0, Math.min(W - cw, Math.round(W / 2 - cw / 2))), cy = c.at ? c.at[1] : Math.max(0, Math.min(H - ch, Math.round(H / 2 - ch / 2)));
     const lo = document.createElement('canvas'); lo.width = cw * TS; lo.height = ch * TS; const x = lo.getContext('2d');
     const keepG = GRID, keepW = MAPW, keepH = MAPH; GRID = g; MAPW = W; MAPH = H; // drawTile reads neighbours through cell()
     try { for (let y = 0; y < ch; y++) for (let xx = 0; xx < cw; xx++) drawTile(x, g[cy + y][cx + xx], cx + xx, cy + y, xx * TS, y * TS, M.theme, 0, cell(cx + xx, cy + y + 1)); }
     finally { GRID = keepG; MAPW = keepW; MAPH = keepH; }
     // the crew, posing on the open floor nearest the middle (fox, Captain, Dad side by side)
     const open = (xx, yy) => yy >= 0 && yy < ch && xx >= 0 && xx < cw && !SOLID.has(g[cy + yy][cx + xx]);
-    let spot = [5, 3], best = 1e9;
-    const bud = buddySym(), need = bud ? 2 : 1; // with a walking friend, room for one more on the right
-    for (let yy = 0; yy < ch; yy++) for (let xx = 1; xx < cw - need; xx++) if (open(xx - 1, yy) && open(xx, yy) && open(xx + 1, yy) && (!bud || open(xx + 2, yy))) { const d = Math.abs(xx - 5.5) + Math.abs(yy - 3) * 1.5; if (d < best) { best = d; spot = [xx, yy]; } }
+    let spot = c.spot || [5, 3], best = c.spot ? -1 : 1e9; // a postcard can fix where the crew stand
+    const bud = (s => s && !(c.guests && c.guests.includes(s)) ? s : null)(buddySym()), need = bud ? 2 : 1; // with a walking friend, room for one more on the right
+    if (!c.spot) for (let yy = 0; yy < ch; yy++) for (let xx = 1; xx < cw - need; xx++) if (open(xx - 1, yy) && open(xx, yy) && open(xx + 1, yy) && (!bud || open(xx + 2, yy))) { const d = Math.abs(xx - 5.5) + Math.abs(yy - 3) * 1.5; if (d < best) { best = d; spot = [xx, yy]; } }
     const px = spot[0] * TS, py = spot[1] * TS;
     if (S.style === 'rockstar') { drawSprite(x, SPR.personDown, px, py, capPal(), false); x.fillStyle = '#ff7fbf'; x.fillRect(px + 2, py + 5, 2, 3); x.fillRect(px + 12, py + 5, 2, 3); fxCrew(x, 'cap', 'down', px, py, false); }
     else { const [m, l] = CAPTAIN_COLORS[S.color] || CAPTAIN_COLORS.pink; drawSprite(x, SPR.blob, px, py + 2, blobPal(m, l), false); x.fillStyle = '#ffffff'; x.fillRect(px + 4, py + 1, 8, 2); }
     drawSprite(x, SPR.personDown, px + 16, py, PALS.dad, false); fxCrew(x, 'dad', 'down', px + 16, py, false);
     drawSprite(x, SPR.fox, px - 15, py + 4, PALS.fox, false);
     if (bud) { const F = FRIENDS[bud]; drawSprite(x, SPR.blob, px + 32, py + 2, blobPal(...(F ? F.pix : catPix(bud))), false); fxFamily(x, bud, px + 32, py + 2); }
+    if (c.extra) c.extra(x, cx, cy, px, py); // anything else in the picture (party.js: the guests)
     const o = cv.getContext('2d'); o.imageSmoothingEnabled = false; o.drawImage(lo, 0, 0, cv.width, cv.height);
   });
 }

@@ -43,7 +43,7 @@ function buildEnts() {
   ENTS = [];
   const add = e => ENTS.push(Object.assign({ solid: true, bob: 0 }, e));
   if (map === 'station') {
-    add({ id: 'mom', x: 3, y: 5, spr: 'person', pal: PALS.mom, dir: 'down', name: 'Mom', talk: talkMomStation });
+    add({ id: 'mom', x: 3, y: 5, spr: 'person', pal: PALS.mom, dir: 'down', name: 'Mom', talk: talkMomStation, mark: () => f.homeSeen && !f.partyAsk });
     add({ id: 'bro', x: 12, y: 5, spr: 'person', pal: PALS.bro, dir: 'down', name: 'Bro', talk: talkBro, mark: () => f.intro && !f.stardust });
     add({ id: 'dad', x: 10, y: 9, spr: 'person', pal: PALS.dad, dir: 'left', name: 'Dad', talk: talkDadStation });
     add({ id: 'fox', x: 4, y: 9, spr: 'fox', pal: PALS.fox, name: 'Cuddle Fox', talk: foxFind, mark: () => f.finaleDone && !f.foxSlide });
@@ -63,6 +63,7 @@ function buildEnts() {
   if (A && A.ents) A.ents(f, add);
   crewEnts(map, f, add);
   questEnts(map, f, add);
+  partyEnts(map, f, add);
 }
 /* a pixel squish for any element, in its friend colors if it has them */
 function elBlob(sym) { const F = FRIENDS[sym]; return blobPal(...(F ? F.pix : catPix(sym))); }
@@ -173,9 +174,11 @@ function render(t) {
   FOL.forEach(fo => actors.push({ y: fo.fy, draw: () => drawFollower(fo, t) }));
   actors.push({ y: P.fy, draw: () => drawPlayer(t) });
   actors.sort((a, b) => a.y - b.y).forEach(a => a.draw());
+  fxParty(lctx, t, cx, cy, ox, oy); // bunting, lanterns and confetti after the ending (party.js)
   fxIdle(lctx, t, cx, cy, ox, oy);
   fxParticles(lctx, t, theme, cx, cy, ox, oy);
   fxLight(lctx, t, theme, cx, cy, ox, oy);
+  partyFlash(lctx, t);
   // upscale
   dctx.imageSmoothingEnabled = false;
   dctx.clearRect(0, 0, DC.width, DC.height);
@@ -185,7 +188,7 @@ function render(t) {
 function scr(x, y) { return [(x - CAM.x + CAM.ox) * CAM.scale, (y - CAM.y + CAM.oy) * CAM.scale]; }
 function drawPlayer(t) {
   const x = Math.round(P.fx - CAM.x + CAM.ox), y = Math.round(P.fy - CAM.y + CAM.oy);
-  const bob = P.moving ? (P.frame ? -1 : 0) : 0;
+  const bob = (P.moving ? (P.frame ? -1 : 0) : 0) - partyHop(t, 0);
   if (S.style === 'rockstar') {
     const rows = P.dir === 'up' ? SPR.personUp : P.dir === 'down' ? SPR.personDown : SPR.personSide;
     drawSprite(lctx, fxWalk(rows, fxPose()), x, y + bob, capPal(), P.dir === 'left');
@@ -200,13 +203,14 @@ function drawPlayer(t) {
   drawOutfit(x, y, bob);
 }
 function drawFollower(fo, t) {
-  const x = Math.round(fo.fx - CAM.x + CAM.ox), y = Math.round(fo.fy - CAM.y + CAM.oy);
+  if (fo.kind === 'buddy' && partyCrewHere() && PARTY_GUESTS.some(g => g.k === fo.sym)) return; // a walking friend who is a party guest joins the crowd
+  const x = Math.round(fo.fx - CAM.x + CAM.ox), y = Math.round(fo.fy - CAM.y + CAM.oy) - partyHop(t, fo.kind === 'fox' ? 2 : fo.kind === 'dad' ? 1 : 3);
   if (fo.kind === 'buddy') { const F = FRIENDS[fo.sym], dy = 2 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 260 + 1))); drawSprite(lctx, SPR.blob, x, y + dy, blobPal(...(F ? F.pix : catPix(fo.sym))), false); fxFamily(lctx, fo.sym, x, y + dy); if (S.friends[fo.sym] && S.friends[fo.sym].shiny) fxTwinkle(lctx, x, y + dy, t); return; }
-  if (fo.kind === 'fox') drawSprite(lctx, SPR.fox, x, y + 3 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 200))), PALS.fox, fo.fx > P.fx);
+  if (fo.kind === 'fox') { const fy = y + 3 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 200))); drawSprite(lctx, SPR.fox, x, fy, PALS.fox, fo.fx > P.fx); if (partyCrewHere()) partyHat(lctx, x, fy); }
   else { const dir = fo.fx < P.fx - 4 ? 'right' : fo.fx > P.fx + 4 ? 'left' : fo.fy > P.fy ? 'up' : 'down', flip = dir === 'left'; drawSprite(lctx, dir === 'right' || dir === 'left' ? SPR.personSide : dir === 'up' ? SPR.personUp : SPR.personDown, x, y, PALS.dad, flip); fxCrew(lctx, 'dad', dir, x, y, flip); }
 }
 function drawEnt(e, t) {
-  const x = e.x * TS - CAM.x + CAM.ox, y = e.y * TS - CAM.y + CAM.oy;
+  const x = e.x * TS - CAM.x + CAM.ox, y = e.y * TS - CAM.y + CAM.oy - (e.dance ? partyHop(t, e.x * .7 + e.y * 1.3) : 0);
   if (e.spr === 'person') { const rows = e.dir === 'up' ? SPR.personUp : e.dir === 'down' ? SPR.personDown : SPR.personSide; drawSprite(lctx, rows, x, y, e.pal, e.dir === 'left'); fxCrew(lctx, e.id, e.dir, x, y, e.dir === 'left'); }
   else if (e.spr === 'fox') drawSprite(lctx, SPR.fox, x, y + 3, e.pal, false);
   else if (e.spr === 'blob') {
@@ -272,7 +276,9 @@ function loop(t) {
 function objectives() {
   const f = S.flags, o = [];
   const A = AREAS[S.pos.map]; if (A && A.objectives) return A.objectives(f);
+  const po = partyObjective(f); if (po) return po;
   if (S.pos.map === 'station') {
+    if (f.partyAsk && !f.partyDone) return ['Tag Town is throwing you a party! Step on the pad and pick Tag Town.'];
     if (f.finaleDone) { const sq = QUESTS.filter(q => (+f[q.flag] || 0) < 3).length; return ['Garden saved! Step on the pad to travel.', `Optional: expeditions${sq ? `, side quests (${sq} left)` : ''}, all 118 elements.`]; }
     if (!f.stardust) o.push('Talk to Bro at the engineering console.');
     else if (!f.hydrogen) o.push('Say hi to the tiny squish near Bro.');
@@ -340,7 +346,7 @@ function stationIntro() {
 }
 function introEnd() { return [['bro', 'Good news: I built a Shrink Drive. Bad news: I’ve only tested it on a sandwich. Come talk to me when you’re ready.']]; }
 function introDone() { S.flags.intro = true; saveGame(); updateObjective(); }
-function talkMomStation() { if (S.flags.finaleDone) return say([['mom', crewAfter('mom')]]); say([['mom', S.flags.hydrogen ? 'Mission Control is ready. I’ll be on the radio the whole time. Tap the radio button if you want help.' : 'Your brother’s been waiting all morning to show you that Shrink Drive.']]); }
+function talkMomStation() { if (S.flags.homeSeen && !S.flags.partyAsk) return partyInvite(); if (S.flags.finaleDone) return say([['mom', crewAfter('mom')]]); say([['mom', S.flags.hydrogen ? 'Mission Control is ready. I’ll be on the radio the whole time. Tap the radio button if you want help.' : 'Your brother’s been waiting all morning to show you that Shrink Drive.']]); }
 function talkBro() {
   const f = S.flags;
   if (!f.intro) return stationIntro();

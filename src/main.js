@@ -97,7 +97,7 @@ function newPlayer() {
 function startGame() {
   ACT_GEN++; VIEW_GEN++;
   $('#title').hidden = true;
-  foxSeek = null; for (const k in HINTSTEP) delete HINTSTEP[k]; // don't carry the last player's fox chase or hint level over
+  foxSeek = null; for (const k in HINTSTEP) delete HINTSTEP[k]; Object.assign(PARTY, { here: false, dance: 0, flash: 0 }); // don't carry the last player's fox chase or hint level over
   applySettings(); ac();
   loadMap(S.pos.map, S.pos.x, S.pos.y, S.pos.dir);
   repairState();

@@ -93,7 +93,9 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   const pcs = await ev(() => [...document.querySelectorAll('#panel .pc canvas')].map(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let lit = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) lit++; return c.dataset.pc + ':' + (lit > c.width * c.height * .9 ? 'drawn' : 'empty'); }).join());
   check(pcs === 'town:drawn,factory:drawn,marsh:drawn,core:drawn,plant:drawn,bact:drawn' + (await ev(() => __au.S.flags.homeSeen) ? ',home:drawn' : ''), `Journal postcards after the whole campaign: ${pcs}`);
   await ev(() => __au.closePanel(true));
-  check(await t.use(3, 5), 'walked to Mom'); const mom = await heard(); await t.talkThrough();
+  check(await t.use(3, 5), 'walked to Mom'); const invite = await heard(); await t.talkThrough();
+  check(invite.length && /message just came in/.test(invite[0][1]), 'after the homecoming, Mom’s first word is the party invitation (tests/party.js plays it)');
+  check(await t.use(3, 5), 'walked to Mom again'); const mom = await heard(); await t.talkThrough();
   check(mom.length && /garden’s greener|radio on|still in your Dex|hologram sims/.test(mom[0][1]), `Mom has something new to say after the ending (“${(mom[0] || [])[1]}”)`);
   check(await ev(() => ENTS.find(e => e.id === 'fox').mark()), 'after the ending the Cuddle Fox has a “!”');
   check(await t.use(4, 9), 'walked to the Cuddle Fox'); const dig = await heard(); await t.talkThrough(); await t.closeCards(); await p.waitForTimeout(300);

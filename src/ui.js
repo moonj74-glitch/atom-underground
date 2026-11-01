@@ -43,9 +43,9 @@ const VILLAINS = {
 function whoName(who) {
   const [k, mod] = who.split(':');
   if (k === 'cap') return 'Captain ' + S.name;
-  if (k === 'mom') return S.pos.map === 'town' ? 'Mom • radio' : 'Mom';
+  if (k === 'mom') return S.pos.map === 'town' && !partyCrewHere() ? 'Mom • radio' : 'Mom';
   if (k === 'dad') return 'Dad';
-  if (k === 'bro') return S.pos.map === 'town' ? 'Bro • radio' : 'Bro';
+  if (k === 'bro') return S.pos.map === 'town' && !partyCrewHere() ? 'Bro • radio' : 'Bro';
   if (k === 'fox') return 'Cuddle Fox';
   if (k === 'drab') return 'Director Drab';
   if (k === 'res') return mod ? `Resident (tag: “${mod}”)` : 'Resident';
