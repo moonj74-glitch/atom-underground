@@ -220,7 +220,16 @@ function drawTile(ctx, ch, tx, ty, px, py, theme, t, below) {
       }
       break;
     }
-    case 'w': { R('#244f93', 0, 0, 16, 16); const o = (t / 300 | 0) % 4; R('#3a73c4', (o * 4 + (h * 8 | 0)) % 14, 4, 3, 1); R('#3a73c4', (o * 3 + 6) % 14, 11, 3, 1); break; }
+    case 'w': if (theme === 'pond') { // pond water around the paramecium, with its cilia waving out into it
+        R('#2c5f72', 0, 0, 16, 16); const o = (t / 300 | 0) % 4; R('#3a7a8c', (o * 4 + (h * 8 | 0)) % 14, 6, 3, 1);
+        const wall = (dx, dy) => cell(tx + dx, ty + dy) === 'W' || cell(tx + dx, ty + dy) === 'l', ph = k => S.set.reduced ? 0 : Math.round(Math.sin(t / 160 - (tx + ty) * .8 - k * .7) * 1.5);
+        for (let k = 0; k < 4; k++) { const p = 2 + k * 4, w = ph(k); // each hair: a root on the cell, and a tip that sways
+          if (wall(0, -1)) { R('#bfeee4', p, 0, 1, 3); R('#e8fffa', p + w, 3, 1, 2); }
+          if (wall(0, 1)) { R('#bfeee4', p, 13, 1, 3); R('#e8fffa', p + w, 11, 1, 2); }
+          if (wall(-1, 0)) { R('#bfeee4', 0, p, 3, 1); R('#e8fffa', 3, p + w, 2, 1); }
+          if (wall(1, 0)) { R('#bfeee4', 13, p, 3, 1); R('#e8fffa', 11, p + w, 2, 1); } }
+        break;
+      } { R('#244f93', 0, 0, 16, 16); const o = (t / 300 | 0) % 4; R('#3a73c4', (o * 4 + (h * 8 | 0)) % 14, 4, 3, 1); R('#3a73c4', (o * 3 + 6) % 14, 11, 3, 1); break; }
     case '=': R('#7a4f2e', 0, 0, 16, 16); for (let i = 0; i < 4; i++) R('#5a3a20', 0, i * 4 + 3, 16, 1); R('#244f93', 0, 0, 1, 16); R('#244f93', 15, 0, 1, 16); break;
     case 'H': {
       const theater = theme === 'under' && ty <= 4 && tx >= 3 && tx <= 8;

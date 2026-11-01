@@ -149,8 +149,8 @@ const CAMP_TALKS = [
     ['dad', 'So the bread is my cousin?'],
     ['bro', 'A very, very distant cousin. And mostly flour.'],
     ['fox', '(The Cuddle Fox is pretending it didn’t eat the crust.)']] },
-  { id: 'ct31', title: 'The rain barrel', when: f => f.pondArrive, lines: [
-    ['dad', 'I put a lid on the rain barrel. Pamela deserves some privacy.'],
+  { id: 'ct31', title: 'The rain barrel', when: (f, s = S) => s.cos.includes('pondex'), lines: [ // once the paramecium trip is finished
+    ['dad', 'I named our paramecium Pamela. And I put a lid on the rain barrel. Pamela deserves some privacy.'],
     ['bro', 'Dad, there are probably thousands of paramecia in there.'],
     ['dad', 'Then they ALL deserve privacy.'],
     ['mom', 'Water seeps into them all day, and they pump it out all day. That’s dedication.'],
@@ -461,8 +461,8 @@ const POSTCARDS = [
   { id: 'cheek', need: 'cheekArrive', map: 'cheek', who: 'bro', note: 'My cheek, on a slide. Working title: “CELLS: they’re also small.”' },
   { id: 'nerve', need: 'nerveArrive', map: 'nerve', who: 'bro', note: 'The nerve cell that runs down Mom’s arm. She says she felt us. She did not.' },
   { id: 'yeast', need: 'yeastArrive', map: 'yeast', who: 'mom', at: [14, 3], note: 'From my bread dough: one yeast cell, budding. Dad keeps asking if the bread is ready.' },
-  { id: 'pond', need: 'pondArrive', map: 'pond', who: 'dad', note: 'From my rain barrel. I named it Pamela. Bro says you can’t name a paramecium. I did anyway.' },
-  { id: 'skin', need: 'skinArrive', map: 'skin', who: 'bro', note: 'The Captain’s skin, layer by layer. The family collage is finally complete.' },
+  { id: 'pond', need: 'pondArrive', map: 'pond', who: 'dad', at: [13, 0], note: 'From my rain barrel. I named it Pamela. Bro says you can’t name a paramecium. I did anyway.' },
+  { id: 'skin', need: 'skinArrive', map: 'skin', who: 'bro', at: [8, 1], note: 'The Captain’s skin, layer by layer: flat on top, round at the bottom, and very well protected.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];
 function postcardsHtml() {
@@ -515,6 +515,6 @@ MAPS.station.fx = (c, t, cx, cy, ox, oy) => {
     if (T.pic === 'slide') { R('#8a8aa0', 1, 1, 6, 1); R('#b0b0c0', 1, 3, 5, 1); R('#b0b0c0', 1, 5, 4, 1); }
     if (T.pic === 'party') { R('#3a2a55', 0, 0, 8, 7); [['#ff6a2e', 3, 1], ['#5fd0ff', 1, 3], ['#9b6bff', 5, 3], ['#9fd640', 2, 5], ['#ff5d6c', 6, 5]].forEach(([col, a, b]) => R(col, a, b, 2, 2)); R('#ffd23f', 0, 0, 8, 1); }
     if (T.pic === 'cheek') { R('#c8d4ff', 1, 1, 6, 5); R('#2a3a9a', 3, 2, 2, 2); }
-    if (T.pic === 'family') { [['#d8384e', 0, 1], ['#e8a0ac', 4, 1], ['#7a70c0', 0, 4], ['#5a6aa8', 4, 4]].forEach(([col, a, b]) => R(col, a, b, 3, 2)); }
+    if (T.pic === 'family') { [['#d8384e', 0, 1], ['#e8a0ac', 4, 1], ['#7a70c0', 0, 4], ['#5a6aa8', 4, 4]].forEach(([col, a, b]) => R(col, a, b, 3, 2)); if (S.cos.includes('skinex')) R('#f0b8a8', 2, 3, 3, 1); } // the Captain's skin joins the collage
   });
 };

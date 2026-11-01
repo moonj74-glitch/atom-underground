@@ -24,7 +24,7 @@ Object.assign(THEMES, {
   garden: { floor: '#2c3266', floor2: '#343b78', wall: '#141838', wallFace: '#232a5c', line: '#3e4688' },
   gate: { floor: '#3a3a48', floor2: '#424252', wall: '#121218', wallFace: '#2a2a36', line: '#5a5a70' },
 });
-'mZXprvyORnaL~CVDtWQheiMYJNEIUASz12349'.split('').forEach(ch => SOLID.add(ch));
+'mZXprvyORnaL~CVDtWQheiMYJNEIUASz123459l'.split('').forEach(ch => SOLID.add(ch));
 /* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
 const CELLISH = ['cell', 'nucleus', 'mito'];
 /* an organelle tile that joins its neighbours of the same kind into one body: rounded outer corners and a membrane on
@@ -41,7 +41,12 @@ function organelle(R, ch, tx, ty, col) {
 }
 function skinCell(R, ch, tx, ty, col, nuc, keratin) {
   const T = THEMES.skin; R(hash(tx, ty) < .5 ? T.floor : T.floor2, 0, 0, 16, 16);
-  const b = organelle(R, ch, tx, ty, col), cx = b.r ? 16 : 0, cy = b.d ? 16 : 0;
+  const O = (dx, dy) => cell(tx + dx, ty + dy) === ch, u = O(0, -1), d = O(0, 1), l = O(-1, 0), r = O(1, 0), flat = keratin ? 3 : 0; // cells on their way up are flatter
+  const b = { l, r, u, d, x0: l ? 0 : 1, x1: r ? 16 : 15, y0: u ? 0 : 2 + flat, y1: d ? 16 : 14 - flat }, cx = r ? 16 : 0, cy = d ? 16 : 0;
+  R(col[0], b.x0, b.y0 + 1, b.x1 - b.x0, b.y1 - b.y0 - 2); R(col[0], b.x0 + (l ? 0 : 1), b.y0, b.x1 - b.x0 - (l ? 0 : 1) - (r ? 0 : 1), b.y1 - b.y0);
+  if (!u) R(col[2], b.x0 + (l ? 0 : 1), b.y0, b.x1 - b.x0 - (l ? 0 : 1) - (r ? 0 : 1), 1); if (!d) R(col[2], b.x0 + (l ? 0 : 1), b.y1 - 1, b.x1 - b.x0 - (l ? 0 : 1) - (r ? 0 : 1), 1);
+  if (!l) R(col[2], b.x0, b.y0 + 1, 1, b.y1 - b.y0 - 2); if (!r) R(col[2], b.x1 - 1, b.y0 + 1, 1, b.y1 - b.y0 - 2);
+  if (!u && !l) R(col[1], b.x0 + 2, b.y0 + 1, 3, 1); // a highlight
   const box = (x0, y0, x1, y1, cl) => { x0 = Math.max(x0, b.l ? 0 : b.x0 + 1); y0 = Math.max(y0, b.u ? 0 : b.y0 + 1); x1 = Math.min(x1, b.r ? 16 : b.x1 - 1); y1 = Math.min(y1, b.d ? 16 : b.y1 - 1); if (x1 > x0 && y1 > y0) R(cl, x0, y0, x1 - x0, y1 - y0); }; // clipped to the cell, seamless across its own tiles
   if (keratin) for (let i = 0; i < 3; i++) box(2 + i * 5, 3 + i * 3, 6 + i * 5, 4 + i * 3, 'rgba(160,90,80,.45)');
   box(cx - 6, cy - 4, cx + 6, cy + 5, nuc); box(cx - 4, cy - 2, cx + 1, cy, 'rgba(255,255,255,.25)'); // the nucleus
@@ -76,16 +81,7 @@ const TILE_EXT = {
   'V': (c, R, floor) => { floor(); R('#5b514b', 6, 6, 4, 10); R(S.flags.smogDone ? '#4ac87a' : '#c0182a', 2, 2, 12, 4); R('#2a221e', 7, 3, 2, 2); },
   't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
   'W': (c, R, floor, h, t, th, tx, ty) => {
-    if (th === 'pond') { // the outer layer, fringed with cilia (only on the side facing the open cell) that beat in waves along it (still with Reduce motion)
-      R('#7ac4b8', 0, 0, 16, 16); R('#a0e0d4', 0, 0, 16, 2); R('#5a9a90', 0, 14, 16, 2);
-      const open = (dx, dy) => { const ch = cell(tx + dx, ty + dy); return !!ch && ch !== '>' && !SOLID.has(ch); }, ph = k => S.set.reduced ? 0 : Math.round(Math.sin(t / 160 - (tx + ty) * .8 - k * .7) * 1.4);
-      for (let k = 0; k < 4; k++) { const p = 2 + k * 4, w = ph(k);
-        if (open(0, 1)) { R('#bfeee4', p, 12, 1, 2); R('#e8fffa', p + w, 14, 1, 2); } // each hair: a fixed root and a tip that sways
-        if (open(0, -1)) { R('#bfeee4', p, 2, 1, 2); R('#e8fffa', p + w, 0, 1, 2); }
-        if (open(1, 0)) { R('#bfeee4', 12, p, 2, 1); R('#e8fffa', 14, p + w, 2, 1); }
-        if (open(-1, 0)) { R('#bfeee4', 2, p, 2, 1); R('#e8fffa', 0, p + w, 2, 1); } }
-      return;
-    }
+    if (th === 'pond') { R('#7ac4b8', 0, 0, 16, 16); R('#a0e0d4', 0, 0, 16, 2); R('#5a9a90', 0, 14, 16, 2); return; } // the outer layer (its cilia are drawn out in the water)
     if (th === 'yeast') { // a thick wall, with a ring-shaped bud scar here and there (not on the bud)
       R('#d0a650', 0, 0, 16, 16); R('#ecc878', 0, 0, 16, 3); R('#a87a30', 0, 13, 16, 3); R('#f8e0a0', (h * 12 | 0), 1, 3, 1);
       if (h > .78 && !yeastBudWall(tx, ty)) { const x = 3 + (h * 50 | 0) % 8; R('#8a5e22', x + 1, 5, 3, 1); R('#8a5e22', x + 1, 9, 3, 1); R('#8a5e22', x, 6, 1, 3); R('#8a5e22', x + 4, 6, 1, 3); }
@@ -123,12 +119,22 @@ const TILE_EXT = {
   '3': (c, R, floor, h, t, th, tx, ty) => skinCell(R, '3', tx, ty, ['#d8907e', '#f0b8a8', '#9a5a50'], '#5a3a8a', false),
   // a melanocyte: dark, with long arms reaching out to the cells around it
   '4': (c, R, floor, h, t, th, tx, ty) => {
-    floor(); const b = organelle(R, '4', tx, ty, ['#6a4a3a', '#9a7a62', '#3a2418']);
-    if (!b.u) R('#6a4a3a', 7, 0, 2, 2); if (!b.d) R('#6a4a3a', 7, 14, 2, 2); if (!b.l) R('#6a4a3a', 0, 7, 2, 2); if (!b.r) R('#6a4a3a', 14, 7, 2, 2);
-    for (let i = 0; i < 4; i++) { const k = hash(tx * 5 + i, ty * 9 + i); R('#2a1810', 3 + (k * 97 | 0) % 9, 3 + (k * 53 | 0) % 9, 2, 2); }
+    floor(); const O = (dx, dy) => cell(tx + dx, ty + dy) === '4', cx = O(1, 0) ? 16 : 0, cy = O(0, 1) ? 16 : 0, sx = cx ? -1 : 1, sy = cy ? -1 : 1;
+    for (let i = 0; i < 8; i++) { R('#5a3a2a', cx - sx * (i * 2 + 2) - (sx < 0 ? 2 : 0), cy - sy * (i * 2 + 2) - (sy < 0 ? 2 : 0), 2, 2); } // a long arm out to the corner
+    R('#5a3a2a', cx ? 0 : 2, cy ? 10 : 4, 14, 2); R('#5a3a2a', cx ? 10 : 4, cy ? 0 : 2, 2, 14); // and two more along the sides
+    R('#6a4a3a', cx ? 8 : 0, cy ? 8 : 0, 8, 8); R('#3a2418', cx ? 8 : 7, cy ? 8 : 0, 1, 8); R('#3a2418', cx ? 8 : 0, cy ? 8 : 7, 8, 1); // the cell body, round the middle
+    R('#9a7a62', cx ? 9 : 2, cy ? 9 : 2, 2, 1); for (let i = 0; i < 3; i++) { const k = hash(tx * 5 + i, ty * 9 + i); R('#2a1810', (cx ? 8 : 1) + (k * 97 | 0) % 6, (cy ? 8 : 1) + (k * 53 | 0) % 6, 2, 2); } // melanin
   },
+  // the skin carrying on past the edge of the map (each band in its own layer's colors)
+  '5': (c, R, floor, h, t, th, tx, ty) => { R(ty < 5 ? '#d8a898' : ty < 9 ? '#c88878' : '#b87868', 0, 0, 16, 16); R('rgba(255,255,255,.12)', 0, (ty * 5) % 12 + 2, 16, 1); R('rgba(0,0,0,.12)', tx ? 0 : 14, 0, 2, 16); },
   // the bottom of the outer layer, with the dermis below it
   '9': (c, R, floor, h, t, th, tx, ty) => { R('#c86878', 0, 0, 16, 16); R('#e09098', 0, (tx % 2) ? 1 : 2, 16, 2); R('#a84858', 0, 9, 16, 1); if (h > .55) R('#d83848', 3 + (h * 50 | 0) % 9, 12, 4, 2); },
+  // the oral groove: a funnel in the paramecium's side, lined with cilia that sweep food in
+  'l': (c, R, floor, h, t, th, tx, ty) => {
+    R('#7ac4b8', 0, 0, 16, 16); const left = cell(tx - 1, ty) !== 'l', k = S.set.reduced ? 0 : Math.round(Math.sin(t / 160 + tx) * 1.2);
+    for (let y = 0; y < 16; y++) { const d = Math.round((16 - y) * .55); R('#3e7c78', left ? 16 - d : 0, y, d, 1); } // the funnel narrows toward the inside
+    for (let i = 0; i < 4; i++) R('#e8fffa', left ? 13 - i * 2 + k : 2 + i * 2 + k, 4 + i * 3, 1, 2);
+  },
   // a contractile vacuole: water gathers in its star-shaped canals, the middle swells, then it squeezes empty
   'A': (c, R, floor, h, t) => {
     floor(); const p = S.set.reduced ? .6 : ((t / 2600 + h) % 1), fill = p < .85 ? p / .85 : 0, r = 1 + Math.round(fill * 5), canal = fill < .5 ? .8 : .8 - (fill - .5);

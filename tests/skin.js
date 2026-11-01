@@ -24,7 +24,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await t.panelClick('[data-k=skin]'); await t.waitMode('dialog', 9000);
   const arrive = await heard();
   const where = await t.where(), d0 = await disk();
-  check(where.map === 'skin' && d0.flags.skinArrive === true && arrive.some(l => /^bro\|.*except the Captain’s/.test(l)) && arrive.some(l => /^mom\|.*back of the Captain’s hand/.test(l)), 'the Shrink Drive arrives in the Captain’s own skin (Bro: the family tour missed someone); saved');
+  check(where.map === 'skin' && d0.flags.skinArrive === true && arrive.some(l => /^bro\|.*(except the Captain’s|the Captain’s turn)/.test(l)) && arrive.some(l => /^mom\|.*back of the Captain’s hand/.test(l)), 'the Shrink Drive arrives in the Captain’s own skin (Bro: the Captain’s turn); saved');
   check(/console/.test(await p.textContent('#objective')), 'objective: ' + await p.textContent('#objective'));
   check(!talkBefore && await ev(() => !CAMP_TALKS.find(c => c.id === 'ct32').when(__au.S.flags)), 'the “Sunscreen” campfire talk waits for the finished trip');
   await t.shot('skin-arrive');
@@ -50,7 +50,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await p.click('#panel .opt:has-text("umbrella")'); await p.waitForTimeout(1700);
   const done = await heard(); await t.closeCards();
   const d2 = await disk();
-  check(d2.flags.skinSunDone === true && d2.cos.includes('skinex') && d2.tokens === tok0 + 15 && done.some(l => /^mom\|Expedition complete/.test(l)) && done.some(l => /^bro\|.*family collage/.test(l)), `answered: saved with the badge in the same save (${d2.tokens} tokens); Bro: the Captain’s on the family collage now`);
+  check(d2.flags.skinSunDone === true && d2.cos.includes('skinex') && d2.tokens === tok0 + 15 && done.some(l => /^mom\|Expedition complete/.test(l)) && done.some(l => /^bro\|.*family collage/.test(l)) && done.some(l => /^bro\|.*Finish the family trips/.test(l)) === !d2.cos.includes('familytour'), `answered: saved with the badge in the same save (${d2.tokens} tokens); Bro on the family collage, true to whether the family tour is done`);
   check(await ev(() => CAMP_TALKS.find(c => c.id === 'ct32').when(__au.S.flags, __au.S)), 'now the “Sunscreen” campfire talk opens up');
 
   // ---- the rest of the skin
@@ -62,7 +62,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   check(mg.length && /umbrella/.test(mg[0]), 'a melanin granule: “I’m a tiny umbrella”');
   check(await t.use(20, 5), 'walked to Sulfur'); const s5 = await heard();
   check(s5.length && /^S\|.*keratin/i.test(s5[0]), 'Sulfur: keratin gets some of its toughness from bonds between sulfur atoms');
-  check(await ev(() => '12349'.split('').every(ch => typeof AREAS.skin.tiles[ch] === 'function')), 'the flat cells, the cells on their way up, the bottom layer, the melanocyte and the base each have a line');
+  check(await ev(() => '123459'.split('').every(ch => typeof AREAS.skin.tiles[ch] === 'function')), 'the flat cells, the cells on their way up, the bottom layer, the melanocyte and the base each have a line');
   check(await ev(e0 => JSON.stringify(EXPLORER) === e0, explorer0), 'the Cell explorer badge rules are unchanged');
   // the family collage on the station's trophy wall adds the Captain once this trip is done
   const wall = await ev(() => { const keep = __au.S.cos.slice(); if (!__au.S.cos.includes('familytour')) __au.S.cos.push('familytour'); const a = SIGNS.station['9,0'](); __au.S.cos = __au.S.cos.filter(c => c !== 'skinex'); const b = SIGNS.station['9,0'](); __au.S.cos = keep; return { a, b }; });

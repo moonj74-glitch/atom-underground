@@ -28,7 +28,11 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   const where = await t.where(), d0 = await disk();
   check(where.map === 'pond' && d0.flags.pondArrive === true && arrive.some(l => /^dad\|.*rain barrel/.test(l)) && arrive.some(l => /^bro\|.*protist/.test(l)), 'the Shrink Drive arrives in a paramecium from Dad’s rain barrel (Dad and Bro explain); saved');
   check(/board/.test(await p.textContent('#objective')), 'objective: ' + await p.textContent('#objective'));
-  check(!talkBefore && await ev(() => CAMP_TALKS.find(c => c.id === 'ct31').when(__au.S.flags)), 'a campfire talk, “The rain barrel”, opens up once the expedition is reached');
+  check(!talkBefore && await ev(() => !CAMP_TALKS.find(c => c.id === 'ct31').when(__au.S.flags)), 'the “The rain barrel” campfire talk waits for the finished trip (it gives away the pump answer)');
+  const ring = await ev(() => { const g = GRID; let water = 0; for (let x = 0; x < MAPW; x++) { if (g[0][x] === 'w') water++; if (g[MAPH - 1][x] === 'w') water++; } return { water, groove: g[11].includes('l'), gap: g[6][0] === '>' && g[6][1] === '.' }; });
+  check(ring.water === 60 && ring.groove && ring.gap, 'pond water all round the cell, an oral groove in its side, and a gap in its outer layer by the exit');
+  const hairs = await ev(() => { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); const shot = (ch, x, y) => { g.clearRect(0, 0, 16, 16); drawTile(g, ch, x, y, 0, 0, 'pond', 0, cell(x, y + 1)); return g.getImageData(0, 0, 16, 16).data; }; const lit = d => { let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && d[i + 1] > 230 && d[i + 2] > 220) n++; return n; }; return { water: lit(shot('w', 10, 0)), inside: lit(shot('.', 10, 2)) }; });
+  check(hairs.water > 4 && hairs.inside === 0, `the cilia wave out into the pond water, not into the cell (${JSON.stringify(hairs)})`);
   await t.shot('pond-arrive');
   const layout = await ev(() => { const bad = [], seen = {}; ENTS.forEach(e => { const k = e.x + ',' + e.y; if (seen[k]) bad.push(k); seen[k] = 1; if (SOLID.has(GRID[e.y][e.x])) bad.push(e.id + ' on a wall'); }); return bad; });
   check(!layout.length, 'its characters stand on open floor, one to a tile' + (layout.length ? ': ' + layout.join(', ') : ''));
@@ -54,17 +58,18 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await p.click('#panel .opt:has-text("keeps seeping in")'); await p.waitForTimeout(1700);
   const done = await heard(); await t.closeCards();
   const d2 = await disk();
+  check(await ev(() => CAMP_TALKS.find(c => c.id === 'ct31').when(__au.S.flags, __au.S) && /named our paramecium Pamela/.test(CAMP_TALKS.find(c => c.id === 'ct31').lines[0][1])), 'once the trip is finished, “The rain barrel” opens up, and Dad says who Pamela is');
   check(d2.flags.pondPumpDone === true && d2.cos.includes('pondex') && d2.tokens === tok0 + 15 && done.some(l => /^mom\|Expedition complete/.test(l)) && !d2.cos.includes('familytour'), `answered: saved with the expedition badge in the same save (${d2.tokens} tokens); Mom: expedition complete; not a family trip`);
 
   // ---- the rest of the cell
   check(await t.use(16, 10), 'walked to the information console'); const info = await heard();
   check(info.some(l => /quarter of a millimeter/.test(l)) && info.some(l => /protist/.test(l)) && info.some(l => /cilia beat in waves/.test(l)) && info.some(l => /splits across the middle/.test(l)), 'the information console: size, a protist, cilia for rowing and feeding, splitting in two');
-  check(await t.use(21, 6), 'walked to the bacterium'); const b = await heard();
-  check(b.length && /oral groove/.test(b[0]), 'a bacterium from the rain barrel keeps clear of the oral groove');
+  check(await t.use(11, 10), 'walked to the bacterium'); const b = await heard();
+  check(b.length && /swept in through the oral groove/.test(b[0]), 'a bacterium from the rain barrel, swept in through the oral groove, waiting for a food vacuole');
   check(await t.use(9, 9), 'walked to Oxygen'); const o = await heard();
   check(o.length && /^O\|.*two hydrogen atoms/.test(o[0]), 'Oxygen: “Every water molecule that seeps in is one of me and two hydrogen atoms”');
-  const lines = await ev(() => 'WASOz'.split('').every(ch => typeof AREAS.pond.tiles[ch] === 'function'));
-  check(lines, 'the cilia-fringed edge, the contractile and food vacuoles and both nuclei each have a line');
+  const lines = await ev(() => 'WASOzwl'.split('').every(ch => typeof AREAS.pond.tiles[ch] === 'function'));
+  check(lines, 'the outer layer, the contractile and food vacuoles, both nuclei, the pond water and the oral groove each have a line');
   check(await ev(e0 => JSON.stringify(EXPLORER) === e0, explorer0), 'the Cell explorer badge rules are unchanged');
 
   // ---- the Journal and travel
