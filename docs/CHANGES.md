@@ -281,7 +281,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
     once; the act title card sits under the dialogue box; Copper and Iron hang out where they were met. The act card
     also stacks its villain faces under the text on narrow screens.
 
-# November 2, evening (next build)
+# November 2, evening (build 2026-11-01-f1fa482)
 
 95. **The crew notice the Captain's outfit**: after the ending, Mom, Dad and Bro each have a line for every one of the
     eight outfits, once per outfit each time the game is opened.

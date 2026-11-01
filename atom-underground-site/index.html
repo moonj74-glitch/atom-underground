@@ -379,6 +379,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:.1em 0 .7em}.jump button{min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--deep);color:var(--ink);font:700 .85rem/1 var(--body);cursor:pointer}.jump button:focus-visible{outline:2px solid var(--butter);outline-offset:2px}
 #panel h3{scroll-margin-top:12px}
 @media (max-width:520px){#actcard .ac-band{flex-direction:column;gap:6px;text-align:center;padding:12px 24px}#actcard .ac-txt{align-items:center}#actcard .ac-faces .sq{--s:44px}}
+.close~.eyebrow,.close~h2{padding-right:46px}
 </style>
 </head>
 <body data-mode="title">
@@ -413,7 +414,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-01-e41eacb';
+<script>const BUILD_ID = '2026-11-01-f1fa482';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -1379,10 +1380,12 @@ Object.assign(THEMES, {
   mito: { floor: '#7a4a2e', floor2: '#845235', wall: '#2a160a', wallFace: '#4a2a16', line: '#b07a4e' },
   plant: { floor: '#3f6e3a', floor2: '#467842', wall: '#123014', wallFace: '#285a26', line: '#6aa55e' },
   bact: { floor: '#2f6a6e', floor2: '#357478', wall: '#0f2a2c', wallFace: '#1f4c50', line: '#5aa6aa' },
+  blood: { floor: '#7a2a36', floor2: '#84303c', wall: '#3a0c14', wallFace: '#5a1a24', line: '#b85a66' },
+  muscle: { floor: '#6a3040', floor2: '#743648', wall: '#2e0e18', wallFace: '#4e1c2a', line: '#b0687a' },
   garden: { floor: '#2c3266', floor2: '#343b78', wall: '#141838', wallFace: '#232a5c', line: '#3e4688' },
   gate: { floor: '#3a3a48', floor2: '#424252', wall: '#121218', wallFace: '#2a2a36', line: '#5a5a70' },
 });
-'mZXprvyORnaL~CVDtWQheiM'.split('').forEach(ch => SOLID.add(ch));
+'mZXprvyORnaL~CVDtWQheiMYJN'.split('').forEach(ch => SOLID.add(ch));
 /* Recovered places look different once their act is won (sludge clears, acid turns calm, the cell glows again). */
 const CELLISH = ['cell', 'nucleus', 'mito'];
 /* an organelle tile that joins its neighbours of the same kind into one body: rounded outer corners and a membrane on
@@ -1425,7 +1428,20 @@ const TILE_EXT = {
   'n': (c, R, floor, h, t, th) => { const lit = S.flags.gloomDone || th === 'plant' || th === 'bact'; R(th === 'plant' ? '#1e5a20' : th === 'bact' ? '#1f5a5a' : '#5a1c4a', 0, 0, 16, 16); R(lit ? '#ffd76a' : '#a06a90', 0, 3, 16, 2); R(lit ? '#ffd76a' : '#a06a90', 0, 11, 16, 2); for (let i = 0; i < 4; i++) R('#2a0f20', i * 4 + 1, 6, 2, 4); },
   'V': (c, R, floor) => { floor(); R('#5b514b', 6, 6, 4, 10); R(S.flags.smogDone ? '#4ac87a' : '#c0182a', 2, 2, 12, 4); R('#2a221e', 7, 3, 2, 2); },
   't': (c, R, floor) => { floor(); R('#7a4f2e', 1, 6, 14, 4); R('#5a3a20', 2, 10, 2, 6); R('#5a3a20', 12, 10, 2, 6); R('#9fe8ff', 3, 3, 3, 3); R('#ffd76a', 9, 4, 3, 2); },
-  'W': (c, R, floor, h, t, th) => { R(th === 'plant' ? '#6a8a3a' : '#2a6a5a', 0, 0, 16, 16); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 0, 16, 2); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 8, 16, 2); },
+  'W': (c, R, floor, h, t, th) => {
+    if (th === 'blood' || th === 'muscle') { R('#a8384a', 0, 0, 16, 16); R('#c8586a', 0, 0, 16, 3); R('#8a2a3a', 0, 13, 16, 3); R('#e07a8a', (h * 12 | 0), 1, 3, 1); return; } // a soft membrane, no wall
+    R(th === 'plant' ? '#6a8a3a' : '#2a6a5a', 0, 0, 16, 16); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 0, 16, 2); R(th === 'plant' ? '#8aaa52' : '#3a8a7a', 0, 8, 16, 2);
+  },
+  // a myofibril: protein filaments in repeating units, dark (thick filaments) and light (thin only), joined end to end
+  'J': (c, R, floor, h, t, th, tx, ty) => {
+    floor(); const u = cell(tx, ty - 1) === 'J', d = cell(tx, ty + 1) === 'J', y0 = u ? 0 : 3, y1 = d ? 16 : 13;
+    R('#e8a0ac', 0, y0, 16, y1 - y0); R('#b0405a', 3, y0, 10, y1 - y0); R('#8a2a40', 6, y0, 4, y1 - y0); R('#5a1a28', 0, y0, 1, y1 - y0);
+    if (!u) R('rgba(255,255,255,.25)', 0, y0, 16, 1); if (!d) R('rgba(0,0,0,.25)', 0, y1 - 1, 16, 1);
+  },
+  // one of a muscle fiber's many nuclei
+  'N': (c, R, floor) => { floor(); R('#7a5ad0', 3, 4, 10, 8); R('#7a5ad0', 2, 5, 12, 6); R('#a890f0', 4, 5, 4, 2); R('#4a3090', 9, 8, 2, 2); },
+  // hemoglobin, packed in: four subunits, each with its iron (gold) in the middle
+  'Y': (c, R, floor, h) => { floor(); for (const [x, y] of [[2, 2], [9, 2], [2, 9], [9, 9]]) { R('#d8384e', x + 1, y, 3, 5); R('#d8384e', x, y + 1, 5, 3); R('#f07888', x + 1, y + 1, 1, 1); R('#ffd76a', x + 2, y + 2, 1, 1); } },
   'Q': (c, R, floor, h, t) => { floor(); R('#1a3c6e', 1, 1, 14, 14); R('#5ae8ff', 3, 3, 10, 10); if (!S.set.reduced) R('#ffffff', 4 + ((t / 200 | 0) % 8), 7, 2, 2); },
   /* the Gloom Machine: riveted gray hulk with blinking red lights; after its defeat it cools down to one green light */
   'M': (c, R, floor, h, t, th) => { const on = !S.flags.gloomDone, k = S.set.reduced ? 0 : (t / 280 | 0) % 3; R('#2a2a34', 0, 0, 16, 16); R('#4a4a58', 1, 1, 14, 14); R('#6a6a7a', 1, 1, 14, 2); R('#1a1a24', 1, 13, 14, 2); R('#8a8a96', 2, 4, 1, 1); R('#8a8a96', 13, 4, 1, 1); R('#8a8a96', 2, 11, 1, 1); R('#8a8a96', 13, 11, 1, 1); R('#3a3a46', 4, 6, 8, 5); if (on) { R(k === (h * 3 | 0) ? '#ff4d4d' : '#7a2020', 5, 7, 2, 2); R(k === ((h * 3 | 0) + 1) % 3 ? '#ffd23f' : '#6a5a20', 9, 7, 2, 2); if (!S.set.reduced && h > .6) R('rgba(160,160,180,.7)', 6 + k, 0, 4, 1); } else R('#4ac87a', 7, 8, 2, 2); },
@@ -1579,6 +1595,8 @@ function fxKind(theme) {
     case 'cell': case 'nucleus': case 'mito': return f.gloomDone ? 'vesicle:255,225,245' : 'vesicle:180,160,175';
     case 'plant': return 'mote:200,255,170';
     case 'bact': return 'bubble';
+    case 'blood': return 'mote:255,200,210';
+    case 'muscle': return 'mote:255,220,180';
   }
   return null;
 }
@@ -2389,9 +2407,9 @@ function buildEnts() {
   }
   if (map === 'town') {
     if (!f.naDone) add({ id: 'Na', x: 5, y: 11, spr: 'blob', pal: blobPal(...GRAY), tag: 'Ne', jitter: true, talk: talkSodium, mark: () => true });
-    add({ id: 'r1', x: 2, y: 13, spr: 'blob', pal: f.bossDone ? blobPal('#ffb86b', '#ffe9cf') : blobPal(...GRAY), tag: f.bossDone ? null : 'BORING', talk: () => say(f.bossDone ? [['res', 'The stamps stopped! I’m still into gray rocks, though. By choice now.']] : [['res:BORING', 'Drab stamped me “BORING.” I’m not boring! I collect rocks. Gray ones. …Okay, he may have had a point.']]) });
-    add({ id: 'r2', x: 8, y: 9, spr: 'blob', pal: f.bossDone ? blobPal('#78f0c6', '#d7fff0') : blobPal(...GRAY), tag: f.bossDone ? null : 'FILE', talk: () => say(f.bossDone ? [['res', 'No more fake tags! I’m going to stand around being myself all day.']] : [['res:FILE', 'My tag says FILE CABINET. I’m an atom! I don’t even have drawers.'], ['res:FILE', 'Neon’s been sulking in that dark theater up north. Someone should help.']]) });
-    add({ id: 'r3', x: 8, y: 14, spr: 'blob', pal: f.bossDone ? blobPal('#82c9ff', '#e2f3ff') : blobPal(...GRAY), tag: f.bossDone ? null : '???', talk: () => say(f.bossDone ? [['res', 'You shut down the stamper! Tag Town has its names back.']] : [['res:???', 'Drab’s factory stamps new fake tags all day long. Shut it down and we’d all get our real names back.']]) });
+    add({ id: 'r1', x: 2, y: 13, spr: 'blob', pal: f.bossDone ? blobPal('#ffb86b', '#ffe9cf') : blobPal(...GRAY), tag: f.bossDone ? null : 'BORING', talk: () => say(f.finaleDone ? [['res', AFTER_RES.r1]] : f.bossDone ? [['res', 'The stamps stopped! I’m still into gray rocks, though. By choice now.']] : [['res:BORING', 'Drab stamped me “BORING.” I’m not boring! I collect rocks. Gray ones. …Okay, he may have had a point.']]) });
+    add({ id: 'r2', x: 8, y: 9, spr: 'blob', pal: f.bossDone ? blobPal('#78f0c6', '#d7fff0') : blobPal(...GRAY), tag: f.bossDone ? null : 'FILE', talk: () => say(f.finaleDone ? [['res', AFTER_RES.r2]] : f.bossDone ? [['res', 'No more fake tags! I’m going to stand around being myself all day.']] : [['res:FILE', 'My tag says FILE CABINET. I’m an atom! I don’t even have drawers.'], ['res:FILE', 'Neon’s been sulking in that dark theater up north. Someone should help.']]) });
+    add({ id: 'r3', x: 8, y: 14, spr: 'blob', pal: f.bossDone ? blobPal('#82c9ff', '#e2f3ff') : blobPal(...GRAY), tag: f.bossDone ? null : '???', talk: () => say(f.finaleDone ? [['res', AFTER_RES.r3]] : f.bossDone ? [['res', 'You shut down the stamper! Tag Town has its names back.']] : [['res:???', 'Drab’s factory stamps new fake tags all day long. Shut it down and we’d all get our real names back.']]) });
     if (!f.theaterDone) add({ id: 'C', x: 14, y: 4, spr: 'blob', pal: blobPal(...FRIENDS.C.pix), label: 'C', talk: talkCarbon, mark: () => !f.carbonMet });
     if (!f.oxygenDone) add({ id: 'O', x: 26, y: 11, spr: 'blob', pal: blobPal(...FRIENDS.O.pix), label: 'O', talk: talkOxygen, mark: () => f.benchDone });
     if (!f.clDone) add({ id: 'Cl', x: 26, y: 5, spr: 'blob', pal: blobPal(...GRAY), tag: 'Ar', talk: talkChlorine, mark: () => f.naDone && f.theaterDone });
@@ -2644,7 +2662,7 @@ function worldHints() {
   if (S.pos.map === 'station') {
     if (f.homeSeen && !f.partyAsk) return ['I have news for you, Captain! Come and find me.', 'I’m by my console on the left side of the station.', 'Walk to me at the top left of the station, face me and press A.'];
     if (f.partyAsk && !f.partyDone) return ['Tag Town is throwing you a party!', 'Step on the glowing pad and pick Tag Town.', 'Walk onto the glowing pad in the middle, choose “Pick a place”, then “Tag Town”.'];
-    if (f.finaleDone) return ['Step on the glowing pad to travel anywhere you’ve been.', 'The Carbon Gate has expedition beacons: a plant cell and a bacterium. Wild spots everywhere still turn up new elements.', 'Check Menu → Dex to see which elements you haven’t met yet, and where to look.'];
+    if (f.finaleDone) return ['Step on the glowing pad to travel anywhere you’ve been.', 'The Carbon Gate has expedition beacons: a plant cell, a bacterium, a red blood cell and a muscle fiber. Wild spots everywhere still turn up new elements.', 'Check Menu → Dex to see which elements you haven’t met yet, and where to look.'];
     if (!f.stardust) return ['Bro is standing by the blue console on the right side of the station.', 'Walk up next to Bro so you’re facing him, then press A to talk.', 'Use the arrows to walk right until you reach Bro, then press A. He’ll teach you about stardust.'];
     if (!f.hydrogen) return ['There’s a tiny light-blue squish floating near Bro.', 'Walk up to Hydrogen and press A. That starts your first encounter.', 'Face Hydrogen, press A, then pick SCAN, then ACT → Invite it along.'];
     return ['The Shrink Drive pad is the glowing square in the middle.', 'Walk onto any of the four glowing tiles.', 'Walk down and to the middle of the room and step on the green pad.'];
@@ -2672,6 +2690,7 @@ function askMom(hints, key, after) {
 /* ---------- story: station ---------- */
 function stationIntro() {
   const f = S.flags; if (f.intro) return;
+  actCard('prologue');
   say([
     ['mom', 'Captain! Come look at the station garden.'],
     ['bro', 'Every plant is fading to gray. And my sensors picked up two signals I really didn’t want to see again.'],
@@ -2687,7 +2706,7 @@ function stationIntro() {
 }
 function introEnd() { return [['bro', 'Good news: I built a Shrink Drive. Bad news: I’ve only tested it on a sandwich. Come talk to me when you’re ready.']]; }
 function introDone() { S.flags.intro = true; saveGame(); updateObjective(); }
-function talkMomStation() { if (S.flags.homeSeen && !S.flags.partyAsk) return partyInvite(); if (S.flags.finaleDone) return say([['mom', crewAfter('mom')]]); say([['mom', S.flags.hydrogen ? 'Mission Control is ready. I’ll be on the radio the whole time. Tap the radio button if you want help.' : 'Your brother’s been waiting all morning to show you that Shrink Drive.']]); }
+function talkMomStation() { if (S.flags.homeSeen && !S.flags.partyAsk) return partyInvite(); if (S.flags.finaleDone) return say([['mom', outfitNote('mom') || crewAfter('mom')]]); say([['mom', S.flags.hydrogen ? 'Mission Control is ready. I’ll be on the radio the whole time. Tap the radio button if you want help.' : 'Your brother’s been waiting all morning to show you that Shrink Drive.']]); }
 function talkBro() {
   const f = S.flags;
   if (!f.intro) return stationIntro();
@@ -2697,7 +2716,7 @@ function talkBro() {
       say([['bro', 'Oh, and one of the sandwich atoms followed me back. It’s floating right there. Say hi!']], () => { buildEnts(); updateObjective(); });
     }));
   if (!f.hydrogen) return say([['bro', 'Go say hi to the little one! It’s right there.']]);
-  if (f.finaleDone) return stationTravel();
+  if (f.finaleDone) { const o = outfitNote('bro'); return o ? say([['bro', o]], stationTravel) : stationTravel(); }
   say([['bro', 'Shrink Drive’s warmed up. Step on the pad when you’re ready. Try not to turn into a sandwich.']]);
 }
 function stepPad() {
@@ -3370,13 +3389,15 @@ const ATLAS = [
   { flag: 'transportDone', name: 'Cell membrane', desc: 'A thin, oily double layer with protein channels, carriers and pumps. It decides what gets in and out.', where: 'Animal, plant and bacterial cells' },
   { flag: 'fogDone', name: 'Cytoplasm', desc: 'The jelly-like inside of a cell, where many jobs happen, including the first steps of breaking down glucose.', where: 'Animal, plant and bacterial cells' },
   { flag: 'copyDone', name: 'Nucleus', desc: 'Holds most of the cell’s DNA behind a double envelope with pores. (Mitochondria keep a little DNA of their own.)', where: 'Animal and plant cells (not bacteria)' },
-  { flag: 'proteinDone', name: 'Ribosomes and rough ER', desc: 'Ribosomes read RNA and build proteins. Many sit on the rough endoplasmic reticulum.', where: 'Ribosomes: every kind of cell' },
+  { flag: 'proteinDone', name: 'Ribosomes and rough ER', desc: 'Ribosomes read RNA and build proteins. Many sit on the rough endoplasmic reticulum.', where: 'Ribosomes: almost every kind of cell (a mature red blood cell has lost its own)' },
   { flag: 'deliverDone', name: 'Golgi and vesicles', desc: 'The Golgi tags and sorts proteins; vesicles carry them where they’re needed.', where: 'Animal and plant cells' },
   { flag: 'junkDone', name: 'Lysosome', desc: 'A recycling center that breaks worn-out parts into reusable building blocks.', where: 'Animal cells (plants use their vacuole for some of this)' },
   { flag: 'respDone', name: 'Mitochondrion', desc: 'Releases energy from food molecules and captures it in ATP.', where: 'Animal and plant cells (not bacteria)' },
   { flag: 'photoDone', name: 'Chloroplast', desc: 'Captures light energy and stores it in sugar (photosynthesis).', where: 'Plant cells (not animal cells)' },
   { flag: 'plantSortDone', name: 'Cell wall and central vacuole', desc: 'A tough outer wall and a big water-filled sac that keep a plant cell firm.', where: 'Plant cells (bacteria have their own kind of wall)' },
   { flag: 'bactSortDone', name: 'Nucleoid', desc: 'The region where a bacterium’s DNA sits, with no envelope around it.', where: 'Bacteria' },
+  { flag: 'muscleSortDone', name: 'Muscle fiber', desc: 'One long cell with many nuclei and lots of mitochondria, packed with protein filaments that slide to make it contract.', where: 'Skeletal muscle (Dad’s forearm)' },
+  { flag: 'bloodSortDone', name: 'Red blood cell', desc: 'A flexible disc packed with hemoglobin, which carries oxygen. A mature one has no nucleus, no mitochondria and no ribosomes.', where: 'Human blood' },
 ];
 function tabJournal(tb) {
   const L = S.lessons.map(id => `<li><b>${esc(LESSONS[id].title)}</b> ✓</li>`).join('') || '<li class="muted">No lessons yet.</li>';
@@ -3593,12 +3614,15 @@ const ACT_CARDS = {
   pass: { n: 'Act I', name: 'The Element Underground', sub: 'Director Drab has stamped the whole Underground gray.', faces: ['gray'] },
   marsh: { n: 'Act II', name: 'The Reaction Wastes', sub: 'Baron Von Smog’s pollution is spreading.', faces: ['smog'] },
   membrane: { n: 'Act III', name: 'The Living Layer', sub: 'The Gloom Alliance is slowing a living cell down.', faces: ['fog', 'static', 'junk'] },
+  // the story's frame: at the very start, and at the homecoming (crew portraits instead of villains)
+  prologue: { n: 'Prologue', name: 'The Station Garden', sub: 'Something is turning the garden gray.', faces: ['gray', 'smog'] },
+  epilogue: { n: 'Epilogue', name: 'Back at Full Size', sub: 'Home, with the whole crew.', crew: ['mom', 'dad', 'bro', 'fox'] },
 };
 let ACT_CARD_T = 0;
 function actCard(map) {
   const C = ACT_CARDS[map]; if (!C) return;
   let el = $('#actcard'); if (!el) { el = document.createElement('div'); el.id = 'actcard'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-  el.innerHTML = `<div class="ac-band"><div class="ac-txt"><span class="ac-num">${esc(C.n)}</span><b class="ac-name">${esc(C.name)}</b><span class="ac-sub">${esc(C.sub)}</span></div><span class="ac-faces">${C.faces.map(f => `<span class="sq">${villainSVG(f)}</span>`).join('')}</span></div>`;
+  el.innerHTML = `<div class="ac-band"><div class="ac-txt"><span class="ac-num">${esc(C.n)}</span><b class="ac-name">${esc(C.name)}</b><span class="ac-sub">${esc(C.sub)}</span></div><span class="ac-faces">${C.crew ? C.crew.map(w => portrait(w, '')).join('') : C.faces.map(f => `<span class="sq">${villainSVG(f)}</span>`).join('')}</span></div>`;
   el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); SFX.stamp();
   clearTimeout(ACT_CARD_T); ACT_CARD_T = setTimeout(() => el.classList.remove('on'), 3600);
 }
@@ -5186,8 +5210,12 @@ defArea('market', {
 /* ===================== DRAB'S GRAY FACTORY ===================== */
 function eraserFight() {
   if (S.flags.eraserDone) return;
+  startEncounter('eraser', eraserDef());
+}
+/* the fight's definition, a fresh one each time (the real fight and Bro's hologram sim) */
+function eraserDef() {
   const crates = [{ n: 26, s: 'Fe' }, { n: 29, s: 'Cu' }, { n: 31, s: 'Ga' }];
-  startEncounter('eraser', {
+  return {
     music: 'boss', pattern: 'flicker', col: '#ff8fb5',
     custom: {
       name: () => 'The Grayout Eraser', art: () => `<span class="sq big">${villainSVG('eraser')}</span>`,
@@ -5209,9 +5237,10 @@ function eraserFight() {
         if (c === 'mom') return encHint(['The Eraser can rub off a label, but not protons.', 'SCAN each crate, then ACT → Label crate and find its number.', 'Crate 1 has 26 protons (Fe, iron). Crate 2 has 29 (Cu, copper). Crate 3 has 31 (Ga, gallium).']);
       },
     },
-  });
+  };
 }
 function eraserWin() {
+  if (simActive('eraser')) return simWin();
   grant({ flags: { eraserDone: true }, tokens: 10, once: 'eraserReward' }, () => endEncounter(() => say([['eraser', 'My smudges! They don’t WORK on protons!'], ['sign', 'The Grayout Eraser rubs itself into a tiny pink crumb and rolls under a conveyor belt. Defeated.'], ['mom', 'Drab’s control room is at the top of the factory. Rest first if you need to.']], () => { buildEnts(); updateObjective(); })));
 }
 const DRAB2 = { scan: 'Scan Falsifier', jobs: 'Job Assigner', press: 'Stamp Press' };
@@ -5464,7 +5493,7 @@ defArea('marsh', {
   ents: (f, add) => {
     if (!f.muckDone) add({ id: 'muck', x: 18, y: 7, spr: 'blob', pal: blobPal('#6a5a3a', '#a89a6a'), talk: muckEncounter, mark: () => true });
     if (!f.marshDone) add(Object.assign({ id: 'S', x: 24, y: 10, talk: () => say([['S', 'Don’t look at me. I didn’t make this mess. Well, my compounds did, but SMOG burned them!']]) }, friendly('S')));
-    add({ id: 'frog', x: 6, y: 10, spr: 'blob', pal: blobPal('#5ac87a', '#d0ffd8'), talk: () => say([['res', f.smogDone ? 'Ribbit! The water’s clean enough to see my own feet!' : 'Ribbit. The water used to be clear. Now it’s… a mixture.']]) });
+    add({ id: 'frog', x: 6, y: 10, spr: 'blob', pal: blobPal('#5ac87a', '#d0ffd8'), talk: () => say([['res', f.finaleDone ? AFTER_RES.frog : f.smogDone ? 'Ribbit! The water’s clean enough to see my own feet!' : 'Ribbit. The water used to be clear. Now it’s… a mixture.']]) });
     add(wildSpot('marsh', 20, 3)); add(wildSpot('marsh', 14, 15));
   },
   onArrive: () => say([['sign', 'The drain pipe empties into a brown, bubbling marsh.'], ['dad', 'Whew. That smell. Definitely Smog.'], ['mom', 'This is the Reaction Wastes, Captain. Smog’s pollution flows through here. Let’s follow it back to its source.'], ['bro', 'Campfire’s up. My separation kit is in your pack.']], () => updateObjective()),
@@ -5542,7 +5571,7 @@ defArea('works', {
   tiles: { b: () => benchAnywhere() },
   ents: (f, add) => {
     if (!f.catalystDone) add(Object.assign({ id: 'Pt', x: 24, y: 8, talk: catalystLab, mark: () => true }, friendly('Pt')));
-    add({ id: 'worker', x: 9, y: 6, spr: 'blob', pal: blobPal('#c08a5a', '#ffe0c0'), talk: () => say([['res', f.worksDone ? 'Every equation balances now. The boss would hate it.' : 'Smog’s reactor log says atoms disappear. I counted. They don’t.']]) });
+    add({ id: 'worker', x: 9, y: 6, spr: 'blob', pal: blobPal('#c08a5a', '#ffe0c0'), talk: () => say([['res', f.finaleDone ? AFTER_RES.worker : f.worksDone ? 'Every equation balances now. The boss would hate it.' : 'Smog’s reactor log says atoms disappear. I counted. They don’t.']]) });
     add(wildSpot('works', 17, 9)); add(wildSpot('works', 16, 13));
   },
   onArrive: () => say([['sign', 'Pipes, tanks and stacks. Everything here is rearranging something.'], ['mom', 'The Rearrangement Works: Smog’s chemical plant. His logs are full of mistakes.'], ['dad', 'Camp’s by the entrance. There’s a lab bench with soybeans on it, if you’re curious.']], () => updateObjective()),
@@ -5848,10 +5877,11 @@ function gatePad() {
 }
 function expeditionConsole() {
   const f = S.flags;
-  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell and a bacterium. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
+  if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell and a muscle fiber. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
   const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells.</p>
-    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil</small></button></div>`, 'lesson', null);
-  $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[to === 'plant' ? 'Plant cell' : 'Bacterium', to === 'plant' ? 'a leaf cell, often 20 to 100 micrometers long' : 'about 1 to 2 micrometers long, much smaller than the earthworm cell']]), () => arriveAt(to, to === 'plant' ? 1 : 1, to === 'plant' ? 7 : 6, 'right')); });
+    <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)</small></button></div>`, 'lesson', null);
+  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6] };
+  $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k, T = TRIP[to]; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[T[0], T[1]]]), () => arriveAt(to, 1, T[2], 'right')); });
 }
 defArea('gate', {
   act: 2, name: 'The Carbon Gate', theme: 'gate', arrive: 'gateArrive', need: 'act2Done', camp: { x: 4, y: 10, dir: 'left' },
@@ -5871,7 +5901,7 @@ defArea('gate', {
   objectives: f => f.gloomDone ? ['Expedition beacons are online (east console).'] : !f.gateDone ? ['Talk to Carbon at the gate.'] : ['Step on the grow pad (east side of the gate).'],
   hints: f => !f.gateDone ? ['Carbon is standing near the middle of the gate.', 'Sort each carbon thing by asking whether it’s made of working cells.', 'Living: earthworm, leaf, bacterium. Nonliving: diamond, graphite, carbon dioxide, coal.']
     : !f.gloomDone ? ['The grow pad is the glowing square on the east side.', 'Walk onto the pad and choose “Grow!”.', 'Walk right along the middle row onto the green pad and pick “Grow!”.']
-      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick a plant cell or a bacterium.'],
+      : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick a plant cell, a bacterium, a red blood cell or a muscle fiber.'],
 });
 
 /* ===================== THE MEMBRANE (selective transport) ===================== */
@@ -6240,7 +6270,7 @@ defArea('core', {
   use: Object.fromEntries([11, 12, 13, 14, 15, 16].flatMap(x => [[x + ',5', gloomBoss], [x + ',6', gloomBoss]])),
   tiles: { O: (x, y) => say([['sign', y < 6 ? 'Smooth ER: tubes of membrane that make lipids for new membranes.' : 'A lysosome: one of the cell’s recycling centers.']]), R: () => say([['sign', 'Free ribosomes.']]), M: () => gloomBoss() },
   ents: (f, add) => {
-    add({ id: 'cellv', x: 14, y: 10, spr: 'blob', pal: f.gloomDone ? blobPal('#f0a0c8', '#ffe0f0') : blobPal(...GRAY), talk: () => say([['cell', f.gloomDone ? 'Everything is working together again. Thank you, Captain.' : 'So… tired… Can’t get… fuel… or make… anything…']]) });
+    add({ id: 'cellv', x: 14, y: 10, spr: 'blob', pal: f.gloomDone ? blobPal('#f0a0c8', '#ffe0f0') : blobPal(...GRAY), talk: () => say([['cell', f.finaleDone ? AFTER_RES.cellv : f.gloomDone ? 'Everything is working together again. Thank you, Captain.' : 'So… tired… Can’t get… fuel… or make… anything…']]) });
   },
   onArrive: () => say([['sign', 'The center of the cell. A huge clanking machine squats in the middle, wired into everything.'], ['gloom', 'WELCOME, CAPTAIN. TO THE GLOOM MACHINE.'], ['mom', 'This is it. Rest at the campfire if you need to, then take it on.']], () => updateObjective()),
   objectives: f => f.gloomDone ? ['The cell is saved! Use any campfire to travel, or head home to the station garden.'] : ['Restore the cell: take on the Gloom Machine in the middle.'],
@@ -6284,7 +6314,7 @@ function bactCheck() {
     items: [{ id: 'a', label: 'Ribosomes', bin: 'yes' }, { id: 'b', label: 'DNA', sub: 'loose in a region called the nucleoid', bin: 'yes' }, { id: 'c', label: 'Cell membrane', bin: 'yes' }, { id: 'd', label: 'Cell wall', sub: 'most bacteria have one', bin: 'yes' },
       { id: 'e', label: 'A nucleus', bin: 'no' }, { id: 'f', label: 'Mitochondria', bin: 'no' }],
     hints: ['Look for a nuclear envelope around the DNA. Is there one?', 'Bacteria have DNA, ribosomes, a membrane and usually a wall. They have no nucleus and no mitochondria.', 'Has it: ribosomes, DNA, membrane, cell wall. Doesn’t: nucleus, mitochondria.'],
-    explain: it => ({ a: 'Bacteria have ribosomes: every living cell needs them to build proteins.', b: 'Bacteria do have DNA. It just isn’t inside a nucleus.', c: 'Every cell, bacteria included, has a cell membrane.', d: 'Most bacteria have a cell wall outside the membrane.', e: 'There’s no envelope around this DNA: no nucleus.', f: 'Bacteria have no mitochondria. They make ATP using their own cell membrane.' })[it.id],
+    explain: it => ({ a: 'Bacteria have ribosomes: a cell needs them to build its proteins.', b: 'Bacteria do have DNA. It just isn’t inside a nucleus.', c: 'Every cell, bacteria included, has a cell membrane.', d: 'Most bacteria have a cell wall outside the membrane.', e: 'There’s no envelope around this DNA: no nucleus.', f: 'Bacteria have no mitochondria. They make ATP using their own cell membrane.' })[it.id],
     success: 'Ribosomes everywhere! But no nucleus and no mitochondria.',
     onDone: () => { const first = learn('cells'); grant({ flags: { bactSortDone: true }, tokens: first ? 10 : 5, once: 'bactSortReward' }, () => expeditionCheck('bactSortDone')); } });
 }
@@ -6332,7 +6362,7 @@ function explorerCheck(via, flag) {
   const live = activationScope();
   const { kind, next } = explorerCandidate(S, via);
   if (!next) {
-    if (via === 'load' && kind === 'unpaid') setTimeout(() => { if (live()) toast('Your Cell explorer badge wasn’t saved last time. Play any expedition console again to confirm it.', 5200); }, 4300);
+    if (via === 'load' && kind === 'unpaid') setTimeout(() => { if (live()) toast('Your Cell explorer badge wasn’t saved last time. Play the plant cell or bacterium consoles again to confirm it.', 5200); }, 4300);
     return { kind, applied: false };
   }
   const bad = stateError(next);
@@ -6370,11 +6400,107 @@ defArea('bact', {
   exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
   signs: { '11,6': 'A SOIL BACTERIUM. About 1 to 2 micrometers long: you could line up 10 or more across the earthworm cell.' },
   use: { '5,4': bactCheck, '18,4': bactRibosome, '10,9': () => say([['sign', 'Many soil bacteria help gardens: they break down dead leaves and recycle nutrients for plants.']]) },
-  tiles: { W: () => say([['sign', 'The bacterium’s cell wall, outside its cell membrane.']]), i: () => say([['sign', 'The bacterium’s DNA, in a region called the nucleoid. There’s no envelope around it: no nucleus.']]), R: () => say([['sign', 'Ribosomes. Bacteria have them too: every living cell needs them to build proteins.']]) },
+  tiles: { W: () => say([['sign', 'The bacterium’s cell wall, outside its cell membrane.']]), i: () => say([['sign', 'The bacterium’s DNA, in a region called the nucleoid. There’s no envelope around it: no nucleus.']]), R: () => say([['sign', 'Ribosomes. Bacteria have them too: a cell needs them to build its proteins.']]) },
   ents: (f, add) => { add({ id: 'bres', x: 14, y: 7, spr: 'blob', pal: blobPal('#3ab8a8', '#a0f0e8'), talk: () => say([['res', 'Small? Sure. Simple? Ha! We’ve been around for billions of years.']]) }); add(wildSpot('bact', 7, 6)); add(wildSpot('bact', 16, 2)); },
   onArrive: () => say([['sign', 'A tiny, crowded space. No nucleus anywhere: the DNA just loops around in the middle.'], ['mom', 'A soil bacterium. Single-celled, and much smaller than the earthworm cell. What does it have? What doesn’t it?']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.bactSortDone) o.push('Fill in the bacterium checklist (west).'); if (!f.bactRiboDone) o.push('Check the ribosome console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
   hints: f => !f.bactSortDone ? ['The checklist console is on the left.', 'Is there a nucleus around the DNA? Are there mitochondria?', 'Has it: ribosomes, DNA, membrane, cell wall. Doesn’t: nucleus, mitochondria.'] : !f.bactRiboDone ? ['The ribosome console is on the right.', 'What builds proteins?', 'Yes: it copies DNA into RNA and its ribosomes build the proteins.'] : ['You’ve seen it all.', 'Walk back out the left side.', 'Take the exit on the left.'],
+});
+
+/* ---------- the third beacon: a red blood cell, from a drop of Dad's blood (he pricked his finger on a guitar string)
+   A mature human red blood cell: no nucleus, no mitochondria, no DNA, packed with hemoglobin, which carries oxygen from
+   the lungs to the body. Optional, after the ending, and not part of the Cell explorer badge (that stays the plant cell
+   and the bacterium). Flags bloodArrive, bloodSortDone, bloodO2Done; the "bloodex" badge comes with whichever of the two
+   activities is finished second, in the same save. ---------- */
+BADGES.bloodex = { icon: '◍', name: 'Red blood cell expedition' };
+BADGES.muscleex = { icon: '≋', name: 'Muscle fiber expedition' };
+const TRIPS = {
+  blood: { flags: ['bloodSortDone', 'bloodO2Done'], badge: 'bloodex', done: [['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']] },
+  muscle: { flags: ['muscleSortDone', 'muscleGoDone'], badge: 'muscleex', done: [['mom', 'Expedition complete! One long cell, lots of mitochondria, and filaments that pull when calcium says go.'], ['dad', 'My arm and I are very proud.']] },
+};
+function tripGrant(trip, flag, tokens, once) {
+  const T = TRIPS[trip], both = T.flags.every(k => k === flag || S.flags[k]);
+  grant({ flags: { [flag]: true }, tokens, once, cos: both ? [T.badge] : [] }, () => { buildEnts(); updateObjective(); if (both) say(T.done); });
+}
+const bloodGrant = (flag, tokens, once) => tripGrant('blood', flag, tokens, once);
+function bloodSort() {
+  if (S.flags.bloodSortDone) return say([['sign', 'RED BLOOD CELL CHECKLIST. Membrane: yes. Hemoglobin: packed full. Nucleus, mitochondria, DNA and ribosomes: gone.']]);
+  sortPuzzle({ eyebrow: 'Red blood cell expedition', title: 'What does a red blood cell keep?', prompt: 'A mature human red blood cell gives up a lot to make room. Sort each part.',
+    bins: [{ id: 'yes', label: 'It has this' }, { id: 'no', label: 'Gone by the time it’s mature' }],
+    items: [{ id: 'a', label: 'Cell membrane', sub: 'flexible enough to squeeze through tiny blood vessels', bin: 'yes' }, { id: 'b', label: 'Hemoglobin', sub: 'the protein that carries oxygen', bin: 'yes' },
+      { id: 'c', label: 'A nucleus', bin: 'no' }, { id: 'd', label: 'Mitochondria', bin: 'no' }, { id: 'e', label: 'DNA', bin: 'no' }, { id: 'f', label: 'Ribosomes', bin: 'no' }],
+    hints: ['Look around: is there a nucleus anywhere? Any mitochondria?', 'A mature human red blood cell keeps its membrane and is packed with hemoglobin. Its nucleus, mitochondria and ribosomes are gone.', 'Has it: membrane, hemoglobin. Gone: nucleus, mitochondria, DNA, ribosomes.'],
+    explain: it => ({ a: 'Every cell has a membrane. This one is flexible enough to squeeze through the narrowest blood vessels.', b: 'It’s packed with hemoglobin: carrying oxygen is its whole job.', c: 'A mature human red blood cell has no nucleus. That leaves more room for hemoglobin.', d: 'No mitochondria! It gets its energy from glycolysis, in the cytoplasm, instead.', e: 'With no nucleus and no mitochondria, a mature red blood cell has no DNA at all. (A bacterium has no nucleus, but it does have DNA.)', f: 'A mature red blood cell has lost its ribosomes too, so it can’t make new proteins. It makes do with the hemoglobin it already has.' })[it.id],
+    success: 'No nucleus, no mitochondria: more room for hemoglobin!',
+    onDone: () => bloodGrant('bloodSortDone', 10, 'bloodSortReward') });
+}
+function bloodOxygen() {
+  if (S.flags.bloodO2Done) return say([['sign', 'Hemoglobin picks up oxygen in the lungs and lets it go in the body’s tissues. Round and round.']]);
+  choicePanel({ eyebrow: 'Red blood cell expedition', title: 'Where does the oxygen go?', prompt: '<p>Each hemoglobin has four iron atoms, and each one can hold an oxygen molecule. Where does a red blood cell pick oxygen up, and where does it drop it off?</p>',
+    choices: [{ label: 'It makes its own oxygen and shares it around', why: 'Red blood cells don’t make oxygen. They carry it.' },
+      { label: 'It picks oxygen up in the body and drops it off in the lungs', why: 'Backwards! Oxygen comes into your body through the lungs.' },
+      { label: 'It picks oxygen up in the lungs and drops it off in the body’s tissues', ok: true, why: 'Right. In the lungs, hemoglobin picks up oxygen; in tissues that are using oxygen, it lets go.' }],
+    hints: ['Where does oxygen get into your body in the first place?', 'You breathe oxygen into your lungs. Cells all over your body use it.', 'It picks oxygen up in the lungs and drops it off in the body’s tissues.'],
+    onDone: () => bloodGrant('bloodO2Done', 5, 'bloodO2Reward') });
+}
+defArea('blood', {
+  act: 'Expedition', name: 'Red Blood Cell Expedition', theme: 'blood', arrive: 'bloodArrive', need: 'gloomDone', camp: { x: 3, y: 9, dir: 'right' },
+  rows: ['WWWWWWWWWWWWWWWWWWWWWWWW', 'W......................W', 'W..YY.....YY.....YY....W', 'W..YY.....YY.....YY....W', 'W....m............m....W', 'W......................W', '>..........s...........W', 'W....YY.........YY.....W', 'W....YY.........YY.....W', 'W.c.......m............W', 'W..YY...........YY.....W', 'W..YY...........YY.....W', 'W......................W', 'WWWWWWWWWWWWWWWWWWWWWWWW'],
+  start: { x: 1, y: 6 },
+  exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
+  signs: { '11,6': 'A HUMAN RED BLOOD CELL, from a drop of Dad’s blood. A single drop holds millions of these.' },
+  use: { '5,4': bloodSort, '18,4': bloodOxygen, '10,9': () => say([['sign', 'A red blood cell is a flexible disc, thinner in the middle, about 7 to 8 micrometers across. It can squeeze through blood vessels narrower than itself.'], ['sign', 'Blood is red because of heme, the iron-holding part of hemoglobin. It’s brightest red when it’s carrying oxygen.'], ['sign', 'With no nucleus and no ribosomes, a mature red blood cell can’t divide or make new proteins. It lasts about four months; your bone marrow makes new ones all the time.']]) },
+  tiles: { W: () => say([['sign', 'The cell membrane. No cell wall here: the membrane bends, so the cell can squeeze through.']]), Y: () => say([['sign', 'Hemoglobin, packed in everywhere. Each one has four little irons, each ready to hold an oxygen.']]) },
+  ents: (f, add) => {
+    add({ id: 'hemo', x: 14, y: 9, spr: 'blob', pal: blobPal('#e0405a', '#ffd0d8'), talk: () => say([['res', 'I’m a hemoglobin! There are millions of us packed in here. Oxygen on in the lungs, oxygen off in the body. Repeat, repeat, repeat.']]) });
+    if (S.friends.Fe && buddySym() !== 'Fe') add({ id: 'bloodFe', x: 8, y: 5, spr: 'blob', pal: blobPal(...FRIENDS.Fe.pix), label: 'Fe', name: FRIENDS.Fe.name, talk: () => say([['Fe', 'This is where I really shine. Every hemoglobin has four of me, and each one of me holds on to an oxygen.']]) });
+  },
+  onArrive: () => say([['sign', 'Everything is red and crowded. No nucleus, no mitochondria: just hemoglobin, packed in wall to wall.'], ['bro', 'This is a red blood cell from Dad. He pricked his finger on a guitar string, so I put a drop on a slide.'], ['dad', 'It was a very small drop. I’m fine. Totally fine.'], ['mom', 'A human red blood cell. Compare it with the earthworm cell: what has it kept, and what has it given up?']], () => updateObjective()),
+  objectives: f => { const o = []; if (!f.bloodSortDone) o.push('Fill in the red blood cell checklist (west).'); if (!f.bloodO2Done) o.push('Answer the oxygen console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
+  hints: f => !f.bloodSortDone ? ['The checklist console is on the left.', 'Is there a nucleus anywhere? Any mitochondria?', 'Has it: membrane, hemoglobin. Gone: nucleus, mitochondria, DNA, ribosomes.'] : !f.bloodO2Done ? ['The oxygen console is on the right.', 'Where do you breathe oxygen in?', 'It picks oxygen up in the lungs and drops it off in the body’s tissues.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the hemoglobin, or to Iron.', 'Walk left to the exit.'],
+});
+
+/* ---------- the fourth beacon: a muscle fiber in Dad's forearm (the one that strums the guitar)
+   A skeletal muscle fiber: one long cell with many nuclei (it formed when many cells fused) and lots of mitochondria,
+   packed with protein filaments that slide past each other when calcium ions are released inside it, each pull powered
+   by ATP. Optional, after the ending; not part of the Cell explorer badge. Flags muscleArrive, muscleSortDone,
+   muscleGoDone; the "muscleex" badge with whichever activity is finished second. ---------- */
+function muscleSort() {
+  if (S.flags.muscleSortDone) return say([['sign', 'MUSCLE OR BLOOD? Muscle fiber: many nuclei, lots of mitochondria. Red blood cell: no nucleus, packed with hemoglobin. Both: a membrane, and ATP.']]);
+  sortPuzzle({ eyebrow: 'Muscle fiber expedition', title: 'Muscle fiber, red blood cell, or both?', prompt: 'Two very different cells from the same body. Sort each feature.',
+    bins: [{ id: 'muscle', label: 'Muscle fiber' }, { id: 'rbc', label: 'Red blood cell' }, { id: 'both', label: 'Both' }],
+    items: [{ id: 'a', label: 'Lots of mitochondria', bin: 'muscle' }, { id: 'b', label: 'Many nuclei', sub: 'one long cell, made when many cells joined together', bin: 'muscle' },
+      { id: 'c', label: 'No nucleus at all', bin: 'rbc' }, { id: 'd', label: 'Packed with hemoglobin', bin: 'rbc' },
+      { id: 'e', label: 'A cell membrane', bin: 'both' }, { id: 'f', label: 'Uses ATP for energy', bin: 'both' }],
+    hints: ['Which cell needs a lot of energy to pull? Which one gave up almost everything to carry oxygen?', 'A skeletal muscle fiber has many nuclei and lots of mitochondria. A mature red blood cell has no nucleus and is packed with hemoglobin.', 'Muscle: lots of mitochondria, many nuclei. Red blood cell: no nucleus, hemoglobin. Both: membrane, ATP.'],
+    explain: it => ({ a: 'Pulling takes a lot of ATP, so muscle fibers have lots of mitochondria. A mature red blood cell has none.', b: 'A skeletal muscle fiber forms when many cells join together, so it ends up with many nuclei.', c: 'It’s the mature red blood cell that has no nucleus. This muscle fiber has many.', d: 'Hemoglobin is the red blood cell’s job. (Muscle has its own oxygen-holding protein, but it isn’t packed with hemoglobin.)', e: 'Every cell has a membrane.', f: 'Both use ATP. A red blood cell makes all of its ATP by glycolysis; a working muscle fiber makes most of its ATP in its mitochondria.' })[it.id],
+    success: 'Same body, very different cells!',
+    onDone: () => tripGrant('muscle', 'muscleSortDone', 10, 'muscleSortReward') });
+}
+function muscleGo() {
+  if (S.flags.muscleGoDone) return say([['sign', 'Nerve signal in, calcium out, filaments pull. Calcium pumped away, muscle relaxes.']]);
+  choicePanel({ eyebrow: 'Muscle fiber expedition', title: 'What makes it squeeze?', prompt: '<p>A signal from a nerve reaches this muscle fiber. What happens inside the fiber to make it contract?</p>',
+    choices: [{ label: 'The nuclei squeeze the fiber shorter', why: 'The nuclei hold the fiber’s DNA. They don’t do the pulling.' },
+      { label: 'Calcium ions are released inside the fiber, and protein filaments use ATP to pull past each other', ok: true, why: 'Right! The calcium lets the filaments grab on, and ATP powers every pull. When the calcium is pumped away again, the fiber relaxes.' },
+      { label: 'The fiber quickly grows new cells to make itself bigger', why: 'A contraction takes a fraction of a second. No new cells: the filaments inside slide past each other.' }],
+    hints: ['Look at the stripes: they’re bundles of protein filaments.', 'Something released inside the fiber lets the filaments grab on, and each pull costs energy.', 'Calcium ions are released inside the fiber, and protein filaments use ATP to pull past each other.'],
+    onDone: () => tripGrant('muscle', 'muscleGoDone', 5, 'muscleGoReward') });
+}
+defArea('muscle', {
+  act: 'Expedition', name: 'Muscle Fiber Expedition', theme: 'muscle', arrive: 'muscleArrive', need: 'gloomDone', camp: { x: 3, y: 9, dir: 'right' },
+  rows: ['WWWWWWWWWWWWWWWWWWWWWWWW', 'W....N.........N.......W', 'W.JJJJJJJ....JJJJJJJJ..W', 'W....hh........hh......W', 'W.JJJJJJJ....JJJJJJJJ..W', 'W.....m..........m.....W', '>..........s...........W', 'W.JJJJJJJ....JJJJJJJJ..W', 'W....hh........hh......W', 'W.c.......m............W', 'W.JJJJJJJ....JJJJJJJJ..W', 'W....N..........N......W', 'W......................W', 'WWWWWWWWWWWWWWWWWWWWWWWW'],
+  start: { x: 1, y: 6 },
+  exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
+  signs: { '11,6': 'A MUSCLE FIBER in Dad’s forearm: the one that strums the guitar. Please do not strum.' },
+  use: { '6,5': muscleSort, '17,5': muscleGo, '10,9': () => say([['sign', 'The stripes are protein filaments, lined up in repeating units. When the muscle contracts, the thin filaments slide past the thick ones and every unit gets shorter.'], ['sign', 'One muscle fiber is a single cell, and it can be centimeters long: one of the longest cells in your body.']]) },
+  tiles: { W: () => say([['sign', 'The muscle fiber’s membrane. A nerve signal arrives here first.']]), J: () => say([['sign', 'A bundle of protein filaments, striped light and dark. They slide past each other when the muscle contracts.']]), N: () => say([['sign', 'One of this fiber’s many nuclei, tucked against the membrane.']]), h: () => say([['sign', 'A mitochondrion. Muscle fibers need lots of them: every pull costs ATP.']]) },
+  ents: (f, add) => {
+    add({ id: 'myo', x: 19, y: 9, spr: 'blob', pal: blobPal('#c86ad0', '#f4d0f8'), talk: () => say([['res', 'I’m a myosin! I grab, I pull, I let go. Every pull costs one ATP. Worth it.']]) });
+    if (S.friends.Ca && buddySym() !== 'Ca') add({ id: 'muscleCa', x: 14, y: 6, spr: 'blob', pal: blobPal(...FRIENDS.Ca.pix), label: 'Ca', name: FRIENDS.Ca.name, talk: () => say([['Ca', 'Bones are my main job. My side job: telling muscles when to squeeze. Big responsibility.']]) });
+  },
+  onArrive: () => say([['sign', 'Long striped bundles run from one end to the other, with rows of mitochondria between them and a nucleus here and there.'], ['bro', 'We’re inside a muscle fiber in Dad’s forearm. The one that strums the guitar. The Shrink Drive is totally harmless, I promise.'], ['dad', 'I can’t feel a thing. Should I play something? I’ll play something.'], ['mom', 'Please don’t strum while the Captain is inside your arm.'], ['mom', 'One muscle fiber is one long cell, Captain. Let’s see what makes it different.']], () => updateObjective()),
+  objectives: f => { const o = []; if (!f.muscleSortDone) o.push('Compare the cells at the board (west).'); if (!f.muscleGoDone) o.push('Answer the signal console (east).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
+  hints: f => !f.muscleSortDone ? ['The comparison board is on the left.', 'Which cell needs a lot of energy? Which gave up its nucleus?', 'Muscle: lots of mitochondria, many nuclei. Red blood cell: no nucleus, hemoglobin. Both: membrane, ATP.'] : !f.muscleGoDone ? ['The signal console is on the right.', 'Something released inside the fiber lets the filaments grab on.', 'Calcium ions are released inside the fiber, and protein filaments use ATP to pull past each other.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the myosin, or to Calcium.', 'Walk left to the exit.'],
 });
 
 Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });
@@ -6463,7 +6589,7 @@ function homecoming() {
   el.innerHTML = `<div class="tr-ring" style="--k:3"></div><div class="tr-txt"><b>${esc(MAPS.station.name)}</b><span>back to full size</span></div>`;
   setTimeout(() => {
     el.classList.remove('on');
-    S.flags.homeSeen = true; loadMap('station', 7, 9, 'up'); setMode('world'); music('explore'); saveGame(); updateObjective();
+    S.flags.homeSeen = true; loadMap('station', 7, 9, 'up'); setMode('world'); music('explore'); saveGame(); updateObjective(); actCard('epilogue');
     say([['sign', 'Back at full size. The station garden is green again, and the soil is moving.'],
       ['bro', 'Look! The earthworm! Its cells are working again, and so is the soil it keeps loose.'],
       ['mom', 'Atoms make molecules. Molecules make cells. Cells make the earthworm, and the earthworm helps the whole garden. Everything’s connected, Captain.'],
@@ -6472,7 +6598,7 @@ function homecoming() {
       const played = playRequest('ode');
       say([['dad', played ? 'Beethoven’s Ode to Joy. For the Captain.' : 'Music’s off, so I’ll hum it. Hmm-hmm-hmmm, hmm-hmm-hmmm…'],
       ['fox', 'The Cuddle Fox flops down in the flowers, very pleased with everybody.'],
-      ['bro', 'The Shrink Drive pad can take you back to anywhere we’ve been. And the expedition beacons at the Carbon Gate are online now: a plant cell and a bacterium.'],
+      ['bro', 'The Shrink Drive pad can take you back to anywhere we’ve been. And the expedition beacons at the Carbon Gate are online now: a plant cell, a bacterium, a red blood cell and a muscle fiber.'],
       ['mom', 'There are still elements out there to meet, Captain. All 118 of them. And a few Luminary cards you might have missed.']], () => updateObjective());
     });
   }, S.set.reduced ? 500 : 1200);
@@ -6488,6 +6614,7 @@ function stationTravel() {
    save (grant). While a sim runs, the boss's own victory routine hands over to simWin(); the guard checks the player,
    the loaded game and the encounter, so a stale sim can never take over a real fight. */
 const SIMS = [
+  { id: 'eraser', name: 'The Grayout Eraser', where: 'Gray Factory floor', need: 'eraserDone', flag: 'simEraser', def: () => eraserDef() },
   { id: 'drab', name: 'Director Drab', where: 'Gray Factory', need: 'drabDone', flag: 'simDrab', def: () => DRAB2_DEF },
   { id: 'smog', name: 'Baron Von Smog', where: 'Refinery', need: 'smogDone', flag: 'simSmog', def: () => SMOG_DEF },
   { id: 'gloom', name: 'The Gloom Machine', where: 'Cell Center', need: 'gloomDone', flag: 'simGloom', def: () => GLOOM_DEF },
@@ -6690,6 +6817,17 @@ const CAMP_TALKS = [
     ['bro', 'No nucleus, but it still has DNA. Respect.'],
     ['dad', 'Small, and it still gets the job done. Like a good fox.'],
     ['fox', '(The Cuddle Fox agrees completely.)']] },
+  { id: 'ct26', title: 'Dad’s finger', when: f => f.bloodArrive, lines: [
+    ['dad', 'I’d like everyone to know my finger is fine. Completely healed. Barely a scratch.'],
+    ['bro', 'Millions of red blood cells in one drop, and you complained about every single one.'],
+    ['mom', 'No nucleus, no mitochondria. They give up almost everything to carry oxygen.'],
+    ['dad', 'Very noble. Like me, donating my finger to science.'],
+    ['fox', '(The Cuddle Fox licks Dad’s finger, just to be sure.)']] },
+  { id: 'ct27', title: 'Strong arm', when: f => f.muscleArrive, lines: [
+    ['dad', 'So my arm is full of tiny filaments pulling on each other. That explains the guitar solos.'],
+    ['bro', 'It explains nothing about the guitar solos.'],
+    ['mom', 'Calcium says go, and ATP pays for every pull. That’s every move you make, Captain.'],
+    ['fox', '(The Cuddle Fox flexes. Nobody knows which muscles it is using.)']] },
 ];
 /* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
 function campTalk() {
@@ -6744,10 +6882,36 @@ const AFTER_LINES = {
 };
 const AFTER_I = { mom: 0, dad: 0, fox: 0 };
 function crewAfter(who) { const L = AFTER_LINES[who]; return L[AFTER_I[who]++ % L.length]; }
+/* after the ending, the crew at the station notice what the Captain is wearing (once per outfit, each time the game is
+   opened) */
+const OUTFIT_TALK = {
+  goggles: { mom: 'Safety goggles! Very responsible, Captain. I approve.', dad: 'Goggles! Now you look like a real scientist. Well, you ARE a real scientist.', bro: 'Nice goggles. Mine are in the drawer with the sandwich. Don’t ask.' },
+  partyhat: { mom: 'Still wearing the party hat? Good. Every day should be a little bit of a party.', dad: 'Love the hat, Captain. Should I play something festive?', bro: 'The party hat suits you. The fox keeps looking at it, though.' },
+  scarf: { mom: 'That star scarf is lovely. It matches the station lights.', dad: 'A star scarf! Reminds me of all those nights out among the stars.', bro: 'Cool scarf. It has more stars than my star chart.' },
+  crown: { mom: 'A crystal crown! Your Majesty, the garden needs watering.', dad: 'Bow before the magnificent Captain! (Dad bows. The fox bows too.)', bro: 'Are those real crystals? Can I scan it? For science?' },
+  labcoat: { mom: 'A lab coat! Now you really look like a chemist.', dad: 'Lab coat on. Somebody’s about to discover something.', bro: 'Matching lab coats? We should make it the team uniform.' },
+  tophat: { mom: 'A top hat? Very fancy, Captain. Are we going somewhere?', dad: 'A top hat! Now THAT is a look. Neon would be jealous.', bro: 'The top hat makes you about ten centimeters taller. I measured.' },
+  cape: { mom: 'The cape looks great. Try not to trip over the earthworms.', dad: 'A cape! Every hero needs one.', bro: 'Capes are a known tripping hazard. It looks awesome, though.' },
+  helmet: { mom: 'The old space helmet! That takes me back.', dad: 'The space helmet! Ready for liftoff, Captain?', bro: 'Classic helmet. My fingerprints are still on the visor. Sorry.' },
+};
+const OUTFIT_SEEN = {};
+/* a few residents have a word about the whole journey once the story is over */
+const AFTER_RES = {
+  r1: 'You saved a whole living cell? Wild. I still like gray rocks, though. Some things don’t change.',
+  r2: 'I heard you went inside a living cell. I went inside my house. We both had a big week.',
+  r3: 'Names back, the marsh clean, a cell working again. Is there anything you CAN’T do, Captain?',
+  frog: 'Ribbit! The marsh is clean, and I hear you fixed a whole living cell too. Busy Captain. Ribbit.',
+  worker: 'Every equation still balances. I check them every morning. Same atoms in, same atoms out. Lovely.',
+  cellv: 'Every part is working together. And somewhere up there, an earthworm is digging happily. Thank you, Captain.',
+};
+function outfitNote(who) {
+  const w = S.wear, L = w && OUTFIT_TALK[w]; if (!S.flags.finaleDone || !L || !L[who] || OUTFIT_SEEN[who + ':' + w]) return null;
+  OUTFIT_SEEN[who + ':' + w] = true; return L[who];
+}
 function talkDadStation() {
   const f = S.flags;
   if (!f.finaleDone) return say([['dad', f.hydrogen ? 'Ready when you are, Captain. I packed my guitar.' : 'Go see what your brother built. I’ll be right here.']]);
-  say([{ who: 'dad', text: crewAfter('dad'), choices: [{ label: 'Play something', fn: () => dadRequests() }, { label: 'Not now', fn: () => { } }] }]);
+  say([{ who: 'dad', text: outfitNote('dad') || crewAfter('dad'), choices: [{ label: 'Play something', fn: () => dadRequests() }, { label: 'Not now', fn: () => { } }] }]);
 }
 
 /* the Journal's campfire section: every talk heard so far, to read again */
@@ -6929,6 +7093,8 @@ const POSTCARDS = [
   { id: 'core', need: 'gloomDone', map: 'core', who: 'mom', note: 'One cell, saved. The earthworm says thanks (probably).' },
   { id: 'plant', need: 'plantArrive', map: 'plant', who: 'dad', note: 'A leaf cell, all green and busy. I tried to play along with it.' },
   { id: 'bact', need: 'bactArrive', map: 'bact', who: 'bro', note: 'Tiny, no nucleus, full of DNA. I’m putting it on a slide.' },
+  { id: 'blood', need: 'bloodArrive', map: 'blood', who: 'dad', note: 'My blood, my cell, my guitar-string injury. Worth it.' },
+  { id: 'muscle', need: 'muscleArrive', map: 'muscle', who: 'mom', note: 'Inside Dad’s arm. He wanted to play a song. We said no.' },
   { id: 'home', need: 'homeSeen', map: 'station', who: 'fox', note: '(Proud fox noises.) (The fox has signed it with a muddy paw.)' },
 ];
 function postcardsHtml() {
@@ -7338,7 +7504,7 @@ function newPlayer() {
 function startGame() {
   ACT_GEN++; VIEW_GEN++;
   $('#title').hidden = true;
-  foxSeek = null; for (const k in HINTSTEP) delete HINTSTEP[k]; Object.assign(PARTY, { here: false, dance: 0, flash: 0 }); for (const k in GRUMBLE_PARTY) delete GRUMBLE_PARTY[k]; // don't carry the last player's fox chase or hint level over
+  foxSeek = null; for (const k in HINTSTEP) delete HINTSTEP[k]; Object.assign(PARTY, { here: false, dance: 0, flash: 0 }); for (const k in GRUMBLE_PARTY) delete GRUMBLE_PARTY[k]; for (const k in OUTFIT_SEEN) delete OUTFIT_SEEN[k]; // don't carry the last player's fox chase or hint level over
   applySettings(); ac();
   loadMap(S.pos.map, S.pos.x, S.pos.y, S.pos.dir);
   repairState();

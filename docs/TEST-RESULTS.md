@@ -1,4 +1,49 @@
-# Test results — build 2026-11-01-e41eacb
+# Test results — build 2026-11-01-f1fa482
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `f1fa482`; title screen shows `build 2026-11-01-f1fa482`. `index.html` SHA-256
+  `c010059397f031fa7c85609e45f3421f6ec2c17b2cee3fd0f010a5eb55ce6c0a`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-01-f1fa482 python3 build.py`).
+* What changed since e41eacb: `docs/CHANGES.md` items 95–102 (two new levels: the red blood cell and muscle fiber expeditions; the Grayout Eraser hologram sim; the story's prologue and epilogue cards; the crew noticing the Captain's outfit; six residents' after-ending lines; campfire talks 26 and 27; fixes from a third independent review, including red blood cells having no ribosomes).
+
+## Full run: 27 suites, 799 checks passed, 0 failed (34 min 20 s, `tests/all.sh` exit 0)
+
+New suites `blood.js` (23 checks: the beacons, the arrival from Dad's finger, the checklist with a deliberate DNA mistake corrected, the oxygen question with a wrong answer explained and nothing saved, the badge saved with whichever activity is second, the information console, Iron and a hemoglobin, the explorer badge rules unchanged, the Cell Atlas no longer saying every cell has ribosomes, the Journal postcard and badge, travel, a reload with no second reward) and `muscle.js` (19: the same shape for the muscle fiber, with Calcium and a myosin). `sims.js` (25) plays the new Eraser sim with the real buttons and checks it pays once and never runs the story's ending; `flair.js` (25) adds the outfit lines, the residents' lines and the prologue and epilogue cards; `areas.js` now covers 17 areas. Other suites as for e41eacb.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 25 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 50 |
+| side quests | 16 |
+| the party after the ending | 41 |
+| emotes and act title cards | 25 |
+| red blood cell expedition | 23 |
+| muscle fiber expedition | 19 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-01-e41eacb
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 
