@@ -121,7 +121,7 @@ function campfire() {
   const can = travelSpots().some(s => s.map !== S.pos.map);
   if (!can) return restAtCamp();
   say([{ who: 'dad', text: 'Pull up a log, Captain. Rest, or take the Shrink Drive somewhere we’ve been?', choices: [
-    { label: 'Rest', fn: restAtCamp }, { label: 'Travel', fn: openTravel }, { label: 'Not now', fn: () => { } }] }]);
+    { label: 'Rest', fn: restAtCamp }, { label: 'Travel', fn: openTravel }, { label: 'Ask Dad for a song', fn: () => dadRequests() }, { label: 'Not now', fn: () => { } }] }]);
 }
 
 /* ---------- settings from inside an encounter (danger pauses while it’s open) ---------- */

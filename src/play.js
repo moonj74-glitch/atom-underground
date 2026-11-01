@@ -42,8 +42,8 @@ function buildEnts() {
   if (map === 'station') {
     add({ id: 'mom', x: 3, y: 5, spr: 'person', pal: PALS.mom, dir: 'down', name: 'Mom', talk: talkMomStation });
     add({ id: 'bro', x: 12, y: 5, spr: 'person', pal: PALS.bro, dir: 'down', name: 'Bro', talk: talkBro, mark: () => f.intro && !f.stardust });
-    add({ id: 'dad', x: 10, y: 9, spr: 'person', pal: PALS.dad, dir: 'left', name: 'Dad', talk: () => say([['dad', f.hydrogen ? 'Ready when you are, Captain. I packed my guitar.' : 'Go see what your brother built. I’ll be right here.']]) });
-    add({ id: 'fox', x: 4, y: 9, spr: 'fox', pal: PALS.fox, name: 'Cuddle Fox', talk: () => say([['fox', 'The Cuddle Fox wags its whole body. It definitely wants to come along.']]) });
+    add({ id: 'dad', x: 10, y: 9, spr: 'person', pal: PALS.dad, dir: 'left', name: 'Dad', talk: talkDadStation });
+    add({ id: 'fox', x: 4, y: 9, spr: 'fox', pal: PALS.fox, name: 'Cuddle Fox', talk: () => say([['fox', f.finaleDone ? crewAfter('fox') : 'The Cuddle Fox wags its whole body. It definitely wants to come along.']]) });
     if (f.finaleDone) add({ id: 'worm', x: 13, y: 2, spr: 'blob', pal: blobPal('#e08a8a', '#ffd0d0'), name: 'Earthworm', talk: () => say([['sign', 'The earthworm wriggles happily through the soil. Somewhere inside it, one particular cell is doing just fine.']]) });
     if (f.stardust && !f.hydrogen) add({ id: 'H', x: 11, y: 7, spr: 'blob', pal: blobPal(...FRIENDS.H.pix), label: 'H', float: true, talk: () => startEncounter('hydrogen'), mark: () => true });
   }
@@ -327,7 +327,7 @@ function stationIntro() {
 }
 function introEnd() { return [['bro', 'Good news: I built a Shrink Drive. Bad news: I’ve only tested it on a sandwich. Come talk to me when you’re ready.']]; }
 function introDone() { S.flags.intro = true; saveGame(); updateObjective(); }
-function talkMomStation() { say([['mom', S.flags.hydrogen ? 'Mission Control is ready. I’ll be on the radio the whole time. Tap the radio button if you want help.' : 'Your brother’s been waiting all morning to show you that Shrink Drive.']]); }
+function talkMomStation() { if (S.flags.finaleDone) return say([['mom', crewAfter('mom')]]); say([['mom', S.flags.hydrogen ? 'Mission Control is ready. I’ll be on the radio the whole time. Tap the radio button if you want help.' : 'Your brother’s been waiting all morning to show you that Shrink Drive.']]); }
 function talkBro() {
   const f = S.flags;
   if (!f.intro) return stationIntro();
@@ -425,7 +425,8 @@ function restAtCamp() {
   const lines = ['Pull up a log, Captain. This one’s a lullaby by Brahms.', 'Shields up, feet up. I’ll play us something.', 'You know, this fire’s made of atoms too. Everything is. Wild, right?'];
   music('camp');
   S.shields = MAX_SHIELDS; updateHud();
-  say([['dad', lines[(S.flags.rests = (S.flags.rests || 0) + 1) % lines.length]], ['sign', 'Your shields are full, and your game is saved.']], () => { saveGame(); music('explore'); });
+  const n = S.flags.rests = (S.flags.rests || 0) + 1, talk = campTalk(); // a new crew talk if there is one (crew.js), else Dad's usual line
+  say([...(talk || [['dad', lines[n % lines.length]]]), ['sign', 'Your shields are full, and your game is saved.']], () => { saveGame(); music('explore'); });
 }
 function checkFoxSecret() {
   const f = S.flags;

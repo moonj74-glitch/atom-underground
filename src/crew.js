@@ -1,0 +1,146 @@
+/* ===================== ATOM UNDERGROUND — THE CREW BETWEEN MISSIONS ===================== */
+/* Campfire talks: each rest at a campfire plays the next crew conversation that fits where the story is, each one
+   once (flags ct1, ct2, …, saved with the rest). Talks have a window, so nobody reminisces about Drab's factory from
+   inside the cell. When there's nothing new, Dad's usual campfire lines play.
+   Character dialogue: any science in it is only what the game already teaches (listed in docs/SCIENCE.md). The Captain
+   never speaks. A line from an element friend is left out if that friend hasn't joined yet. */
+const CAMP_TALKS = [
+  { id: 'ct1', when: f => !f.smogDone, lines: [
+    ['dad', 'First campfire of the trip. I tuned the guitar on the way down. Mostly.'],
+    ['bro', 'Fun fact: the Shrink Drive shrank the guitar too. Every string is now extremely small.'],
+    ['dad', 'Still in tune, though.'],
+    ['fox', '(The Cuddle Fox curls up by the fire, one ear still listening.)'],
+    ['mom', 'I’m on the radio whenever you need me, Captain. Get some rest. You did good today.']] },
+  { id: 'ct2', when: f => f.bossDone && !f.drabDone, lines: [
+    ['bro', 'Can we talk about how you beat a Gray Factory outpost with a pencil core and a water model?'],
+    ['dad', 'Graphite and a little chemistry. That’s my Captain.'],
+    ['bro', 'I’m adding it to my slide. My one slide. It’s getting crowded.']] },
+  { id: 'ct3', when: f => f.passArrive && !f.drabDone, lines: [
+    ['mom', 'How’s the Element Underground looking from down there?'],
+    ['dad', 'Glowing caves, chatty elements, and a fox who thinks every crystal is a snack.'],
+    ['fox', '(The Cuddle Fox licks a crystal. It is not a snack.)'],
+    ['mom', 'Drab can stamp all the fake tags he likes. He can’t change how many protons an atom has. That’s who it really is.']] },
+  { id: 'ct4', when: f => f.eraserDone && !f.smogDone, lines: [
+    ['dad', 'That Grayout Eraser wanted everybody the same color.'],
+    ['bro', 'Same color, same tag, same job. Boring AND wrong.'],
+    ['mom', 'Different is useful. Copper carries current, rubber stops it, glass lets light through. That’s why each one gets its own job.'],
+    ['dad', 'Like a band. You don’t want four drummers.'],
+    ['bro', 'I would LOVE four drummers.']] },
+  { id: 'ct5', when: f => f.drabDone && !f.smogDone, lines: [
+    ['bro', 'Drab’s crate is in the Lost and Found. I checked the label twice.'],
+    ['dad', '“Definitely Not Director Drab.” He had a gift for labels, I’ll give him that.'],
+    ['mom', 'One villain down. I’m proud of you, Captain. Now rest. Smog won’t clean up after himself.']] },
+  { id: 'ct6', when: f => f.marshArrive && !f.smogDone, lines: [
+    ['dad', 'I’d know that smell anywhere.'],
+    ['bro', 'You said that last time.'],
+    ['dad', 'And I was right last time.'],
+    ['mom', 'Pollution can be traced, Captain. Every mess has a source. Follow it back and you’ll find Smog.']] },
+  { id: 'ct7', when: f => f.catalystDone && !f.gloomDone, lines: [
+    ['Pt', 'I never get tired, you know. A catalyst comes out of a reaction exactly the same as it went in.'],
+    ['dad', 'Must be nice. I come out of every adventure needing a nap.'],
+    ['bro', 'Dad, you’re not a catalyst. You’re a reactant.'],
+    ['dad', 'A well-rested reactant.']] },
+  { id: 'ct8', when: f => f.smogDone && !f.gloomDone, lines: [
+    ['dad', 'Look up, Captain. You can see the cavern lights again. No smoke.'],
+    ['mom', 'The marsh is clearing and the springs are calming, because you stopped the releases at the source.'],
+    ['bro', 'Smog is still inside his own particle filter, by the way. It works perfectly.'],
+    ['fox', '(The Cuddle Fox sneezes. Even the fox thinks it smells better now.)']] },
+  { id: 'ct9', when: f => f.memArrive && !f.gloomDone, lines: [
+    ['dad', 'We went DOWN to atoms, and now we’re going UP to a cell. My sense of size is broken.'],
+    ['bro', 'Mine too, and I built the machine.'],
+    ['mom', 'A cell is enormous next to an atom, and still too small to see without a microscope. Both things are true.']] },
+  { id: 'ct10', when: f => f.transportDone && !f.gloomDone, lines: [
+    ['dad', 'I just want to say it out loud: we are camping inside one cell of an earthworm.'],
+    ['bro', 'An earthworm from OUR garden. We’re basically home.'],
+    ['dad', 'Home is weird now.'],
+    ['K', 'In! Out! In! Sorry. I’m still excited about the channels.']] },
+  { id: 'ct11', when: f => f.copyDone && !f.gloomDone, lines: [
+    ['mom', 'You copied a gene today, one base at a time. Cells do that every single day.'],
+    ['bro', 'I tried to copy my notes once. I lost a page.'],
+    ['P', 'That’s why I hold the backbone together. Somebody has to keep the pages in order.']] },
+  { id: 'ct12', when: f => f.atpDone && !f.gloomDone, lines: [
+    ['dad', 'So the cell takes the energy in sugar and stores it in ATP, and the mitochondria do most of that work.'],
+    ['bro', 'And then the cell spends the ATP. Like tokens.'],
+    ['dad', 'Like Discovery Tokens! I knew those were educational.'],
+    ['mom', '…That’s actually not a bad comparison.']] },
+  { id: 'ct13', when: f => f.coreArrive && !f.gloomDone, lines: [
+    ['dad', 'Big one tomorrow, Captain. Want a song first?'],
+    ['fox', '(The Cuddle Fox rests its head on your boot.)'],
+    ['mom', 'Whatever happens in there, we’re with you. All of us, and every friend you’ve made down here.'],
+    ['bro', 'And I triple-checked the Shrink Drive. You will NOT turn into a sandwich.']] },
+  { id: 'ct14', when: f => f.gloomDone, lines: [
+    ['dad', 'We did it. The whole cell. The garden. Everything.'],
+    ['mom', 'You did it, Captain. We helped.'],
+    ['bro', 'I’d like the record to show I also helped a little.'],
+    ['dad', 'The record shows it, Bro.'],
+    ['fox', '(Proud fox noises.)']] },
+  { id: 'ct15', when: f => f.finaleDone && (f.plantArrive || f.bactArrive), lines: [
+    ['bro', 'A plant cell, a bacterium… what’s next, a mushroom?'],
+    ['dad', 'Don’t give the Shrink Drive ideas.'],
+    ['mom', 'There’s always something new to look at. That’s the best part of science.']] },
+  { id: 'ct16', when: f => f.simDrab || f.simSmog || f.simGloom, lines: [
+    ['dad', 'I watched you beat a villain hologram. Same fight, twice the style.'],
+    ['bro', 'The hologram sulked afterwards. I did NOT program it to sulk.']] },
+  { id: 'ct17', when: (f, st) => st.cos.some(c => c.startsWith('fam-')), lines: [
+    ['bro', 'You finished a whole family on the periodic table! That’s going on the slide.'],
+    ['dad', 'He’s going to need a second slide.'],
+    ['bro', '…I have been thinking about a second slide.']] },
+];
+/* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
+function campTalk() {
+  const f = S.flags, T = CAMP_TALKS.find(c => !f[c.id] && c.when(f, S));
+  if (!T) return null;
+  f[T.id] = true;
+  return T.lines.filter(([who]) => !BYSYM[who] || S.friends[who]);
+}
+
+/* ---------- Dad takes requests: any of the game's public-domain pieces, played right away ----------
+   Offered at a campfire (once there's somewhere to travel) and by Dad at the station after the ending. The request
+   doesn't change the Music setting; the next area's music carries on from it. */
+const DAD_SONGS = {
+  prelude: 'Bach. I learned this one on a very old guitar with very old strings.',
+  canon: 'Pachelbel! I’ve heard this at every wedding I’ve ever been to. Every single one.',
+  ode: 'Beethoven! Everybody sing along. Or hum. Humming counts.',
+  twinkle: 'The twinkle tune. Mozart wrote a whole set of variations on it, you know.',
+  lullaby: 'Brahms’s lullaby. Good for sleepy foxes.',
+  turca: 'Mozart, the fast one. Try to keep up, Captain.',
+  mountain: 'Grieg. Excellent sneaking music. Bro, stop sneaking.',
+};
+function playRequest(k) {
+  if (!S.set.music || !PID || !ALL_TRACKS[k]) return false;
+  if (!ac()) return false;
+  musicStop(true); musChain(); musLoad(k); MUS.timer = setInterval(musTick, 120); musTick();
+  return true;
+}
+function dadRequests(after) {
+  const ks = Object.keys(ALL_TRACKS);
+  const p = openPanel(`${X}<div class="eyebrow">Dad’s guitar</div><h2>Any requests?</h2>
+    <div class="opts">${ks.map(k => `<button class="opt" data-tr="${k}">${esc(ALL_TRACKS[k].name)}<small>${esc(ALL_TRACKS[k].by || '')}</small></button>`).join('')}</div>
+    <p class="tiny muted">Public-domain classical music, arranged for the game.</p>`, 'lesson', null);
+  $$('[data-tr]', p).forEach(b => b.onclick = () => {
+    const k = b.dataset.tr; closePanel(true);
+    const played = playRequest(k);
+    say([['dad', played ? (DAD_SONGS[k] || 'One of my favorites.') : 'Music’s switched off in Settings, Captain, so I’ll just hum it. Hmm-hmm-hmmm.']], after);
+  });
+}
+
+/* ---------- back home after the ending: the crew at the station have new things to say ---------- */
+const AFTER_LINES = {
+  mom: ['The garden’s greener every day. The earthworms are working overtime.',
+    'I left the radio on, just in case you call to say hi from inside a cell.',
+    'Every friend you made down there is still in your Dex. Go say hello sometime.',
+    'Bro’s hologram sims are good practice. Just don’t let him make the villains any louder.'],
+  dad: ['Home again, and the guitar survived. Want a song, Captain?',
+    'The garden sounds busier now. Want me to play along with it?',
+    'Your mom says I play too many lullabies. You pick.'],
+  fox: ['(The Cuddle Fox brings you a flower from the garden. It looks extremely proud.)',
+    '(The Cuddle Fox rolls in the soft, dark soil. The earthworms don’t mind.)',
+    '(The Cuddle Fox sits by the Shrink Drive pad, ready for the next trip.)'],
+};
+const AFTER_I = { mom: 0, dad: 0, fox: 0 };
+function crewAfter(who) { const L = AFTER_LINES[who]; return L[AFTER_I[who]++ % L.length]; }
+function talkDadStation() {
+  const f = S.flags;
+  if (!f.finaleDone) return say([['dad', f.hydrogen ? 'Ready when you are, Captain. I packed my guitar.' : 'Go see what your brother built. I’ll be right here.']]);
+  say([{ who: 'dad', text: crewAfter('dad'), choices: [{ label: 'Play something', fn: () => dadRequests() }, { label: 'Not now', fn: () => { } }] }]);
+}

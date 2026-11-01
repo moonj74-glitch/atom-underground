@@ -1,0 +1,71 @@
+// The crew between missions (src/crew.js): campfire talks in story order, each heard once and saved with the rest;
+// talks keep to their part of the story; an element friend's line only when that friend has joined; after the ending,
+// Mom, Dad and the Cuddle Fox at the station have new lines, and Dad takes song requests (also from a campfire).
+// Genuine UI: loading Save Codes on the title screen, walking to the campfire / crew and talking with A, choosing
+// dialogue choices, picking a song, real reloads. Set up with the #autest hook: the Captain's place in the save, low
+// shields before a rest, and the talk-window checks, which read the talk list directly.
+const { start } = require('./lib');
+const fs = require('fs'), path = require('path');
+const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').trim();
+(async () => {
+  const t = await start('iPhone 13');
+  const { p, ev, check } = t;
+  const load = async c => { await p.click('[data-k=code]'); await p.fill('.paste', c); await p.click('[data-k=chk]'); await p.waitForTimeout(150); await p.click('.preview [data-k=new]'); await p.waitForTimeout(900); await t.talkThrough(); };
+  const heard = async () => { const out = []; for (let i = 0; i < 40 && await t.mode() === 'dialog'; i++) { const l = await ev(() => __au.DLG.cur && [__au.DLG.cur.who, __au.DLG.cur.text]); if (l && (!out.length || out[out.length - 1][1] !== l[1])) out.push(l); if (await ev(() => !!(__au.DLG.cur && __au.DLG.cur.choices))) break; await t.talkThrough(1); await p.waitForTimeout(60); } return out; };
+
+  // ---- campfire talks, at Tag Town's campfire, from the end of Phase Zero
+  await load(code('phase0-fresh.txt'));
+  const id = await ev(() => __au.S.id);
+  const fire = await ev(() => { for (let y = 0; y < __au.MAPS.town.rows.length; y++) { const x = __au.MAPS.town.rows[y].indexOf('c'); if (x >= 0) return [x, y]; } });
+  const rest = async () => { await ev(() => { __au.S.shields = 2; }); check(await t.use(fire[0], fire[1]), 'walked to Tag Town’s campfire'); await p.waitForTimeout(200); const l = await heard(); await t.talkThrough(); return l; };
+  const r1 = await rest();
+  const disk1 = await ev(id => JSON.parse(localStorage.getItem('atomUnderground.player.' + id)), id);
+  check(r1.some(([w, s]) => w === 'dad' && /First campfire of the trip/.test(s)) && r1.some(([w]) => w === 'fox') && r1.some(([w]) => w === 'mom'), 'first rest: the first campfire talk (Dad, Bro, the Cuddle Fox and Mom)');
+  check(r1[r1.length - 1][1] === 'Your shields are full, and your game is saved.' && await ev(() => __au.S.shields) === 5 && disk1.flags.ct1 === true, 'the rest still restores shields and saves; the talk is marked heard in that save');
+  const r2 = await rest();
+  check(r2.some(([, s]) => /pencil core and a water model/.test(s)) && !r2.some(([, s]) => /First campfire/.test(s)), 'second rest: the next talk (the outpost), not the first one again');
+  const r3 = await rest();
+  check(r3.length === 2 && r3[0][0] === 'dad' && await ev(() => __au.S.flags.ct3 !== true), 'nothing new yet: Dad’s usual campfire line (the Underground talk waits for the Periodic Pass)');
+  await t.reloadPick();
+  const r4 = await rest();
+  check(!r4.some(([, s]) => /First campfire|pencil core/.test(s)), 'after a reload, heard talks stay heard');
+
+  // ---- talk windows and friend lines (read from the talk list)
+  const win = await ev(() => {
+    const next = (flags, cos = []) => (CAMP_TALKS.find(c => !flags[c.id] && c.when(flags, { cos })) || {}).id;
+    const ct7 = CAMP_TALKS.find(c => c.id === 'ct7'), keep = __au.S.friends;
+    __au.S.friends = {}; const noPt = ct7.lines.filter(([w]) => !BYSYM[w] || __au.S.friends[w]).map(l => l[0]);
+    __au.S.friends = { Pt: { shiny: false, at: 1 } }; const withPt = ct7.lines.filter(([w]) => !BYSYM[w] || __au.S.friends[w]).map(l => l[0]);
+    __au.S.friends = keep;
+    return { endgame: next({ gloomDone: true, finaleDone: true, smogDone: true, drabDone: true, passArrive: true, memArrive: true }), early: next({}), noPt, withPt, all: CAMP_TALKS.length };
+  });
+  check(win.endgame === 'ct14' && win.early === 'ct1', 'talks keep to their part of the story: after the ending the next unheard talk is the ending talk, not an old Act I one');
+  check(!win.noPt.includes('Pt') && win.withPt.includes('Pt'), 'a friend’s line (Platinum) is left out until that friend has joined');
+
+  // ---- after the ending: the station crew, and Dad's requests
+  await ev(() => __au.toTitle()); await p.waitForTimeout(200);
+  await load(code('act3-complete.txt'));
+  const id2 = await ev(() => __au.S.id);
+  await ev(id => { const k = 'atomUnderground.player.' + id, s = JSON.parse(localStorage.getItem(k)); s.pos = { map: 'station', x: 7, y: 6, dir: 'up' }; localStorage.setItem(k, JSON.stringify(s)); }, id2);
+  await t.reloadPick();
+  check(await t.use(3, 5), 'walked to Mom'); const mom = await heard(); await t.talkThrough();
+  check(mom.length && /garden’s greener|radio on|still in your Dex|hologram sims/.test(mom[0][1]), `Mom has something new to say after the ending (“${(mom[0] || [])[1]}”)`);
+  check(await t.use(4, 9), 'walked to the Cuddle Fox'); const fox = await heard(); await t.talkThrough();
+  check(fox.length && /flower|soil|Shrink Drive pad/.test(fox[0][1]), 'the Cuddle Fox too');
+  const trackBefore = await ev(() => __au.S.set.track);
+  check(await t.use(10, 9), 'walked to Dad'); await t.choose('Play something'); await p.waitForSelector('#panel.on [data-tr]');
+  const n = await ev(() => document.querySelectorAll('#panel [data-tr]').length);
+  await p.click('#panel [data-tr=ode]'); await p.waitForTimeout(250);
+  const dad = await ev(() => ({ text: __au.DLG.cur && __au.DLG.cur.text, cur: MUS.cur, music: __au.S.set.music, track: __au.S.set.track }));
+  check(n === 7 && /Beethoven|hum it/.test(dad.text) && (dad.cur === 'ode' || /hum it/.test(dad.text)) && dad.track === trackBefore, `Dad offers all 7 pieces; asking for Ode to Joy plays it (now playing: ${dad.cur}) without changing the Music setting`);
+  await t.talkThrough();
+  // a campfire, once there's somewhere to travel, offers a song too
+  await ev(id => { const k = 'atomUnderground.player.' + id, s = JSON.parse(localStorage.getItem(k)); s.pos = { map: 'gate', x: 5, y: 7, dir: 'down' }; localStorage.setItem(k, JSON.stringify(s)); }, id2);
+  await t.reloadPick();
+  const camp = await ev(() => { const A = __au.AREAS.gate; for (let y = 0; y < A.rows.length; y++) { const x = A.rows[y].indexOf('c'); if (x >= 0) return [x, y]; } });
+  check(await t.use(camp[0], camp[1]), 'walked to the Carbon Gate campfire'); await p.waitForTimeout(200);
+  const opts = await ev(() => (__au.DLG.cur && __au.DLG.cur.choices || []).map(c => c.label));
+  check(opts.includes('Rest') && opts.includes('Travel') && opts.includes('Ask Dad for a song'), `the campfire offers: ${opts.join(' / ')}`);
+  await t.choose('Not now');
+  await t.done();
+})().catch(e => { console.log('CRASH', e.stack); process.exit(1); });
