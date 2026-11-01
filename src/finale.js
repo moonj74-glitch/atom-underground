@@ -32,8 +32,8 @@ function credits(done) {
   const tracks = Object.values(ALL_TRACKS).map(t => `<p>${esc(t.name)} • ${esc(t.by)}</p>`).join('');
   const n = Object.keys(S.friends).length;
   const p = openPanel(`<div class="eyebrow">Squish Cosmos</div><h2>Atom Underground</h2><div class="credits">
-    <h3>Starring</h3><p>The Captain (that’s you)</p><p>Mom, on the radio</p><p>Dad, with his guitar</p><p>Bro, with the Shrink Drive</p><p>The Cuddle Fox</p><p>…and ${n} element friends</p>
-    <h3>Villains</h3><p>Director Drab • Baron Von Smog • the Gloom Alliance: Fog, Static and Junk</p>
+    <h3>Starring</h3><canvas class="cast" data-cast="crew" width="300" height="56" aria-hidden="true"></canvas><p>The Captain (that’s you)</p><p>Mom, on the radio</p><p>Dad, with his guitar</p><p>Bro, with the Shrink Drive</p><p>The Cuddle Fox</p><p>…and ${n} element friends</p>
+    <h3>Villains</h3><canvas class="cast" data-cast="villains" width="300" height="22" aria-hidden="true"></canvas><p>Director Drab • Baron Von Smog • the Gloom Alliance: Fog, Static and Junk</p>
     <h3>Your adventure</h3><p>${(+S.flags.steps || 0).toLocaleString()} steps • ${(m => m + (m === 1 ? ' minute' : ' minutes'))(Math.max(1, Math.round(S.playMs / 60000)))} • ${n} elements met • ${CAMP_TALKS.filter(c => S.flags[c.id]).length} campfire talks</p>
     <h3>Special thanks</h3><p>One earthworm, and one particular cell inside it</p><p>Bro’s one slide</p>
     <h3>Scientists on the Luminary cards</h3><p>${LUMS.map(l => esc(l.name)).join(' • ')}</p>
@@ -42,7 +42,31 @@ function credits(done) {
     <p class="tiny muted">The game simplifies real science into models. Where a model stops working, the game says so.</p>
     <h3>Thank you for playing</h3><p>The garden is waiting.</p></div>
     <div class="row c"><button class="btn big" data-k="ok">Go home</button></div>`, 'lesson', null);
+  $$('canvas.cast', p).forEach(drawCast);
   $('[data-k=ok]', p).onclick = () => { closePanel(true); done(); };
+}
+/* the cast line-up in the credits, in pixels: the crew, then every story friend the Captain met; and the villains in a
+   row of their own (still defeated) */
+function drawCast(cv) {
+  const x = cv.getContext('2d'), W = cv.width, row = (n, step) => Math.round((W - (n - 1) * step - 16) / 2);
+  x.imageSmoothingEnabled = false; x.clearRect(0, 0, W, cv.height);
+  if (cv.dataset.cast === 'villains') {
+    const vs = [['villain', PAL_DRAB], ['eraser', FX_VPAL.eraser], ['villain', PAL_SMOG], ['fog', FX_VPAL.fog], ['static', FX_VPAL.static], ['junk', FX_VPAL.junk]];
+    let px = row(vs.length, 22);
+    vs.forEach(([k, pal]) => { const rows = SPR[k]; drawSprite(x, rows, px, 3 + (rows.length >= 16 ? 0 : 2), pal, false); px += 22; });
+    return;
+  }
+  let px = row(5, 22);
+  const crew = [d => { drawSprite(x, SPR.personDown, d, 2, PALS.mom, false); fxCrew(x, 'mom', 'down', d, 2, false); },
+    d => { drawSprite(x, SPR.personDown, d, 2, PALS.dad, false); fxCrew(x, 'dad', 'down', d, 2, false); },
+    d => { if (S.style === 'rockstar') { drawSprite(x, SPR.personDown, d, 2, capPal(), false); x.fillStyle = '#ff7fbf'; x.fillRect(d + 2, 7, 2, 3); x.fillRect(d + 12, 7, 2, 3); fxCrew(x, 'cap', 'down', d, 2, false); }
+      else { const [m, l] = CAPTAIN_COLORS[S.color] || CAPTAIN_COLORS.pink; drawSprite(x, SPR.blob, d, 4, blobPal(m, l), false); x.fillStyle = '#ffffff'; x.fillRect(d + 4, 3, 8, 2); } },
+    d => { drawSprite(x, SPR.personDown, d, 2, PALS.bro, false); fxCrew(x, 'bro', 'down', d, 2, false); },
+    d => drawSprite(x, SPR.fox, d, 6, PALS.fox, false)];
+  crew.forEach(f => { f(px); px += 22; });
+  const met = STORY_FRIENDS.filter(k => S.friends[k]);
+  px = row(met.length, 16);
+  met.forEach(k => { drawSprite(x, SPR.blob, px, 36, blobPal(...FRIENDS[k].pix), false); fxFamily(x, k, px, 36); px += 16; });
 }
 function homecoming() {
   closePanel(true);

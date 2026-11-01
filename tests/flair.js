@@ -44,6 +44,14 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   const still = await ev(() => { __au.S.set.reduced = true; let ok = true; try { for (let k = 0; k < 20; k++) { EMO.next = 0; fxEmote(lctx, 3e7 + k * 900, CAM.x, CAM.y, CAM.ox, CAM.oy); } } catch (e) { ok = false; } __au.S.set.reduced = false; return ok; });
   check(still, 'with Reduce motion emotes still appear, without the pop or fade');
 
+  // ---- the credits' cast line-up (the finished campaign has met every story friend)
+  await ev(() => credits(() => { })); await p.waitForTimeout(300);
+  const cast = await ev(() => [...document.querySelectorAll('#panel canvas.cast')].map(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let lit = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) lit++; return [c.dataset.cast, lit]; }));
+  const met = await ev(() => STORY_FRIENDS.filter(k => __au.S.friends[k]).length);
+  check(cast.length === 2 && cast[0][0] === 'crew' && cast[0][1] > 1500 && cast[1][0] === 'villains' && cast[1][1] > 600 && met === 18, `the credits draw the cast: the crew and all ${met} story friends, then the villains (${cast.map(c => c.join(' ')).join(', ')} pixels)`);
+  await p.evaluate(() => document.querySelector('#panel .credits').scrollTop = 0); await t.shot('credits-cast');
+  await ev(() => __au.closePanel(true));
+
   // ---- the Act II title card, on the first arrival in the marsh
   await load(code('act1-complete.txt'));
   const before = await ev(() => ({ act1: __au.S.flags.act1Done, marsh: !!__au.S.flags.marshArrive, camp: __au.AREAS.marsh.camp }));
