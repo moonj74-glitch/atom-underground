@@ -34,6 +34,8 @@ function credits(done) {
   const p = openPanel(`<div class="eyebrow">Squish Cosmos</div><h2>Atom Underground</h2><div class="credits">
     <h3>Starring</h3><p>The Captain (that’s you)</p><p>Mom, on the radio</p><p>Dad, with his guitar</p><p>Bro, with the Shrink Drive</p><p>The Cuddle Fox</p><p>…and ${n} element friends</p>
     <h3>Villains</h3><p>Director Drab • Baron Von Smog • the Gloom Alliance: Fog, Static and Junk</p>
+    <h3>Your adventure</h3><p>${(+S.flags.steps || 0).toLocaleString()} steps • ${(m => m + (m === 1 ? ' minute' : ' minutes'))(Math.max(1, Math.round(S.playMs / 60000)))} • ${n} elements met • ${CAMP_TALKS.filter(c => S.flags[c.id]).length} campfire talks</p>
+    <h3>Special thanks</h3><p>One earthworm, and one particular cell inside it</p><p>Bro’s one slide</p>
     <h3>Scientists on the Luminary cards</h3><p>${LUMS.map(l => esc(l.name)).join(' • ')}</p>
     <h3>Music</h3><p class="tiny muted">Public-domain compositions in new synthesized arrangements</p>${tracks}
     <h3>Science sources</h3><p>IUPAC • Royal Society of Chemistry • American Chemical Society • OpenStax Chemistry 2e and Biology 2e • US EPA • NASA • NIH NCBI Bookshelf</p>
