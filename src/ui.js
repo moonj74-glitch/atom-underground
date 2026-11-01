@@ -502,7 +502,7 @@ const ATLAS = [
 ];
 function tabJournal(tb) {
   const L = S.lessons.map(id => `<li><b>${esc(LESSONS[id].title)}</b> ✓</li>`).join('') || '<li class="muted">No lessons yet.</li>';
-  tb.innerHTML = `<h2>Journal</h2>${logHtml()}<h3>Lessons</h3><ul class="plain">${L}</ul>
+  tb.innerHTML = `<h2>Journal</h2>${logHtml()}${goalsHtml()}<h3>Lessons</h3><ul class="plain">${L}</ul>
     ${S.lessons.length ? `<div class="row"><select class="relearn">${S.lessons.map(id => `<option value="${id}">${esc(LESSONS[id].title)}</option>`).join('')}</select><button class="btn ghost" data-k="again">Replay lesson</button></div>` : ''}
     <h3>Kit</h3><ul class="plain">${S.items.map(i => `<li><b>${ITEMS[i].name}</b>: ${esc(ITEMS[i].desc)}${S.tested[i] !== undefined ? ` <em>Tested: ${S.tested[i] ? 'conducts' : 'insulator'}.</em>` : ''}</li>`).join('')}</ul>
     ${badgesHtml()}
@@ -517,7 +517,7 @@ function tabJournal(tb) {
   journalJump(tb);
 }
 /* the Journal grows long after the campaign, so a row of links at the top jumps to each section */
-const JUMP_NAMES = { 'Captain’s log': 'Log', 'Element families': 'Families', 'Side quests': 'Quests', 'Campfire talks': 'Talks', 'How this game models science': 'Science' };
+const JUMP_NAMES = { 'Captain’s log': 'Log', 'Goals': 'Goals', 'Element families': 'Families', 'Side quests': 'Quests', 'Campfire talks': 'Talks', 'How this game models science': 'Science' };
 function journalJump(tb) {
   const hs = $$('h3', tb); if (hs.length < 4) return;
   const nav = document.createElement('nav'); nav.className = 'jump'; nav.setAttribute('aria-label', 'Journal sections');

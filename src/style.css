@@ -363,3 +363,5 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 #panel h3{scroll-margin-top:12px}
 @media (max-width:520px){#actcard .ac-band{flex-direction:column;gap:6px;text-align:center;padding:12px 24px}#actcard .ac-txt{align-items:center}#actcard .ac-faces .sq{--s:44px}}
 .close~.eyebrow,.close~h2{padding-right:46px}
+.goals li.done b{color:var(--mint)}
+.goals,.quests{list-style:none;padding-left:0}

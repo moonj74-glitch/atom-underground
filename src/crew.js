@@ -377,6 +377,17 @@ function tripDone(id) { // the plant cell and bacterium by their steps, the thre
   return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : S.cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex' }[id]);
 }
 function expeditionsDone() { return ['plant', 'bact', 'blood', 'muscle', 'nerve'].filter(tripDone).length; }
+/* the Journal's goals after the story: what's done and what's left, at a glance (nothing here is a new reward) */
+function goalsHtml() {
+  const f = S.flags; if (!f.finaleDone) return '';
+  const fam = Object.keys(CATS), sims = SIMS.filter(s => S.cos.includes('sim-' + s.id)).length, quests = QUESTS.filter(q => qStage(q) === 3).length;
+  const G = [['Throw a party in Tag Town', +!!f.partyDone, 1, 'Talk to Mom at the station after the homecoming.'], ['Side quests', quests, QUESTS.length, 'Look for a “!” in Tag Town, the marsh and the membrane.'],
+    ['Expeditions', expeditionsDone(), 5, 'The beacons at the Carbon Gate.'], ['Hologram sims won', sims, SIMS.length, 'Ask Bro at the station.'],
+    ['Luminary cards', S.lums.length, LUMS.length, 'Scientists → tap a locked card for a clue.'], ['Element families complete', fam.filter(c => S.cos.includes('fam-' + c)).length, fam.length, 'Wild sparkles and the wish pool.'],
+    ['Elements met', Object.keys(S.friends).length, 118, 'Wild sparkles everywhere, and the wish pool.'], ['Campfire talks heard', CAMP_TALKS.filter(c => f[c.id]).length, CAMP_TALKS.length, 'Rest at a campfire.']];
+  const done = G.filter(([, a, b]) => a >= b).length;
+  return `<h3>Goals</h3><p class="tiny muted">${done} of ${G.length} complete. Everything after the story is optional.</p><ul class="plain goals">${G.map(([name, a, b, how]) => `<li class="${a >= b ? 'done' : ''}"><b>${a >= b ? '✓' : '○'} ${esc(name)}</b> <span class="muted">${b > 1 ? `${a} of ${b}` : a >= b ? 'done' : 'not yet'}${a >= b ? '' : ` • ${esc(how)}`}</span></li>`).join('')}</ul>`;
+}
 function logHtml() {
   const f = S.flags, mins = Math.round(S.playMs / 60000), met = Object.keys(S.friends).length, shiny = Object.values(S.friends).filter(x => x.shiny).length;
   const bosses = ['bossDone', 'drabDone', 'smogDone', 'gloomDone'].filter(k => f[k]).length, talks = CAMP_TALKS.filter(c => f[c.id]).length;
