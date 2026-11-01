@@ -101,6 +101,7 @@ the same Shrink Drive used since Phase Zero, run "the other way" (the grow pad).
 | Plant cell expedition | compare cells (mitochondria in both); photosynthesis balance; Tu and Turing cards | flags per step | act3.js |
 | Bacterium expedition | has/hasn't checklist; ribosomes without a nucleus | flags per step | act3.js |
 | Red blood cell expedition (Nov 2) | kept/given-up checklist (no nucleus, mitochondria, DNA or ribosomes); oxygen from the lungs to the tissues; Iron's cameo | bloodSortDone, bloodO2Done; badge with the second, in one grant | blood.js |
+| Cheek cell expedition (Nov 2) | Bro's second slide: cheek cell, plant cell or both; why the blue stain | cheekSortDone, cheekStainDone; badge with the second, in one grant | cheek.js |
 | Nerve cell expedition (Nov 2) | put a nerve signal in order (sodium in, potassium out, along the axon, messengers across the gap); how the signal crosses the gap; Sodium and Potassium | nerveOrderDone, nerveGapDone; badge with the second, in one grant | nerve.js |
 | Muscle fiber expedition (Nov 2) | muscle fiber, red blood cell or both; calcium and ATP make it contract; Calcium's cameo | muscleSortDone, muscleGoDone; badge with the second, in one grant | muscle.js |
 | Back home (Nov 1) | homecoming: Dad plays the song he saved; Mom, Dad and the Cuddle Fox have after-ending lines; the fox digs up Bro's lost slide; Dad plays requests; H, Na and Ne visit the garden; Drab's crate and Smog's filter grumble | foxSlide + badge in one grant | crew.js |
@@ -131,7 +132,7 @@ tests/areas.js checks every area's exits lead to real areas and every console, s
   a dance; the group photo (an eighth postcard) and the "Guest of honor" badge, once. Tested in tests/party.js.
 * After the ending (Nov 2): 15 friends hang out where the Captain met them, each with a line. Act title cards on each
   act's first arrival; emotes; the credits' cast line-up. Tested in tests/flair.js.
-* Campfire talks (Nov 1–2): 28 crew conversations, one per rest in story order (flags ct1–ct28); the Journal replays
+* Campfire talks (Nov 1–2): 29 crew conversations, one per rest in story order (flags ct1–ct29); the Journal replays
   the ones heard. Tested in tests/crew.js.
 * A walking friend (Nov 1): Dex → any element met → Walk with me; it follows behind Dad and comments on arrival.
   Four new outfits (80–150 tokens). Tested in tests/crew.js.

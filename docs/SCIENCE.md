@@ -276,6 +276,20 @@ no mitochondria; they give up almost everything to carry oxygen" (SC, see the re
 
 **Campfire talk ct28 (Nov 2):** Bro and Dad, sodium rushing in then potassium flowing out (SC, see above).
 
+## Cheek Cell Expedition (Nov 2)
+
+| Claim | Where | Source | Status |
+|---|---|---|---|
+| Cheek cells are flat, scale-like cells that line the inside of the mouth (squamous epithelial cells) | comparison board; information console; Cell Atlas | OS-B ch. 33 | SC (Nov 2): cheek cells are squamous epithelial cells, flat and scale-like (microscopy lab guides) |
+| A cheek cell has a nucleus, a membrane and mitochondria, and no cell wall, chloroplasts or large central vacuole; plant cells have mitochondria too | comparison board | OS-B ch. 4.3 | TB (matches the plant cell expedition and the Cell Atlas). Hints worded "of these two" after an independent review, since red blood cells lack a nucleus and bacteria have walls |
+| A blue stain clings to DNA (and RNA), so the nucleus shows up darker | stain console; the stain's line; tiles | | SC (Nov 2): methylene blue stains negatively charged molecules including DNA and RNA, so the nucleus appears darker (lab guides) |
+| The tiny blue dots on a cheek-cell slide are bacteria from the mouth; most are harmless | information console; the bacteria's line | | SC (Nov 2): the small blue dots on such slides are oral bacteria (lab guides). "Most are harmless" is TB |
+| Cheek cells wear away all the time and are replaced | information console | | TB |
+| A cheek cell is roughly 40 to 60 µm across | Shrink Drive screen | | SC (Nov 2), weak: several low-quality pages repeat 40–60 µm (one says 50–70); a peer-reviewed buccal-smear study (PMC3945626) measured it but its table wasn't readable from here. Needs the independent check |
+| Lab stain is for slides, not for drinking | information console | | SC (Nov 2): methylene blue is toxic if swallowed and irritates skin and eyes |
+
+**Campfire talk ct29 (Nov 2):** no science.
+
 ## Walking-friend arrival lines (Nov 1; personality lines, for the independent check)
 
 | Line | Fact in it | Status |

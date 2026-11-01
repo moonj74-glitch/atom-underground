@@ -333,3 +333,18 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      grumble from inside. The credits add "Where are they now?" (still defeated, still grumpy).
 109. Fix found by a full run: the nerve level's gap tile had lost its line, so not every solid tile had something to
      say (tests/crew.js). The build with that slip (c68c341) was not delivered.
+
+# November 2, late (next build)
+
+110. After the ending, the station objective counts the side quests and expeditions left and points to Journal → Goals.
+111. **A new level: the Cheek Cell Expedition** (a sixth Carbon Gate beacon): Bro swabs the inside of his cheek, puts it
+     on a microscope slide and adds a drop of blue stain ("CELLS: they're also small"). A flat, pale blue cell with a
+     dark blue nucleus, mitochondria and no wall. Two activities: cheek cell, plant cell or both, and why the stain (it
+     clings to DNA, so the nucleus shows up dark). An information console, a drop of stain and some mouth bacteria. 15
+     tokens and a badge; a Cell Atlas card, a postcard, campfire talk 29 ("Two slides", once the fox has dug up Bro's
+     first slide). The family tour badge now takes all four family trips (Dad's blood and muscle, Mom's nerve, Bro's
+     cheek); a save that already had it from the three-trip version still hears "all four" at the end.
+112. **Fixes from a fifth independent review**, made before release: the cheek trip's slide jokes no longer contradict
+     the fox's find; two hints no longer say every plant and animal cell has a nucleus or that only plants have walls;
+     the station objective says "You've done it all" when nothing is left; the cheek cell gets a size on the Shrink
+     Drive screen.
