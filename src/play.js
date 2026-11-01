@@ -199,7 +199,7 @@ function drawPlayer(t) {
 }
 function drawFollower(fo, t) {
   const x = Math.round(fo.fx - CAM.x + CAM.ox), y = Math.round(fo.fy - CAM.y + CAM.oy);
-  if (fo.kind === 'buddy') { const F = FRIENDS[fo.sym], dy = 2 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 260 + 1))); drawSprite(lctx, SPR.blob, x, y + dy, blobPal(...(F ? F.pix : catPix(fo.sym))), false); fxFamily(lctx, fo.sym, x, y + dy); return; }
+  if (fo.kind === 'buddy') { const F = FRIENDS[fo.sym], dy = 2 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 260 + 1))); drawSprite(lctx, SPR.blob, x, y + dy, blobPal(...(F ? F.pix : catPix(fo.sym))), false); fxFamily(lctx, fo.sym, x, y + dy); if (S.friends[fo.sym] && S.friends[fo.sym].shiny) fxTwinkle(lctx, x, y + dy, t); return; }
   if (fo.kind === 'fox') drawSprite(lctx, SPR.fox, x, y + 3 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 200))), PALS.fox, fo.fx > P.fx);
   else { const dir = fo.fx < P.fx - 4 ? 'right' : fo.fy > P.fy ? 'up' : 'down', flip = fo.fx > P.fx + 4; drawSprite(lctx, dir === 'right' ? SPR.personSide : dir === 'up' ? SPR.personUp : SPR.personDown, x, y, PALS.dad, flip); fxCrew(lctx, 'dad', dir, x, y, flip); }
 }

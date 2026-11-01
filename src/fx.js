@@ -457,3 +457,12 @@ function fxBubble(c, t) {
   c.fillStyle = '#1b1030'; lines.forEach((l, i) => c.fillText(l, x + w / 2, y + pad * .7 + fs * .62 + i * fs * 1.25));
   c.restore();
 }
+
+/* a shiny walking friend twinkles: a small star appears at a few spots around it in turn */
+function fxTwinkle(ctx, x, y, t) {
+  if (S.set.reduced) { ctx.fillStyle = '#fff6c4'; ctx.fillRect(x + 13, y + 1, 1, 1); return; }
+  const spots = [[13, 1], [1, 4], [12, 9], [3, 0]], k = (t / 260 | 0) % (spots.length * 2);
+  if (k % 2) return;
+  const [sx, sy] = spots[k / 2];
+  ctx.fillStyle = '#fff6c4'; ctx.fillRect(x + sx, y + sy - 1, 1, 3); ctx.fillRect(x + sx - 1, y + sy, 3, 1);
+}
