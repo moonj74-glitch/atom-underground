@@ -365,3 +365,4 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 .close~.eyebrow,.close~h2{padding-right:46px}
 .goals li.done b{color:var(--mint)}
 .goals,.quests{list-style:none;padding-left:0}
+.plb{flex-direction:column;gap:0;line-height:1.15}.plb .plsub{font:600 .72rem/1.2 var(--body);opacity:.75}

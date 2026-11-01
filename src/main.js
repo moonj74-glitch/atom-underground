@@ -12,7 +12,7 @@ function toTitle() {
     <div class="ti-crew" aria-label="The crew: Mom, Dad and Bro">${['mom', 'dad', 'bro'].map(w => `<span>${squish({ id: w }, { size: 58 })}<i>${w === 'mom' ? 'Mom' : w === 'dad' ? 'Dad' : 'Bro'}</i></span>`).join('')}</div>
     <p class="tag">The villains got small. Time to follow them all the way down.</p>
     ${STORAGE_OK ? '' : '<p class="bad">This browser isn’t letting the game save (private browsing?). You can still play and use a Save Code to keep progress.</p>'}
-    <div class="players">${list.map(p => `<div class="pl"><button class="btn big plb" data-id="${p.id}">${esc(p.name)}${p.pin || p.lock ? ' 🔒' : ''}</button><button class="btn ghost tiny del" data-id="${p.id}" aria-label="Delete ${esc(p.name)}">Delete</button></div>`).join('')}</div>
+    <div class="players">${list.map(p => `<div class="pl"><button class="btn big plb" data-id="${p.id}">${esc(p.name)}${p.pin || p.lock ? ' 🔒' : ''}${(l => l ? `<small class="plsub">${esc(l)}</small>` : '')(playerLine(p))}</button><button class="btn ghost tiny del" data-id="${p.id}" aria-label="Delete ${esc(p.name)}">Delete</button></div>`).join('')}</div>
     <div class="row c"><button class="btn big" data-k="new">${list.length ? 'New player' : 'Start a new game'}</button><button class="btn ghost" data-k="code">Load a Save Code</button></div>
     <p class="tiny muted">Free to play. A standalone sequel to Squish Cosmos. Music: public-domain classical. Full campaign • build ${esc(BUILD_ID)}.</p></div>`;
   $$('.plb', t).forEach(b => b.onclick = () => pickPlayer(b.dataset.id));

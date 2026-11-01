@@ -176,9 +176,15 @@ function readSaveCode(code) {
   } catch (e) { }
   return { err: 'That doesn’t look like a Save Code from Atom Underground or Squish Cosmos.' };
 }
+function saveStage(f) { return f.finaleDone ? 'Campaign finished' : f.act2Done ? 'Act III, the Living Layer' : f.act1Done ? 'Act II, the Reaction Wastes' : f.bossDone ? 'Act I, the Element Underground' : f.leftStation ? 'Phase Zero' : 'At the station'; }
+/* a line under each player's name on the title: where that game is (not for PIN-locked players; nothing if unreadable) */
+function playerLine(pl) {
+  if (pl.pin || pl.lock) return '';
+  try { const s = JSON.parse(lsGet(SKEY(pl.id)) || 'null'); if (!s || !s.flags) return ''; return `${saveStage(s.flags)} • ${Object.keys(s.friends || {}).length} of 118 elements`; } catch (e) { return ''; }
+}
 function saveSummary(p) {
   const n = Object.keys(p.friends || {}).length, f = p.flags || {};
-  const stage = f.finaleDone ? 'Campaign finished' : f.act2Done ? 'Act III, the Living Layer' : f.act1Done ? 'Act II, the Reaction Wastes' : f.bossDone ? 'Act I, the Element Underground' : f.leftStation ? 'Phase Zero' : 'At the station';
+  const stage = saveStage(f);
   const place = p.pos && MAPS[p.pos.map] ? MAPS[p.pos.map].name : '';
   return `${p.name}: ${n} of 118 elements met, ${p.tokens || 0} Discovery Tokens. ${stage}${place && stage !== 'At the station' ? ' • ' + place : ''}.`;
 }
