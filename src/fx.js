@@ -240,7 +240,7 @@ function fxPose() { return !S.set.reduced && P.moving && P.prog < .6 ? (P.frame 
 const FXS = { key: '', grid: null, cv: null, anim: null, job: 0 }, FX_ANIM = new Map();
 function fxFlagSig() { let s = 0; for (const k in S.flags) if (S.flags[k]) s = (s * 31 + k.length * 7 + k.charCodeAt(0) * 3 + k.charCodeAt(k.length - 1)) | 0; return s; }
 function fxStatic(theme) {
-  const key = S.pos.map + '|' + theme + '|' + MAPW + 'x' + MAPH + '|' + fxFlagSig() + '|' + (S.set.reduced ? 1 : 0);
+  const key = S.pos.map + '|' + theme + '|' + MAPW + 'x' + MAPH + '|' + fxFlagSig() + '|' + (S.set.reduced ? 1 : 0) + (+S.flags.qStamp === 3 ? '|dots' : ''); // the painter's dots (a counter, so not in fxFlagSig)
   if (FXS.key === key && FXS.grid === GRID) return FXS;
   const W = MAPW * TS, H = MAPH * TS, grid = GRID, job = ++FXS.job;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c0 = cv.getContext('2d');

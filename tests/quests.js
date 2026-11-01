@@ -57,7 +57,11 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   const d1 = await disk();
   check(done.some(l => /ALL the colors/.test(l)) && d1.flags.qStamp === 3 && d1.tokens === tok0 + 15 && d1.cos.includes('q-stamp'), `returned: 15 tokens (${tok0} → ${d1.tokens}) and the quest badge, saved`);
   check(await t.use(27, 15), 'talked again'); const after = await lines();
-  check(after.some(l => /painted them/.test(l)) && (await disk()).tokens === tok0 + 15, 'afterwards the painter just chats; no second reward');
+  check(after.some(l => /Polka dots/.test(l)) && (await disk()).tokens === tok0 + 15, 'afterwards the painter just chats; no second reward');
+  await p.waitForTimeout(200);
+  const dots = await ev(() => { const c = document.createElement('canvas'); c.width = c.height = 16; const x = c.getContext('2d'); const draw = v => { const k = __au.S.flags.qStamp; __au.S.flags.qStamp = v; x.clearRect(0, 0, 16, 16); drawTile(x, '*', 1, 1, 0, 0, 'under', 0, '.'); __au.S.flags.qStamp = k; return c.toDataURL(); }; return { differ: draw(1) !== draw(3), redrawn: FXS.key.endsWith('|dots') }; });
+  check(await t.use(29, 15), 'walked to a Tag Town crystal'); const cr = await lines();
+  check(dots.differ && dots.redrawn && cr.some(l => /polka dots/.test(l)), 'the painter’s payoff: Tag Town’s crystals get polka dots, the map is redrawn straight away, and the crystal says so');
   await t.reloadPick();
   check(await ev(() => !ENTS.find(e => e.id === 'qg-stamp').mark()) && await ev(() => __au.S.flags.qStamp) === 3, 'after a reload: done, no “!”');
 

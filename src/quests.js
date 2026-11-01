@@ -11,7 +11,7 @@ const QUESTS = [
     wait: 'Any luck in Drab’s factory? The Lost and Found should be near the back.',
     found: 'A color stamp, with rainbow ink still wet on it. Somebody will be happy to see this.',
     done: ['My stamp! Now Tag Town gets ALL the colors.', 'Here, Discovery Tokens, and a stamp of my own on your Journal.'],
-    thanks: 'Look at the rocks! I painted them. They still prefer gray, but they’re coming around.' },
+    thanks: 'Look at the crystals! Polka dots, every one. The rocks still prefer gray, but they’re coming around.' },
   { id: 'lily', flag: 'qLily', need: 'smogDone', title: 'The lily pad', icon: '❀',
     giver: { map: 'marsh', x: 27, y: 12, name: 'Worried frog', who: 'frog', pal: ['#5ac87a', '#c8f5d0'] },
     item: { map: 'springs', x: 26, y: 11, name: 'lily pad' },

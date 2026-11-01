@@ -126,7 +126,7 @@ function interact() {
     case 'K': return talkMomStation();
     case 'B': return talkBro();
     case 'f': case 'q': return say([['sign', S.flags.finaleDone ? 'The flowers are bright again, and the soil is soft and dark. The earthworms are busy.' : 'The flowers are fading to gray. Drab is definitely involved.']]);
-    case '*': return say([['sign', 'A glowing crystal. It hums a little when you stand close.']]);
+    case '*': return say([['sign', MAPS[map].theme === 'under' && +S.flags.qStamp === 3 ? 'A glowing crystal with fresh polka dots: the painter’s work. It hums a little happier.' : 'A glowing crystal. It hums a little when you stand close.']]);
     case 'w': return say([['sign', 'An underground stream. The bridge is the dry way across.']]);
     case 'F': return say([['sign', S.flags.bossDone ? 'The old factory is a cozy workshop now.' : 'Gray metal walls. You can hear stamping inside: ka-CHUNK, ka-CHUNK.']]);
     case 'H': return say([['sign', 'A little house. Someone inside is reading by crystal light.']]);

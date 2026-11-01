@@ -210,6 +210,9 @@ function drawTile(ctx, ch, tx, ty, px, py, theme, t, below) {
       const c1 = ch === '%' ? '#ff9ee8' : (h < .5 ? '#6fe8ff' : '#c39bff'), c2 = ch === '%' ? '#ffe1f8' : '#e9fbff';
       R(c1, 6, 3, 4, 10); R(c1, 3, 7, 3, 6); R(c1, 10, 6, 3, 7); R(c2, 7, 4, 1, 5); R(c2, 4, 8, 1, 3);
       if (ch === '%' && ((t / 400 | 0) % 3 === 0)) R('#ffffff', 11, 2, 2, 2);
+      if (ch === '*' && theme === 'under' && +S.flags.qStamp === 3) { // the Tag Town painter's polka dots (side quest)
+        const dots = ['#ff7fbf', '#ffd23f', '#78f0c6', '#ff9a5a']; R(dots[(h * 4) | 0], 7, 9, 2, 2); R(dots[((h * 4) | 0) + 1 & 3], 4, 10, 1, 1); R(dots[((h * 4) | 0) + 2 & 3], 11, 8, 1, 2); R(dots[((h * 4) | 0) + 3 & 3], 8, 5, 1, 1);
+      }
       break;
     }
     case 'w': { R('#244f93', 0, 0, 16, 16); const o = (t / 300 | 0) % 4; R('#3a73c4', (o * 4 + (h * 8 | 0)) % 14, 4, 3, 1); R('#3a73c4', (o * 3 + 6) % 14, 11, 3, 1); break; }
