@@ -330,3 +330,18 @@ function fxStaticNoise(ctx, x, y, t) {
   for (let i = 0; i < 7; i++) { const h = hash(k + i * 13, i * 7 + 3), cx = 3 + (h * 10 | 0), cy = 4 + ((h * 977 | 0) % 6); if (rows[cy][cx] === 's' || rows[cy][cx] === 'n') { ctx.fillStyle = i % 2 ? '#d8d8e0' : '#b8b8c4'; ctx.fillRect(x + cx, y + cy, 1, 1); } }
 }
 const FX_SHADOWED = new Set(['person', 'villain', 'fox', 'eraser', 'fog', 'static', 'junk']);
+
+/* ---------- idle moments: stand still for a few seconds and Dad strums (a little note) and the Cuddle Fox sends up a
+   heart. Only in the world, only while nobody moves; off with Reduce motion. ---------- */
+const FX_HEART = ['.x.x.', 'xxxxx', '.xxx.', '..x..'], FX_NOTE = ['..xx', '..x.', '..x.', 'xxx.', 'xx..'];
+function fxIdle(ctx, t, cx, cy, ox, oy) {
+  if (!FX.idle || P.moving || MODE !== 'world' || Object.values(KEYS).some(Boolean)) { FX.idle = t; return; }
+  if (S.set.reduced || t - FX.idle < 5000) return;
+  const ph = ((t - FX.idle - 5000) % 2600) / 2600, rise = Math.round(ph * 7), a = ph < .15 ? ph / .15 : ph > .75 ? (1 - ph) / .25 : 1;
+  const pix = (rows, x, y, rgb) => { ctx.fillStyle = `rgba(${rgb},${a.toFixed(2)})`; rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === 'x') ctx.fillRect(x + i, y + j, 1, 1); }); };
+  FOL.forEach(fo => {
+    const x = Math.round(fo.fx - cx + ox), y = Math.round(fo.fy - cy + oy);
+    if (fo.kind === 'fox') pix(FX_HEART, x + 6, y - 2 - rise, '255,127,191');
+    else pix(FX_NOTE, x + 11, y - 3 - rise, '255,214,120');
+  });
+}

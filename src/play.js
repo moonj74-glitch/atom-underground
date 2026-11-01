@@ -165,6 +165,7 @@ function render(t) {
   FOL.forEach(fo => actors.push({ y: fo.fy, draw: () => drawFollower(fo, t) }));
   actors.push({ y: P.fy, draw: () => drawPlayer(t) });
   actors.sort((a, b) => a.y - b.y).forEach(a => a.draw());
+  fxIdle(lctx, t, cx, cy, ox, oy);
   fxParticles(lctx, t, theme, cx, cy, ox, oy);
   fxLight(lctx, t, theme, cx, cy, ox, oy);
   // upscale
