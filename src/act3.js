@@ -804,6 +804,13 @@ defArea('cheek', {
   hints: f => !f.cheekSortDone ? ['The comparison board is on the left.', 'Plant cells have mitochondria too.', 'Both: nucleus, membrane, mitochondria. Plant: wall, chloroplasts, large vacuole. Cheek: flat and scale-like.'] : !f.cheekStainDone ? ['The stain console is on the right.', 'Without stain, cells are almost see-through.', 'To make the nucleus easy to see: the stain clings to DNA, so the nucleus turns dark blue.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the drop of stain, or to the bacteria.', 'Walk left to the exit.'],
 });
 
+// where the family trips simplify (shown in the Journal's "How this game models science")
+MODEL_NOTES.push(
+  ['Red blood cells', 'The expedition shows a human red blood cell. A mature one in a mammal has no nucleus, but birds, reptiles, amphibians and fish keep the nucleus in theirs.'],
+  ['Muscle fibers', 'The muscle expedition shows skeletal muscle, the kind you move on purpose, with many nuclei in each long cell. Heart muscle and the smooth muscle in your stomach are built differently.'],
+  ['Nerve signals', 'The nerve expedition shows sodium rushing in and potassium flowing out, patch by patch, and chemical messengers crossing the gap. Real signals involve more kinds of channels, and at a few connections the signal crosses electrically instead.'],
+  ['Map sizes', 'Expedition maps are squeezed to fit a screen. A real axon can be a meter long, and a real cell holds far more parts than any map can show.']);
+
 Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });
 Object.assign(LESSON_REVIEW, {
   life: ['<p>Carbon is in living and nonliving things: diamonds, graphite and carbon dioxide have it too. Being carbon doesn’t make something alive. Living things are made of cells, built from carbohydrates, lipids, proteins and nucleic acids, plus water and ions, all working together.</p>'],

@@ -61,6 +61,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await p.click('#hudMenu'); await p.click('.tabs [data-t=journal]'); await p.waitForTimeout(300);
   const j = await ev(() => { const c = document.querySelector('#panel canvas[data-pc=blood]'); let lit = 0; if (c) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i]) lit++; lit /= c.width * c.height; } return { atlas: /Red blood cell/.test(document.querySelector('#panel .atlas').textContent), pc: lit, badge: /Red blood cell expedition/.test(document.querySelector('#panel').textContent) }; });
   check(j.atlas && j.pc > .9 && j.badge, 'the Journal: a Cell Atlas card, a postcard from Dad, and the badge');
+  check(await ev(() => [...document.querySelectorAll('#panel details summary')].map(s => s.textContent).filter(t => /Red blood cells|Muscle fibers|Nerve signals|Map sizes/.test(t)).length === 4), 'the Journal’s “How this game models science” says where the new levels simplify');
   check(await ev(() => ATLAS.some(a => /almost every kind of cell/.test(a.where)) && !ATLAS.some(a => /: every kind of cell/.test(a.where)) && ATLAS.some(a => a.flag === 'bloodSortDone' && /no ribosomes/.test(a.desc))), 'the Cell Atlas no longer says every kind of cell has ribosomes; the red blood cell card says it has none');
   await ev(() => __au.closePanel(true));
   check(await ev(() => travelSpots().some(s => s.map === 'blood')), 'campfire and pad travel now include the red blood cell');
