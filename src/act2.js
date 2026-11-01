@@ -118,7 +118,7 @@ defArea('marsh', {
   ents: (f, add) => {
     if (!f.muckDone) add({ id: 'muck', x: 18, y: 7, spr: 'blob', pal: blobPal('#6a5a3a', '#a89a6a'), talk: muckEncounter, mark: () => true });
     if (!f.marshDone) add(Object.assign({ id: 'S', x: 24, y: 10, talk: () => say([['S', 'Don’t look at me. I didn’t make this mess. Well, my compounds did, but SMOG burned them!']]) }, friendly('S')));
-    add({ id: 'frog', x: 6, y: 10, spr: 'blob', pal: blobPal('#5ac87a', '#d0ffd8'), talk: () => say([['res', f.smogDone ? 'Ribbit! The water’s clean enough to see my own feet!' : 'Ribbit. The water used to be clear. Now it’s… a mixture.']]) });
+    add({ id: 'frog', x: 6, y: 10, spr: 'blob', pal: blobPal('#5ac87a', '#d0ffd8'), talk: () => say([['res', f.finaleDone ? AFTER_RES.frog : f.smogDone ? 'Ribbit! The water’s clean enough to see my own feet!' : 'Ribbit. The water used to be clear. Now it’s… a mixture.']]) });
     add(wildSpot('marsh', 20, 3)); add(wildSpot('marsh', 14, 15));
   },
   onArrive: () => say([['sign', 'The drain pipe empties into a brown, bubbling marsh.'], ['dad', 'Whew. That smell. Definitely Smog.'], ['mom', 'This is the Reaction Wastes, Captain. Smog’s pollution flows through here. Let’s follow it back to its source.'], ['bro', 'Campfire’s up. My separation kit is in your pack.']], () => updateObjective()),
@@ -196,7 +196,7 @@ defArea('works', {
   tiles: { b: () => benchAnywhere() },
   ents: (f, add) => {
     if (!f.catalystDone) add(Object.assign({ id: 'Pt', x: 24, y: 8, talk: catalystLab, mark: () => true }, friendly('Pt')));
-    add({ id: 'worker', x: 9, y: 6, spr: 'blob', pal: blobPal('#c08a5a', '#ffe0c0'), talk: () => say([['res', f.worksDone ? 'Every equation balances now. The boss would hate it.' : 'Smog’s reactor log says atoms disappear. I counted. They don’t.']]) });
+    add({ id: 'worker', x: 9, y: 6, spr: 'blob', pal: blobPal('#c08a5a', '#ffe0c0'), talk: () => say([['res', f.finaleDone ? AFTER_RES.worker : f.worksDone ? 'Every equation balances now. The boss would hate it.' : 'Smog’s reactor log says atoms disappear. I counted. They don’t.']]) });
     add(wildSpot('works', 17, 9)); add(wildSpot('works', 16, 13));
   },
   onArrive: () => say([['sign', 'Pipes, tanks and stacks. Everything here is rearranging something.'], ['mom', 'The Rearrangement Works: Smog’s chemical plant. His logs are full of mistakes.'], ['dad', 'Camp’s by the entrance. There’s a lab bench with soybeans on it, if you’re curious.']], () => updateObjective()),

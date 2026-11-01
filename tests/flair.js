@@ -101,6 +101,13 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   });
   check(looks.first.every(l => /top hat/i.test(l || '')) && !looks.again.some(l => /top hat/i.test(l || '')) && !/top hat/i.test(looks.none || ''), `wearing the top hat after the ending, Mom, Dad and Bro each mention it once (“${looks.first.join('” / “')}”), then go back to their usual lines`);
 
+  // ---- residents with a word about the whole journey
+  const res = await ev(() => { const out = {}; for (const [m, id] of [['town', 'r1'], ['town', 'r2'], ['town', 'r3'], ['marsh', 'frog'], ['works', 'worker'], ['core', 'cellv']]) {
+    const A = __au.AREAS[m], st = A ? A.start : __au.MAPS[m].start; __au.loadMap(m, st.x, st.y, 'down'); __au.buildEnts();
+    const e = ENTS.find(x => x.id === id); if (!e) { out[id] = 'missing'; continue; } e.talk(e); out[id] = __au.DLG.cur && __au.DLG.cur.text === AFTER_RES[id]; __au.DLG.q = []; document.querySelector('#dlg').classList.remove('on'); __au.setMode('world'); }
+    return out; });
+  check(Object.values(res).every(v => v === true), `after the ending six residents talk about the whole journey (${JSON.stringify(res)})`);
+
   // ---- the Journal's section links
   await p.click('#hudMenu'); await p.click('.tabs [data-t=journal]'); await p.waitForTimeout(300);
   const jump = await ev(() => ({ links: [...document.querySelectorAll('#panel .jump button')].map(b => b.textContent), h3: document.querySelectorAll('#panel h3').length }));

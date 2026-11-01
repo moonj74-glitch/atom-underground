@@ -466,7 +466,7 @@ defArea('core', {
   use: Object.fromEntries([11, 12, 13, 14, 15, 16].flatMap(x => [[x + ',5', gloomBoss], [x + ',6', gloomBoss]])),
   tiles: { O: (x, y) => say([['sign', y < 6 ? 'Smooth ER: tubes of membrane that make lipids for new membranes.' : 'A lysosome: one of the cell’s recycling centers.']]), R: () => say([['sign', 'Free ribosomes.']]), M: () => gloomBoss() },
   ents: (f, add) => {
-    add({ id: 'cellv', x: 14, y: 10, spr: 'blob', pal: f.gloomDone ? blobPal('#f0a0c8', '#ffe0f0') : blobPal(...GRAY), talk: () => say([['cell', f.gloomDone ? 'Everything is working together again. Thank you, Captain.' : 'So… tired… Can’t get… fuel… or make… anything…']]) });
+    add({ id: 'cellv', x: 14, y: 10, spr: 'blob', pal: f.gloomDone ? blobPal('#f0a0c8', '#ffe0f0') : blobPal(...GRAY), talk: () => say([['cell', f.finaleDone ? AFTER_RES.cellv : f.gloomDone ? 'Everything is working together again. Thank you, Captain.' : 'So… tired… Can’t get… fuel… or make… anything…']]) });
   },
   onArrive: () => say([['sign', 'The center of the cell. A huge clanking machine squats in the middle, wired into everything.'], ['gloom', 'WELCOME, CAPTAIN. TO THE GLOOM MACHINE.'], ['mom', 'This is it. Rest at the campfire if you need to, then take it on.']], () => updateObjective()),
   objectives: f => f.gloomDone ? ['The cell is saved! Use any campfire to travel, or head home to the station garden.'] : ['Restore the cell: take on the Gloom Machine in the middle.'],

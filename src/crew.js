@@ -188,6 +188,15 @@ const OUTFIT_TALK = {
   helmet: { mom: 'The old space helmet! That takes me back.', dad: 'The space helmet! Ready for liftoff, Captain?', bro: 'Classic helmet. My fingerprints are still on the visor. Sorry.' },
 };
 const OUTFIT_SEEN = {};
+/* a few residents have a word about the whole journey once the story is over */
+const AFTER_RES = {
+  r1: 'You saved a whole living cell? Wild. I still like gray rocks, though. Some things don’t change.',
+  r2: 'I heard you went inside a living cell. I went inside my house. We both had a big week.',
+  r3: 'Names back, the marsh clean, a cell working again. Is there anything you CAN’T do, Captain?',
+  frog: 'Ribbit! The marsh is clean, and I hear you fixed a whole living cell too. Busy Captain. Ribbit.',
+  worker: 'Every equation still balances. I check them every morning. Same atoms in, same atoms out. Lovely.',
+  cellv: 'Every part is working together. And somewhere up there, an earthworm is digging happily. Thank you, Captain.',
+};
 function outfitNote(who) {
   const w = S.wear, L = w && OUTFIT_TALK[w]; if (!S.flags.finaleDone || !L || !L[who] || OUTFIT_SEEN[who + ':' + w]) return null;
   OUTFIT_SEEN[who + ':' + w] = true; return L[who];
