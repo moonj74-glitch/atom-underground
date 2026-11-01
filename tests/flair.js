@@ -108,6 +108,17 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
     return out; });
   check(Object.values(res).every(v => v === true), `after the ending six residents talk about the whole journey (${JSON.stringify(res)})`);
 
+  // ---- the station's trophy wall
+  const wall = await ev(() => { const keep = { f: Object.assign({}, __au.S.flags), cos: __au.S.cos.slice() };
+    const read = () => [6, 7, 8, 9].map(x => SIGNS.station[x + ',0']());
+    __au.S.flags.foxSlide = false; __au.S.flags.partyDone = false; __au.S.cos = __au.S.cos.filter(c => c !== 'cheekex' && c !== 'familytour');
+    const empty = read(); __au.S.flags.foxSlide = true; __au.S.flags.partyDone = true; __au.S.cos.push('cheekex', 'familytour'); const full = read();
+    let ok = true; try { __au.loadMap('station', 7, 1, 'up'); render(performance.now()); } catch (e) { ok = false; }
+    __au.S.flags = keep.f; __au.S.cos = keep.cos; return { empty, full, ok }; });
+  check(wall.ok && wall.empty.every(s => /empty picture frame/.test(s)) && /ATOMS/.test(wall.full[0]) && /Noble Evening/.test(wall.full[1]) && /CELLS/.test(wall.full[2]) && /cell by cell/.test(wall.full[3]), 'the station’s trophy wall: four empty frames that fill in with Bro’s first slide, the party photo, his cheek slide and the family tour');
+  await ev(() => { __au.S.flags.foxSlide = true; __au.loadMap('station', 7, 1, 'up'); __au.setMode('world'); __au.buildEnts(); }); await p.waitForTimeout(300); await t.shot('trophy-wall');
+  check(await ev(() => { __au.P.dir = 'up'; __au.interact(); const s = __au.DLG.cur && __au.DLG.cur.text; __au.DLG.q = []; document.querySelector('#dlg').classList.remove('on'); __au.setMode('world'); return /Noble Evening|empty picture frame/.test(s || ''); }), 'facing the wall and pressing A reads the frame');
+
   // ---- the Journal's section links
   await p.click('#hudMenu'); await p.click('.tabs [data-t=journal]'); await p.waitForTimeout(300);
   const goals = await ev(() => { const h = [...document.querySelectorAll('#panel h3')].find(x => x.textContent === 'Goals'); return h ? { items: h.nextElementSibling.nextElementSibling.querySelectorAll('li').length, text: h.parentElement.querySelector('.goals').textContent } : null; });

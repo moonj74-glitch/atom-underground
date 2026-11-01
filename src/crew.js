@@ -473,3 +473,27 @@ function drawPostcards(root) {
     const o = cv.getContext('2d'); o.imageSmoothingEnabled = false; o.drawImage(lo, 0, 0, cv.width, cv.height);
   });
 }
+
+/* ---------- the trophy wall: four picture frames on the station wall between the flowerbeds fill in as mementos are
+   earned (Bro's first slide, the party photo, Bro's cheek slide, the family tour). Facing a frame and pressing A reads
+   it (station SIGNS); the pictures are drawn each frame by MAPS.station.fx. Nothing new is saved. ---------- */
+const TROPHIES = [
+  { x: 6, has: () => !!S.flags.foxSlide, pic: 'slide', text: 'Bro’s first slide, framed: “ATOMS: they’re small.” Still accurate.' },
+  { x: 7, has: () => !!S.flags.partyDone, pic: 'party', text: 'The group photo from Tag Square: “A Noble Evening,” starring the Captain. Neon signed it twice.' },
+  { x: 8, has: () => S.cos.includes('cheekex'), pic: 'cheek', text: 'Bro’s cheek, on a slide, framed: “CELLS: they’re also small.”' },
+  { x: 9, has: () => S.cos.includes('familytour'), pic: 'family', text: 'A collage: Dad’s blood, Dad’s muscle, Mom’s nerve and Bro’s cheek. The family, cell by cell.' },
+];
+TROPHIES.forEach(T => { SIGNS.station[T.x + ',0'] = () => T.has() ? T.text : 'An empty picture frame. Mom is saving this spot for something.'; });
+MAPS.station.fx = (c, t, cx, cy, ox, oy) => {
+  TROPHIES.forEach(T => {
+    const x = T.x * TS - cx + ox + 3, y = -cy + oy + 6, on = T.has();
+    c.fillStyle = on ? '#d8b050' : 'rgba(216,176,80,.35)'; c.fillRect(x, y, 10, 9);
+    c.fillStyle = on ? '#fff8e8' : 'rgba(20,14,40,.6)'; c.fillRect(x + 1, y + 1, 8, 7);
+    if (!on) return;
+    const R = (col, a, b, w, h) => { c.fillStyle = col; c.fillRect(x + 1 + a, y + 1 + b, w, h); };
+    if (T.pic === 'slide') { R('#8a8aa0', 1, 1, 6, 1); R('#b0b0c0', 1, 3, 5, 1); R('#b0b0c0', 1, 5, 4, 1); }
+    if (T.pic === 'party') { R('#3a2a55', 0, 0, 8, 7); [['#ff6a2e', 3, 1], ['#5fd0ff', 1, 3], ['#9b6bff', 5, 3], ['#9fd640', 2, 5], ['#ff5d6c', 6, 5]].forEach(([col, a, b]) => R(col, a, b, 2, 2)); R('#ffd23f', 0, 0, 8, 1); }
+    if (T.pic === 'cheek') { R('#c8d4ff', 1, 1, 6, 5); R('#2a3a9a', 3, 2, 2, 2); }
+    if (T.pic === 'family') { [['#d8384e', 0, 1], ['#e8a0ac', 4, 1], ['#7a70c0', 0, 4], ['#5a6aa8', 4, 4]].forEach(([col, a, b]) => R(col, a, b, 3, 2)); }
+  });
+};
