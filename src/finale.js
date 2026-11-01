@@ -107,7 +107,7 @@ function simWin() {
     ['bro', `Sim complete! The ${s.name} hologram fizzles out. You still remember every move, Captain.`],
     ['mom', 'Same science, second time faster. That’s what practice is for.']], () => { buildEnts(); updateObjective(); })));
 }
-function simLeave() { SIM = null; FX.leaving = true; endEncounter(() => say([['bro', 'Sim stopped. The hologram will be here whenever you want another go.']])); }
+function simLeave() { if (ENC.def === MARATHON_DEF && !ENC.data.over) marathonOver(); SIM = null; FX.leaving = true; endEncounter(() => say([['bro', 'Sim stopped. The hologram will be here whenever you want another go.']])); }
 
 /* ---------- Bro's dodge marathon (in the hologram sims): dodge waves for as long as you can ----------
    Waves chain on their own and speed up. Five hits end the run, even in No-damage mode, so the score means something.
@@ -124,7 +124,7 @@ const MARATHON_DEF = {
     after: () => {
       const D = ENC.data;
       if (D.over) { Object.assign(D, { wave: 0, hits: 0, over: false }); encMeter(); return 'New run! Tap ACT to start.'; }
-      D.wave++; encMeter(); setTimeout(() => { if (ENC.def === MARATHON_DEF && ENC.state === 'choose' && !D.over) marathonWave(); }, 900);
+      D.wave++; encMeter(); setTimeout(() => { if (ENC.def === MARATHON_DEF && ENC.state === 'choose' && MODE === 'enc' && !D.over) marathonWave(); }, 900);
       return `Wave ${D.wave} cleared! Wave ${D.wave + 1} is coming…`;
     },
     onHit: () => { const D = ENC.data; D.hits = (D.hits || 0) + 1; encMeter(); if (D.hits >= 5) arenaFail(); },
@@ -144,7 +144,7 @@ function marathonWave() {
 }
 function marathonOver() {
   const D = ENC.data, waves = D.wave || 0, best = Math.max(waves, +S.flags.marathonBest || 0);
-  D.over = true; S.flags.marathonBest = best;
+  D.over = true; D.hits = Math.max(D.hits || 0, 5); encMeter(); S.flags.marathonBest = best;
   if (waves >= 10 && !S.cos.includes('marathon')) grant({ cos: ['marathon'] }); else saveGame();
   return ` Run over: you cleared ${waves} wave${waves === 1 ? '' : 's'}. Best: ${best}.`;
 }

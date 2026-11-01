@@ -19,6 +19,7 @@ const GRAY = ['#8a8a92', '#c9c9d0'];
 
 /* ---------- map + entities ---------- */
 function loadMap(id, x, y, dir) {
+  const fromMap = S.pos && S.pos.map;
   GRID = areaRows(id, S.flags);
   MAPH = GRID.length; MAPW = GRID[0].length;
   S.pos = { map: id, x, y, dir: dir || 'down' };
@@ -30,7 +31,7 @@ function loadMap(id, x, y, dir) {
     const [fx, fy] = [[x, y + 1], [x - 1, y], [x + 1, y], [x, y - 1]].find(([a, b]) => passable(a, b)) || [x, y];
     ['fox', 'dad'].forEach(kind => FOL.push({ kind, x: fx, y: fy, fx: fx * TS, fy: fy * TS }));
     buddyFollow(); // a friend chosen in the Dex walks behind Dad
-    buddyArrive();
+    if (fromMap !== id) buddyArrive();
   }
 }
 function cell(x, y) { return (y >= 0 && y < MAPH && x >= 0 && x < MAPW) ? GRID[y][x] : '#'; }
@@ -201,7 +202,7 @@ function drawFollower(fo, t) {
   const x = Math.round(fo.fx - CAM.x + CAM.ox), y = Math.round(fo.fy - CAM.y + CAM.oy);
   if (fo.kind === 'buddy') { const F = FRIENDS[fo.sym], dy = 2 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 260 + 1))); drawSprite(lctx, SPR.blob, x, y + dy, blobPal(...(F ? F.pix : catPix(fo.sym))), false); fxFamily(lctx, fo.sym, x, y + dy); if (S.friends[fo.sym] && S.friends[fo.sym].shiny) fxTwinkle(lctx, x, y + dy, t); return; }
   if (fo.kind === 'fox') drawSprite(lctx, SPR.fox, x, y + 3 + (S.set.reduced ? 0 : Math.round(Math.sin(t / 200))), PALS.fox, fo.fx > P.fx);
-  else { const dir = fo.fx < P.fx - 4 ? 'right' : fo.fy > P.fy ? 'up' : 'down', flip = fo.fx > P.fx + 4; drawSprite(lctx, dir === 'right' ? SPR.personSide : dir === 'up' ? SPR.personUp : SPR.personDown, x, y, PALS.dad, flip); fxCrew(lctx, 'dad', dir, x, y, flip); }
+  else { const dir = fo.fx < P.fx - 4 ? 'right' : fo.fx > P.fx + 4 ? 'left' : fo.fy > P.fy ? 'up' : 'down', flip = dir === 'left'; drawSprite(lctx, dir === 'right' || dir === 'left' ? SPR.personSide : dir === 'up' ? SPR.personUp : SPR.personDown, x, y, PALS.dad, flip); fxCrew(lctx, 'dad', dir, x, y, flip); }
 }
 function drawEnt(e, t) {
   const x = e.x * TS - CAM.x + CAM.ox, y = e.y * TS - CAM.y + CAM.oy;

@@ -344,7 +344,8 @@ function drawPostcards(root) {
     let spot = [5, 3], best = 1e9;
     for (let yy = 0; yy < ch; yy++) for (let xx = 1; xx < cw - 1; xx++) if (open(xx - 1, yy) && open(xx, yy) && open(xx + 1, yy)) { const d = Math.abs(xx - 5.5) + Math.abs(yy - 3) * 1.5; if (d < best) { best = d; spot = [xx, yy]; } }
     const px = spot[0] * TS, py = spot[1] * TS;
-    drawSprite(x, SPR.personDown, px, py, capPal(), false); fxCrew(x, 'cap', 'down', px, py, false);
+    if (S.style === 'rockstar') { drawSprite(x, SPR.personDown, px, py, capPal(), false); x.fillStyle = '#ff7fbf'; x.fillRect(px + 2, py + 5, 2, 3); x.fillRect(px + 12, py + 5, 2, 3); fxCrew(x, 'cap', 'down', px, py, false); }
+    else { const [m, l] = CAPTAIN_COLORS[S.color] || CAPTAIN_COLORS.pink; drawSprite(x, SPR.blob, px, py + 2, blobPal(m, l), false); x.fillStyle = '#ffffff'; x.fillRect(px + 4, py + 1, 8, 2); }
     drawSprite(x, SPR.personDown, px + 16, py, PALS.dad, false); fxCrew(x, 'dad', 'down', px + 16, py, false);
     drawSprite(x, SPR.fox, px - 15, py + 4, PALS.fox, false);
     const o = cv.getContext('2d'); o.imageSmoothingEnabled = false; o.drawImage(lo, 0, 0, cv.width, cv.height);

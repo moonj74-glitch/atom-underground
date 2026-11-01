@@ -77,7 +77,15 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await p.waitForTimeout(200);
   const over = await ev(id => ({ msg: document.querySelector('#encMsg').innerText, best: __au.S.flags.marathonBest, disk: JSON.parse(localStorage.getItem('atomUnderground.player.' + id)).flags.marathonBest, story: __au.S.flags.gloomDone }), id);
   check(/Run over: you cleared 1 wave\. Best: 1\./.test(over.msg) && over.best === 1 && over.disk === 1 && over.story === true, 'five hits (No-damage on): run over after 1 wave, best 1 saved, story untouched');
+  check(/hits left 0/.test(await p.textContent('#encMeter')), 'the run-over screen shows no hits left');
   await p.click('#encMsg [data-k=leavesim]'); await p.waitForTimeout(250); await t.talkThrough();
   check(await t.mode() === 'world' && await ev(() => SIM === null), 'Leave the sim from the run-over screen: back at the station');
+  // leaving in the middle of a run (from the encounter's settings) still records it
+  await ev(() => { __au.S.flags.marathonBest = 0; }); await talkBro();
+  await p.click('#panel [data-k=marathon]'); await p.waitForTimeout(250); await t.talkThrough();
+  await p.click('#encCmds [data-c=act]'); await p.waitForTimeout(300);
+  for (let i = 0; i < 80 && await ev(() => (__au.ENC.data.wave || 0) < 1); i++) await p.waitForTimeout(100);
+  await p.click('#encSet'); await p.waitForSelector('#panel.on [data-k=leavesim]'); await p.click('#panel [data-k=leavesim]'); await p.waitForTimeout(250); await t.talkThrough();
+  check(await t.mode() === 'world' && await ev(() => __au.S.flags.marathonBest) === 1, 'leaving mid-run from the settings still records the waves cleared (best 1)');
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });

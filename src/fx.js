@@ -348,6 +348,8 @@ const FX_SHADOWED = new Set(['person', 'villain', 'fox', 'eraser', 'fog', 'stati
    heart. Only in the world, only while nobody moves; off with Reduce motion. ---------- */
 const FX_HEART = ['.x.x.', 'xxxxx', '.xxx.', '..x..'], FX_NOTE = ['..xx', '..x.', '..x.', 'xxx.', 'xx..'];
 function fxIdle(ctx, t, cx, cy, ox, oy) {
+  if (!FX.idleSeen || t - FX.idleSeen > 250) FX.idle = t; // the map wasn't drawn for a while: start counting again
+  FX.idleSeen = t;
   if (!S.set.reduced && MUS.want === 'camp' && MODE === 'dialog') { // Dad plays during a campfire rest
     FOL.forEach((fo, i) => { if (fo.kind !== 'dad') return; const ph = (t % 1600) / 1600, x = Math.round(fo.fx - cx + ox), y = Math.round(fo.fy - cy + oy);
       ctx.fillStyle = fxRGBA('255,214,120', ph < .8 ? 1 : (1 - ph) * 5); FX_NOTE.forEach((r, j) => { for (let k = 0; k < r.length; k++) if (r[k] === 'x') ctx.fillRect(x + 11 + Math.round(Math.sin(ph * 6) * 2) + k, y - 3 - Math.round(ph * 9) + j, 1, 1); }); });

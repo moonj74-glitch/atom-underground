@@ -53,7 +53,12 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   check(await ev(() => { const b = FOL.find(f => f.kind === 'buddy'), tr = P.trail[2]; return !!(b && tr && b.x === tr.x && b.y === tr.y); }), 'walking: Sodium keeps to the trail, two steps behind Dad');
   await t.reloadPick();
   check(await ev(() => FOL.map(f => f.kind + (f.sym || '')).join()) === 'fox,dad,buddyNa', 'after a reload Sodium is still walking with you');
-  check(await ev(() => BUBBLE.text === BUDDY_SAYS.Na && BUBBLE.until > performance.now() - 5000), `arriving, Sodium says something in a speech bubble (“${await ev(() => BUBBLE.text)}”)`);
+  check(await ev(() => !BUBBLE.text || BUBBLE.until < performance.now()), 'reloading the same place isn’t an arrival: no bubble');
+  await ev(() => { __au.loadMap('pass', 1, 3, 'right'); __au.setMode('world'); __au.buildEnts(); });
+  check(await ev(() => BUBBLE.text === BUDDY_SAYS.Na && BUBBLE.until > performance.now()), `arriving somewhere new, Sodium says something in a speech bubble (“${await ev(() => BUBBLE.text)}”)`);
+  await ev(() => { __au.loadMap('pass', 1, 3, 'right'); BUBBLE.text = ''; __au.loadMap('pass', 1, 3, 'right'); });
+  check(await ev(() => !BUBBLE.text), 'the same map reloaded by a story event: no second bubble');
+  await ev(() => { __au.loadMap('town', 10, 9, 'down'); __au.setMode('world'); __au.buildEnts(); });
   const fam = await ev(() => Object.keys(CATS).every(c => !!BUDDY_FAMILY[c]) && STORY_FRIENDS.every(k => !!BUDDY_SAYS[k]));
   check(fam, 'every story friend has its own arrival line, and every family has one for everyone else');
   await openNa(); await p.click('#panel [data-k=buddy]'); await p.waitForTimeout(150);
