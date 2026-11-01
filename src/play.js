@@ -215,6 +215,7 @@ function drawEnt(e, t) {
     drawSprite(lctx, SPR.blob, x + dx, y + dy, e.pal, false);
     if (fxBlink(t, e.x * 977 + e.y * 331)) { lctx.fillStyle = e.pal.l; lctx.fillRect(x + dx + 4, y + dy + 5, 2, 1); lctx.fillRect(x + dx + 10, y + dy + 5, 2, 1); }
     if (e.label && !e.tag) fxFamily(lctx, e.label, x + dx, y + dy);
+    if (e.id && e.id.startsWith('qg-')) fxQuestLook(lctx, e.id, x + dx, y + dy);
     if (e.holo) { lctx.fillStyle = 'rgba(120,240,255,.35)'; lctx.fillRect(x + 2, y + 4 + ((t / 120 | 0) % 10), 12, 1); }
   }
   else if (e.spr === 'spark') {

@@ -469,3 +469,11 @@ function fxTwinkle(ctx, x, y, t) {
   const [sx, sy] = spots[k / 2];
   ctx.fillStyle = '#fff6c4'; ctx.fillRect(x + sx, y + sy - 1, 1, 3); ctx.fillRect(x + sx - 1, y + sy, 3, 1);
 }
+
+/* quest characters (quests.js) get a look of their own: the painter's beret, the frog's eyes, the vesicle's membrane */
+function fxQuestLook(ctx, id, x, y) {
+  const R = (c, a, b, w, h) => { ctx.fillStyle = c; ctx.fillRect(x + a, y + b, w, h); };
+  if (id === 'qg-stamp') { R('#7a3bb0', 4, -1, 8, 2); R('#7a3bb0', 3, 0, 10, 1); R('#5a2a88', 11, -2, 2, 1); R('#ffd23f', 13, 8, 2, 2); R('#78f0c6', 13, 10, 2, 1); }
+  if (id === 'qg-lily') { R('#5ac87a', 3, -1, 4, 3); R('#5ac87a', 9, -1, 4, 3); R('#ffffff', 4, -1, 2, 2); R('#ffffff', 10, -1, 2, 2); R('#1b1030', 5, 0, 1, 1); R('#1b1030', 11, 0, 1, 1); }
+  if (id === 'qg-tag') { ctx.fillStyle = 'rgba(255,224,240,.75)'; [[5, -1, 6, 1], [3, 0, 2, 1], [11, 0, 2, 1], [1, 2, 1, 2], [14, 2, 1, 2], [0, 4, 1, 6], [15, 4, 1, 6]].forEach(([a, b, w, h]) => ctx.fillRect(x + a, y + b, w, h)); }
+}
