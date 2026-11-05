@@ -449,7 +449,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 130. **A full run caught a slip in the paramecium fix**: its sign's text was still on the old spot after the map gained
      its ring of pond water (tests/areas.js). Fixed before release; that run was stopped.
 
-# November 5 (next build)
+# November 5 (build 2026-11-05-0dd16a8)
 
 131. **Every expedition**: finishing the last of the nine Carbon Gate trips (in any order) also earns an "Every
      expedition" badge, in the same save as that trip's own reward, and Bro and Mom celebrate ("That's every beacon!

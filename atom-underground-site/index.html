@@ -418,7 +418,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-05-d896ef2+';
+<script>const BUILD_ID = '2026-11-05-0dd16a8';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -6597,7 +6597,7 @@ BADGES.pondex = { icon: '∿', name: 'Paramecium expedition (Dad’s rain barrel
 BADGES.skinex = { icon: '▤', name: 'Skin expedition (the Captain’s)' };
 BADGES.allexp = { icon: '✦', name: 'Every expedition: all nine beacons' };
 /* the "Every expedition" badge, added to the grant that finishes the last of the nine trips (so it's in the same save) */
-function capstoneCos(flags, cos) { const f = Object.assign({}, S.flags, flags), c = S.cos.concat(cos); return !S.cos.includes('allexp') && TRIP_IDS.every(id => tripDone(id, f, c)) ? ['allexp'] : []; }
+function capstoneCos(flags, cos) { const f = Object.assign({}, S.flags, flags), c = S.cos.concat(cos); return !S.cos.includes('allexp') && TRIP_IDS.every(id => tripDoneIn(id, f, c)) ? ['allexp'] : []; }
 const CAPSTONE_LINES = [['bro', 'That’s every beacon! Plants, animals, a fungus, a bacterium, a protist… and the Captain.'], ['mom', 'Every expedition, Captain. I’m all out of beacons to give you.']];
 const TRIPS = {
   blood: { flags: ['bloodSortDone', 'bloodO2Done'], badge: 'bloodex', done: [['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']] },
@@ -7558,7 +7558,8 @@ function buddyArrive() {
 /* ---------- the Captain's log: a few numbers about this game, at the top of the Journal ----------
    Steps are counted in flags.steps (capped well inside what a save allows). */
 function countStep() { S.flags.steps = Math.min(999999, (+S.flags.steps || 0) + 1); }
-function tripDone(id, f = S.flags, cos = S.cos) { // the plant cell and bacterium by their steps, the later trips by their badges
+function tripDone(id) { return tripDoneIn(id, S.flags, S.cos); } // (one argument only: it is passed straight to filter())
+function tripDoneIn(id, f, cos) { // the plant cell and bacterium by their steps, the later trips by their badges
   return id === 'plant' ? !!(f.plantSortDone && f.photoDone) : id === 'bact' ? !!(f.bactSortDone && f.bactRiboDone) : cos.includes({ blood: 'bloodex', muscle: 'muscleex', nerve: 'nerveex', cheek: 'cheekex', yeast: 'yeastex', pond: 'pondex', skin: 'skinex' }[id]);
 }
 const TRIP_IDS = ['plant', 'bact', 'blood', 'muscle', 'nerve', 'cheek', 'yeast', 'pond', 'skin'];
