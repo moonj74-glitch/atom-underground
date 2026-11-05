@@ -458,3 +458,9 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      Journal counts expeditions with `TRIP_IDS.filter(tripDone)`, which passes the list position and the list as those
      arguments, so the station objective said "expeditions (9 left)" with every trip done (tests/cheek.js and
      tests/nerve.js caught it). `tripDone(id)` keeps its single argument; the badge check uses `tripDoneIn`.
+
+# November 5, later (next build)
+
+133. **Graphics: nine beacon lamps at the Carbon Gate.** A row of lamps by the expedition console, dark until the
+     beacons come online, then one glowing in each trip's colour for every trip finished (the panel says so). Only a
+     picture: nothing stands on them, and Reduce motion stops the glow pulsing. Tested in tests/skin.js.
