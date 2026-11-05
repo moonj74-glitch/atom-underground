@@ -619,7 +619,7 @@ BADGES.pondex = { icon: '∿', name: 'Paramecium expedition (Dad’s rain barrel
 BADGES.skinex = { icon: '▤', name: 'Skin expedition (the Captain’s)' };
 BADGES.allexp = { icon: '✦', name: 'Every expedition: all nine beacons' };
 /* the "Every expedition" badge, added to the grant that finishes the last of the nine trips (so it's in the same save) */
-function capstoneCos(flags, cos) { const f = Object.assign({}, S.flags, flags), c = S.cos.concat(cos); return !S.cos.includes('allexp') && TRIP_IDS.every(id => tripDone(id, f, c)) ? ['allexp'] : []; }
+function capstoneCos(flags, cos) { const f = Object.assign({}, S.flags, flags), c = S.cos.concat(cos); return !S.cos.includes('allexp') && TRIP_IDS.every(id => tripDoneIn(id, f, c)) ? ['allexp'] : []; }
 const CAPSTONE_LINES = [['bro', 'That’s every beacon! Plants, animals, a fungus, a bacterium, a protist… and the Captain.'], ['mom', 'Every expedition, Captain. I’m all out of beacons to give you.']];
 const TRIPS = {
   blood: { flags: ['bloodSortDone', 'bloodO2Done'], badge: 'bloodex', done: [['mom', 'Expedition complete! A red blood cell: no nucleus, no mitochondria, and every bit of room used for carrying oxygen.'], ['dad', 'And it came from my finger. You’re welcome, science.']] },
