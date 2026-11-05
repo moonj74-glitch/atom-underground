@@ -80,6 +80,11 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   check(await t.use(13, 2), 'the order console again'); const again = await heard();
   const d3 = await disk();
   check(again.some(l => /THE LIFE OF A SKIN CELL/.test(l)) && d3.tokens === d2.tokens && d3.cos.filter(c => c === 'skinex').length === 1, 'after a reload the console just reads back the answer; no second reward');
+  // the nine lamps by the Carbon Gate's expedition console: one lit for each finished trip
+  const lamps = await ev(() => { const cv = document.createElement('canvas'); cv.width = 9 * TS; cv.height = TS; const g = cv.getContext('2d');
+    const keep = __au.S.set.reduced; __au.S.set.reduced = true; AREAS.gate.fx(g, 0, 19 * TS, 13 * TS, 0, 0); __au.S.set.reduced = keep;
+    return TRIP_IDS.map((id, i) => { const d = g.getImageData(i * TS + 8, 6, 1, 1).data; return { id, done: tripDone(id), lit: !(d[0] === 0x4a && d[1] === 0x44 && d[2] === 0x58) && d[3] > 0 }; }); });
+  check(lamps.length === 9 && lamps.every((l) => l.lit === l.done) && lamps.filter((l) => l.lit).length >= 3, `the Carbon Gate's nine lamps light one per finished trip (${lamps.filter((l) => l.lit).map((l) => l.id).join(', ')})`);
   // finishing the last of all nine expeditions also earns the "Every expedition" badge, in the same grant
   const cap = await ev(() => { const keep = { cos: __au.S.cos.slice(), flags: Object.assign({}, __au.S.flags) };
     ['bloodex', 'muscleex', 'nerveex', 'cheekex', 'yeastex', 'pondex'].forEach(b => __au.S.cos.includes(b) || __au.S.cos.push(b)); __au.S.cos = __au.S.cos.filter(c => c !== 'skinex' && c !== 'allexp'); __au.S.flags.skinSunDone = false;

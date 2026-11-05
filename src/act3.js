@@ -75,7 +75,7 @@ function gatePad() {
 function expeditionConsole() {
   const f = S.flags;
   if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell, a cheek cell, a yeast cell, a paramecium and the Captain’s own skin. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
-  const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells.</p>
+  const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells. Each trip you finish lights one of the nine lamps by this console.</p>
     <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="cheek">A cheek cell<small>a swab from inside Bro’s cheek, on a microscope slide${tripDone('cheek') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="yeast">A yeast cell<small>in Mom’s bread dough, rising on the station counter${tripDone('yeast') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="pond">A paramecium<small>in a drop of water from Dad’s rain barrel${tripDone('pond') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="skin">The Captain’s skin<small>a tiny patch on the back of the Captain’s hand, bottom layer to top${tripDone('skin') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
   const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6], cheek: ['Cheek cell', 'a flat cell from inside the mouth, roughly 40 to 60 micrometers across', 6], yeast: ['Yeast cell', 'a single-celled fungus, about 5 to 10 micrometers across', 6], pond: ['Paramecium', 'a single cell about a quarter of a millimeter long', 6], skin: ['The Captain’s skin', 'its outer layer, about a tenth of a millimeter thick', 6] };
   $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k, T = TRIP[to]; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[T[0], T[1]]]), () => arriveAt(to, 1, T[2], 'right')); });
@@ -100,6 +100,23 @@ defArea('gate', {
     : !f.gloomDone ? ['The grow pad is the glowing square on the east side.', 'Walk onto the pad and choose “Grow!”.', 'Walk right along the middle row onto the green pad and pick “Grow!”.']
       : ['The expedition console is on the east side.', 'Face the console in the bottom right and press A.', 'Pick any of the nine: a plant cell, a bacterium, four family trips, a yeast cell, a paramecium or the Captain’s skin.'],
 });
+
+/* the nine beacon lamps by the expedition console (row 13, x 19-27): dark until the beacons are online, then each
+   one glows in its trip's colour once that trip is finished. Purely a picture: nothing stands on them or is decided. */
+const BEACON_LAMPS = { plant: '#3aa84a', bact: '#3ab8a8', blood: '#d8384e', muscle: '#c05a72', nerve: '#8a6ae0', cheek: '#5a7ae0', yeast: '#d8b050', pond: '#7ac4b8', skin: '#f0b8a8' };
+AREAS.gate.fx = (c, t, cx, cy, ox, oy) => {
+  const online = !!S.flags.gloomDone, still = S.set.reduced;
+  TRIP_IDS.forEach((id, i) => {
+    const x = (19 + i) * TS - cx + ox + 6, y = 13 * TS - cy + oy + 4, lit = online && tripDone(id);
+    if (x < -8 || y < -8 || x > VIEW * TS + 8 || y > VIEW * TS + 8) return;
+    c.fillStyle = '#2a2438'; c.fillRect(x + 1, y + 4, 2, 6); c.fillRect(x - 1, y + 9, 6, 2); // the post and its foot
+    c.fillStyle = lit ? BEACON_LAMPS[id] : online ? '#4a4458' : '#302a3e'; c.fillRect(x, y, 4, 4);
+    if (!lit) return;
+    const glow = still ? .5 : .35 + .3 * Math.sin(t / 420 + i * .7);
+    c.fillStyle = `rgba(255,255,255,${(glow * .8).toFixed(2)})`; c.fillRect(x + 1, y + 1, 1, 1);
+    c.globalAlpha = glow * .45; c.fillStyle = BEACON_LAMPS[id]; c.fillRect(x - 2, y - 2, 8, 8); c.globalAlpha = 1;
+  });
+};
 
 /* ===================== THE MEMBRANE (selective transport) ===================== */
 function membraneGate() {
