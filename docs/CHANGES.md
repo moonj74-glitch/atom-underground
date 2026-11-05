@@ -448,3 +448,13 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      can see without a microscope (0.1 mm), and a Sizes link jumps there. Nothing is saved. Tested in tests/yeast.js.
 130. **A full run caught a slip in the paramecium fix**: its sign's text was still on the old spot after the map gained
      its ring of pond water (tests/areas.js). Fixed before release; that run was stopped.
+
+# November 5 (next build)
+
+131. **Every expedition**: finishing the last of the nine Carbon Gate trips (in any order) also earns an "Every
+     expedition" badge, in the same save as that trip's own reward, and Bro and Mom celebrate ("That's every beacon!
+     Plants, animals, a fungus, a bacterium, a protist… and the Captain."). Tested in tests/skin.js.
+132. **A slip caught before release**: the first version of the badge check gave `tripDone` extra arguments, but the
+     Journal counts expeditions with `TRIP_IDS.filter(tripDone)`, which passes the list position and the list as those
+     arguments, so the station objective said "expeditions (9 left)" with every trip done (tests/cheek.js and
+     tests/nerve.js caught it). `tripDone(id)` keeps its single argument; the badge check uses `tripDoneIn`.
