@@ -8,6 +8,7 @@ A free, browser-based chemistry adventure for Jason's daughter Penny (ages 12+).
 - Played end to end in **browser emulation only** (Chromium at iPhone/iPad sizes). Not yet played on a real iPhone or iPad, and not yet independently reviewed. Penny's playtest is still the main release check.
 - Mission-by-mission record: `docs/COMPLETION.md`. Science sources and how far each claim was checked: `docs/SCIENCE.md` (nothing is "fact-checked" yet; most claims are search-corroborated or textbook-level).
 - Oct 16 repairs are all preserved (small-phone layout, encounter choices in the message box, picker reading, rotation pause, audio recovery, read-aloud unlock, follower placement, per-player session state).
+- Nov 5 (branch `claude/vg-au-backup-guard`, not merged): `saveGame()` copies the previous save into the backup slot only if that save passes `stateError`. Before, two saves of a state that failed the check pushed the last good save out of the backup, and the player could no longer be loaded. Checked in `tests/storage.js`. This GitHub repository started as an import for a security review; the separate master `bc34d0d` (with uncommitted files) from the AUv33 handoff and the `docs/` folder are not in it, so port this change there if that copy is the authoritative one.
 
 ## Layout
 - `src/` — the game, edited here (build order is the `FILES` list in `build.py`):

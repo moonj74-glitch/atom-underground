@@ -48,6 +48,21 @@ const fs = require('fs'), path = require('path');
     check(same, 'a finished-campaign Save Code round-trips exactly (apart from profile id, save time and play time)');
     await t.done();
   }
+  // ---- saves that would not reload never replace the last good backup
+  {
+    const t = await start('iPhone 13');
+    const { p, ev, check } = t;
+    await p.click('[data-k=new]'); await p.fill('.nm', 'Guard'); await p.click('[data-k=go]'); await p.waitForTimeout(500);
+    await ev(() => { __au.DLG.q = []; __au.setMode('world'); __au.S.flags.intro = true; __au.S.tokens = 11; __au.saveGame(); __au.saveGame(); });
+    // simulate a bug that leaves the game state invalid for two saves in a row (negative tokens fail the check)
+    await ev(() => { __au.S.tokens = -1; __au.saveGame(); __au.S.tokens = -2; __au.saveGame(); });
+    const expected = t.errs.filter(e => /this save would not reload/.test(e)).length;
+    t.errs.splice(0, t.errs.length, ...t.errs.filter(e => !/this save would not reload/.test(e)));
+    await t.reloadPick();
+    const rec = await ev(() => ({ mode: __au.MODE, tok: __au.S.tokens, toast: document.body.innerText.includes('backup save was loaded') }));
+    check(expected === 2 && rec.mode !== 'title' && rec.tok === 11 && rec.toast, `two saves that would not reload: the last good save is still the backup and loads (tokens ${rec.tok}, mode ${rec.mode})`);
+    await t.done();
+  }
   // ---- storage blocked from the start (private browsing on some browsers)
   {
     const t = await start('iPhone 13');

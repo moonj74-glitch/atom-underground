@@ -106,7 +106,10 @@ function saveGame(reason) {
   S.saved = Date.now();
   const bad = stateError(S); if (bad) console.error('Atom Underground: this save would not reload (' + bad + ')'); // caught by the tests
   const cur = lsGet(SKEY(PID));
-  if (cur) lsSet(BKEY(PID), cur); // keep the previous good save
+  // keep the previous save as the backup, but only if it would reload: two saves that fail the check must never
+  // push the last good save out of the backup slot
+  let curOk = false; try { curOk = !!cur && validState(JSON.parse(cur)); } catch (e) { curOk = false; }
+  if (curOk) lsSet(BKEY(PID), cur);
   const ok = lsSet(SKEY(PID), JSON.stringify(S));
   LAST_SAVE_OK = ok;
   updateSaveChip();
