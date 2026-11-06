@@ -472,7 +472,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      carry oxygen), Mom sums up what the trips had in common, and the fox falls asleep on the chart. Tested in
      tests/skin.js.
 
-# November 6, later (next build)
+# November 6, later (build 2026-11-06-515dfa31)
 
 135. **Fixes from a tenth independent review**, made before release: a save that finished all nine trips before the
      Every expedition badge existed now gets it when opened (once, saved and announced, like the family badges), so the
