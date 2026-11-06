@@ -1,4 +1,55 @@
-# Test results — build 2026-11-05-0dd16a8
+# Test results — build 2026-11-06-fe0982e
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `fe0982e`; title screen shows `build 2026-11-06-fe0982e`. `index.html` SHA-256
+  `eb075c90cdd4bd88dcab4f4c8ea0ade94184079a748d2c8a8b55f13fb5ab3189`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-06-fe0982e python3 build.py`).
+* What changed since 0dd16a8: `docs/CHANGES.md` item 133: nine beacon lamps by the Carbon Gate's expedition console, one lit in each trip's colour for every finished trip. (An earlier run of this build was cut short by a container restart and rerun from the start.)
+
+## Full run: 33 suites, 944 checks passed, 0 failed (40 min 33 s, `tests/all.sh` exit 0)
+
+`skin.js` checks the lamps: one lit per finished trip, the others dark.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 25 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 51 |
+| side quests | 16 |
+| the party after the ending | 42 |
+| emotes and act title cards | 31 |
+| red blood cell expedition | 24 |
+| muscle fiber expedition | 19 |
+| nerve cell expedition | 24 |
+| cheek cell expedition | 21 |
+| yeast cell expedition | 30 |
+| paramecium expedition | 29 |
+| skin expedition | 30 |
+| monkey: random play on every map | 2 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-05-0dd16a8
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 
