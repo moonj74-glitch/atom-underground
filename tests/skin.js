@@ -88,13 +88,31 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   // finishing the last of all nine expeditions also earns the "Every expedition" badge, in the same grant
   const cap = await ev(() => { const keep = { cos: __au.S.cos.slice(), flags: Object.assign({}, __au.S.flags) };
     ['bloodex', 'muscleex', 'nerveex', 'cheekex', 'yeastex', 'pondex'].forEach(b => __au.S.cos.includes(b) || __au.S.cos.push(b)); __au.S.cos = __au.S.cos.filter(c => c !== 'skinex' && c !== 'allexp'); __au.S.flags.skinSunDone = false;
-    const before = capstoneCos({}, []).length, plantLast = (() => { const f = Object.assign({}, __au.S.flags, { photoDone: false }); return TRIP_IDS.every(id => id === 'skin' || tripDoneIn(id, f, __au.S.cos)); })();
+    const before = capstoneCos({}, []).length;
     let lines = []; const o = window.say; window.say = (l, a) => { lines = lines.concat(l.map(x => Array.isArray(x) ? x[1] : x.text)); return o(l, a); };
     tripGrant('skin', 'skinSunDone', 5, 'skinSunReward'); window.say = o;
-    const r = { before, cap: __au.S.cos.filter(c => c === 'allexp').length, line: lines.some(l => /every beacon/.test(l)), plantLast, again: capstoneCos({}, []).length };
+    const r = { before, cap: __au.S.cos.filter(c => c === 'allexp').length, line: lines.some(l => /All nine beacons/.test(l)), last: lines[lines.length - 1], again: capstoneCos({}, []).length };
     __au.S.cos = keep.cos; __au.S.flags = keep.flags; __au.saveGame(); return r; });
   await t.talkThrough(); await t.closeCards(); await t.talkThrough();
   check(await ev(() => { const T = CAMP_TALKS.find(c => c.id === 'ct33'); return !T.when(__au.S.flags, { cos: [] }) && T.when(__au.S.flags, { cos: ['allexp'] }); }), 'a campfire talk, “Nine beacons”, opens once every expedition is finished');
-  check(cap.before === 0 && cap.cap === 1 && cap.line && cap.again === 0, 'finishing the last of all nine expeditions also earns the “Every expedition” badge (once, in the same grant), and Bro and Mom celebrate');
+  // if the plant cell (or the bacterium) is the last trip, the celebration follows Mom's Explorer line
+  const plant = await ev(() => { const keep = { cos: __au.S.cos.slice(), flags: Object.assign({}, __au.S.flags) };
+    ['bloodex', 'muscleex', 'nerveex', 'cheekex', 'yeastex', 'pondex', 'skinex'].forEach(b => __au.S.cos.includes(b) || __au.S.cos.push(b)); __au.S.cos = __au.S.cos.filter(c => c !== 'allexp'); __au.S.flags.photoDone = false;
+    const adds = capstoneCos({ photoDone: true }, []); __au.S.flags.photoDone = true;
+    let lines = []; const o = window.say; window.say = (l, a) => { lines = lines.concat(l.map(x => Array.isArray(x) ? x[1] : x.text)); return o(l, a); };
+    expeditionCheck('photoDone', adds.length > 0); window.say = o;
+    __au.S.cos = keep.cos; __au.S.flags = keep.flags; __au.saveGame(); return { adds, lines }; });
+  await t.talkThrough(); await t.closeCards(); await t.talkThrough();
+  check(plant.adds.join() === 'allexp' && plant.lines.some(l => /All nine beacons/.test(l)), 'when the plant cell is the last of the nine, the badge comes with it and the celebration still plays');
+  check(cap.before === 0 && cap.cap === 1 && cap.line && cap.again === 0 && /bigger chart/.test(cap.last), 'finishing the last of all nine expeditions also earns the “Every expedition” badge (once, in the same grant), and Bro and Mom celebrate');
+  // a save that finished all nine trips before the badge existed gets it when it is opened, once
+  await ev(id => { const k = 'atomUnderground.player.' + id, s = JSON.parse(localStorage.getItem(k));
+    ['bloodex', 'muscleex', 'nerveex', 'cheekex', 'yeastex', 'pondex', 'skinex'].forEach(b => s.cos.includes(b) || s.cos.push(b)); s.cos = s.cos.filter(c => c !== 'allexp');
+    Object.assign(s.flags, { plantSortDone: true, photoDone: true, bactSortDone: true, bactRiboDone: true }); localStorage.setItem(k, JSON.stringify(s)); }, id);
+  await t.reloadPick(); await p.waitForTimeout(1500);
+  const old = await disk(), toastText = await ev(() => (document.querySelector('#toast') || {}).textContent || '');
+  check(old.cos.filter(c => c === 'allexp').length === 1 && /Every expedition/.test(toastText), `an older save that already finished all nine gets the badge when opened, saved and announced (“${toastText.trim()}”)`);
+  await t.reloadPick();
+  check((await disk()).cos.filter(c => c === 'allexp').length === 1, 'opening it again does not add a second badge');
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });

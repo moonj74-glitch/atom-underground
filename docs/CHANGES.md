@@ -471,3 +471,12 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      a membrane, most had a nucleus, only the leaf had chloroplasts, and the red blood cell gave nearly everything up to
      carry oxygen), Mom sums up what the trips had in common, and the fox falls asleep on the chart. Tested in
      tests/skin.js.
+
+# November 6, later (next build)
+
+135. **Fixes from a tenth independent review**, made before release: a save that finished all nine trips before the
+     Every expedition badge existed now gets it when opened (once, saved and announced, like the family badges), so the
+     "Nine beacons" talk can open too; when the plant cell or the bacterium is the last trip, the celebration now plays
+     after Mom's Explorer line (it was lost under the Explorer toast); the celebration comes after the family tour's
+     "That's all four!"; Bro's chart says "four from the family" and Mom says "many of the same small parts". Tested in
+     tests/skin.js.

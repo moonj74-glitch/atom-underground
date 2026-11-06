@@ -519,6 +519,7 @@ function repairState() {
   for (const [flag, is] of Object.entries(FLAG_ITEMS)) if (S.flags[flag]) is.forEach(i => { if (!S.items.includes(i)) { S.items.push(i); fixed.push(ITEMS[i].name); } });
   const ex = explorerCheck('load'); if (ex.applied && ex.label) fixed.push(ex.label);
   const fam = FAM_NEWS.splice(famBefore).map(n => n.id).concat(familyCheck()); // badges found while loading are announced here, not after a later card
+  if (capstoneCos({}, []).length) { S.cos.push('allexp'); fam.push('allexp'); } // a save that finished all nine trips before this badge existed
   let changed = fixed.length > 0 || fam.length > 0;
   if ((S.flags.naDone || S.flags.clDone) && !S.lums.includes('mendeleev')) { S.lums.push('mendeleev'); changed = true; }
   if (!changed) return;
