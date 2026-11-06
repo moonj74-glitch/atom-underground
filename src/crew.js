@@ -160,6 +160,13 @@ const CAMP_TALKS = [
     ['dad', 'Melanin does its best. Sunscreen backs it up.'],
     ['bro', 'And a hat. Hats are underrated.'],
     ['fox', '(The Cuddle Fox is lying in the shade. It knew all along.)']] },
+  { id: 'ct33', title: 'Nine beacons', when: (f, s = S) => s.cos.includes('allexp'), lines: [ // once every expedition is finished
+    ['bro', 'Nine beacons. A leaf, a bacterium, four of us, Mom’s bread, Dad’s rain barrel and the Captain. I made a chart.'],
+    ['dad', 'Of course you did.'],
+    ['bro', 'Every one of them had a membrane. Most had a nucleus. Only the plant had chloroplasts. And the red blood cell gave nearly everything up to carry oxygen.'],
+    ['mom', 'Different jobs, different shapes, and the same small parts doing the work. That’s what I hope you take away, Captain.'],
+    ['dad', 'What I took away is that I’m mostly water and good intentions.'],
+    ['fox', '(The Cuddle Fox has fallen asleep on Bro’s chart.)']] },
 ];
 /* the next campfire talk for this game, marked heard (the rest saves it); null when there's nothing new */
 function campTalk() {

@@ -94,6 +94,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
     const r = { before, cap: __au.S.cos.filter(c => c === 'allexp').length, line: lines.some(l => /every beacon/.test(l)), plantLast, again: capstoneCos({}, []).length };
     __au.S.cos = keep.cos; __au.S.flags = keep.flags; __au.saveGame(); return r; });
   await t.talkThrough(); await t.closeCards(); await t.talkThrough();
+  check(await ev(() => { const T = CAMP_TALKS.find(c => c.id === 'ct33'); return !T.when(__au.S.flags, { cos: [] }) && T.when(__au.S.flags, { cos: ['allexp'] }); }), 'a campfire talk, “Nine beacons”, opens once every expedition is finished');
   check(cap.before === 0 && cap.cap === 1 && cap.line && cap.again === 0, 'finishing the last of all nine expeditions also earns the “Every expedition” badge (once, in the same grant), and Bro and Mom celebrate');
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });
