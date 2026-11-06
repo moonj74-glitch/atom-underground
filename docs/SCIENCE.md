@@ -355,6 +355,14 @@ more channel types in reality, and some synapses are electrical (TB); map sizes 
 | A nerve cell's axon down the arm can be up to about a meter long | ruler row | | TB (matches the model note "a real axon can be a meter long") |
 | About the smallest thing you can see without a microscope is 0.1 mm | ruler note | | SC (Nov 2), loosely: the commonly cited limit is about 0.1 mm under good conditions; it varies with eyesight, contrast and light |
 
+## Campfire talk ct33, "Nine beacons" (Nov 6)
+
+| Claim | Where | Source | Status |
+|---|---|---|---|
+| Every cell visited has a membrane; most (seven of the nine) have a nucleus, not the bacterium or the mature red blood cell; only the leaf cell has chloroplasts | Bro's lines | | TB (matches each expedition's own rows above) |
+| A mature red blood cell gives up its nucleus and organelles to carry oxygen | Bro's line | | TB (as in the red blood cell rows) |
+| A person is mostly water | Dad's joke | | TB (roughly 60% of an adult's body mass) |
+
 ## Walking-friend arrival lines (Nov 1; personality lines, for the independent check)
 
 | Line | Fact in it | Status |
