@@ -465,7 +465,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      beacons come online, then one glowing in each trip's colour for every trip finished (the panel says so). Only a
      picture: nothing stands on them, and Reduce motion stops the glow pulsing. Tested in tests/skin.js.
 
-# November 6 (next build)
+# November 6 (build 2026-11-06-38f7d97)
 
 134. **A campfire talk, "Nine beacons"** (ct33), once every expedition is finished: Bro has made a chart (every cell had
      a membrane, most had a nucleus, only the leaf had chloroplasts, and the red blood cell gave nearly everything up to

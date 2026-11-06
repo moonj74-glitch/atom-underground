@@ -1,4 +1,55 @@
-# Test results — build 2026-11-06-fe0982e
+# Test results — build 2026-11-06-38f7d97
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `38f7d97`; title screen shows `build 2026-11-06-38f7d97`. `index.html` SHA-256
+  `e8c156c7f449415fcc4f3e71c8f5b63898e24c141c2fca7a28c85672cff2c419`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-06-38f7d97 python3 build.py`).
+* What changed since fe0982e: `docs/CHANGES.md` item 134: a campfire talk, "Nine beacons" (ct33), once every expedition is finished.
+
+## Full run: 33 suites, 945 checks passed, 0 failed (40 min 22 s, `tests/all.sh` exit 0)
+
+`skin.js` checks that the talk opens only once every expedition is finished.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 25 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 51 |
+| side quests | 16 |
+| the party after the ending | 42 |
+| emotes and act title cards | 31 |
+| red blood cell expedition | 24 |
+| muscle fiber expedition | 19 |
+| nerve cell expedition | 24 |
+| cheek cell expedition | 21 |
+| yeast cell expedition | 30 |
+| paramecium expedition | 29 |
+| skin expedition | 31 |
+| monkey: random play on every map | 2 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-06-fe0982e
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 
