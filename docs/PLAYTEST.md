@@ -19,6 +19,7 @@ real player can tell us. Allow two or three short sessions rather than one long 
 | App switch | Go to the home screen mid-dodge, come back | The dodge round paused; a 3-second countdown |
 | Read aloud | Settings → Read text aloud | Dialogue is spoken; a new line stops the old one |
 | Touch | D-pad, A and B; drag in a dodge round | No missed taps, no page scrolling or zooming |
+| Tap to walk | Tap a spot on the map; tap a friend or a sign | The Captain walks there (round walls) or walks up and talks; a stray tap while scrolling does not walk |
 | Left-handed | Settings → Left-handed | Buttons swap sides |
 | Larger text | Settings → Text size → Extra large | Panels still fit; every button reachable |
 | Saving | Close the app in the middle of a puzzle, reopen | Back at the last save (the game saves after big moments and at every campfire rest); finished missions and rewards are never lost |

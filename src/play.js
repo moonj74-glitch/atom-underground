@@ -83,8 +83,10 @@ function updateWorld(dt) {
     }
     P.fx = (P.x + (P.tx - P.x) * P.prog) * TS; P.fy = (P.y + (P.ty - P.y) * P.prog) * TS;
   }
+  if (AUTO.path && MODE !== 'world' && MODE !== 'trans') autoCancel(); // a dialog, a fight or a menu stops the walk
   if (!P.moving && MODE === 'world') {
     const d = heldDir();
+    if (d) autoCancel(); else autoStep();
     if (d) {
       P.dir = d; const [dx, dy] = DIRS[d], nx = P.x + dx, ny = P.y + dy;
       if (passable(nx, ny)) { P.tx = nx; P.ty = ny; P.moving = true; P.prog = 0; P.frame ^= 1; if (P.frame) SFX.step(); }
@@ -93,6 +95,77 @@ function updateWorld(dt) {
   FOL.forEach(fo => { const tx = fo.x * TS, ty = fo.y * TS; fo.fx += (tx - fo.fx) * Math.min(1, dt * 9); fo.fy += (ty - fo.fy) * Math.min(1, dt * 9); });
   if (foxSeek) { const fo = FOL[0]; if (fo) { fo.x = foxSeek.x; fo.y = foxSeek.y; } }
   S.playMs += dt * 1000;
+}
+/* ---------- tap to walk: on a phone (or with a mouse) tap a spot and the Captain walks there, around walls and
+   people; tap someone or something and the Captain walks up to it, turns to it and presses A. The pad, the arrow keys,
+   any dialog or a change of map cancel it. A path never crosses an exit or a Shrink Drive pad unless that is where
+   the tap was, so a walk never travels by accident. ---------- */
+const AUTO = { path: null, goal: null, face: null, map: null, miss: null };
+function autoCancel() { AUTO.path = null; AUTO.goal = null; AUTO.face = null; }
+function autoSpecial(x, y) { // a tile that does something when stepped on
+  const A = AREAS[S.pos.map];
+  return cell(x, y) === 'P' || !!(A && A.exits && A.exits.some(e => e.x === x && e.y === y));
+}
+function tilePath(sx, sy, goals) { // the shortest walk to any goal tile ("x,y"), as a list of steps; null if none
+  const K = (x, y) => x + ',' + y, start = K(sx, sy), prev = new Map([[start, null]]), q = [[sx, sy]];
+  for (let i = 0; i < q.length; i++) {
+    const [x, y] = q[i], k = K(x, y);
+    if (goals.has(k) && k !== start) { const out = []; for (let c = k; c !== start; c = prev.get(c)) out.unshift(c.split(',').map(Number)); return out; }
+    for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
+      const nx = x + dx, ny = y + dy, nk = K(nx, ny);
+      if (prev.has(nk) || nx < 0 || ny < 0 || nx >= MAPW || ny >= MAPH || !passable(nx, ny)) continue;
+      if (!goals.has(nk) && autoSpecial(nx, ny)) continue;
+      prev.set(nk, k); q.push([nx, ny]);
+    }
+  }
+  return null;
+}
+function tapTile(tx, ty) {
+  if (MODE !== 'world' || !GRID || tx < 0 || ty < 0 || tx >= MAPW || ty >= MAPH) return;
+  autoCancel(); AUTO.map = S.pos.map;
+  const ent = entAt(tx, ty), target = !passable(tx, ty) || (ent && ent.talk);
+  if (tx === P.x && ty === P.y) return;
+  if (!target) { const path = tilePath(P.x, P.y, new Set([tx + ',' + ty])); if (path) { AUTO.path = path; AUTO.goal = [tx, ty]; } else AUTO.miss = { x: tx, y: ty, t: performance.now() }; return; }
+  // something to use or talk to: walk to a free side of it, then face it and interact
+  if (Math.abs(tx - P.x) + Math.abs(ty - P.y) === 1 && !P.moving) { autoFace(tx, ty); return; }
+  const sides = new Set([[0, -1], [1, 0], [0, 1], [-1, 0]].map(([dx, dy]) => (tx + dx) + ',' + (ty + dy)));
+  const path = tilePath(P.x, P.y, sides);
+  if (path) { AUTO.path = path; AUTO.goal = [tx, ty]; AUTO.face = [tx, ty]; } else AUTO.miss = { x: tx, y: ty, t: performance.now() };
+}
+function autoFace(tx, ty) { const dx = tx - P.x, dy = ty - P.y; P.dir = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up'; S.pos.dir = P.dir; autoCancel(); interact(); }
+function autoStep() { // called when the Captain stands still in the world; true if a step was taken
+  if (!AUTO.path) return false;
+  if (AUTO.map !== S.pos.map) { autoCancel(); return false; }
+  if (!AUTO.path.length) { const f = AUTO.face; autoCancel(); if (f) autoFace(f[0], f[1]); return false; }
+  let [nx, ny] = AUTO.path[0];
+  if (Math.abs(nx - P.x) + Math.abs(ny - P.y) !== 1 || !passable(nx, ny)) { // someone stepped in the way: find another way once
+    const g = AUTO.goal, f = AUTO.face, again = f ? tilePath(P.x, P.y, new Set([[0, -1], [1, 0], [0, 1], [-1, 0]].map(([dx, dy]) => (g[0] + dx) + ',' + (g[1] + dy)))) : tilePath(P.x, P.y, new Set([g[0] + ',' + g[1]]));
+    if (!again || !again.length) { autoCancel(); return false; }
+    AUTO.path = again; [nx, ny] = again[0];
+  }
+  AUTO.path.shift();
+  P.dir = nx > P.x ? 'right' : nx < P.x ? 'left' : ny > P.y ? 'down' : 'up';
+  P.tx = nx; P.ty = ny; P.moving = true; P.prog = 0; P.frame ^= 1; if (P.frame) SFX.step();
+  return true;
+}
+function wireTapWalk() {
+  let down = null;
+  DC.addEventListener('pointerdown', e => { if (MODE === 'world') down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId }; });
+  DC.addEventListener('pointerup', e => {
+    const d = down; down = null;
+    if (!d || d.id !== e.pointerId || MODE !== 'world' || performance.now() - d.t > 600 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 14) return;
+    try { ac(); } catch (_) { }
+    const r = DC.getBoundingClientRect(), V = VIEW * TS;
+    const lx = (e.clientX - r.left) / r.width * V, ly = (e.clientY - r.top) / r.height * V;
+    tapTile(Math.floor((lx + CAM.x - CAM.ox) / TS), Math.floor((ly + CAM.y - CAM.oy) / TS));
+  });
+  DC.addEventListener('pointercancel', () => { down = null; });
+}
+/* where a tap is heading: a soft ring on the goal tile (a brief cross where it can't go); still with Reduce motion */
+function drawAutoMark(c, t, cx, cy, ox, oy) {
+  const ring = (x, y, col, r) => { c.strokeStyle = col; c.lineWidth = 1; c.beginPath(); c.ellipse(x * TS - cx + ox + 8, y * TS - cy + oy + 13, r, r * .5, 0, 0, Math.PI * 2); c.stroke(); };
+  if (AUTO.goal && AUTO.path && AUTO.map === S.pos.map) { const k = S.set.reduced ? 0 : (Math.sin(t / 180) + 1) / 2; ring(AUTO.goal[0], AUTO.goal[1], `rgba(120,240,198,${(.55 + .35 * k).toFixed(2)})`, 5 + k * 1.5); }
+  const m = AUTO.miss; if (m && t - m.t < 700 && AUTO.map === S.pos.map) { const x = m.x * TS - cx + ox, y = m.y * TS - cy + oy; c.fillStyle = 'rgba(255,110,120,.8)'; for (let i = 0; i < 6; i++) { c.fillRect(x + 5 + i, y + 5 + i, 1, 1); c.fillRect(x + 10 - i, y + 5 + i, 1, 1); } }
 }
 function onStep(x, y) {
   countStep();
@@ -174,6 +247,7 @@ function render(t) {
   ENTS.forEach(e => { if (!e.hidden) actors.push({ y: e.y * TS, draw: () => drawEnt(e, t) }); });
   FOL.forEach(fo => actors.push({ y: fo.fy, draw: () => drawFollower(fo, t) }));
   actors.push({ y: P.fy, draw: () => drawPlayer(t) });
+  drawAutoMark(lctx, t, cx, cy, ox, oy);
   actors.sort((a, b) => a.y - b.y).forEach(a => a.draw());
   fxParty(lctx, t, cx, cy, ox, oy); // bunting, lanterns and confetti after the ending (party.js)
   fxEmote(lctx, t, cx, cy, ox, oy);

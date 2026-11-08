@@ -28,6 +28,7 @@ else
   run "yeast cell expedition" node tests/yeast.js
   run "paramecium expedition" node tests/pond.js
   run "skin expedition" node tests/skin.js
+  run "tap to walk" node tests/tap.js
   run "monkey: random play on every map" node tests/monkey.js
   run regress node tests/regress.js
   run inputs node tests/inputs.js

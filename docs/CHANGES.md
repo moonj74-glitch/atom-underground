@@ -480,3 +480,12 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      after Mom's Explorer line (it was lost under the Explorer toast); the celebration comes after the family tour's
      "That's all four!"; Bro's chart says "four from the family" and Mom says "many of the same small parts". Tested in
      tests/skin.js.
+
+# November 8 (next build)
+
+136. **Tap to walk.** On a phone or tablet, tap the map and the Captain walks there on the shortest way round walls and
+     people; tap someone or something (a friend, a sign, a console) and the Captain walks up to it, turns to it and
+     presses A. A soft ring marks where the walk is going (a brief red cross where nobody can get), and it holds still
+     with Reduce motion. A walk never crosses an exit or a Shrink Drive pad unless that is what was tapped, so it never
+     travels by accident. The pad, the arrow keys, a dialog or a new map stop it at once; a mouse click works like a
+     tap. Settings → Controls says so. Tested in tests/tap.js (real taps on the canvas, iPhone 13 emulation).

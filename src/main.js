@@ -110,7 +110,7 @@ function startGame() {
 function boot() {
   LC = document.createElement('canvas'); LC.width = VIEW * TS; LC.height = VIEW * TS; lctx = LC.getContext('2d');
   DC = $('#world'); dctx = DC.getContext('2d');
-  wirePad(); wireArena();
+  wirePad(); wireArena(); wireTapWalk();
   $('#dlg').addEventListener('click', e => { if (e.target.closest('button')) return; dlgAdvance(); });
   $('#hudMom').onclick = () => { if (MODE === 'world') askMom(worldHints()); };
   $('#hudMenu').onclick = () => openMenu();
