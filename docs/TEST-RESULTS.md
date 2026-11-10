@@ -1,4 +1,56 @@
-# Test results — build 2026-11-06-515dfa31
+# Test results — build 2026-11-10-520fc53
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `520fc53`; title screen shows `build 2026-11-10-520fc53`. `index.html` SHA-256
+  `ff046dbdb5d4814ac153d21288d405b87b32788a11d22dd75934defb8cf990c2`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-10-520fc53 python3 build.py`).
+* What changed since 515dfa31: `docs/CHANGES.md` item 136: tap to walk.
+
+## Full run: 34 suites, 958 checks passed, 0 failed (40 min 44 s, `tests/all.sh` exit 0)
+
+`tap.js` (new): real taps on the canvas in iPhone 13 emulation: walking to a tile, round the Shrink Drive pad, up to Bro to talk, arrow keys cancelling, the pad as a chosen destination, an unreachable spot, no walking during a dialog, a longer walk in Tag Town.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 25 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 51 |
+| side quests | 16 |
+| the party after the ending | 42 |
+| emotes and act title cards | 31 |
+| red blood cell expedition | 24 |
+| muscle fiber expedition | 19 |
+| nerve cell expedition | 24 |
+| cheek cell expedition | 21 |
+| yeast cell expedition | 30 |
+| paramecium expedition | 29 |
+| skin expedition | 34 |
+| tap to walk | 10 |
+| monkey: random play on every map | 2 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-06-515dfa31
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 

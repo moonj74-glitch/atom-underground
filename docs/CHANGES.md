@@ -481,7 +481,7 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      "That's all four!"; Bro's chart says "four from the family" and Mom says "many of the same small parts". Tested in
      tests/skin.js.
 
-# November 8 (next build)
+# November 8 (build 2026-11-10-520fc53)
 
 136. **Tap to walk.** On a phone or tablet, tap the map and the Captain walks there on the shortest way round walls and
      people; tap someone or something (a friend, a sign, a console) and the Captain walks up to it, turns to it and
