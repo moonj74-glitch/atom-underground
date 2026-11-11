@@ -176,6 +176,64 @@ function readSaveCode(code) {
   } catch (e) { }
   return { err: 'That doesn’t look like a Save Code from Atom Underground or Squish Cosmos.' };
 }
+/* ---------- backup files ----------
+   A backup file is one player's AU1 Save Code as plain text. Downloading only asks the browser to save it: the game can't
+   know whether the file was kept, so it says "requested", never "saved". Restoring reads the file's text and hands it
+   to importFlow, the same check, preview, PIN and confirmation as a pasted code, so choosing a file never replaces or
+   adds a player by itself. A slow read is dropped if anything relevant changed before it finished. */
+const BACKUP_MAX_BYTES = 400 * 1024; // a Save Code is refused above 400,000 characters; a little room for line breaks
+function backupFileName(name, t = new Date()) {
+  let who = String(name || '');
+  try { who = who.normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); } catch (e) { }
+  who = who.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24) || 'player';
+  const n = v => String(v).padStart(2, '0');
+  return `Atom-Underground-${who}-${t.getFullYear()}-${n(t.getMonth() + 1)}-${n(t.getDate())}-${n(t.getHours())}${n(t.getMinutes())}.txt`;
+}
+function downloadSaveBackup() {
+  let name;
+  try {
+    const code = makeSaveCode(), back = readSaveCode(code); // only a code that would load again is offered
+    if (back.err || back.kind !== 'au') throw new Error(back.err || 'not an Atom Underground save');
+    name = backupFileName(S.name);
+    const url = URL.createObjectURL(new Blob([code + '\n'], { type: 'text/plain;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; a.hidden = true;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (e) {
+    return { ok: false, msg: 'A backup file couldn’t be made just now, so nothing was downloaded. Your saved game hasn’t changed. You can still copy your Save Code below.' };
+  }
+  return { ok: true, name, msg: `Download requested: ${name}. Your browser decides where it goes (usually Downloads, or it asks you first). Check that the file is there, then keep it somewhere outside this browser.` };
+}
+function readBackupText(file) {
+  if (file && typeof file.text === 'function') return file.text();
+  return new Promise((ok, no) => { try { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => no(r.error || new Error('unreadable')); r.readAsText(file); } catch (e) { no(e); } });
+}
+/* box holds .backup-file, .paste and .preview. The read acts only if it is still the latest selection, the text box
+   wasn't edited, the dialog wasn't cancelled, and the same screen and player activation are live (viewScope, so leaving
+   and coming back, A→B→A, doesn't revive it). */
+function wireBackupRestore(box, fromTitle) {
+  const input = $('.backup-file', box), paste = $('.paste', box), out = $('.preview', box);
+  if (!input || !paste || !out) return;
+  let seq = 0, fromFile = false;
+  // dropping a pending read also clears the choice, so picking the same file again fires a new change event
+  input.addEventListener('cancel', () => { seq++; input.value = ''; });
+  paste.addEventListener('input', () => { seq++; input.value = ''; if (fromFile) { out.innerHTML = ''; fromFile = false; } });
+  input.onchange = async () => {
+    const my = ++seq, file = input.files && input.files[0], live = viewScope();
+    if (!file) return; // the picker was closed without a file
+    const still = () => my === seq && live() && box.isConnected && input.isConnected && paste.isConnected && out.isConnected;
+    const fail = msg => { if (!still()) return; input.value = ''; fromFile = true; out.innerHTML = `<p class="bad">${esc(msg)} Nothing was changed.</p>`; SFX.no(); };
+    if (!(file.size <= BACKUP_MAX_BYTES)) return fail('That file is too large to be an Atom Underground backup.');
+    fromFile = true; out.innerHTML = `<p class="tiny muted">Reading ${esc(file.name || 'the file')}…</p>`;
+    let text;
+    try { text = await readBackupText(file); } catch (e) { return fail('That file couldn’t be read.'); }
+    if (!still()) return;
+    if (typeof text !== 'string' || text.length > BACKUP_MAX_BYTES) return fail('That file is too large to be an Atom Underground backup.');
+    input.value = ''; // so choosing the same file again reads it again
+    paste.value = text.trim(); fromFile = true;
+    importFlow(text, out, fromTitle);
+  };
+}
 function saveStage(f) { return f.finaleDone ? 'Campaign finished' : f.act2Done ? 'Act III, the Living Layer' : f.act1Done ? 'Act II, the Reaction Wastes' : f.bossDone ? 'Act I, the Element Underground' : f.leftStation ? 'Phase Zero' : 'At the station'; }
 /* a line under each player's name on the title: where that game is (not for PIN-locked players; nothing if unreadable) */
 function playerLine(pl) {

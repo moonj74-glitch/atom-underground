@@ -556,10 +556,13 @@ function tabSave(tb) {
   VIEW_GEN++;
   tb.innerHTML = `<h2>Save</h2><p>Your game saves itself after big moments and every time you rest at the campfire. <b id="saveWhen"></b></p>
     <div class="row"><button class="btn" data-k="now">Save now</button></div>
+    <h3>Backup file</h3><p class="tiny muted">Download a backup file of ${esc(S.name)}’s game. Each file holds one player, so back up each player separately. Keep it outside this browser (Files, Downloads or a cloud drive): clearing website data or private browsing can erase saves kept in the browser. Restore it from the title screen or below, even in a new browser.</p>
+    <div class="row"><button class="btn" data-k="download">Download save backup</button></div><p class="tiny dlnote" aria-live="polite"></p>
     <p class="tiny muted">No internet? After you’ve opened the game once online, it opens without internet on this device too.</p>
     <h3>Save Code</h3><p class="tiny muted">A Save Code moves your game to another device or browser. Saves live in this browser only, and clearing website data or private browsing can erase them, so keeping a code is a good backup.</p>
     <div class="row"><button class="btn ghost" data-k="show">Show my Save Code</button><button class="btn ghost" data-k="copy" hidden>Copy</button></div><textarea class="code" readonly hidden aria-label="Your Save Code"></textarea>
-    <h3>Load a code</h3><p class="tiny muted">Paste an Atom Underground Save Code to load it, or a Squish Cosmos Save Code to unlock a crew bonus. Squish Cosmos codes don’t change this game’s progress or your Squish Cosmos game.</p>
+    <h3>Load a backup or code</h3><p class="tiny muted">Choose a backup file or paste an Atom Underground Save Code to load it, or paste a Squish Cosmos Save Code to unlock a crew bonus. You’ll see what’s in it first; nothing changes until you choose. Squish Cosmos codes don’t change this game’s progress or your Squish Cosmos game.</p>
+    <div class="row"><label class="btn ghost filebtn">Choose a backup file<input class="backup-file" type="file" accept=".txt,text/plain" aria-label="Choose a backup file"></label></div>
     <textarea class="paste" aria-label="Paste a Save Code" placeholder="Paste a code here"></textarea><div class="row"><button class="btn ghost" data-k="check">Check code</button></div><div class="preview" aria-live="polite"></div>
     <h3>Player</h3><div class="row"><button class="btn ghost" data-k="title">Switch player</button></div>`;
   $('#saveWhen').textContent = S.saved ? 'Last saved ' + new Date(S.saved).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + '.' : 'Not saved yet.';
@@ -578,6 +581,12 @@ function tabSave(tb) {
     else { try { ta.select(); } catch (e) { } toast('Couldn’t copy it automatically. The code is selected: copy it by hand (press and hold, then Copy).', 5200); }
   };
   $('[data-k=check]', tb).onclick = () => importFlow($('.paste', tb).value, $('.preview', tb), false);
+  $('[data-k=download]', tb).onclick = () => {
+    const r = downloadSaveBackup(), n = $('.dlnote', tb);
+    if (n) { n.textContent = r.msg; n.className = 'tiny dlnote ' + (r.ok ? 'good' : 'bad'); }
+    if (r.ok) toast('Backup download requested.'); else { SFX.no(); toast(r.msg, 5200); }
+  };
+  wireBackupRestore(tb, false);
   $('[data-k=title]', tb).onclick = () => { if (!saveGame()) { toast('Couldn’t save, so this game stays open. Copy a Save Code here before switching players.', 5200); return; } closePanel(true); toTitle(); };
 }
 function importFlow(code, out, fromTitle) {

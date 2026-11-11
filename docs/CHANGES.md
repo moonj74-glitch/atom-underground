@@ -489,3 +489,22 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      with Reduce motion. A walk never crosses an exit or a Shrink Drive pad unless that is what was tapped, so it never
      travels by accident. The pad, the arrow keys, a dialog or a new map stop it at once; a mouse click works like a
      tap. Settings → Controls says so. Tested in tests/tap.js (real taps on the canvas, iPhone 13 emulation).
+
+# November 11 (AUv44: backup files, a change after the AUv37 checkpoint 24f12fb)
+
+137. **Backup files.** Menu → Save → **Download save backup** asks the browser to download the current player's
+     AU1 Save Code as a text file (`Atom-Underground-<name>-<date>-<time>.txt`). Only a code that passes the game's own
+     load check is offered; otherwise nothing is downloaded and a message says so. The Save tab explains that each file
+     holds one player and should be kept outside the browser, and the message after a download says it was
+     *requested* and to check the file is there: a web page can't know whether the file was kept. The title screen
+     (**Restore a backup or Save Code**) and the Save tab both have **Choose a backup file**; the file's text goes
+     through the same check, preview, PIN pad and Replace question as a pasted code, so choosing a file never adds or
+     replaces a player by itself. Damaged, cut-off, empty, non-save and unreadable files are refused with a message;
+     a file over 400 KB is refused by its size without being read; the player is unchanged in every case. A slow read
+     is dropped if another file was chosen, the code box was edited, the picker was cancelled, the screen changed or
+     another player was opened (`viewScope`, so leaving and coming back doesn't revive it). Copying and pasting Save
+     Codes, the Save Code format, the PIN rules and saving itself are unchanged. Ported from the separate October 25
+     line (`288c21a`), adapted to this build's copy and Switch player handlers and guards; that line's backup-slot
+     guard (`cdd4173`) was already covered here by the validated backup rotation in `saveGame`. Tested in
+     tests/backup.js (real download and real file selection in fresh browsers).
+

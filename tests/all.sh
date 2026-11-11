@@ -38,6 +38,7 @@ else
   run "Act III + ending + expeditions (continuing it)" node tests/act3.js
   run devices node tests/devices.js
   run storage node tests/storage.js
+  run "backup files" node tests/backup.js
   run "Phase Zero playthrough (older suite)" node tests/playthrough.js
   run "Oct 11 repairs (older suite)" node tests/repairs.js
   run "phone controls (older suite)" node tests/phone.js

@@ -23,7 +23,8 @@ real player can tell us. Allow two or three short sessions rather than one long 
 | Left-handed | Settings → Left-handed | Buttons swap sides |
 | Larger text | Settings → Text size → Extra large | Panels still fit; every button reachable |
 | Saving | Close the app in the middle of a puzzle, reopen | Back at the last save (the game saves after big moments and at every campfire rest); finished missions and rewards are never lost |
-| Save Code | Menu → Save → copy; on a second device, Load a Save Code | Same game, same place |
+| Save Code | Menu → Save → copy; on a second device, Restore a backup or Save Code → paste | Same game, same place |
+| Backup file | Menu → Save → Download save backup; find the file (Files / Downloads); on the title, Restore a backup or Save Code → Choose a backup file → Load as a new player | Same game, same place; nothing loads until you choose |
 | Offline | Play once online, then airplane mode and reopen | The game still opens and plays |
 
 ## Watching Penny play (please don't help unless she asks)
@@ -38,7 +39,7 @@ real player can tell us. Allow two or three short sessions rather than one long 
 
 The source zip (`atom-underground-source.zip`, sent alongside the site zip) has a Save Code for a finished game at
 `atom-underground-repo/tests/fixtures/act3-complete.txt`. Open that file, copy its text, then on the title choose
-**Load a Save Code**, paste it and load it as a new player. The game opens inside the bacterium expedition: walk out the
+**Restore a backup or Save Code**, paste it and load it as a new player. The game opens inside the bacterium expedition: walk out the
 left exit to the Carbon Gate, then rest at Dad's campfire and travel to the Station Garden. Then try:
 
 * **The party**: Mom has a "!" at the station. Tag Town, Tag Square, talk to Neon. Afterwards, the theater door
