@@ -1,4 +1,61 @@
-# Test results — build 2026-11-10-520fc53
+# Test results — build 2026-11-11-ea94a54
+
+**Status: integrated browser-tested candidate** (not "ready for public release"; see below).
+
+* Source commit `ea94a54`; title screen shows `build 2026-11-11-ea94a54`. `index.html` SHA-256
+  `a46527fc3f3745be3800785cd272e4e57a0b7d8ac025204e2c741caf26576c6e`, reproduced byte for byte from a fresh checkout
+  (`AU_BUILD_ID=2026-11-11-ea94a54 python3 build.py`).
+* What changed since 520fc53: `docs/CHANGES.md` item 137: backup files (AUv44, a change after the AUv37 checkpoint `24f12fb`; the Vibe review in progress covers `520fc53` only).
+* Kept from build 2026-11-10-520fc53 (AUv43, Nov 11): a 69-check Act III run on that build and an 18-check Save Code
+  transfer of the finished game into a fresh browser (real Show/Copy and title-screen controls), with reload and four
+  malformed codes refused. They are records for that build; this build's own run is below.
+* Local checkpoint only: not pushed, merged, deployed or packaged. Real iPhone/iPad file pickers and downloads are untested.
+
+## Full run: 35 suites, 1009 checks passed, 0 failed (41 min 34 s, `tests/all.sh` exit 0)
+
+`backup.js` (new): a real browser download of a finished Act III game (the AUv43 capture, `tests/fixtures/auv43-act3-exported.txt`) is saved to disk and chosen with the real file input in a fresh iPhone 13 browser; the restored game equals the original field for field (only id, save time and play time differ), survives reloads without paying any reward twice, and travels by campfire to the station garden and by the station pad to the Carbon Gate. Also: the Save tab's file choice previews and cancelling Replace changes nothing; damaged, cut-off, non-save, empty, binary and oversized files are refused with the player unchanged (the oversized one unread); a PIN-locked player's download needs its PIN in a fresh browser and stays locked; older saves (Phase Zero, Act I wrapped with Windows line breaks, Act II) restore from files. Fault injection, marked in the test: an invalid setting that makes export fail, a File.text() that throws, and File.text() held open to prove a slow read is dropped after another choice, a code-box edit, a cancelled picker, a Save-tab change, opening a player, and A→B→A. Real iPhone/iPad file handling is not tested.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 25 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 51 |
+| side quests | 16 |
+| the party after the ending | 42 |
+| emotes and act title cards | 31 |
+| red blood cell expedition | 24 |
+| muscle fiber expedition | 19 |
+| nerve cell expedition | 24 |
+| cheek cell expedition | 21 |
+| yeast cell expedition | 30 |
+| paramecium expedition | 29 |
+| skin expedition | 34 |
+| tap to walk | 10 |
+| monkey: random play on every map | 2 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| backup files | 51 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-10-520fc53
+
+Kept as the record for that build; the build above superseded it.
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 
