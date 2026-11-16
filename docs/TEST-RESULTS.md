@@ -1,4 +1,16 @@
-# Test results — build 2026-11-11-ea94a54
+# Test results — build 2026-11-16-e7f155c
+
+**Status: local correction candidate** (one science wording fix; branch `local/au-cheek-size`).
+
+* Source commit `e7f155c`, made from the reviewed checkpoint `3629f3b` (build 2026-11-11-ea94a54). `index.html`
+  SHA-256 `b82fc118f4da357002af16c6a8173c6b3436356dd5c08fe8723c6ba0ddac8d8d`. Against the ea94a54 page exactly three lines differ: the build stamp, the Journal ruler row and the
+  cheek cell's Shrink Drive text (`docs/CHANGES.md` item 138).
+* Recreated Nov 16 with the same content as the lost Nov 12 candidate (`13cf5a3`, build 2026-11-12-6d2d0c9), whose
+  targeted run passed (cheek 21, yeast 30, paramecium 29, skin 34, content 14) and whose two displays were inspected
+  at phone size. This branch's content is also covered by the full run on `local/au-polish-nov15` (build
+  2026-11-16-ab9fae3: 36 suites, 1025 checks, 0 failed), which is built on it.
+
+# Previous: build 2026-11-11-ea94a54
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 
