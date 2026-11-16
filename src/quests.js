@@ -6,7 +6,7 @@
 const QUESTS = [
   { id: 'stamp', flag: 'qStamp', need: 'drabDone', title: 'The color stamp', icon: '✎',
     giver: { map: 'town', x: 27, y: 15, name: 'Tag Town painter', who: 'res', pal: ['#ff7fbf', '#ffd6ec'] },
-    item: { map: 'factory', x: 26, y: 10, name: 'color stamp' },
+    item: { map: 'factory', x: 23, y: 10, name: 'color stamp' }, // clear of the drain corridor: its entrance (26,10) is reached only from (25,10) once the crate stands at (26,9)
     ask: ['Director Drab took my color stamp for his “Lost and Found.” I’ve been painting with my thumb ever since.', 'Could you look in his factory, Captain? Bring it back and I’ll make it worth your while!'],
     wait: 'Any luck in Drab’s factory? The Lost and Found should be near the back.',
     found: 'A color stamp, with rainbow ink still wet on it. Somebody will be happy to see this.',

@@ -544,4 +544,17 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
        saved, nothing is loaded and a message says so. Before, progress since the last autosave could be lost when a
        backup or code was loaded as a new player from the Save tab. tests/backup.js.
      The review found no bug in the backup-file code itself.
+143. **Fixes from a twelfth independent review** (expeditions and everything after the ending):
+     * **Missed campfire talks can be heard after the ending.** 19 of the 33 talks belong to a story moment (marked
+       `story: true` in src/crew.js) and can't play at a campfire once that moment has passed, so a player who rested
+       rarely could never finish the "Campfire talks heard" goal. After the ending, Journal → Campfire talks lists the
+       ones this game missed; tapping one plays it and counts it as heard (saved at once). The Journal only says "Rest
+       at a campfire" while a campfire can still play something new, and the Goals hint points to the Journal.
+       tests/crew.js.
+     * **The painter's color stamp no longer blocks the way to the drain pipe** in the Gray Factory. After the ending,
+       Drab's crate stands at the top of the one-tile corridor, so the stamp at its other entrance closed the exit until
+       it was picked up (and tap to walk found no way). It now lies at (23,10). Checked with a reachability search of
+       every map at every quest and party stage; tests/quests.js.
+     The review found nothing wrong in the nine expeditions themselves (rewards paid once, reloads between activities
+     safe, objectives and hints point at the right consoles).
 

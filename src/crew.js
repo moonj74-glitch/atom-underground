@@ -5,65 +5,65 @@
    Character dialogue: any science in it is only what the game already teaches (listed in docs/SCIENCE.md). The Captain
    never speaks. A line from an element friend is left out if that friend hasn't joined yet. */
 const CAMP_TALKS = [
-  { id: 'ct1', title: 'First campfire', when: f => !f.smogDone, lines: [
+  { id: 'ct1', story: true, title: 'First campfire', when: f => !f.smogDone, lines: [
     ['dad', 'First campfire of the trip. I tuned the guitar on the way down. Mostly.'],
     ['bro', 'Fun fact: the Shrink Drive shrank the guitar too. Every string is now extremely small.'],
     ['dad', 'Still in tune, though.'],
     ['fox', '(The Cuddle Fox curls up by the fire, one ear still listening.)'],
     ['mom', 'I’m on the radio whenever you need me, Captain. Get some rest. You did good today.']] },
-  { id: 'ct2', title: 'The outpost', when: f => f.bossDone && !f.drabDone, lines: [
+  { id: 'ct2', story: true, title: 'The outpost', when: f => f.bossDone && !f.drabDone, lines: [
     ['bro', 'Can we talk about how you beat a Gray Factory outpost with a pencil core and a water model?'],
     ['dad', 'Graphite and a little chemistry. That’s my Captain.'],
     ['bro', 'I’m adding it to my slide. My one slide. It’s getting crowded.']] },
-  { id: 'ct3', title: 'Glowing caves', when: f => f.passArrive && !f.drabDone, lines: [
+  { id: 'ct3', story: true, title: 'Glowing caves', when: f => f.passArrive && !f.drabDone, lines: [
     ['mom', 'How’s the Element Underground looking from down there?'],
     ['dad', 'Glowing caves, chatty elements, and a fox who thinks every crystal is a snack.'],
     ['fox', '(The Cuddle Fox licks a crystal. It is not a snack.)'],
     ['mom', 'Drab can stamp all the fake tags he likes. He can’t change how many protons an atom has. That’s who it really is.']] },
-  { id: 'ct4', title: 'Four drummers', when: f => f.eraserDone && !f.smogDone, lines: [
+  { id: 'ct4', story: true, title: 'Four drummers', when: f => f.eraserDone && !f.smogDone, lines: [
     ['dad', 'That Grayout Eraser wanted everybody the same color.'],
     ['bro', 'Same color, same tag, same job. Boring AND wrong.'],
     ['mom', 'Different is useful. Copper carries current, rubber stops it, glass lets light through. That’s why each one gets its own job.'],
     ['dad', 'Like a band. You don’t want four drummers.'],
     ['bro', 'I would LOVE four drummers.']] },
-  { id: 'ct5', title: 'Lost and Found', when: f => f.drabDone && !f.smogDone, lines: [
+  { id: 'ct5', story: true, title: 'Lost and Found', when: f => f.drabDone && !f.smogDone, lines: [
     ['bro', 'Drab’s crate is in the Lost and Found. I checked the label twice.'],
     ['dad', '“Definitely Not Director Drab.” He had a gift for labels, I’ll give him that.'],
     ['mom', 'One villain down. I’m proud of you, Captain. Now rest. Smog won’t clean up after himself.']] },
-  { id: 'ct6', title: 'That smell', when: f => f.marshArrive && !f.smogDone, lines: [
+  { id: 'ct6', story: true, title: 'That smell', when: f => f.marshArrive && !f.smogDone, lines: [
     ['dad', 'I’d know that smell anywhere.'],
     ['bro', 'You said that last time.'],
     ['dad', 'And I was right last time.'],
     ['mom', 'Pollution can be traced, Captain. Every mess has a source. Follow it back and you’ll find Smog.']] },
-  { id: 'ct7', title: 'A well-rested reactant', when: f => f.catalystDone && !f.gloomDone, lines: [
+  { id: 'ct7', story: true, title: 'A well-rested reactant', when: f => f.catalystDone && !f.gloomDone, lines: [
     ['Pt', 'I never get tired, you know. A catalyst comes out of a reaction exactly the same as it went in.'],
     ['dad', 'Must be nice. I come out of every adventure needing a nap.'],
     ['bro', 'Dad, you’re not a catalyst. You’re a reactant.'],
     ['dad', 'A well-rested reactant.']] },
-  { id: 'ct8', title: 'Clear skies', when: f => f.smogDone && !f.gloomDone, lines: [
+  { id: 'ct8', story: true, title: 'Clear skies', when: f => f.smogDone && !f.gloomDone, lines: [
     ['dad', 'Look up, Captain. You can see the cavern lights again. No smoke.'],
     ['mom', 'The marsh is clearing and the springs are calming, because you stopped the releases at the source.'],
     ['bro', 'Smog is still inside his own particle filter, by the way. It works perfectly.'],
     ['fox', '(The Cuddle Fox sneezes. Even the fox thinks it smells better now.)']] },
-  { id: 'ct9', title: 'Going up', when: f => f.memArrive && !f.gloomDone, lines: [
+  { id: 'ct9', story: true, title: 'Going up', when: f => f.memArrive && !f.gloomDone, lines: [
     ['dad', 'We went DOWN to atoms, and now we’re going UP to a cell. My sense of size is broken.'],
     ['bro', 'Mine too, and I built the machine.'],
     ['mom', 'A cell is enormous next to an atom, and still too small to see without a microscope. Both things are true.']] },
-  { id: 'ct10', title: 'Camping in a worm', when: f => f.transportDone && !f.gloomDone, lines: [
+  { id: 'ct10', story: true, title: 'Camping in a worm', when: f => f.transportDone && !f.gloomDone, lines: [
     ['dad', 'I just want to say it out loud: we are camping inside one cell of an earthworm.'],
     ['bro', 'An earthworm from OUR garden. We’re basically home.'],
     ['dad', 'Home is weird now.'],
     ['K', 'In! Out! In! Sorry. I’m still excited about the channels.']] },
-  { id: 'ct11', title: 'Keeping the pages in order', when: f => f.copyDone && !f.gloomDone, lines: [
+  { id: 'ct11', story: true, title: 'Keeping the pages in order', when: f => f.copyDone && !f.gloomDone, lines: [
     ['mom', 'You copied a gene today, one base at a time. Cells do that every single day.'],
     ['bro', 'I tried to copy my notes once. I lost a page.'],
     ['P', 'That’s why I hold the backbone together. Somebody has to keep the pages in order.']] },
-  { id: 'ct12', title: 'Like tokens', when: f => f.atpDone && !f.gloomDone, lines: [
+  { id: 'ct12', story: true, title: 'Like tokens', when: f => f.atpDone && !f.gloomDone, lines: [
     ['dad', 'So the cell takes the energy in sugar and stores it in ATP, and the mitochondria do most of that work.'],
     ['bro', 'And then the cell spends the ATP. Like tokens.'],
     ['dad', 'Like Discovery Tokens! I knew those were educational.'],
     ['mom', '…That’s actually not a bad comparison.']] },
-  { id: 'ct13', title: 'The night before', when: f => f.coreArrive && !f.gloomDone, lines: [
+  { id: 'ct13', story: true, title: 'The night before', when: f => f.coreArrive && !f.gloomDone, lines: [
     ['dad', 'Big one tomorrow, Captain. Want a song first?'],
     ['fox', '(The Cuddle Fox rests its head on your boot.)'],
     ['mom', 'Whatever happens in there, we’re with you. All of us, and every friend you’ve made down here.'],
@@ -86,30 +86,30 @@ const CAMP_TALKS = [
     ['dad', 'He’s going to need a second slide.'],
     ['bro', '…I have been thinking about a second slide.']] },
   // middles of the acts and the expeditions (added later; each still keeps to its part of the story)
-  { id: 'ct18', title: 'Twins', when: f => f.minesArrive && !f.drabDone, lines: [
+  { id: 'ct18', story: true, title: 'Twins', when: f => f.minesArrive && !f.drabDone, lines: [
     ['mom', 'The carbon twins have the same number of protons and different numbers of neutrons. Both are still carbon.'],
     ['dad', 'Like me and my brother. Same family, different haircuts.'],
     ['bro', 'You don’t have a brother.'],
     ['dad', '…It was a hypothetical brother.']] },
-  { id: 'ct19', title: 'Market day', when: f => f.marketArrive && !f.drabDone, lines: [
+  { id: 'ct19', story: true, title: 'Market day', when: f => f.marketArrive && !f.drabDone, lines: [
     ['bro', 'For the record, I bought nothing at the Material Market.'],
     ['dad', 'He bought three things.'],
     ['bro', 'Two things and a gift. The gift doesn’t count.'],
     ['fox', '(The Cuddle Fox is wearing the gift. It is a very small hat.)']] },
-  { id: 'ct20', title: 'Never lost', when: f => f.worksArrive && !f.smogDone, lines: [
+  { id: 'ct20', story: true, title: 'Never lost', when: f => f.worksArrive && !f.smogDone, lines: [
     ['mom', 'Smog’s logs say atoms disappear in reactions. They don’t. They rearrange into new substances.'],
     ['bro', 'Atoms: never lost, just rearranged. Like my socks.'],
     ['dad', 'Your socks are definitely lost.']] },
-  { id: 'ct21', title: 'Chill', when: f => f.springsArrive && !f.smogDone, lines: [
+  { id: 'ct21', story: true, title: 'Chill', when: f => f.springsArrive && !f.smogDone, lines: [
     ['mom', 'Neutralizing the acidic water helps. Stopping whatever makes it acidic matters even more.'],
     ['Ca', 'Limestone, at your service.'],
     ['dad', 'Calcium: the calming element.'],
     ['Ca', 'I prefer “chill.”']] },
-  { id: 'ct22', title: 'The library', when: f => f.nucArrive && !f.gloomDone, lines: [
+  { id: 'ct22', story: true, title: 'The library', when: f => f.nucArrive && !f.gloomDone, lines: [
     ['bro', 'A library inside a nucleus. Do they charge late fees?'],
     ['mom', 'No borrowing at all. The instructions stay in the library; copies go out to do the work.'],
     ['bro', 'Honestly, a great system.']] },
-  { id: 'ct23', title: 'The nickname', when: f => f.mitoArrive && !f.gloomDone, lines: [
+  { id: 'ct23', story: true, title: 'The nickname', when: f => f.mitoArrive && !f.gloomDone, lines: [
     ['dad', 'Everybody calls the mitochondria the powerhouse of the cell.'],
     ['bro', 'Everybody.'],
     ['mom', 'It’s a fair nickname. Just remember the rest of the cell is busy too.']] },
@@ -254,12 +254,17 @@ function talkDadStation() {
 }
 
 /* the Journal's campfire section: every talk heard so far, to read again */
+/* talks whose story moment has passed (story: true) can't play at a campfire after the ending; a player who missed some
+   can hear them here instead, and hearing one counts it as heard */
+function missedTalks() { return S.flags.finaleDone ? CAMP_TALKS.filter(c => c.story && !S.flags[c.id]) : []; }
 function campHtml() {
-  const heard = CAMP_TALKS.filter(c => S.flags[c.id]);
-  return `<h3>Campfire talks</h3>${heard.length ? `<p class="tiny muted">${heard.length} of ${CAMP_TALKS.length} heard. Rest at a campfire to hear the next one.</p><div class="row wrap">${heard.map(c => `<button class="btn ghost" data-ct="${c.id}">${esc(c.title)}</button>`).join('')}</div>` : '<p class="muted">Rest at a campfire to hear the crew talk.</p>'}`;
+  const heard = CAMP_TALKS.filter(c => S.flags[c.id]), missed = missedTalks(), more = CAMP_TALKS.some(c => !c.story && !S.flags[c.id]);
+  const missedRow = missed.length ? `<p class="tiny muted">Missed during the story (${missed.length}): tap one to hear it now.</p><div class="row wrap">${missed.map(c => `<button class="btn ghost" data-ct="${c.id}">${esc(c.title)}</button>`).join('')}</div>` : '';
+  return `<h3>Campfire talks</h3>${heard.length ? `<p class="tiny muted">${heard.length} of ${CAMP_TALKS.length} heard.${more ? ' Rest at a campfire to hear the next one.' : ''}</p><div class="row wrap">${heard.map(c => `<button class="btn ghost" data-ct="${c.id}">${esc(c.title)}</button>`).join('')}</div>${missedRow}` : missedRow || '<p class="muted">Rest at a campfire to hear the crew talk.</p>'}`;
 }
 function replayCamp(id, back) {
-  const T = CAMP_TALKS.find(c => c.id === id); if (!T || !S.flags[id]) return;
+  const T = CAMP_TALKS.find(c => c.id === id); if (!T || !(S.flags[id] || missedTalks().includes(T))) return;
+  if (!S.flags[id]) { S.flags[id] = true; saveGame(); } // a missed story talk, heard from the Journal
   closePanel(true); say(T.lines.filter(([who]) => !BYSYM[who] || S.friends[who]), back);
 }
 
@@ -429,7 +434,7 @@ function goalsHtml() {
   const G = [['Throw a party in Tag Town', +!!f.partyDone, 1, 'Talk to Mom at the station after the homecoming.'], ['Side quests', quests, QUESTS.length, 'Look for a “!” in Tag Town, the marsh and the membrane.'],
     ['Expeditions', expeditionsDone(), TRIP_IDS.length, 'The beacons at the Carbon Gate.'], ['Hologram sims won', sims, SIMS.length, 'Ask Bro at the station.'],
     ['Luminary cards', S.lums.length, LUMS.length, 'Scientists → tap a locked card for a clue.'], ['Element families complete', fam.filter(c => S.cos.includes('fam-' + c)).length, fam.length, 'Wild sparkles and the wish pool.'],
-    ['Elements met', Object.keys(S.friends).length, 118, 'Wild sparkles everywhere, and the wish pool.'], ['Campfire talks heard', CAMP_TALKS.filter(c => f[c.id]).length, CAMP_TALKS.length, 'Rest at a campfire.']];
+    ['Elements met', Object.keys(S.friends).length, 118, 'Wild sparkles everywhere, and the wish pool.'], ['Campfire talks heard', CAMP_TALKS.filter(c => f[c.id]).length, CAMP_TALKS.length, missedTalks().length ? 'Rest at a campfire; talks missed during the story are in Journal → Campfire talks.' : 'Rest at a campfire.']];
   const done = G.filter(([, a, b]) => a >= b).length;
   return `<h3>Goals</h3><p class="tiny muted">${done} of ${G.length} complete. Everything after the story is optional.</p><ul class="plain goals">${G.map(([name, a, b, how]) => `<li class="${a >= b ? 'done' : ''}"><b>${a >= b ? '✓' : '○'} ${esc(name)}</b> <span class="muted">${b > 1 ? `${a} of ${b}` : a >= b ? 'done' : 'not yet'}${a >= b ? '' : ` • ${esc(how)}`}</span></li>`).join('')}</ul>`;
 }

@@ -92,6 +92,15 @@ const code = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8').t
   await p.click('#hudMenu'); await p.click('.tabs [data-t=journal]'); await p.waitForTimeout(300);
   const pcs = await ev(() => [...document.querySelectorAll('#panel .pc canvas')].map(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let lit = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) lit++; return c.dataset.pc + ':' + (lit > c.width * c.height * .9 ? 'drawn' : 'empty'); }).join());
   check(pcs === 'town:drawn,factory:drawn,marsh:drawn,core:drawn,plant:drawn,bact:drawn' + (await ev(() => __au.S.flags.homeSeen) ? ',home:drawn' : ''), `Journal postcards after the whole campaign: ${pcs}`);
+  // talks whose story moment passed can be heard from the Journal after the ending, and then count as heard
+  const miss = await ev(() => CAMP_TALKS.filter(c => c.story && !__au.S.flags[c.id]).map(c => c.id));
+  const shown = await ev(() => [...document.querySelectorAll('#panel [data-ct]')].map(b => b.dataset.ct));
+  const jtext = await ev(() => document.querySelector('#panel').textContent);
+  check(miss.length > 0 && miss.every(id => shown.includes(id)) && new RegExp('Missed during the story \\(' + miss.length + '\\)').test(jtext), `the Journal lists the ${miss.length} story talks this game missed`);
+  const n0 = await ev(() => CAMP_TALKS.filter(c => __au.S.flags[c.id]).length);
+  await p.click(`#panel [data-ct=${miss[0]}]`); await p.waitForTimeout(200); await t.talkThrough(); await p.waitForTimeout(300);
+  const after = await ev(id => ({ n: CAMP_TALKS.filter(c => __au.S.flags[c.id]).length, stored: !!JSON.parse(localStorage.getItem('atomUnderground.player.' + __au.S.id)).flags[id], txt: document.querySelector('#panel') ? document.querySelector('#panel').textContent : '' }), miss[0]);
+  check(after.n === n0 + 1 && after.stored && new RegExp('Missed during the story \\(' + (miss.length - 1) + '\\)|^(?![\\s\\S]*Missed during)').test(after.txt), `hearing a missed talk from the Journal counts it as heard and saves it (${n0} → ${after.n})`);
   await ev(() => __au.closePanel(true));
   check(await t.use(3, 5), 'walked to Mom'); const invite = await heard(); await t.talkThrough();
   check(invite.length && /message just came in/.test(invite[0][1]), 'after the homecoming, Mom’s first word is the party invitation (tests/party.js plays it)');

@@ -50,7 +50,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await ev(() => __au.closePanel(true));
   await goto('factory', 24, 10);
   check(await ev(() => !!ENTS.find(e => e.id === 'qi-stamp')), 'a gold sparkle waits in the factory’s Lost and Found');
-  check(await t.use(26, 10), 'walked to it'); const found = await lines();
+  check(await t.use(23, 10), 'walked to it'); const found = await lines();
   check(found.some(l => /rainbow ink/.test(l)) && (await disk()).flags.qStamp === 2 && await ev(() => !ENTS.find(e => e.id === 'qi-stamp')), 'found the stamp: saved, and the sparkle is gone');
   await goto('town', 25, 15);
   check(await t.use(27, 15), 'back to the painter'); const done = await lines(); await t.closeCards(); await p.waitForTimeout(200);
