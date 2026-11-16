@@ -207,6 +207,13 @@ async function session(dev) {
     Q.C((await Q.state()).n === n0 + 1 && eq(want.flags, have.flags) && eq(want.cos, have.cos) && want.tokens === have.tokens && eq(Object.keys(want.friends), Object.keys(have.friends)), `Q: older save ${f}${f === 'act1-complete.txt' ? ' (wrapped, Windows line breaks)' : ''} restores from a file`);
     await Q.ev(() => __au.toTitle()); await Q.p.waitForTimeout(250);
   }
+  // Menu → Save → Load as a new player keeps the current game's progress first (found by an independent review, Nov 15)
+  await Q.p.click('#title .plb >> nth=-1'); await Q.toWorld();
+  const qid = await Q.ev(() => { __au.S.tokens += 5; return { id: __au.S.id, tok: __au.S.tokens }; }); // setup: progress not yet saved
+  await Q.saveTab(); await Q.p.setInputFiles('#panel.on .backup-file', d1.path); await Q.p.waitForTimeout(300);
+  await Q.p.click('#panel.on .preview [data-k=new]'); await Q.toWorld();
+  const kept = await Q.ev(id => JSON.parse(localStorage.getItem('atomUnderground.player.' + id)).tokens, qid.id);
+  Q.C(kept === qid.tok && (await Q.ev(() => __au.S.name)) === 'Penny', `Q: loading a backup as a new player from the Save tab saves the current game first (${kept} tokens kept)`);
   Q.C(Q.errs.length === 0, 'Q: no page errors ' + Q.errs.join(' | ')); await Q.b.close();
   fs.rmSync(TMP, { recursive: true, force: true });
   console.log('\n' + (ERRS ? 'FAILURES ' + ERRS : 'NO ERRORS')); process.exit(ERRS ? 1 : 0);

@@ -533,4 +533,15 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      melted bismuth cools, and the colors are a thin surface layer; only *invisible* amounts of astatine have been
      made; yttrium *compounds* made old TV reds; californium is named after the state and the University of
      California. `docs/SCIENCE.md` (Dex section) records the pass and its limits.
+142. **Fixes from an eleventh independent review** (of backup files, tap to walk and the A bubble):
+     * **A tap walk kept going after a menu, a dialog or a change of player.** It now ends whenever the game leaves the
+       map screen (menu, dialog, fight, trip), loads a map, or returns to the title, so closing the menu or reopening a
+       player never walks the Captain somewhere (before, a different player could be walked onto the Shrink Drive pad).
+       Regression checks in tests/tap.js fail on the old code and pass now.
+     * **The A bubble also shows over the mine carts, the crystal crossing and the Gloom Machine**, the three map
+       actions that aren't signs or consoles. tests/prompt.js.
+     * **Menu → Save → "Load as a new player" saves the current game first**, as Switch player does; if it can't be
+       saved, nothing is loaded and a message says so. Before, progress since the last autosave could be lost when a
+       backup or code was loaded as a new player from the Save tab. tests/backup.js.
+     The review found no bug in the backup-file code itself.
 

@@ -29,5 +29,14 @@ const fs = require('fs'), path = require('path');
   check(await t.mode() === 'dialog' && await faced() === null, 'pressing A opens the sign, and the bubble hides during the dialog');
   await t.talkThrough();
   check(!!(await faced()), 'the bubble comes back after the dialog');
+  // the three area actions that aren't signs or consoles (mine carts, the crystal crossing, the Gloom Machine) are on
+  // their maps and do something on A, so they get the bubble too
+  const acts = await ev(() => Object.entries({ mines: 'C', market: 'X', core: 'M' }).map(([m, c]) => { const A = __au.AREAS[m]; return m + ':' + (!!(A && A.tiles && A.tiles[c]) && A.rows.some(r => r.includes(c))); }));
+  check(acts.every(a => a.endsWith('true')), 'mine carts, the crystal crossing and the Gloom Machine are real action tiles (' + acts.join(' ') + ')');
+  await ev(() => { __au.loadMap('core', 1, 8, 'right'); __au.buildEnts(); __au.setMode('world'); });
+  const m = await ev(() => { const A = __au.AREAS.core; for (let y = 0; y < A.rows.length; y++) { const x = A.rows[y].indexOf('M'); if (x >= 0) return [x, y]; } });
+  const spot = await ev(([mx, my]) => [[0, 1, 'up'], [-1, 0, 'right'], [1, 0, 'left'], [0, -1, 'down']].find(([dx, dy]) => __au.passable(mx + dx, my + dy)), m);
+  await ev(([mx, my, s]) => { __au.loadMap('core', mx + s[0], my + s[1], s[2]); __au.buildEnts(); __au.setMode('world'); }, [m[0], m[1], spot]); await p.waitForTimeout(400);
+  const fm = await faced(); check(fm && fm.x === m[0] && fm.y === m[1], 'facing the Gloom Machine shows the bubble (setup: placed beside it)');
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });

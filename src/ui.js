@@ -3,6 +3,7 @@ let PREV_MODE = 'world';
 function setMode(m) {
   if (m === 'world' && (MODE === 'world')) { /* nothing */ }
   MODE = m;
+  if (m !== 'world') { autoCancel(); AUTO.miss = null; } // a dialog, fight, menu or trip ends a tap walk (play.js)
   document.body.dataset.mode = m;
   if (m === 'world') { onA = interact; onB = null; updateObjective(); updateHud(); }
   else if (m === 'dialog') { onA = dlgAdvance; onB = dlgAdvance; }
@@ -622,6 +623,7 @@ function importFlow(code, out, fromTitle) {
     });
   };
   $('[data-k=new]', out).onclick = () => unlock(() => {
+    if (!fromTitle && PID && !saveGame()) { toast('Couldn’t save this game first, so nothing was loaded. Copy a Save Code before switching.', 5200); return; }
     const id = 'p' + Date.now().toString(36); const list = plist(); list.push({ id, name: d.name, lock: d.lock || null }); psave(list);
     PID = id; S = mergeState(d); S.id = id; saveGame(); closePanel(true); startGame();
   });

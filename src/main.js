@@ -1,7 +1,7 @@
 /* ===================== ATOM UNDERGROUND — TITLE, PLAYERS, BOOT ===================== */
 function toTitle() {
   ACT_GEN++; VIEW_GEN++;
-  musicStop(); speakStop(); PID = null; MODE = 'title'; document.body.dataset.mode = 'title';
+  musicStop(); speakStop(); PID = null; MODE = 'title'; autoCancel(); AUTO.miss = null; document.body.dataset.mode = 'title';
   $('#enc').classList.remove('on'); $('#dlg').classList.remove('on'); $('#panel').className = '';
   const list = plist();
   const t = $('#title'); t.hidden = false;

@@ -53,6 +53,19 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act3-complete.txt'),
   await put('town', 15, 17); await p.waitForTimeout(300); await ev(() => { window.__steps = []; });
   await tap(10, 11); await settle(); w = await t.where();
   check(w.map === 'town' && w.x === 10 && w.y === 11, `a longer walk in Tag Town, round the corner, arrives (${w.x},${w.y})`);
+  // ---- a walk ends when a menu opens or the player changes (found by an independent review, Nov 15)
+  await put('station', 2, 9); await p.waitForTimeout(300);
+  await tap(13, 9); await p.waitForTimeout(250);
+  await p.click('#hudMenu'); await p.waitForTimeout(200);
+  const inMenu = await ev(() => AUTO.path);
+  await p.click('#panel.on .close'); await p.waitForTimeout(2500); w = await t.where();
+  check(inMenu === null && w.x < 13, `opening the menu ends the walk; closing it doesn't restart it (stopped at ${w.x},${w.y})`);
+  await put('station', 2, 9); await p.waitForTimeout(300);
+  await tap(7, 7); await p.waitForTimeout(200);
+  await p.click('#hudMenu'); await p.click('#panel.on [data-t=save]'); await p.click('#panel.on [data-k=title]'); await p.waitForTimeout(400);
+  const onTitle = await ev(() => AUTO.path);
+  await p.click('.plb'); await p.waitForTimeout(3000);
+  check(onTitle === null && await t.mode() === 'world' && !(await ev(() => __au.DLG.cur && /Shrink Drive’s warm/.test(__au.DLG.cur.text || ''))), 'switching player ends the walk: the reopened game doesn’t walk onto the pad by itself');
   check(t.errs.length === 0, 'no page errors');
   await t.done();
 })().catch(e => { console.log('CRASH', e.stack); process.exit(1); });

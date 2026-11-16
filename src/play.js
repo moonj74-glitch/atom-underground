@@ -19,6 +19,7 @@ const GRAY = ['#8a8a92', '#c9c9d0'];
 
 /* ---------- map + entities ---------- */
 function loadMap(id, x, y, dir) {
+  autoCancel(); AUTO.miss = null;
   const fromMap = S.pos && S.pos.map;
   GRID = areaRows(id, S.flags);
   MAPH = GRID.length; MAPW = GRID[0].length;
@@ -83,7 +84,6 @@ function updateWorld(dt) {
     }
     P.fx = (P.x + (P.tx - P.x) * P.prog) * TS; P.fy = (P.y + (P.ty - P.y) * P.prog) * TS;
   }
-  if (AUTO.path && MODE !== 'world' && MODE !== 'trans') autoCancel(); // a dialog, a fight or a menu stops the walk
   if (!P.moving && MODE === 'world') {
     const d = heldDir();
     if (d) autoCancel(); else autoStep();
@@ -165,11 +165,12 @@ function wireTapWalk() {
    console, a campfire, a bench, a chest, the wish pool, a special door), a small A bubble shows above it. Ordinary
    walls and scenery have a line too but get no bubble, so the bubble means "something happens here". */
 const PROMPT_TILES = new Set('cbxk%TGKBo'.split(''));
+const PROMPT_AREA_TILES = { mines: 'C', market: 'X', core: 'M' }; // mine carts, the crystal crossing, the Gloom Machine
 function facedThing() {
   if (MODE !== 'world' || P.moving || AUTO.path) return null;
   const [dx, dy] = DIRS[P.dir], x = P.x + dx, y = P.y + dy, e = entAt(x, y), key = x + ',' + y, A = AREAS[S.pos.map];
   if (e && e.talk && !e.hidden) return { x, y, h: e.spr === 'person' ? 22 : 16 };
-  if ((SIGNS[S.pos.map] || {})[key] || (A && A.use && A.use[key]) || PROMPT_TILES.has(cell(x, y))) return { x, y, h: 12 };
+  if ((SIGNS[S.pos.map] || {})[key] || (A && A.use && A.use[key]) || PROMPT_TILES.has(cell(x, y)) || PROMPT_AREA_TILES[S.pos.map] === cell(x, y)) return { x, y, h: 12 };
   return null;
 }
 function drawFacePrompt(c, t, cx, cy, ox, oy) {
