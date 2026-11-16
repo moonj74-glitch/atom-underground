@@ -56,9 +56,9 @@ body.reduced .sq.bob,body.reduced .sq.pop{animation:none}
 .badge{color:var(--butter)}
 #hudShields{display:flex;gap:1px;flex:none}
 .shield{width:14px;height:16px;fill:var(--mint);stroke:#fff;stroke-width:1.2}.shield.off{fill:#2a2050;stroke:#5a4a9a}
-.tokc{font:800 .95rem/1 var(--display);color:var(--butter);white-space:nowrap}
+.tokc{font:800 min(.95rem,16px)/1 var(--display);color:var(--butter);white-space:nowrap}
 #saveChip{font-size:.72rem;color:var(--muted);white-space:nowrap}#saveChip.bad{color:var(--bad);font-weight:700}
-.hb{flex:none;min-width:44px;min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font:800 .85rem/1 var(--display);padding:0 10px}
+.hb{flex:none;min-width:44px;min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font:800 min(.85rem,14.5px)/1 var(--display);padding:0 10px}
 #objrow{flex:none;display:flex;gap:8px;align-items:baseline;padding:2px 12px 6px}#objective{flex:1;font-size:.84rem;color:var(--butter);min-height:1.6em}
 #stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px;position:relative;overflow:hidden}
 #world{image-rendering:pixelated;image-rendering:crisp-edges;border-radius:10px;box-shadow:0 0 0 2px #2a1f5e,0 10px 30px rgba(0,0,0,.5);touch-action:none}
@@ -220,7 +220,7 @@ body.reduced .tr-ring{animation:none}
 .tr-note{font-size:.8rem;color:var(--muted);text-align:center;padding:0 20px}
 #toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;z-index:80;background:#000;border:2px solid var(--butter);color:#fff;border-radius:12px;padding:10px 14px;max-width:min(92vw,480px);pointer-events:none;transition:.25s;font-weight:700;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-height:640px){:root{--ctrlH:calc(132px + env(safe-area-inset-bottom))}#pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,38px)}#btnA{width:62px;height:62px}#btnB{width:48px;height:48px}#hud{padding-top:4px}.pick button{min-height:54px;padding:3px 2px}}
+@media (max-height:640px){:root{--ctrlH:calc(138px + env(safe-area-inset-bottom))}#pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,40px)}#btnA{width:62px;height:62px}#btnB{width:48px;height:48px}#hud{padding-top:4px}.pick button{min-height:54px;padding:3px 2px}}
 @media (min-width:900px){#app{border-left:2px solid #1e1450;border-right:2px solid #1e1450}}
 
 .failopts{display:flex;flex-direction:column;gap:4px;margin-top:6px}.seg.mini{grid-template-columns:repeat(3,1fr);margin:0}.seg.mini button{min-height:40px;padding:4px;font-weight:700}#encMsg .tog{min-height:40px}
@@ -384,7 +384,13 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 .goals li.done b{color:var(--mint)}
 .goals,.quests{list-style:none;padding-left:0}
 .plb{flex-direction:column;gap:0;line-height:1.15}.plb .plsub{font:600 .72rem/1.2 var(--body);opacity:.75}
-.sizes{margin:6px 0 4px}.szr{margin:0 0 8px}.szt{position:relative;height:8px;margin-top:3px;border-radius:4px;background:rgba(255,255,255,.08)}.szt i{position:absolute;top:0;bottom:0;border-radius:4px;min-width:5px}.szt::after{content:'';position:absolute;left:33.33%;top:-3px;bottom:-3px;border-left:1px dashed rgba(255,255,255,.45)}.szax{position:relative;height:1.4em;margin:2px 4px 0 0;font-size:.7em;opacity:.75}.szax span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.szax span:first-child{transform:none}.szax span:last-child{transform:translateX(-100%)}
+.sizes{margin:6px 0 4px}.szr{margin:0 0 8px}.szt{position:relative;height:8px;margin-top:3px;border-radius:4px;background:rgba(255,255,255,.08)}.szt i{position:absolute;top:0;bottom:0;border-radius:4px;min-width:5px}.szt::after{content:'';position:absolute;left:33.33%;top:-3px;bottom:-3px;border-left:1px dashed rgba(255,255,255,.45)}.szax{position:relative;height:1.4em;margin:2px 4px 0 0;font-size:min(.7em,11px);opacity:.75}.szax span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.szax span:first-child{transform:none}.szax span:last-child{transform:translateX(-100%)}
+/* small screens and large text (layout audit, Nov 15): the HUD name keeps room on a 320px phone, and small taps grow */
+@media (max-width:359px){#hud{gap:5px;padding-left:8px;padding-right:8px}.hb{padding:0 7px}.shield{width:12px;height:14px}}
+.pl .del{min-height:44px}
+.lum a{display:inline-block;padding:10px 0}
+.sl input[type=range]{min-height:40px}
+.seg.mini button{font-size:min(1em,17px)}
 </style>
 </head>
 <body data-mode="title">
@@ -419,7 +425,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = '2026-11-11-ea94a54';
+<script>const BUILD_ID = '2026-11-16-ab9fae3';
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -1020,7 +1026,7 @@ const ELFACTS = {
   Kr: { fact: 'Krypton is a noble gas that glows whitish in an electric discharge tube. From 1960 to 1983, the official length of a meter was defined using light from krypton atoms.' },
   Rb: { fact: 'Rubidium is a soft alkali metal that melts at about 39 °C, a little above body temperature. Rubidium atoms are used in some precise atomic clocks.' },
   Sr: { fact: 'Strontium compounds give fireworks their bright red color.' },
-  Y: { fact: 'Yttrium has been used to make red colors in TV screens and in some superconductors. It is named after Ytterby, a village in Sweden.' },
+  Y: { fact: 'Yttrium compounds have been used to make red colors in old TV screens and in some superconductors. It is named after Ytterby, a village in Sweden.' },
   Zr: { fact: 'Zirconium resists corrosion and absorbs few neutrons, so it’s used in nuclear reactor parts. Cubic zirconia, a diamond look-alike, is made with zirconium.' },
   Nb: { fact: 'Niobium is used in strong steels and in the superconducting wires inside many MRI scanners.' },
   Mo: { fact: 'Molybdenum helps steel stay strong at high temperatures. Some enzymes in plants, bacteria and people need molybdenum.' },
@@ -1057,16 +1063,16 @@ const ELFACTS = {
   Ta: { fact: 'Tantalum resists corrosion very well and is used in tiny capacitors in phones and computers. It’s named after Tantalus from Greek myths.' },
   W: { fact: 'Tungsten has the highest melting point of any metal, about 3,400 °C, which is why it was used for light bulb filaments. Its symbol W comes from its other name, wolfram.' },
   Re: { fact: 'Rhenium, found in 1925, was one of the last naturally occurring elements to be discovered. It’s used in jet engine parts that must survive extreme heat.' },
-  Os: { fact: 'Osmium is the densest element: about 22.6 grams per cubic centimeter, nearly twice as dense as lead.' },
+  Os: { fact: 'Osmium is the densest element found in nature: about 22.6 grams per cubic centimeter, nearly twice as dense as lead. Iridium is a very close second.' },
   Ir: { fact: 'Iridium is extremely resistant to corrosion. An iridium-rich clay layer found around the world helped scientists link a giant asteroid impact to the end of the dinosaurs.' },
   Pt: { fact: 'Platinum is a precious metal and a catalyst: it speeds up reactions without being used up. Catalytic converters use it to help clean car exhaust.' },
   Au: { fact: 'Gold doesn’t rust or tarnish, so ancient gold objects still shine. Some of the universe’s gold was probably made when neutron stars collided.' },
   Hg: { fact: 'Mercury is the only metal that is liquid at normal room temperature. It’s toxic, so old mercury thermometers have mostly been replaced.' },
   Tl: { fact: 'Thallium is a soft, toxic metal. It was discovered in 1861 by the bright green line in its light, and its name comes from the Greek for a green shoot.' },
   Pb: { fact: 'Lead is soft and dense. It was once used in water pipes and paint, but it’s toxic, so those uses have been phased out in many countries. Its symbol Pb comes from plumbum, Latin for lead.' },
-  Bi: { fact: 'Bismuth forms colorful, stair-step crystals. It is very slightly radioactive, but its natural form decays so slowly that it lasts far longer than the age of the universe.' },
+  Bi: { fact: 'When melted bismuth cools, it can form stair-step crystals, and a very thin surface layer makes them shine with rainbow colors. It is very slightly radioactive, but its natural form decays so slowly that it lasts far longer than the age of the universe.' },
   Po: { fact: 'Polonium was discovered by Marie and Pierre Curie in 1898 and named after Poland, Marie’s home country. It is highly radioactive.' },
-  At: { fact: 'Astatine is usually called the rarest naturally occurring element in Earth’s crust. Only tiny specks have ever been made, and scientists think a visible piece would vaporize from the heat of its own radioactivity.' },
+  At: { fact: 'Astatine is usually called the rarest naturally occurring element in Earth’s crust. Only invisible, tiny amounts have ever been made, and scientists think a visible piece would vaporize from the heat of its own radioactivity.' },
   Rn: { fact: 'Radon is a radioactive noble gas that can seep up from the ground into basements, so many homes are tested for it.' },
   Fr: { fact: 'Francium is so radioactive that its longest-lasting form has a half-life of about 22 minutes. Marguerite Perey discovered it in 1939, one of the last elements found in nature.' },
   Ra: { fact: 'Radium was discovered by Marie and Pierre Curie in 1898. It was once used to make glowing watch dials, and its radiation badly harmed many of the workers who painted them.' },
@@ -1079,7 +1085,7 @@ const ELFACTS = {
   Am: { fact: 'Americium is used in many household smoke detectors, in a tiny sealed amount.' },
   Cm: { fact: 'Curium is named after Marie and Pierre Curie. Some instruments that analyze rocks on Mars use curium-244 as their source of alpha particles.' },
   Bk: { fact: 'Berkelium was first made in 1949 at the University of California, Berkeley, and is named after the city.' },
-  Cf: { fact: 'Californium gives off neutrons, which makes it useful for starting up some nuclear reactors. It’s named after the state of California.' },
+  Cf: { fact: 'Californium gives off neutrons, which makes it useful for starting up some nuclear reactors. It’s named after the state of California and the University of California.' },
   Es: { fact: 'Einsteinium was first found in 1952 in the debris of the first hydrogen bomb test. It’s named after Albert Einstein.' },
   Fm: { fact: 'Fermium was also first found in the debris of the 1952 hydrogen bomb test. It’s named after physicist Enrico Fermi.' },
   Md: { fact: 'Mendelevium, named for Dmitri Mendeleev, was first made in 1955. The first experiments produced it about one atom at a time.' },
@@ -2582,6 +2588,7 @@ const GRAY = ['#8a8a92', '#c9c9d0'];
 
 /* ---------- map + entities ---------- */
 function loadMap(id, x, y, dir) {
+  autoCancel(); AUTO.miss = null;
   const fromMap = S.pos && S.pos.map;
   GRID = areaRows(id, S.flags);
   MAPH = GRID.length; MAPW = GRID[0].length;
@@ -2640,13 +2647,12 @@ function updateWorld(dt) {
     if (P.prog >= 1) {
       P.prog = 1; P.moving = false;
       P.trail.unshift({ x: P.x, y: P.y }); if (P.trail.length > 4) P.trail.pop();
-      P.x = P.tx; P.y = P.ty; S.pos.x = P.x; S.pos.y = P.y; S.pos.dir = P.dir;
+      P.x = P.tx; P.y = P.ty; S.pos.x = P.x; S.pos.y = P.y; S.pos.dir = P.dir; P.stillAt = performance.now();
       FOL.forEach((fo, i) => { const t = P.trail[i]; if (t) { fo.x = t.x; fo.y = t.y; } });
       onStep(P.x, P.y);
     }
     P.fx = (P.x + (P.tx - P.x) * P.prog) * TS; P.fy = (P.y + (P.ty - P.y) * P.prog) * TS;
   }
-  if (AUTO.path && MODE !== 'world' && MODE !== 'trans') autoCancel(); // a dialog, a fight or a menu stops the walk
   if (!P.moving && MODE === 'world') {
     const d = heldDir();
     if (d) autoCancel(); else autoStep();
@@ -2723,6 +2729,27 @@ function wireTapWalk() {
     tapTile(Math.floor((lx + CAM.x - CAM.ox) / TS), Math.floor((ly + CAM.y - CAM.oy) / TS));
   });
   DC.addEventListener('pointercancel', () => { down = null; });
+}
+/* the "A" prompt: when the Captain stands facing someone or something worth pressing A for (a friend, a sign, a
+   console, a campfire, a bench, a chest, the wish pool, a special door), a small A bubble shows above it. Ordinary
+   walls and scenery have a line too but get no bubble, so the bubble means "something happens here". */
+const PROMPT_TILES = new Set('cbxk%TGKBo'.split(''));
+const PROMPT_AREA_TILES = { mines: 'C', market: 'X', core: 'M' }; // mine carts, the crystal crossing, the Gloom Machine
+function facedThing() {
+  if (MODE !== 'world' || P.moving || AUTO.path) return null;
+  const [dx, dy] = DIRS[P.dir], x = P.x + dx, y = P.y + dy, e = entAt(x, y), key = x + ',' + y, A = AREAS[S.pos.map];
+  if (e && e.talk && !e.hidden) return { x, y, h: e.spr === 'person' ? 22 : 16 };
+  if ((SIGNS[S.pos.map] || {})[key] || (A && A.use && A.use[key]) || PROMPT_TILES.has(cell(x, y)) || PROMPT_AREA_TILES[S.pos.map] === cell(x, y)) return { x, y, h: 12 };
+  return null;
+}
+function drawFacePrompt(c, t, cx, cy, ox, oy) {
+  const f = facedThing(); if (!f || performance.now() - (P.stillAt || 0) < 250) return;
+  // above the thing, or beside it when the Captain stands above it (facing down), so it never covers the Captain
+  const side = P.dir === 'down', bob = S.set.reduced ? 0 : Math.round(Math.sin(t / 260) * 1);
+  const x = f.x * TS - cx + ox + (side ? 13 : 4), y = f.y * TS - cy + oy + (side ? 2 : 6 - f.h) + bob;
+  c.fillStyle = 'rgba(11,8,32,.75)'; c.fillRect(x, y + 1, 9, 7); c.fillRect(x + 1, y, 7, 9);
+  c.fillStyle = '#78f0c6'; c.fillRect(x + 1, y + 1, 7, 7); c.fillRect(x + 3, y + 8, 3, 1);
+  c.fillStyle = '#0b0820'; c.fillRect(x + 3, y + 2, 3, 1); c.fillRect(x + 2, y + 3, 1, 4); c.fillRect(x + 6, y + 3, 1, 4); c.fillRect(x + 3, y + 4, 3, 1); // an "A"
 }
 /* where a tap is heading: a soft ring on the goal tile (a brief cross where it can't go); still with Reduce motion */
 function drawAutoMark(c, t, cx, cy, ox, oy) {
@@ -2812,6 +2839,7 @@ function render(t) {
   actors.push({ y: P.fy, draw: () => drawPlayer(t) });
   drawAutoMark(lctx, t, cx, cy, ox, oy);
   actors.sort((a, b) => a.y - b.y).forEach(a => a.draw());
+  drawFacePrompt(lctx, t, cx, cy, ox, oy);
   fxParty(lctx, t, cx, cy, ox, oy); // bunting, lanterns and confetti after the ending (party.js)
   fxEmote(lctx, t, cx, cy, ox, oy);
   fxIdle(lctx, t, cx, cy, ox, oy);
@@ -3187,6 +3215,7 @@ let PREV_MODE = 'world';
 function setMode(m) {
   if (m === 'world' && (MODE === 'world')) { /* nothing */ }
   MODE = m;
+  if (m !== 'world') { autoCancel(); AUTO.miss = null; } // a dialog, fight, menu or trip ends a tap walk (play.js)
   document.body.dataset.mode = m;
   if (m === 'world') { onA = interact; onB = null; updateObjective(); updateHud(); }
   else if (m === 'dialog') { onA = dlgAdvance; onB = dlgAdvance; }
@@ -3712,7 +3741,7 @@ const CELL_SIZES = [
   { need: 'yeastArrive', name: 'Yeast cell', lo: 5, hi: 10, text: '5 to 10 µm across', col: '#d0a650' },
   { need: 'bloodArrive', name: 'Red blood cell', lo: 7, hi: 8, text: '7 to 8 µm across', col: '#d8384e' },
   { need: 'plantArrive', name: 'Leaf cell', lo: 20, hi: 100, text: '20 to 100 µm long', col: '#3aa84a' },
-  { need: 'cheekArrive', name: 'Cheek cell', lo: 40, hi: 60, text: 'about 40 to 60 µm across', col: '#5a7ae0' },
+  { need: 'cheekArrive', name: 'Cheek cell', lo: 54, hi: 77, text: 'tens of µm across; sizes vary (one study’s group averages: about 54 to 77 µm)', col: '#5a7ae0' }, // the bar spans those averages, not every cheek cell
   { need: 'pondArrive', name: 'Paramecium', lo: 200, hi: 300, text: '0.2 to 0.3 mm long', col: '#7ac4b8' },
   { need: 'muscleArrive', name: 'Muscle fiber', lo: 1000, hi: 300000, text: 'millimeters to tens of centimeters long', col: '#b0405a' },
   { need: 'nerveArrive', name: 'Nerve cell', lo: 500000, hi: 1000000, text: 'its axon down the arm: up to about a meter', col: '#7a5ad0' }];
@@ -3806,6 +3835,7 @@ function importFlow(code, out, fromTitle) {
     });
   };
   $('[data-k=new]', out).onclick = () => unlock(() => {
+    if (!fromTitle && PID && !saveGame()) { toast('Couldn’t save this game first, so nothing was loaded. Copy a Save Code before switching.', 5200); return; }
     const id = 'p' + Date.now().toString(36); const list = plist(); list.push({ id, name: d.name, lock: d.lock || null }); psave(list);
     PID = id; S = mergeState(d); S.id = id; saveGame(); closePanel(true); startGame();
   });
@@ -3833,7 +3863,8 @@ function tabSettings(tb) {
     <p class="tiny muted">Difficulty only changes the dodging. The science and your rewards stay the same.</p></fieldset>
    <fieldset><legend>Controls</legend><label class="tog"><input type="checkbox" data-s="lefty" ${st.lefty ? 'checked' : ''}> Left-handed (buttons on the left)</label>
     <p class="tiny muted">Touch: tap the map to walk there; tap someone or something to walk up to it and press A. The pad and buttons work too.</p>
-    <p class="tiny muted">Keyboard: arrows or WASD to move, Z / Space / Enter for A, X / Esc for B, M for menu. A mouse click walks like a tap.</p></fieldset>`;
+    <p class="tiny muted">Keyboard: arrows or WASD to move, Z / Space / Enter for A, X / Esc for B, M for menu. A mouse click walks like a tap.</p>
+    <p class="tiny muted">A small green <b>A</b> bubble shows over someone or something you’re facing that you can talk to or use.</p></fieldset>`;
   // speaking inside the tap that turns read-aloud on is what lets iPhone voice later lines automatically
   $$('[data-s]', tb).forEach(i => i.onchange = () => { st[i.dataset.s] = i.checked; applySettings(); saveGame(); if (i.dataset.s === 'narr' && i.checked) speakText('Read aloud is on.', true); });
   $$('[data-r]', tb).forEach(i => i.oninput = () => { st[i.dataset.r] = +i.value; applySettings(); });
@@ -6199,7 +6230,7 @@ function expeditionConsole() {
   if (!f.gloomDone) return say([['sign', 'EXPEDITION BEACONS: a plant cell, a bacterium, a red blood cell, a muscle fiber, a nerve cell, a cheek cell, a yeast cell, a paramecium and the Captain’s own skin. Status: offline.'], ['bro', 'These beacons can take us into other kinds of cells. I’ll power them up once the earthworm cell is safe.']]);
   const p = openPanel(`${X}<div class="eyebrow">Carbon Gate</div><h2>Expedition beacons</h2><p class="muted">Optional trips to compare other kinds of cells. Each trip you finish lights one of the nine lamps by this console.</p>
     <div class="opts"><button class="opt" data-k="plant">A plant cell<small>inside a leaf in the station garden${tripDone('plant') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="bact">A bacterium<small>from the garden soil${tripDone('bact') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="blood">A red blood cell<small>from a drop of Dad’s blood (a guitar-string prick)${tripDone('blood') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="muscle">A muscle fiber<small>inside Dad’s strumming arm (he can’t feel a thing)${tripDone('muscle') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="nerve">A nerve cell<small>the one that tells Mom’s radio-button finger to press${tripDone('nerve') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="cheek">A cheek cell<small>a swab from inside Bro’s cheek, on a microscope slide${tripDone('cheek') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="yeast">A yeast cell<small>in Mom’s bread dough, rising on the station counter${tripDone('yeast') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="pond">A paramecium<small>in a drop of water from Dad’s rain barrel${tripDone('pond') ? ' • finished ✓' : ''}</small></button><button class="opt" data-k="skin">The Captain’s skin<small>a tiny patch on the back of the Captain’s hand, bottom layer to top${tripDone('skin') ? ' • finished ✓' : ''}</small></button></div>`, 'lesson', null);
-  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6], cheek: ['Cheek cell', 'a flat cell from inside the mouth, roughly 40 to 60 micrometers across', 6], yeast: ['Yeast cell', 'a single-celled fungus, about 5 to 10 micrometers across', 6], pond: ['Paramecium', 'a single cell about a quarter of a millimeter long', 6], skin: ['The Captain’s skin', 'its outer layer, about a tenth of a millimeter thick', 6] };
+  const TRIP = { plant: ['Plant cell', 'a leaf cell, often 20 to 100 micrometers long', 7], bact: ['Bacterium', 'about 1 to 2 micrometers long, much smaller than the earthworm cell', 6], blood: ['Red blood cell', 'a flexible disc about 7 to 8 micrometers across', 6], muscle: ['Muscle fiber', 'one long cell, often centimeters long', 6], nerve: ['Nerve cell', 'a cell body near the spine, with one long axon down the arm', 6], cheek: ['Cheek cell', 'a flat cell from inside the mouth, tens of micrometers across (sizes vary)', 6], yeast: ['Yeast cell', 'a single-celled fungus, about 5 to 10 micrometers across', 6], pond: ['Paramecium', 'a single cell about a quarter of a millimeter long', 6], skin: ['The Captain’s skin', 'its outer layer, about a tenth of a millimeter thick', 6] };
   $$('.opt', p).forEach(b => b.onclick = () => { const to = b.dataset.k, T = TRIP[to]; closePanel(true); scaleShow(GROW_STEPS.slice(1, 3).concat([[T[0], T[1]]]), () => arriveAt(to, 1, T[2], 'right')); });
 }
 defArea('gate', {
@@ -7315,65 +7346,65 @@ function startMarathon() {
    Character dialogue: any science in it is only what the game already teaches (listed in docs/SCIENCE.md). The Captain
    never speaks. A line from an element friend is left out if that friend hasn't joined yet. */
 const CAMP_TALKS = [
-  { id: 'ct1', title: 'First campfire', when: f => !f.smogDone, lines: [
+  { id: 'ct1', story: true, title: 'First campfire', when: f => !f.smogDone, lines: [
     ['dad', 'First campfire of the trip. I tuned the guitar on the way down. Mostly.'],
     ['bro', 'Fun fact: the Shrink Drive shrank the guitar too. Every string is now extremely small.'],
     ['dad', 'Still in tune, though.'],
     ['fox', '(The Cuddle Fox curls up by the fire, one ear still listening.)'],
     ['mom', 'I’m on the radio whenever you need me, Captain. Get some rest. You did good today.']] },
-  { id: 'ct2', title: 'The outpost', when: f => f.bossDone && !f.drabDone, lines: [
+  { id: 'ct2', story: true, title: 'The outpost', when: f => f.bossDone && !f.drabDone, lines: [
     ['bro', 'Can we talk about how you beat a Gray Factory outpost with a pencil core and a water model?'],
     ['dad', 'Graphite and a little chemistry. That’s my Captain.'],
     ['bro', 'I’m adding it to my slide. My one slide. It’s getting crowded.']] },
-  { id: 'ct3', title: 'Glowing caves', when: f => f.passArrive && !f.drabDone, lines: [
+  { id: 'ct3', story: true, title: 'Glowing caves', when: f => f.passArrive && !f.drabDone, lines: [
     ['mom', 'How’s the Element Underground looking from down there?'],
     ['dad', 'Glowing caves, chatty elements, and a fox who thinks every crystal is a snack.'],
     ['fox', '(The Cuddle Fox licks a crystal. It is not a snack.)'],
     ['mom', 'Drab can stamp all the fake tags he likes. He can’t change how many protons an atom has. That’s who it really is.']] },
-  { id: 'ct4', title: 'Four drummers', when: f => f.eraserDone && !f.smogDone, lines: [
+  { id: 'ct4', story: true, title: 'Four drummers', when: f => f.eraserDone && !f.smogDone, lines: [
     ['dad', 'That Grayout Eraser wanted everybody the same color.'],
     ['bro', 'Same color, same tag, same job. Boring AND wrong.'],
     ['mom', 'Different is useful. Copper carries current, rubber stops it, glass lets light through. That’s why each one gets its own job.'],
     ['dad', 'Like a band. You don’t want four drummers.'],
     ['bro', 'I would LOVE four drummers.']] },
-  { id: 'ct5', title: 'Lost and Found', when: f => f.drabDone && !f.smogDone, lines: [
+  { id: 'ct5', story: true, title: 'Lost and Found', when: f => f.drabDone && !f.smogDone, lines: [
     ['bro', 'Drab’s crate is in the Lost and Found. I checked the label twice.'],
     ['dad', '“Definitely Not Director Drab.” He had a gift for labels, I’ll give him that.'],
     ['mom', 'One villain down. I’m proud of you, Captain. Now rest. Smog won’t clean up after himself.']] },
-  { id: 'ct6', title: 'That smell', when: f => f.marshArrive && !f.smogDone, lines: [
+  { id: 'ct6', story: true, title: 'That smell', when: f => f.marshArrive && !f.smogDone, lines: [
     ['dad', 'I’d know that smell anywhere.'],
     ['bro', 'You said that last time.'],
     ['dad', 'And I was right last time.'],
     ['mom', 'Pollution can be traced, Captain. Every mess has a source. Follow it back and you’ll find Smog.']] },
-  { id: 'ct7', title: 'A well-rested reactant', when: f => f.catalystDone && !f.gloomDone, lines: [
+  { id: 'ct7', story: true, title: 'A well-rested reactant', when: f => f.catalystDone && !f.gloomDone, lines: [
     ['Pt', 'I never get tired, you know. A catalyst comes out of a reaction exactly the same as it went in.'],
     ['dad', 'Must be nice. I come out of every adventure needing a nap.'],
     ['bro', 'Dad, you’re not a catalyst. You’re a reactant.'],
     ['dad', 'A well-rested reactant.']] },
-  { id: 'ct8', title: 'Clear skies', when: f => f.smogDone && !f.gloomDone, lines: [
+  { id: 'ct8', story: true, title: 'Clear skies', when: f => f.smogDone && !f.gloomDone, lines: [
     ['dad', 'Look up, Captain. You can see the cavern lights again. No smoke.'],
     ['mom', 'The marsh is clearing and the springs are calming, because you stopped the releases at the source.'],
     ['bro', 'Smog is still inside his own particle filter, by the way. It works perfectly.'],
     ['fox', '(The Cuddle Fox sneezes. Even the fox thinks it smells better now.)']] },
-  { id: 'ct9', title: 'Going up', when: f => f.memArrive && !f.gloomDone, lines: [
+  { id: 'ct9', story: true, title: 'Going up', when: f => f.memArrive && !f.gloomDone, lines: [
     ['dad', 'We went DOWN to atoms, and now we’re going UP to a cell. My sense of size is broken.'],
     ['bro', 'Mine too, and I built the machine.'],
     ['mom', 'A cell is enormous next to an atom, and still too small to see without a microscope. Both things are true.']] },
-  { id: 'ct10', title: 'Camping in a worm', when: f => f.transportDone && !f.gloomDone, lines: [
+  { id: 'ct10', story: true, title: 'Camping in a worm', when: f => f.transportDone && !f.gloomDone, lines: [
     ['dad', 'I just want to say it out loud: we are camping inside one cell of an earthworm.'],
     ['bro', 'An earthworm from OUR garden. We’re basically home.'],
     ['dad', 'Home is weird now.'],
     ['K', 'In! Out! In! Sorry. I’m still excited about the channels.']] },
-  { id: 'ct11', title: 'Keeping the pages in order', when: f => f.copyDone && !f.gloomDone, lines: [
+  { id: 'ct11', story: true, title: 'Keeping the pages in order', when: f => f.copyDone && !f.gloomDone, lines: [
     ['mom', 'You copied a gene today, one base at a time. Cells do that every single day.'],
     ['bro', 'I tried to copy my notes once. I lost a page.'],
     ['P', 'That’s why I hold the backbone together. Somebody has to keep the pages in order.']] },
-  { id: 'ct12', title: 'Like tokens', when: f => f.atpDone && !f.gloomDone, lines: [
+  { id: 'ct12', story: true, title: 'Like tokens', when: f => f.atpDone && !f.gloomDone, lines: [
     ['dad', 'So the cell takes the energy in sugar and stores it in ATP, and the mitochondria do most of that work.'],
     ['bro', 'And then the cell spends the ATP. Like tokens.'],
     ['dad', 'Like Discovery Tokens! I knew those were educational.'],
     ['mom', '…That’s actually not a bad comparison.']] },
-  { id: 'ct13', title: 'The night before', when: f => f.coreArrive && !f.gloomDone, lines: [
+  { id: 'ct13', story: true, title: 'The night before', when: f => f.coreArrive && !f.gloomDone, lines: [
     ['dad', 'Big one tomorrow, Captain. Want a song first?'],
     ['fox', '(The Cuddle Fox rests its head on your boot.)'],
     ['mom', 'Whatever happens in there, we’re with you. All of us, and every friend you’ve made down here.'],
@@ -7396,30 +7427,30 @@ const CAMP_TALKS = [
     ['dad', 'He’s going to need a second slide.'],
     ['bro', '…I have been thinking about a second slide.']] },
   // middles of the acts and the expeditions (added later; each still keeps to its part of the story)
-  { id: 'ct18', title: 'Twins', when: f => f.minesArrive && !f.drabDone, lines: [
+  { id: 'ct18', story: true, title: 'Twins', when: f => f.minesArrive && !f.drabDone, lines: [
     ['mom', 'The carbon twins have the same number of protons and different numbers of neutrons. Both are still carbon.'],
     ['dad', 'Like me and my brother. Same family, different haircuts.'],
     ['bro', 'You don’t have a brother.'],
     ['dad', '…It was a hypothetical brother.']] },
-  { id: 'ct19', title: 'Market day', when: f => f.marketArrive && !f.drabDone, lines: [
+  { id: 'ct19', story: true, title: 'Market day', when: f => f.marketArrive && !f.drabDone, lines: [
     ['bro', 'For the record, I bought nothing at the Material Market.'],
     ['dad', 'He bought three things.'],
     ['bro', 'Two things and a gift. The gift doesn’t count.'],
     ['fox', '(The Cuddle Fox is wearing the gift. It is a very small hat.)']] },
-  { id: 'ct20', title: 'Never lost', when: f => f.worksArrive && !f.smogDone, lines: [
+  { id: 'ct20', story: true, title: 'Never lost', when: f => f.worksArrive && !f.smogDone, lines: [
     ['mom', 'Smog’s logs say atoms disappear in reactions. They don’t. They rearrange into new substances.'],
     ['bro', 'Atoms: never lost, just rearranged. Like my socks.'],
     ['dad', 'Your socks are definitely lost.']] },
-  { id: 'ct21', title: 'Chill', when: f => f.springsArrive && !f.smogDone, lines: [
+  { id: 'ct21', story: true, title: 'Chill', when: f => f.springsArrive && !f.smogDone, lines: [
     ['mom', 'Neutralizing the acidic water helps. Stopping whatever makes it acidic matters even more.'],
     ['Ca', 'Limestone, at your service.'],
     ['dad', 'Calcium: the calming element.'],
     ['Ca', 'I prefer “chill.”']] },
-  { id: 'ct22', title: 'The library', when: f => f.nucArrive && !f.gloomDone, lines: [
+  { id: 'ct22', story: true, title: 'The library', when: f => f.nucArrive && !f.gloomDone, lines: [
     ['bro', 'A library inside a nucleus. Do they charge late fees?'],
     ['mom', 'No borrowing at all. The instructions stay in the library; copies go out to do the work.'],
     ['bro', 'Honestly, a great system.']] },
-  { id: 'ct23', title: 'The nickname', when: f => f.mitoArrive && !f.gloomDone, lines: [
+  { id: 'ct23', story: true, title: 'The nickname', when: f => f.mitoArrive && !f.gloomDone, lines: [
     ['dad', 'Everybody calls the mitochondria the powerhouse of the cell.'],
     ['bro', 'Everybody.'],
     ['mom', 'It’s a fair nickname. Just remember the rest of the cell is busy too.']] },
@@ -7564,12 +7595,17 @@ function talkDadStation() {
 }
 
 /* the Journal's campfire section: every talk heard so far, to read again */
+/* talks whose story moment has passed (story: true) can't play at a campfire after the ending; a player who missed some
+   can hear them here instead, and hearing one counts it as heard */
+function missedTalks() { return S.flags.finaleDone ? CAMP_TALKS.filter(c => c.story && !S.flags[c.id]) : []; }
 function campHtml() {
-  const heard = CAMP_TALKS.filter(c => S.flags[c.id]);
-  return `<h3>Campfire talks</h3>${heard.length ? `<p class="tiny muted">${heard.length} of ${CAMP_TALKS.length} heard. Rest at a campfire to hear the next one.</p><div class="row wrap">${heard.map(c => `<button class="btn ghost" data-ct="${c.id}">${esc(c.title)}</button>`).join('')}</div>` : '<p class="muted">Rest at a campfire to hear the crew talk.</p>'}`;
+  const heard = CAMP_TALKS.filter(c => S.flags[c.id]), missed = missedTalks(), more = CAMP_TALKS.some(c => !c.story && !S.flags[c.id]);
+  const missedRow = missed.length ? `<p class="tiny muted">Missed during the story (${missed.length}): tap one to hear it now.</p><div class="row wrap">${missed.map(c => `<button class="btn ghost" data-ct="${c.id}">${esc(c.title)}</button>`).join('')}</div>` : '';
+  return `<h3>Campfire talks</h3>${heard.length ? `<p class="tiny muted">${heard.length} of ${CAMP_TALKS.length} heard.${more ? ' Rest at a campfire to hear the next one.' : ''}</p><div class="row wrap">${heard.map(c => `<button class="btn ghost" data-ct="${c.id}">${esc(c.title)}</button>`).join('')}</div>${missedRow}` : missedRow || '<p class="muted">Rest at a campfire to hear the crew talk.</p>'}`;
 }
 function replayCamp(id, back) {
-  const T = CAMP_TALKS.find(c => c.id === id); if (!T || !S.flags[id]) return;
+  const T = CAMP_TALKS.find(c => c.id === id); if (!T || !(S.flags[id] || missedTalks().includes(T))) return;
+  if (!S.flags[id]) { S.flags[id] = true; saveGame(); } // a missed story talk, heard from the Journal
   closePanel(true); say(T.lines.filter(([who]) => !BYSYM[who] || S.friends[who]), back);
 }
 
@@ -7739,7 +7775,7 @@ function goalsHtml() {
   const G = [['Throw a party in Tag Town', +!!f.partyDone, 1, 'Talk to Mom at the station after the homecoming.'], ['Side quests', quests, QUESTS.length, 'Look for a “!” in Tag Town, the marsh and the membrane.'],
     ['Expeditions', expeditionsDone(), TRIP_IDS.length, 'The beacons at the Carbon Gate.'], ['Hologram sims won', sims, SIMS.length, 'Ask Bro at the station.'],
     ['Luminary cards', S.lums.length, LUMS.length, 'Scientists → tap a locked card for a clue.'], ['Element families complete', fam.filter(c => S.cos.includes('fam-' + c)).length, fam.length, 'Wild sparkles and the wish pool.'],
-    ['Elements met', Object.keys(S.friends).length, 118, 'Wild sparkles everywhere, and the wish pool.'], ['Campfire talks heard', CAMP_TALKS.filter(c => f[c.id]).length, CAMP_TALKS.length, 'Rest at a campfire.']];
+    ['Elements met', Object.keys(S.friends).length, 118, 'Wild sparkles everywhere, and the wish pool.'], ['Campfire talks heard', CAMP_TALKS.filter(c => f[c.id]).length, CAMP_TALKS.length, missedTalks().length ? 'Rest at a campfire; talks missed during the story are in Journal → Campfire talks.' : 'Rest at a campfire.']];
   const done = G.filter(([, a, b]) => a >= b).length;
   return `<h3>Goals</h3><p class="tiny muted">${done} of ${G.length} complete. Everything after the story is optional.</p><ul class="plain goals">${G.map(([name, a, b, how]) => `<li class="${a >= b ? 'done' : ''}"><b>${a >= b ? '✓' : '○'} ${esc(name)}</b> <span class="muted">${b > 1 ? `${a} of ${b}` : a >= b ? 'done' : 'not yet'}${a >= b ? '' : ` • ${esc(how)}`}</span></li>`).join('')}</ul>`;
 }
@@ -7844,7 +7880,7 @@ MAPS.station.fx = (c, t, cx, cy, ox, oy) => {
 const QUESTS = [
   { id: 'stamp', flag: 'qStamp', need: 'drabDone', title: 'The color stamp', icon: '✎',
     giver: { map: 'town', x: 27, y: 15, name: 'Tag Town painter', who: 'res', pal: ['#ff7fbf', '#ffd6ec'] },
-    item: { map: 'factory', x: 26, y: 10, name: 'color stamp' },
+    item: { map: 'factory', x: 23, y: 10, name: 'color stamp' }, // clear of the drain corridor: its entrance (26,10) is reached only from (25,10) once the crate stands at (26,9)
     ask: ['Director Drab took my color stamp for his “Lost and Found.” I’ve been painting with my thumb ever since.', 'Could you look in his factory, Captain? Bring it back and I’ll make it worth your while!'],
     wait: 'Any luck in Drab’s factory? The Lost and Found should be near the back.',
     found: 'A color stamp, with rainbow ink still wet on it. Somebody will be happy to see this.',
@@ -8127,7 +8163,7 @@ POSTCARDS.push({ id: 'party', need: 'partyDone', map: 'town', who: 'Ne', note: '
 /* ===================== ATOM UNDERGROUND — TITLE, PLAYERS, BOOT ===================== */
 function toTitle() {
   ACT_GEN++; VIEW_GEN++;
-  musicStop(); speakStop(); PID = null; MODE = 'title'; document.body.dataset.mode = 'title';
+  musicStop(); speakStop(); PID = null; MODE = 'title'; autoCancel(); AUTO.miss = null; document.body.dataset.mode = 'title';
   $('#enc').classList.remove('on'); $('#dlg').classList.remove('on'); $('#panel').className = '';
   const list = plist();
   const t = $('#title'); t.hidden = false;
@@ -8146,7 +8182,7 @@ function toTitle() {
   $('[data-k=new]', t).onclick = newPlayer;
   $('[data-k=code]', t).onclick = () => {
     const box = document.createElement('div'); box.className = 'card';
-    box.innerHTML = `<div class="row"><label class="btn ghost filebtn">Choose a backup file<input class="backup-file" type="file" accept=".txt,text/plain" aria-label="Choose a backup file"></label></div><p class="tiny muted">A backup file holds one player. You’ll see what’s in it first; nothing loads until you choose to.</p><label class="sl block">Or paste a Save Code<textarea class="paste"></textarea></label><div class="row"><button class="btn" data-k="chk">Check code</button></div><div class="preview" aria-live="polite"></div>`;
+    box.innerHTML = `<div class="row c"><label class="btn ghost filebtn">Choose a backup file<input class="backup-file" type="file" accept=".txt,text/plain" aria-label="Choose a backup file"></label></div><p class="tiny muted">A backup file holds one player. You’ll see what’s in it first; nothing loads until you choose to.</p><label class="sl block">Or paste a Save Code<textarea class="paste"></textarea></label><div class="row"><button class="btn" data-k="chk">Check code</button></div><div class="preview" aria-live="polite"></div>`;
     $('[data-k=code]', t).replaceWith(box);
     $('[data-k=chk]', box).onclick = () => importFlow($('.paste', box).value, $('.preview', box), true);
     wireBackupRestore(box, true);
@@ -8257,7 +8293,7 @@ function exposeTest() {
     saveVerified, activationScope, viewScope, explorerStatus, explorerCandidate, explorerCheck, explorerNeedsProof, EXPLORER, toTitle, startGame, pickPlayer,
     AREAS, POOLS, LAB_RECORDS, STORY_FRIENDS, EVENTS, LUMS, LESSONS, ITEMS, rollWild, wildDef, grant, deriveFlags, travel, areaRows, posReachable, stateError, travelSpots,
     seed: n => { RSEED = n == null ? null : n >>> 0; },
-    MAPS, FRIENDS, TABLE, loadMap, buildEnts, interact, startEncounter, encCommand, identifyResult, bossIdentify, bossCircuit, openBuild, openTester, openCircuit, theaterSuccess, recruit, dlgAdvance, closePanel, openMenu, saveGame, makeSaveCode, readSaveCode, passable, cell, objectives, setMode, say, AR, startDodge, endDodge, openLesson, finishLesson, wishPool, restAtCamp, stepPad, toTitle, pickPlayer, plist };
+    MAPS, FRIENDS, TABLE, facedThing, loadMap, buildEnts, interact, startEncounter, encCommand, identifyResult, bossIdentify, bossCircuit, openBuild, openTester, openCircuit, theaterSuccess, recruit, dlgAdvance, closePanel, openMenu, saveGame, makeSaveCode, readSaveCode, passable, cell, objectives, setMode, say, AR, startDodge, endDodge, openLesson, finishLesson, wishPool, restAtCamp, stepPad, toTitle, pickPlayer, plist };
 }
 boot();
 </script>

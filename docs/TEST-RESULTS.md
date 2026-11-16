@@ -1,4 +1,66 @@
-# Test results — build 2026-11-11-ea94a54
+# Test results — build 2026-11-16-ab9fae3
+
+**Status: local candidate** (branch `local/au-polish-nov15`; not reviewed, packaged or deployed).
+
+* Source commit `ab9fae3`; title screen shows `build 2026-11-16-ab9fae3`. `index.html` SHA-256
+  `e4a8af5002c56de47ef03958a02b54f02caa5b76d715708fde1cb2bde64964ab`. Built on the reviewed checkpoint `3629f3b`
+  (build 2026-11-11-ea94a54) plus the cheek-size correction (`e7f155c`, branch `local/au-cheek-size`).
+* What changed since ea94a54: `docs/CHANGES.md` items 138–144 (cheek cell size; the A bubble; five Dex facts; fixes
+  from two independent reviews; small-screen layout).
+* History: these commits were first made Nov 12–15 (the cheek candidate `13cf5a3`, build 2026-11-12-6d2d0c9, and the
+  polish line up to `a0da6c6`, build 2026-11-15-a0da6c6). That work existed only in a cloud container that was
+  replaced, so it was recreated on Nov 16 from the session record with the same content (the rebuilt page is the same
+  size, 830,815 bytes, as the lost a0da6c6 build); commit ids and build ids are new.
+
+## Full run: 36 suites, 1025 checks passed, 0 failed (41 min 6 s, `tests/all.sh` exit 0)
+
+New or extended here: `prompt.js` (the A bubble, 11), `tap.js` (+2: a walk ends on the menu and on a player change;
+both fail on the code before the fix), `backup.js` (+1: Load as a new player from the Save tab saves the current game
+first; fails before the fix), `crew.js` (+2: missed story talks heard from the Journal), `quests.js` (the stamp's new
+spot). The Nov 15 layout audit (iPhone SE 320 px, iPhone 13, iPad Mini, normal and Extra large text) and a
+reachability search of every map at every quest and party stage were run on the lost a0da6c6 build, whose source
+matches this one.
+
+| Suite | Checks |
+|---|---|
+| build refuses missing modules; failures propagate | 6 |
+| areas | 1 |
+| saves and handlers | 26 |
+| explorer reward | 24 |
+| content logic | 14 |
+| family badges and chats | 13 |
+| hologram boss sims | 25 |
+| offline play | 5 |
+| element quiz | 8 |
+| crew: campfire talks, after the ending, song requests | 53 |
+| side quests | 16 |
+| the party after the ending | 42 |
+| emotes and act title cards | 31 |
+| red blood cell expedition | 24 |
+| muscle fiber expedition | 19 |
+| nerve cell expedition | 24 |
+| cheek cell expedition | 21 |
+| yeast cell expedition | 30 |
+| paramecium expedition | 29 |
+| skin expedition | 34 |
+| tap to walk | 12 |
+| the A bubble | 11 |
+| monkey: random play on every map | 2 |
+| regress | 8 |
+| inputs | 1 |
+| campaign from a new game | 205 |
+| Act I from a real Oct 16 save | 45 |
+| Act II (continuing it) | 53 |
+| Act III + ending + expeditions (continuing it) | 69 |
+| devices | 8 |
+| storage | 9 |
+| backup files | 52 |
+| Phase Zero playthrough (older suite) | 29 |
+| Oct 11 repairs (older suite) | 34 |
+| phone controls (older suite) | 14 |
+| Oct 16 fixes (older suite) | 28 |
+
+# Previous: build 2026-11-11-ea94a54
 
 **Status: integrated browser-tested candidate** (not "ready for public release"; see below).
 
