@@ -159,6 +159,13 @@ appear there; plant and bacterial cells appear only on the post-story expedition
   "before people understood"); tennessine (its chemistry has only been predicted, never tested).
   This is still a search-level check, not a review by a chemist (see the note at the top: nothing here has been
   independently reviewed yet).
+* **Fourth search-level pass, Nov 15:** all 118 facts re-read; none found false. Five reworded to be more exact:
+  osmium ("densest element found in nature", iridium a very close second, since superheavy elements are predicted to
+  be denser and the two were only told apart by 1990s X-ray measurements); bismuth (the stair-step crystals form when
+  melted bismuth cools, and the rainbow is a thin surface layer, not the metal); astatine ("invisible, tiny amounts",
+  since no visible sample has ever existed); yttrium (its *compounds* made old TV reds); californium (named after the
+  state and the University of California). Sources noted: RSC element PDFs, Wikipedia (osmium/iridium density
+  figures 22.587 vs 22.562 g/cm³), mineral-science articles on bismuth iridescence. Still not a chemist's review.
 * Elements 104–118 carry `pred: true`; their Dex entries say some properties are predictions.
 * Gameplay rarity (common / rare / ultra-rare) is a game setting and is labeled that way on every wild find and in
   the Dex. It is not abundance.

@@ -528,4 +528,9 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      after a step, hides while walking and in dialogs, and holds still with Reduce motion. Settings → Controls says so.
      Finished from the Nov 8 sketch (`wip/a-prompt`). Tested in tests/prompt.js.
 140. **Title screen:** the "Choose a backup file" button is centered like the rest of the title.
+141. **Five Dex facts made more exact** after a fourth search-level pass of all 118 (none was false): osmium is the
+     densest element *found in nature* (iridium a close second); bismuth's stair-step rainbow crystals form when
+     melted bismuth cools, and the colors are a thin surface layer; only *invisible* amounts of astatine have been
+     made; yttrium *compounds* made old TV reds; californium is named after the state and the University of
+     California. `docs/SCIENCE.md` (Dex section) records the pass and its limits.
 
