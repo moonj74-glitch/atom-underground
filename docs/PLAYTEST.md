@@ -59,7 +59,7 @@ left exit to the Carbon Gate, then rest at Dad's campfire and travel to the Stat
 
 `docs/SCIENCE.md` marks every claim TB (textbook), SC (search-corroborated) or SIM (a stated simplification). The
 newest sections (the four family trips, the yeast cell, the paramecium, the Captain's skin, the party, friends after the ending) are the ones that most need the
-independent check. The cheek cell's size (roughly 40–60 µm) rests on weak sources.
+independent check. The cheek cell's size now reads "tens of micrometers; sizes vary", with one study's group averages (about 54–77 µm) as the ruler's labeled example (Nov 12).
 
 ## Reporting a problem
 

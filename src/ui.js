@@ -528,7 +528,7 @@ const CELL_SIZES = [
   { need: 'yeastArrive', name: 'Yeast cell', lo: 5, hi: 10, text: '5 to 10 µm across', col: '#d0a650' },
   { need: 'bloodArrive', name: 'Red blood cell', lo: 7, hi: 8, text: '7 to 8 µm across', col: '#d8384e' },
   { need: 'plantArrive', name: 'Leaf cell', lo: 20, hi: 100, text: '20 to 100 µm long', col: '#3aa84a' },
-  { need: 'cheekArrive', name: 'Cheek cell', lo: 40, hi: 60, text: 'about 40 to 60 µm across', col: '#5a7ae0' },
+  { need: 'cheekArrive', name: 'Cheek cell', lo: 54, hi: 77, text: 'tens of µm across; sizes vary (one study’s group averages: about 54 to 77 µm)', col: '#5a7ae0' }, // the bar spans those averages, not every cheek cell
   { need: 'pondArrive', name: 'Paramecium', lo: 200, hi: 300, text: '0.2 to 0.3 mm long', col: '#7ac4b8' },
   { need: 'muscleArrive', name: 'Muscle fiber', lo: 1000, hi: 300000, text: 'millimeters to tens of centimeters long', col: '#b0405a' },
   { need: 'nerveArrive', name: 'Nerve cell', lo: 500000, hi: 1000000, text: 'its axon down the arm: up to about a meter', col: '#7a5ad0' }];

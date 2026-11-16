@@ -508,3 +508,14 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      guard (`cdd4173`) was already covered here by the validated backup rotation in `saveGame`. Tested in
      tests/backup.js (real download and real file selection in fresh browsers).
 
+# November 12 (AUv54: one science correction, a change after the reviewed checkpoint 3629f3b)
+
+138. **Cheek cell size, corrected.** The Shrink Drive screen said "roughly 40 to 60 micrometers across" and the Journal's
+     ruler "about 40 to 60 µm across", from weak web sources. The study the ledger cited (PMC3945626, now read) reports
+     only group mean diameters of selected intermediate cells from 400 healthy women: 65.84, 77.10, 74.57 and 54.45 µm,
+     so it does not support 40–60 µm as a range for every cheek cell. The Shrink Drive screen now says "tens of
+     micrometers across (sizes vary)". The ruler keeps a bar, now spanning about 54 to 77 µm, and its text names it as
+     one study's group averages, so the row still sits in the right place without presenting averages as a universal
+     range. Nothing else changed: no gameplay, rewards, saves or schema. `docs/SCIENCE.md` records the source, scope and
+     limits, plus seven bounded source checks of Luminary and space facts (records only).
+

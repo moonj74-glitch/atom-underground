@@ -285,7 +285,7 @@ no mitochondria; they give up almost everything to carry oxygen" (SC, see the re
 | A blue stain clings to DNA (and RNA), so the nucleus shows up darker | stain console; the stain's line; tiles | | SC (Nov 2): methylene blue stains negatively charged molecules including DNA and RNA, so the nucleus appears darker (lab guides) |
 | The tiny blue dots on a cheek-cell slide are bacteria from the mouth; most are harmless | information console; the bacteria's line | | SC (Nov 2): the small blue dots on such slides are oral bacteria (lab guides). "Most are harmless" is TB |
 | Cheek cells wear away all the time and are replaced | information console | | TB |
-| A cheek cell is roughly 40 to 60 µm across | Shrink Drive screen | | SC (Nov 2), weak: several low-quality pages repeat 40–60 µm (one says 50–70); a peer-reviewed buccal-smear study (PMC3945626) measured it but its table wasn't readable from here. Needs the independent check |
+| A cheek cell is tens of micrometers across, and sizes vary (Shrink Drive screen); the ruler's example bar is about 54 to 77 µm, labeled as one study's group averages | Shrink Drive screen; Journal cell-size ruler | PMC3945626 (https://pmc.ncbi.nlm.nih.gov/articles/PMC3945626/), Materials and Methods and the cell-diameter results, read by Master Nov 12 | SC (Nov 12), replaces "roughly 40 to 60 µm" (Nov 2, weak: low-quality pages; the cited study unread). The study measured selected intermediate exfoliated buccal cells from 400 apparently healthy female subjects; its four group mean diameters were 65.84, 77.10, 74.57 and 54.45 µm. Limits: group means, one study, women only, selected intermediate cells, smear preparation; not a range for every cheek cell and not a population reference interval. "Tens of micrometers" and "sizes vary" are the claims; the 54–77 µm bar is a labeled example. History: the 40–60 µm wording shipped in builds up to 2026-11-11-ea94a54 |
 | Lab stain is for slides, not for drinking | information console | | SC (Nov 2): methylene blue is toxic if swallowed and irritates skin and eyes |
 
 **Campfire talk ct29 (Nov 2):** no science.
@@ -350,7 +350,7 @@ more channel types in reality, and some synapses are electrical (TB); map sizes 
 
 | Claim | Where | Source | Status |
 |---|---|---|---|
-| Sizes of the bacterium, yeast, red blood cell, leaf cell, cheek cell and paramecium | ruler rows | | As in each expedition's rows above |
+| Sizes of the bacterium, yeast, red blood cell, leaf cell, cheek cell and paramecium | ruler rows | | As in each expedition's rows above (the cheek cell's bar is a labeled example from one study's group averages; see its row) |
 | A muscle fiber is millimeters to tens of centimeters long | ruler row | | SC (Nov 2): fibers in long muscles such as the sartorius have been estimated at 20 cm or more (one anatomical study says 35–45 cm); short muscles' fibers are millimeters long |
 | A nerve cell's axon down the arm can be up to about a meter long | ruler row | | TB (matches the model note "a real axon can be a meter long") |
 | About the smallest thing you can see without a microscope is 0.1 mm | ruler note | | SC (Nov 2), loosely: the commonly cited limit is about 0.1 mm under good conditions; it varies with eyesight, contrast and light |
@@ -420,3 +420,28 @@ These are jokes between characters, not lessons, but the facts inside them shoul
   Turing's prosecution) are search-corroborated only. They need a human check against a primary or encyclopedic
   source before release, per CLAUDE.md.
 * Card links point to Wikipedia or nobelprize.org. Consider replacing Wikipedia links with institutional pages.
+
+## Bounded primary-source checks (Nov 12, read by Master; recorded by Claude Code)
+
+Each line records what one named page supports, and no more. This does not verify the whole ledger or the 118 Dex
+facts, and no player-facing text changed because of these checks. Disputed or unsourced items stay omitted (causes
+of death, origin years). No portraits, quotations or blanket identity clearance are added.
+
+* **Marie Maynard Daly**: Columbia (https://blackhistory.news.columbia.edu/people/marie-maynard-daly) supports the 1947
+  chemistry PhD, the first Black American woman to earn one, and her cholesterol research. It does not by itself
+  verify all of the nuclear-protein work.
+* **Percy Julian**: ACS (https://acswebcontent.acs.org/percy_julian/Julian_Invite.pdf) names him the first African
+  American chemist elected to the National Academy of Sciences; the ACS Julian landmark gives the year as 1973.
+* **Ben Barres**: NAS (https://www.nasonline.org/directory-entry/ben-a-barres-d2axkb/) gives election in 2013; Stanford
+  (https://neuroscience.stanford.edu/news/towering-legacy-goodness-ben-barress-fight-diversity-science) confirms he was
+  the first openly transgender member of the NAS.
+* **Alan Turing**: UK Ministry of Justice (https://www.gov.uk/government/news/royal-pardon-for-ww2-code-breaker-dr-alan-turing)
+  confirms the 1952 conviction and the 2013 royal pardon.
+* **Milky Way**: NASA (https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html) supports "about 100,000
+  light-years" for the stellar disk, not a sharp boundary for the whole galaxy including its halo. The game's "about"
+  wording stands; the OPEN note above still applies.
+* **Marie-Anne Paulze Lavoisier**: ACS (https://www.acs.org/education/whatischemistry/landmarks/lavoisier.html) confirms
+  her sketches, notebook entries and translations. It does not support her co-naming elements.
+* **Alice Ball**: University of Hawaiʻi (https://hawaii.edu/offices/bor/distinction.php?person=ball) confirms her
+  injectable chaulmoogra-oil technique and her death at 24. It does not establish the cause, which stays omitted.
+
