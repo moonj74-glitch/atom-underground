@@ -557,4 +557,10 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
        every map at every quest and party stage; tests/quests.js.
      The review found nothing wrong in the nine expeditions themselves (rewards paid once, reloads between activities
      safe, objectives and hints point at the right consoles).
+144. **Small-screen layout fixes** from a layout audit (iPhone SE 320 px, iPhone 13, iPad Mini; normal and Extra large
+     text): the HUD's player name no longer shrinks to nothing on a 320 px phone and the Menu button no longer runs off
+     the screen at Extra large (the HUD buttons and token count stop growing past a set size; tighter spacing below
+     360 px); the Cell sizes ruler's labels no longer overlap at Extra large; on short screens the d-pad buttons are
+     44×40 instead of 44×38; the title's Delete button, the Scientists "Read more" links and the volume sliders are
+     easier to tap; the Dex view switch fits at Extra large. CSS only (src/style.css).
 

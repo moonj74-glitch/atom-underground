@@ -39,9 +39,9 @@ body.reduced .sq.bob,body.reduced .sq.pop{animation:none}
 .badge{color:var(--butter)}
 #hudShields{display:flex;gap:1px;flex:none}
 .shield{width:14px;height:16px;fill:var(--mint);stroke:#fff;stroke-width:1.2}.shield.off{fill:#2a2050;stroke:#5a4a9a}
-.tokc{font:800 .95rem/1 var(--display);color:var(--butter);white-space:nowrap}
+.tokc{font:800 min(.95rem,16px)/1 var(--display);color:var(--butter);white-space:nowrap}
 #saveChip{font-size:.72rem;color:var(--muted);white-space:nowrap}#saveChip.bad{color:var(--bad);font-weight:700}
-.hb{flex:none;min-width:44px;min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font:800 .85rem/1 var(--display);padding:0 10px}
+.hb{flex:none;min-width:44px;min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font:800 min(.85rem,14.5px)/1 var(--display);padding:0 10px}
 #objrow{flex:none;display:flex;gap:8px;align-items:baseline;padding:2px 12px 6px}#objective{flex:1;font-size:.84rem;color:var(--butter);min-height:1.6em}
 #stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px;position:relative;overflow:hidden}
 #world{image-rendering:pixelated;image-rendering:crisp-edges;border-radius:10px;box-shadow:0 0 0 2px #2a1f5e,0 10px 30px rgba(0,0,0,.5);touch-action:none}
@@ -203,7 +203,7 @@ body.reduced .tr-ring{animation:none}
 .tr-note{font-size:.8rem;color:var(--muted);text-align:center;padding:0 20px}
 #toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;z-index:80;background:#000;border:2px solid var(--butter);color:#fff;border-radius:12px;padding:10px 14px;max-width:min(92vw,480px);pointer-events:none;transition:.25s;font-weight:700;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-height:640px){:root{--ctrlH:calc(132px + env(safe-area-inset-bottom))}#pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,38px)}#btnA{width:62px;height:62px}#btnB{width:48px;height:48px}#hud{padding-top:4px}.pick button{min-height:54px;padding:3px 2px}}
+@media (max-height:640px){:root{--ctrlH:calc(138px + env(safe-area-inset-bottom))}#pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,40px)}#btnA{width:62px;height:62px}#btnB{width:48px;height:48px}#hud{padding-top:4px}.pick button{min-height:54px;padding:3px 2px}}
 @media (min-width:900px){#app{border-left:2px solid #1e1450;border-right:2px solid #1e1450}}
 
 .failopts{display:flex;flex-direction:column;gap:4px;margin-top:6px}.seg.mini{grid-template-columns:repeat(3,1fr);margin:0}.seg.mini button{min-height:40px;padding:4px;font-weight:700}#encMsg .tog{min-height:40px}
@@ -367,4 +367,10 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 .goals li.done b{color:var(--mint)}
 .goals,.quests{list-style:none;padding-left:0}
 .plb{flex-direction:column;gap:0;line-height:1.15}.plb .plsub{font:600 .72rem/1.2 var(--body);opacity:.75}
-.sizes{margin:6px 0 4px}.szr{margin:0 0 8px}.szt{position:relative;height:8px;margin-top:3px;border-radius:4px;background:rgba(255,255,255,.08)}.szt i{position:absolute;top:0;bottom:0;border-radius:4px;min-width:5px}.szt::after{content:'';position:absolute;left:33.33%;top:-3px;bottom:-3px;border-left:1px dashed rgba(255,255,255,.45)}.szax{position:relative;height:1.4em;margin:2px 4px 0 0;font-size:.7em;opacity:.75}.szax span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.szax span:first-child{transform:none}.szax span:last-child{transform:translateX(-100%)}
+.sizes{margin:6px 0 4px}.szr{margin:0 0 8px}.szt{position:relative;height:8px;margin-top:3px;border-radius:4px;background:rgba(255,255,255,.08)}.szt i{position:absolute;top:0;bottom:0;border-radius:4px;min-width:5px}.szt::after{content:'';position:absolute;left:33.33%;top:-3px;bottom:-3px;border-left:1px dashed rgba(255,255,255,.45)}.szax{position:relative;height:1.4em;margin:2px 4px 0 0;font-size:min(.7em,11px);opacity:.75}.szax span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.szax span:first-child{transform:none}.szax span:last-child{transform:translateX(-100%)}
+/* small screens and large text (layout audit, Nov 15): the HUD name keeps room on a 320px phone, and small taps grow */
+@media (max-width:359px){#hud{gap:5px;padding-left:8px;padding-right:8px}.hb{padding:0 7px}.shield{width:12px;height:14px}}
+.pl .del{min-height:44px}
+.lum a{display:inline-block;padding:10px 0}
+.sl input[type=range]{min-height:40px}
+.seg.mini button{font-size:min(1em,17px)}
