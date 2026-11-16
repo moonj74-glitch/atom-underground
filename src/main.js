@@ -20,7 +20,7 @@ function toTitle() {
   $('[data-k=new]', t).onclick = newPlayer;
   $('[data-k=code]', t).onclick = () => {
     const box = document.createElement('div'); box.className = 'card';
-    box.innerHTML = `<div class="row"><label class="btn ghost filebtn">Choose a backup file<input class="backup-file" type="file" accept=".txt,text/plain" aria-label="Choose a backup file"></label></div><p class="tiny muted">A backup file holds one player. You’ll see what’s in it first; nothing loads until you choose to.</p><label class="sl block">Or paste a Save Code<textarea class="paste"></textarea></label><div class="row"><button class="btn" data-k="chk">Check code</button></div><div class="preview" aria-live="polite"></div>`;
+    box.innerHTML = `<div class="row c"><label class="btn ghost filebtn">Choose a backup file<input class="backup-file" type="file" accept=".txt,text/plain" aria-label="Choose a backup file"></label></div><p class="tiny muted">A backup file holds one player. You’ll see what’s in it first; nothing loads until you choose to.</p><label class="sl block">Or paste a Save Code<textarea class="paste"></textarea></label><div class="row"><button class="btn" data-k="chk">Check code</button></div><div class="preview" aria-live="polite"></div>`;
     $('[data-k=code]', t).replaceWith(box);
     $('[data-k=chk]', box).onclick = () => importFlow($('.paste', box).value, $('.preview', box), true);
     wireBackupRestore(box, true);
@@ -131,6 +131,6 @@ function exposeTest() {
     saveVerified, activationScope, viewScope, explorerStatus, explorerCandidate, explorerCheck, explorerNeedsProof, EXPLORER, toTitle, startGame, pickPlayer,
     AREAS, POOLS, LAB_RECORDS, STORY_FRIENDS, EVENTS, LUMS, LESSONS, ITEMS, rollWild, wildDef, grant, deriveFlags, travel, areaRows, posReachable, stateError, travelSpots,
     seed: n => { RSEED = n == null ? null : n >>> 0; },
-    MAPS, FRIENDS, TABLE, loadMap, buildEnts, interact, startEncounter, encCommand, identifyResult, bossIdentify, bossCircuit, openBuild, openTester, openCircuit, theaterSuccess, recruit, dlgAdvance, closePanel, openMenu, saveGame, makeSaveCode, readSaveCode, passable, cell, objectives, setMode, say, AR, startDodge, endDodge, openLesson, finishLesson, wishPool, restAtCamp, stepPad, toTitle, pickPlayer, plist };
+    MAPS, FRIENDS, TABLE, facedThing, loadMap, buildEnts, interact, startEncounter, encCommand, identifyResult, bossIdentify, bossCircuit, openBuild, openTester, openCircuit, theaterSuccess, recruit, dlgAdvance, closePanel, openMenu, saveGame, makeSaveCode, readSaveCode, passable, cell, objectives, setMode, say, AR, startDodge, endDodge, openLesson, finishLesson, wishPool, restAtCamp, stepPad, toTitle, pickPlayer, plist };
 }
 boot();

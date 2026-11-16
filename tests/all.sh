@@ -29,6 +29,7 @@ else
   run "paramecium expedition" node tests/pond.js
   run "skin expedition" node tests/skin.js
   run "tap to walk" node tests/tap.js
+  run "the A bubble" node tests/prompt.js
   run "monkey: random play on every map" node tests/monkey.js
   run regress node tests/regress.js
   run inputs node tests/inputs.js

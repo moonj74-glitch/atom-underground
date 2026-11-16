@@ -77,7 +77,7 @@ function updateWorld(dt) {
     if (P.prog >= 1) {
       P.prog = 1; P.moving = false;
       P.trail.unshift({ x: P.x, y: P.y }); if (P.trail.length > 4) P.trail.pop();
-      P.x = P.tx; P.y = P.ty; S.pos.x = P.x; S.pos.y = P.y; S.pos.dir = P.dir;
+      P.x = P.tx; P.y = P.ty; S.pos.x = P.x; S.pos.y = P.y; S.pos.dir = P.dir; P.stillAt = performance.now();
       FOL.forEach((fo, i) => { const t = P.trail[i]; if (t) { fo.x = t.x; fo.y = t.y; } });
       onStep(P.x, P.y);
     }
@@ -160,6 +160,26 @@ function wireTapWalk() {
     tapTile(Math.floor((lx + CAM.x - CAM.ox) / TS), Math.floor((ly + CAM.y - CAM.oy) / TS));
   });
   DC.addEventListener('pointercancel', () => { down = null; });
+}
+/* the "A" prompt: when the Captain stands facing someone or something worth pressing A for (a friend, a sign, a
+   console, a campfire, a bench, a chest, the wish pool, a special door), a small A bubble shows above it. Ordinary
+   walls and scenery have a line too but get no bubble, so the bubble means "something happens here". */
+const PROMPT_TILES = new Set('cbxk%TGKBo'.split(''));
+function facedThing() {
+  if (MODE !== 'world' || P.moving || AUTO.path) return null;
+  const [dx, dy] = DIRS[P.dir], x = P.x + dx, y = P.y + dy, e = entAt(x, y), key = x + ',' + y, A = AREAS[S.pos.map];
+  if (e && e.talk && !e.hidden) return { x, y, h: e.spr === 'person' ? 22 : 16 };
+  if ((SIGNS[S.pos.map] || {})[key] || (A && A.use && A.use[key]) || PROMPT_TILES.has(cell(x, y))) return { x, y, h: 12 };
+  return null;
+}
+function drawFacePrompt(c, t, cx, cy, ox, oy) {
+  const f = facedThing(); if (!f || performance.now() - (P.stillAt || 0) < 250) return;
+  // above the thing, or beside it when the Captain stands above it (facing down), so it never covers the Captain
+  const side = P.dir === 'down', bob = S.set.reduced ? 0 : Math.round(Math.sin(t / 260) * 1);
+  const x = f.x * TS - cx + ox + (side ? 13 : 4), y = f.y * TS - cy + oy + (side ? 2 : 6 - f.h) + bob;
+  c.fillStyle = 'rgba(11,8,32,.75)'; c.fillRect(x, y + 1, 9, 7); c.fillRect(x + 1, y, 7, 9);
+  c.fillStyle = '#78f0c6'; c.fillRect(x + 1, y + 1, 7, 7); c.fillRect(x + 3, y + 8, 3, 1);
+  c.fillStyle = '#0b0820'; c.fillRect(x + 3, y + 2, 3, 1); c.fillRect(x + 2, y + 3, 1, 4); c.fillRect(x + 6, y + 3, 1, 4); c.fillRect(x + 3, y + 4, 3, 1); // an "A"
 }
 /* where a tap is heading: a soft ring on the goal tile (a brief cross where it can't go); still with Reduce motion */
 function drawAutoMark(c, t, cx, cy, ox, oy) {
@@ -249,6 +269,7 @@ function render(t) {
   actors.push({ y: P.fy, draw: () => drawPlayer(t) });
   drawAutoMark(lctx, t, cx, cy, ox, oy);
   actors.sort((a, b) => a.y - b.y).forEach(a => a.draw());
+  drawFacePrompt(lctx, t, cx, cy, ox, oy);
   fxParty(lctx, t, cx, cy, ox, oy); // bunting, lanterns and confetti after the ending (party.js)
   fxEmote(lctx, t, cx, cy, ox, oy);
   fxIdle(lctx, t, cx, cy, ox, oy);

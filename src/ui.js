@@ -649,7 +649,8 @@ function tabSettings(tb) {
     <p class="tiny muted">Difficulty only changes the dodging. The science and your rewards stay the same.</p></fieldset>
    <fieldset><legend>Controls</legend><label class="tog"><input type="checkbox" data-s="lefty" ${st.lefty ? 'checked' : ''}> Left-handed (buttons on the left)</label>
     <p class="tiny muted">Touch: tap the map to walk there; tap someone or something to walk up to it and press A. The pad and buttons work too.</p>
-    <p class="tiny muted">Keyboard: arrows or WASD to move, Z / Space / Enter for A, X / Esc for B, M for menu. A mouse click walks like a tap.</p></fieldset>`;
+    <p class="tiny muted">Keyboard: arrows or WASD to move, Z / Space / Enter for A, X / Esc for B, M for menu. A mouse click walks like a tap.</p>
+    <p class="tiny muted">A small green <b>A</b> bubble shows over someone or something you’re facing that you can talk to or use.</p></fieldset>`;
   // speaking inside the tap that turns read-aloud on is what lets iPhone voice later lines automatically
   $$('[data-s]', tb).forEach(i => i.onchange = () => { st[i.dataset.s] = i.checked; applySettings(); saveGame(); if (i.dataset.s === 'narr' && i.checked) speakText('Read aloud is on.', true); });
   $$('[data-r]', tb).forEach(i => i.oninput = () => { st[i.dataset.r] = +i.value; applySettings(); });

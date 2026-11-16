@@ -519,3 +519,13 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      range. Nothing else changed: no gameplay, rewards, saves or schema. `docs/SCIENCE.md` records the source, scope and
      limits, plus seven bounded source checks of Luminary and space facts (records only).
 
+# November 15 (polish after the cheek-size correction, branch local/au-polish-nov15)
+
+139. **The "A" bubble.** When the Captain stands facing someone or something that does something on A (a friend, a
+     sign, a console, a campfire, a bench, a chest, the wish pool, a special door), a small green A bubble shows over
+     it; plain walls and scenery that only have a line get none, so the bubble means "something happens here". It
+     sits beside the thing when the Captain stands above it, so it never covers the Captain, waits a quarter second
+     after a step, hides while walking and in dialogs, and holds still with Reduce motion. Settings → Controls says so.
+     Finished from the Nov 8 sketch (`wip/a-prompt`). Tested in tests/prompt.js.
+140. **Title screen:** the "Choose a backup file" button is centered like the rest of the title.
+
