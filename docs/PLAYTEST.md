@@ -20,6 +20,8 @@ real player can tell us. Allow two or three short sessions rather than one long 
 | Read aloud | Settings → Read text aloud | Dialogue is spoken; a new line stops the old one |
 | Touch | D-pad, A and B; drag in a dodge round | No missed taps, no page scrolling or zooming |
 | Tap to walk | Tap a spot on the map; tap a friend or a sign | The Captain walks there (round walls) or walks up and talks; a stray tap while scrolling does not walk |
+| The A bubble | Stand facing a friend, a sign or a console | A small green A shows over it; none over plain walls; it hides while walking |
+| Backup file in the home-screen app | Menu → Save → Download save backup, playing from the home-screen icon | Note whether iOS offers to save the file (it may open a preview instead); then try the same in Safari |
 | Left-handed | Settings → Left-handed | Buttons swap sides |
 | Larger text | Settings → Text size → Extra large | Panels still fit; every button reachable |
 | Saving | Close the app in the middle of a puzzle, reopen | Back at the last save (the game saves after big moments and at every campfire rest); finished missions and rewards are never lost |
@@ -33,6 +35,7 @@ real player can tell us. Allow two or three short sessions rather than one long 
 * What does she read, and what does she tap through? Is any text too long?
 * Which fights feel too hard or too easy? (Settings → Challenge / Chill, and No-damage mode, exist for this.)
 * What does she laugh at, and what does she ask about?
+* Does she notice and use the green A bubble, or tap past it?
 * Menu → Playtest has a place for her notes ("I want more of…") and a Copy notes button.
 
 ## The newest content, without replaying the campaign
