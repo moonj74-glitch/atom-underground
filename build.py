@@ -19,7 +19,7 @@ BUILD_ID=os.environ.get('AU_BUILD_ID') or (datetime.date.today().isoformat()+'-'
 js="const BUILD_ID = '%s';\n" % BUILD_ID + '\n'.join(r(f) for f in FILES)
 html=r('shell.html').replace('/*CSS*/',r('style.css')).replace('/*JS*/',js.replace('</script','<\\/script'))
 out=os.path.join(d,'atom-underground-site'); os.makedirs(out,exist_ok=True)
-open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(html)
+open(os.path.join(out,'index.html'),'w',encoding='utf-8',newline='\n').write(html)  # LF on Windows too, so builds match byte for byte
 import shutil
 for f in sorted(os.listdir(os.path.join(src,'static'))): shutil.copy2(os.path.join(src,'static',f), os.path.join(out,f))
 print('built',len(html),'bytes, build',BUILD_ID)

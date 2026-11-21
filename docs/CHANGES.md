@@ -564,3 +564,6 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      44×40 instead of 44×38; the title's Delete button, the Scientists "Read more" links and the volume sliders are
      easier to tap; the Dex view switch fits at Extra large. CSS only (src/style.css).
 
+145. **Windows builds match byte for byte.** `build.py` now writes `index.html` with LF line endings on every system;
+     on Windows, Python had been writing CRLF, so `AU_BUILD_ID=<id> py build.py` gave a different hash. The game itself is
+     unchanged: on Windows, `AU_BUILD_ID=2026-11-16-ab9fae3` now gives e4a8af50…964ab, the tested build.
