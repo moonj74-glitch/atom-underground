@@ -9,6 +9,7 @@ if [ -n "$AU_SUITES" ]; then
   for f in $AU_SUITES; do run "$f" node "$f"; done
 else
   run "build refuses missing modules; failures propagate" sh tests/runner.sh
+  run "unit (Node, no browser)" node tests/unit.js
   run areas node tests/areas.js
   run "saves and handlers" node tests/saves.js
   run "explorer reward" node tests/explorer.js

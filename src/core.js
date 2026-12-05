@@ -156,9 +156,14 @@ function makeSaveCode() {
   const json = JSON.stringify(S);
   return 'AU1-' + checksum(json) + '-' + btoa(unescape(encodeURIComponent(json)));
 }
+const MAX_SAVE_CODE_LENGTH = 400000, MAX_RAW_SAVE_CODE_LENGTH = 500000;
 function readSaveCode(code) {
-  code = (code || '').trim().replace(/\s+/g, '');
-  if (code.length > 400000) return { err: 'That code is too long to be an Atom Underground Save Code.' };
+  // Bound the raw input before trimming or copying it (ordinary line-wrapped codes still fit), and never coerce a
+  // non-string. Carried over from the Oct 26 security fix on main (#4).
+  if (typeof code !== 'string') return { err: 'That doesn’t look like a Save Code from Atom Underground or Squish Cosmos.' };
+  if (code.length > MAX_RAW_SAVE_CODE_LENGTH) return { err: 'That code is too long to be an Atom Underground Save Code.' };
+  code = code.trim().replace(/\s+/g, '');
+  if (code.length > MAX_SAVE_CODE_LENGTH) return { err: 'That code is too long to be an Atom Underground Save Code.' };
   const m = /^AU1-([0-9a-z]+)-([A-Za-z0-9+/=]+)$/.exec(code);
   if (m) {
     let json;

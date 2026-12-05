@@ -20,7 +20,7 @@ function toTitle() {
   $('[data-k=new]', t).onclick = newPlayer;
   $('[data-k=code]', t).onclick = () => {
     const box = document.createElement('div'); box.className = 'card';
-    box.innerHTML = `<div class="row c"><label class="btn ghost filebtn">Choose a backup file<input class="backup-file" type="file" accept=".txt,text/plain" aria-label="Choose a backup file"></label></div><p class="tiny muted">A backup file holds one player. You’ll see what’s in it first; nothing loads until you choose to.</p><label class="sl block">Or paste a Save Code<textarea class="paste"></textarea></label><div class="row"><button class="btn" data-k="chk">Check code</button></div><div class="preview" aria-live="polite"></div>`;
+    box.innerHTML = `<div class="row c"><label class="btn ghost filebtn">Choose a backup file<input class="backup-file" type="file" accept=".txt,text/plain" aria-label="Choose a backup file"></label></div><p class="tiny muted">A backup file holds one player. You’ll see what’s in it first; nothing loads until you choose to.</p><label class="sl block">Or paste a Save Code<textarea class="paste" maxlength="${MAX_RAW_SAVE_CODE_LENGTH}"></textarea></label><div class="row"><button class="btn" data-k="chk">Check code</button></div><div class="preview" aria-live="polite"></div>`;
     $('[data-k=code]', t).replaceWith(box);
     $('[data-k=chk]', box).onclick = () => importFlow($('.paste', box).value, $('.preview', box), true);
     wireBackupRestore(box, true);

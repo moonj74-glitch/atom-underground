@@ -567,3 +567,37 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 145. **Windows builds match byte for byte.** `build.py` now writes `index.html` with LF line endings on every system;
      on Windows, Python had been writing CRLF, so `AU_BUILD_ID=<id> py build.py` gave a different hash. The game itself is
      unchanged: on Windows, `AU_BUILD_ID=2026-11-16-ab9fae3` now gives e4a8af50…964ab, the tested build.
+
+# December 5 (branch claude/atom-underground-dec5, a cloud session; nothing merged, deployed or published)
+
+146. **The Oct 25–27 security fixes from `main` are carried into the current line.** GitHub `main` holds four fixes from
+     the private security review (GPT/Codex, PRs #1, #3, #4) that the local line (`local/au-polish-nov15`) never got,
+     because that line came from the PC copy. Ported by hand, none of `main`'s files copied over newer work:
+     * **No request to any other server.** The page no longer loads Google Fonts (#1). To keep the game's look, the
+       same three typefaces (Baloo 2, Atkinson Hyperlegible, Space Mono; SIL Open Font License, licenses in
+       `src/fonts/`) are now inside `index.html` (Latin letters; anything else falls back to the system font, as
+       before). They also work offline from the first visit; `sw.js` no longer has a Google Fonts branch.
+       The page sends no referrer.
+     * **Security headers** (#3): `src/static/_headers` (copied into the deploy folder) asks Netlify to forbid
+       framing, MIME sniffing, the referrer, and camera, microphone and location access. It limits nothing the game
+       itself uses.
+     * **Save Code input is bounded before it is trimmed or copied** (#4): over 500,000 characters is refused at
+       once, then over 400,000 after removing spaces, as before; a non-text value is refused instead of throwing.
+       The paste boxes have the same limit.
+     * **The build id is written as a JSON string** (#4), so no id can break the page.
+     `main`'s fifth change, "keep the last good save in the backup slot" (`claude/vg-au-backup-guard`), was already
+     in this line in a stronger form (a save that fails the check is refused outright). Nothing about saves, rewards
+     or gameplay changed.
+147. **The launch promo is written** (CLAUDE.md "Open items": a promo page like Squish Cosmos's). `node tools/promo.js`
+     writes `promo/bandzoogle-promo-snippet.html` (for jasonmoon.org: Bandzoogle → Add feature → HTML code) and
+     `promo/atom-underground-promo.html` (the same block as a page). All the art is drawn by the game's own drawing
+     code, and the numbers (118 elements, 3 worlds, 9 expeditions, 17 scientist cards, 33 campfire talks) are read
+     from the game's data. No script, no outside fonts or images, every style prefixed `.aug-`, Reduce motion honored,
+     no mention of Penny. It is **not** in the deploy folder: where it goes and when (launch waits on the playtest and
+     the science review) is Jason's call. The credit line says only "Made by Jason Moon."; Squish Cosmos's has a
+     dedication, and choosing one here is his.
+148. **`tests/unit.js`**: 58 checks in plain Node, with no browser: real game functions loaded through
+     `tests/vm-lib.js` (adapted from `main`'s `tests/backup-unit.js`), every kept save fixture, the backup-file round
+     trip, the built page, the headers, the reproducible build, the promo and the ChatGPT link. Added to `tests/all.sh`.
+149. **The repo names its ChatGPT partner.** `AGENTS.md` (new) and `CLAUDE.md` name the conversation
+     "Atom Underground - Work" in the ChatGPT Video Games project; `GPT-CLAUDE-LOG.md` is the shared log.
