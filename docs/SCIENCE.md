@@ -2,7 +2,8 @@
 
 This ledger links each lesson, puzzle, Dex entry and Luminary card to a source, says how far that claim was checked,
 and names the simplification the game makes. **This is not a statement that the game has been fact-checked.**
-Nothing here has been independently reviewed yet. ChatGPT's review of the returned source is the first outside check.
+On **Dec 8, 2026** a second pass opened the source pages themselves; see "Dec 8 source-opened review" at the end and
+`docs/SCIENCE-REVIEW-2026-12-08.md`. That is still Claude's review, not an independent expert's.
 
 ## How the claims were checked (October 2026 build)
 
@@ -74,7 +75,7 @@ Chemistry periodic table (one page per element, linked from every Dex entry); **
 | A mixture's parts keep their properties: skim oil, magnet for iron, filter sand, evaporate for dissolved salt | Muck Monster | ACS-MS (ch. 5); OS-C ch. 1 | TB |
 | A filter can't catch dissolved salt (ions spread among water molecules) | Muck Monster SCAN; lesson review | OS-C ch. 11 | TB |
 | Physical vs chemical change; boiling bubbles are water vapor | Change Checker | ACS-MS (ch. 6) | TB |
-| 2 H₂ + O₂ → 2 H₂O; CH₄ + 2 O₂ → CO₂ + 2 H₂O; 2 CO + O₂ → 2 CO₂; CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂ | Reactor Log; Catalyst Lab; scrubber BUILD | OS-C ch. 4 | Checked by the balancer's own atom counts (tests/act2.js) |
+| 2 H₂ + O₂ → 2 H₂O; CH₄ + 2 O₂ → CO₂ + 2 H₂O; 2 CO + O₂ → 2 CO₂; CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂ | Reactor Log; Catalyst Lab; neutralizer tune-up BUILD (was "scrubber" until Dec 8) | OS-C ch. 4 | Checked by the balancer's own atom counts (tests/act2.js) |
 | Lavoisier: mass conserved; named oxygen and hydrogen; Marie-Anne recorded and illustrated experiments | Lavoisiers card | — | SC. **OPEN:** claims that Marie-Anne co-named elements are overstated in some sources; the card does not make them. |
 | Breaking bonds takes energy; forming releases it; net heat from burning methane | Energy Ledger | OS-C ch. 7 | TB |
 | A catalyst speeds a reaction and is not used up; platinum in catalytic converters | Catalyst Lab; Pt Dex | OS-C ch. 12 | SC |
@@ -345,7 +346,7 @@ more channel types in reality, and some synapses are electrical (TB); map sizes 
 | New skin cells are made when cells in the bottom layer divide; they're pushed up, fill with keratin and flatten, lose their nucleus and die, and the flat dead cells on top flake off | order console; tiles; Cell Atlas | | SC (Nov 2): keratinocytes move from the basal layer to the stratum corneum, making keratin and losing nuclei and organelles; corneocytes are shed (IJMS 2024 review; University of Zagreb review) |
 | The outer layer renews every few weeks | information console; order success line | | SC (Nov 2): reviews give about 14 days from the bottom to the top layer, popular sources 28–40 days to shed; "a few weeks" covers both |
 | The top layer of flat dead cells, with fats sealing the gaps between them, is tough and waterproof | information console; tiles; the dead cell's line | | TB (the fats between the cells do most of the waterproofing; wording fixed after an independent review) |
-| We shed tens of thousands of skin cells every minute | information console; Dad's arrival line | | SC (Nov 2): KidsHealth 30,000–40,000 a minute; UCSD about 50,000 (via Africa Check) |
+| We shed huge numbers of skin cells every minute (estimates run from tens of thousands to millions; Dad: "thousands") | information console; Dad's arrival line | | SC (Nov 2): KidsHealth 30,000–40,000 a minute; UCSD about 50,000 (via Africa Check) |
 | Melanocytes in the bottom layer make melanin and hand it to the skin cells around them | information console; melanocyte tile | | TB |
 | Melanin gathers in a cap over the nucleus and soaks up much of the sun's ultraviolet light before it reaches the DNA; it can't stop all of it | the umbrella console; the granule's line | | TB (supranuclear melanin caps); "can't stop all of it" is TB |
 | Keratin gets some of its toughness from bonds between sulfur atoms; hair and nails have more of them | Sulfur's line | | TB (disulfide bonds; hard keratins in hair and nails are richer in cysteine) |
@@ -359,7 +360,7 @@ more channel types in reality, and some synapses are electrical (TB); map sizes 
 |---|---|---|---|
 | Sizes of the bacterium, yeast, red blood cell, leaf cell, cheek cell and paramecium | ruler rows | | As in each expedition's rows above (the cheek cell's bar is a labeled example from one study's group averages; see its row) |
 | A muscle fiber is millimeters to tens of centimeters long | ruler row | | SC (Nov 2): fibers in long muscles such as the sartorius have been estimated at 20 cm or more (one anatomical study says 35–45 cm); short muscles' fibers are millimeters long |
-| A nerve cell's axon down the arm can be up to about a meter long | ruler row | | TB (matches the model note "a real axon can be a meter long") |
+| Long axons can be up to about a meter (spine to toe) (was "down the arm" until Dec 8) | ruler row | | TB (matches the model note "a real axon can be a meter long") |
 | About the smallest thing you can see without a microscope is 0.1 mm | ruler note | | SC (Nov 2), loosely: the commonly cited limit is about 0.1 mm under good conditions; it varies with eyesight, contrast and light |
 
 ## Campfire talk ct33, "Nine beacons" (Nov 6)
@@ -452,3 +453,10 @@ of death, origin years). No portraits, quotations or blanket identity clearance 
 * **Alice Ball**: University of Hawaiʻi (https://hawaii.edu/offices/bor/distinction.php?person=ball) confirms her
   injectable chaulmoogra-oil technique and her death at 24. It does not establish the cause, which stays omitted.
 
+## Dec 8 source-opened review
+
+The four review files in `docs/science-review-2026-12-08/` cover every Dex fact (118), the Luminary cards, the model
+notes and lessons, Phase Zero, Acts I–III, the nine expeditions, the finale, the Cell Atlas and the ruler. Each OK
+line names the page that was actually opened (WebFetch). This upgrades many SC rows above to "source opened"; the
+review files, not this table, hold the per-claim URLs. Corrections made from it are listed in
+`docs/SCIENCE-REVIEW-2026-12-08.md` and `docs/CHANGES.md` 150. Questions it could not settle are listed there too.

@@ -76,7 +76,7 @@ function muckWin() {
   grant({ flags: { muckDone: true }, tokens: first ? 10 : 0, once: 'muckReward' }, () => endEncounter(() => say([
     ['res', '…blub. I feel so much clearer.'],
     ['mom', 'That was a mixture: the parts were never chemically joined, so each kept its own properties. That’s why you could pull them apart one by one.'],
-    ['mom', 'And notice the filter couldn’t catch the salt. When salt dissolves, its ions spread out among the water molecules. A filter only stops things bigger than its holes.']], () => { buildEnts(); updateObjective(); afterMarshStep(); })));
+    ['mom', 'And notice the filter couldn’t catch the salt. When salt dissolves, its ions spread out among the water molecules. A filter catches bits of solid, not things dissolved in the water.']], () => { buildEnts(); updateObjective(); afterMarshStep(); })));
 }
 function changeChecker() {
   if (S.flags.changeDone) return say([['sign', 'THE CHANGE CHECKER. Every card is in the right column. Someone added a sticker: “Still water!” next to boiling.']]);
@@ -92,7 +92,7 @@ function changeChecker() {
         { id: 'c', label: 'Water boiling (bubbles!)', bin: 'phys' }, { id: 'd', label: 'Sand settling to the bottom', bin: 'phys' },
         { id: 'e', label: 'Iron rusting', bin: 'chem' }, { id: 'f', label: 'Wood burning', bin: 'chem' },
         { id: 'g', label: 'Baking soda and vinegar fizzing', bin: 'chem' }, { id: 'h', label: 'An egg cooking', bin: 'chem' }],
-      hints: ['Ask: is there a new substance afterward?', 'Melting, boiling and dissolving change the state or mix things, but it’s the same substance. Rusting, burning, fizzing and cooking make new ones.', 'Physical: ice melting, salt dissolving, water boiling, sand settling. Chemical: rusting, burning, baking soda + vinegar, cooking an egg.'],
+      hints: ['Ask: is there a new substance afterward?', 'Melting, boiling and dissolving change the state or mix things, but it’s the same substance. Rusting, burning, baking soda fizzing in vinegar and cooking make new ones.', 'Physical: ice melting, salt dissolving, water boiling, sand settling. Chemical: rusting, burning, baking soda + vinegar, cooking an egg.'],
       explain: it => it.bin === 'phys' ? `“${it.label}” keeps the same substance, so it’s physical.` : `“${it.label}” makes new substances, so it’s chemical.`,
       success: 'Every change in its place!',
       onDone: () => { const first = learn('changes'); grant({ flags: { changeDone: true }, tokens: first ? 5 : 0, once: 'changeReward' }, afterMarshStep); },
@@ -124,14 +124,14 @@ defArea('marsh', {
   onArrive: () => say([['sign', 'The drain pipe empties into a brown, bubbling marsh.'], ['dad', 'Whew. That smell. Definitely Smog.'], ['mom', 'This is the Reaction Wastes, Captain. Smog’s pollution flows through here. Let’s follow it back to its source.'], ['bro', 'Campfire’s up. My separation kit is in your pack.']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.muckDone) o.push('Separate the Muck Monster (by the outfall).'); if (!f.changeDone) o.push('Fix the Change Checker board.'); if (f.marshDone) o.push('Take the east path to the Rearrangement Works.'); return o; },
   hints: f => !f.muckDone ? ['A gloopy monster sits by the outfall pipe.', 'Talk to it, SCAN it, then use KIT tools that match each part’s properties.', 'Skimmer for oil, Magnet for iron, Sand filter for sand, then Evaporator for the dissolved salt.']
-    : !f.changeDone ? ['The Change Checker is a console in the middle of the marsh.', 'Sort each change by asking whether a new substance forms.', 'Physical: melting, dissolving, boiling, settling. Chemical: rusting, burning, fizzing, cooking.']
+    : !f.changeDone ? ['The Change Checker is a console in the middle of the marsh.', 'Sort each change by asking whether a new substance forms.', 'Physical: melting, dissolving, boiling, settling. Chemical: rusting, burning, baking soda + vinegar, cooking.']
       : ['The east path is open.', 'Head to the right edge of the marsh.', 'Walk out through the opening at the bottom right.'],
 });
 
 /* ===================== REARRANGEMENT WORKS ===================== */
 function reactorLog() {
   if (S.flags.balanceDone) return say([['sign', 'THE REACTOR LOG. Every equation balances now. Atoms in = atoms out.']]);
-  say([['sign', 'SMOG’S REACTOR LOG: “2 H₂ + O₂ → H₂O. Two water molecules’ worth of atoms just… vanished. Efficient!”'], ['mom', 'Atoms don’t vanish. In a reaction, they rearrange. Let’s fix his log.']], () => missionIntro({
+  say([['sign', 'SMOG’S REACTOR LOG: “2 H₂ + O₂ → H₂O. One water molecule’s worth of atoms just… vanished. Efficient!”'], ['mom', 'Atoms don’t vanish. In a reaction, they rearrange. Let’s fix his log.']], () => missionIntro({
     eyebrow: 'Rearrangement Works', title: 'Balance the reactions',
     intro: '<p>In a chemical reaction, atoms are rearranged into new substances. None are created or destroyed, so every atom on the left must show up on the right.</p><p>To balance an equation, change <b>how many</b> of each molecule there are (the big numbers in front). Never change a formula’s small numbers: that would make a different substance.</p>',
     demo: ['<p>H₂ + O₂ → H₂O has 2 oxygen atoms on the left but only 1 on the right.</p><p>Make it 2 H₂O: now 2 oxygens on each side… but 4 hydrogens on the right and only 2 on the left.</p><p>Make it 2 H₂: 2 H₂ + O₂ → 2 H₂O. Four H and two O on each side. All six atoms are still there!</p>'],
@@ -167,7 +167,7 @@ function catalystLab() {
   say([['res:ON STRIKE', 'The catalytic converter test is stuck. Smog says the platinum “gets used up,” so he keeps throwing it away!'], ['mom', 'A catalyst speeds up a reaction and comes out unchanged. Let’s prove it.']], () => missionIntro({
     eyebrow: 'Catalyst Lab', title: 'The catalyst test',
     intro: '<p>A <b>catalyst</b> helps a reaction happen faster, often at a lower temperature, by giving it an easier path. The catalyst isn’t used up: it’s still there at the end.</p><p>Cars’ catalytic converters use metals like platinum to turn poisonous carbon monoxide (CO) into carbon dioxide (CO₂).</p>',
-    demo: ['<p>Without a catalyst, carbon monoxide and oxygen react only very slowly in cool exhaust.</p><p>On a platinum surface, the reaction goes much faster. Afterward, the platinum is still there, ready for the next molecules.</p>'],
+    demo: ['<p>Without a catalyst, carbon monoxide and oxygen react only very slowly at exhaust temperatures.</p><p>On a platinum surface, the reaction goes much faster. Afterward, the platinum is still there, ready for the next molecules.</p>'],
     run: () => balancer({ eyebrow: 'Catalyst Lab', title: 'Balance the converter reaction', left: ['CO', 'O2'], right: ['CO2'], prompt: 'Platinum helps this reaction along. Balance it first.',
       hints: ['Count the oxygens on each side.', 'Two CO₂ molecules use 4 oxygens: 2 from the CO and 2 from O₂.', '2 CO + O₂ → 2 CO₂.'], success: 'Balanced: 2 CO + O₂ → 2 CO₂.',
       onDone: () => choicePanel({ eyebrow: 'Catalyst Lab', title: 'After the reaction', prompt: '<p>The converter ran all day on 1 gram of platinum. How much platinum is left at the end?</p>',
@@ -247,7 +247,7 @@ function phDoser(o) {
 function neutralizer() {
   if (S.flags.neutralDone) return say([['sign', 'THE NEUTRALIZER. The runoff reads pH 7.0, and a sign says “NEUTRAL ≠ DRINKABLE. KEEP TESTING.”']]);
   if (!S.flags.indicatorDone) return say([['sign', 'THE NEUTRALIZER. A tank of Smog’s acidic runoff.'], ['mom', 'Test the samples at the testing station first, so we know what we’re dealing with.']]);
-  say([['Ca', 'Need to calm down some acid? That’s my specialty. Well, calcium carbonate’s specialty. Limestone!'], ['mom', 'Farmers and lake managers add limestone to acidic water. It reacts with the acid and raises the pH.']], () => grant({ items: ['limestone'] }, () => phDoser({
+  say([['Ca', 'Need to calm down some acid? That’s my specialty. Well, calcium carbonate’s specialty. Limestone!'], ['mom', 'Farmers add limestone to acidic soil, and lake managers add it to acidic lakes. It reacts with the acid and raises the pH.']], () => grant({ items: ['limestone'] }, () => phDoser({
     hints: ['Each scoop raises the pH a little.', 'Keep adding scoops until the reading is between 6.5 and 7.5.', 'Four scoops brings it from 3.0 to 7.0. Then press Done.'],
     onDone: () => choicePanel({ eyebrow: 'Acid Springs', title: 'Neutral now. Is it safe to drink?', prompt: '<p>The runoff now reads pH 7.0. Smog’s note says: “Neutral = clean. Drink up!” Is he right?</p>',
       choices: [{ label: 'Yes: pH 7 means it’s clean', why: 'pH only measures how acidic or basic it is. Dissolved metals, salts or germs can still be in neutral water.' },
@@ -280,7 +280,7 @@ defArea('springs', {
     add({ id: 'nurse', x: 24, y: 10, spr: 'blob', pal: blobPal('#ff9a9a', '#ffe0e0'), talk: fieldClinic });
     add(wildSpot('springs', 16, 3)); add(wildSpot('springs', 14, 14));
   },
-  onArrive: () => say([['sign', 'Steam curls up from yellow-green pools. The air smells sour.'], ['mom', 'Acid Springs. Smog’s acidic runoff collects here, and so does the rain from his stacks.'], ['S', 'Sulfur dioxide from his stacks dissolves in rain and makes it acidic. I’m not proud of my compounds right now.']], () => updateObjective()),
+  onArrive: () => say([['sign', 'Steam curls up from yellow-green pools. The air smells sour.'], ['mom', 'Acid Springs. Smog’s acidic runoff collects here, and so does the rain from his stacks.'], ['S', 'Sulfur dioxide from his stacks reacts with water and oxygen in the air and makes the rain acidic. I’m not proud of my compounds right now.']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.indicatorDone) o.push('Test the samples at the testing station.'); else if (!f.neutralDone) o.push('Neutralize the runoff with Calcium (south).'); if (f.springsDone) o.push('Take the east path to Smog’s Refinery.'); return o; },
   hints: f => !f.indicatorDone ? ['The testing station is near the top middle of the springs.', 'Sort samples by their pH: below 7, 7, above 7.', 'Lemon, runoff and rain are acidic; pure water is neutral; baking soda and soapy water are basic.']
     : !f.neutralDone ? ['Calcium is by the rocks in the south, near the Neutralizer console.', 'Add limestone a scoop at a time until the pH is close to 7. Then think about what pH 7 really means.', 'Four scoops reaches pH 7.0. Neutral doesn’t mean safe to drink.']
@@ -370,10 +370,10 @@ function smogCommand(c) {
       if (k === 'scrubber') return encResult(s.problem === 'pm' ? 'A scrubber is built to catch sulfur dioxide gas. Soot needs a particle filter.' : 'The scrubber cleans stack gas, not wastewater.', 'dodge');
       encResult('That treatment is for wastewater, not stack gases.', 'dodge');
     } })), `Pick a treatment for ${s.what} (${SMOG_PROB[s.problem]}).`) })));
-    if (c === 'act') return encSub([{ label: 'Accept the Universal Mega-Filter', fn: () => { SFX.no(); say([['smog', 'One filter for EVERYTHING! Bargain!']], () => encResult('A filter only catches particles bigger than its holes. Gases and dissolved metals go straight through. Each stream needs its own treatment.', 'dodge')); } }]);
-    if (c === 'build') return balancer({ eyebrow: 'Scrubber tune-up (optional)', title: 'How limestone neutralizes acid', left: ['CaCO3', 'HCl'], right: ['CaCl2', 'H2O', 'CO2'], prompt: 'Limestone (calcium carbonate) reacting with an acid. Balance it to tune the scrubber’s dosing.',
-      hints: ['Count chlorine atoms on each side.', 'CaCl₂ has 2 chlorines, so you need 2 HCl.', 'CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂.'], success: 'Balanced! The scrubber’s dosing is tuned. (A bonus repair: this one is optional.)',
-      onDone: () => { setMode('enc'); D.tuned = true; encResult('Scrubber dosing tuned. Now give each stream its treatment with KIT.', null); } });
+    if (c === 'act') return encSub([{ label: 'Accept the Universal Mega-Filter', fn: () => { SFX.no(); say([['smog', 'One filter for EVERYTHING! Bargain!']], () => encResult('A particle filter catches solid and liquid bits. Gases and dissolved metals go straight through. Each stream needs its own treatment.', 'dodge')); } }]);
+    if (c === 'build') return balancer({ eyebrow: 'Neutralizer tune-up (optional)', title: 'How limestone neutralizes acid', left: ['CaCO3', 'HCl'], right: ['CaCl2', 'H2O', 'CO2'], prompt: 'Limestone (calcium carbonate) reacting with an acid, like the acid in Pipe C. Balance it to tune the neutralizer’s dosing.',
+      hints: ['Count chlorine atoms on each side.', 'CaCl₂ has 2 chlorines, so you need 2 HCl.', 'CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂.'], success: 'Balanced! The neutralizer’s dosing is tuned. (A bonus repair: this one is optional.)',
+      onDone: () => { setMode('enc'); D.tuned = true; encResult('Neutralizer dosing tuned. Now give each stream its treatment with KIT.', null); } });
   }
   if (ph === 2) {
     if (c === 'act') return encSub([1, 2, 3].filter(v => !D['v' + v]).map(v => ({ label: `Close release valve ${v}`, fn: () => { SFX.ok(); SFX.stamp(); D['v' + v] = true; smogNext(`Valve ${v} clanks shut.`); } })).concat([{ label: 'Just build taller smokestacks', fn: () => { SFX.no(); encResult('Taller stacks only spread pollution farther. Stop it at the source.', 'dodge'); } }]));

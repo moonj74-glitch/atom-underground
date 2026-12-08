@@ -12,7 +12,7 @@ Object.assign(FRIENDS, {
     fact: 'Argon makes up a little under 1 percent of the air. Because it generally doesn’t react, it is used to protect hot metal during welding and inside some light bulbs.',
     spec: { shape: 'wide', body: ['#c08aff', '#f2e6ff'], eyes: 'sleepy', mouth: 'smile', f: ['halo', 'label'], label: 'Ar' }, pix: ['#c08aff', '#ecdcff'], pattern: 'spot' },
   Ga: { sym: 'Ga', name: 'Gallium', n: 31, group: 'Group 13. A metal.',
-    personality: 'Melts under pressure. Literally. Proud to have been predicted before anyone found it.',
+    personality: 'Melts on a warm day. Literally. Proud to have been predicted before anyone found it.',
     fact: 'Gallium melts at about 30 °C (86 °F), just above room temperature. Mendeleev predicted its properties in 1871, four years before it was discovered.',
     spec: { shape: 'round', body: ['#9fb4c8', '#eef4fa'], eyes: 'happy', mouth: 'o', f: ['metal', 'label'], label: 'Ga' }, pix: ['#9fb4c8', '#e2ebf3'], pattern: 'beams' },
   Mg: { sym: 'Mg', name: 'Magnesium', n: 12, group: 'Group 2, the alkaline earth metals.',
@@ -70,7 +70,7 @@ function talkGateAfter() {
 /* ===================== PERIODIC PASS ===================== */
 const FAMILY = [['Li', 8, 4, 'GAS'], ['K', 16, 5, 'GLOW'], ['Be', 12, 5, 'SALT'], ['Ca', 24, 4, 'BALLOON'], ['F', 10, 9, 'NAP'], ['Br', 20, 9, 'FLOAT'], ['He', 26, 7, 'METAL'], ['Ar', 5, 9, 'REACT']];
 const FAMILY_TALK = {
-  Li: ['My tag says GAS. I’m a metal! A soft one. You could cut me with a butter knife.', 'Group 1 forever! We react with water, so we’re stored under oil.'],
+  Li: ['My tag says GAS. I’m a metal! A soft one. You could cut me with a knife.', 'Group 1 forever! We react with water and air, so we’re kept sealed away from both.'],
   K: ['GLOW? I don’t glow. I fizz! Ask anyone who dropped me in water. Actually, don’t.', 'Back with my family. Lithium, sodium and me: all soft, all splashy.'],
   Be: ['SALT? I’m beryllium. Light and tough. Drab clearly guessed.', 'Group 2! We’re metals too, just calmer in water than group 1.'],
   Ca: ['BALLOON?! I’m calcium. I hold up skeletons. Well, calcium compounds do.', 'Calcium compounds are in bones, teeth and seashells. Proud family.'],
@@ -105,9 +105,9 @@ function familyReunion() {
         prompt: 'Now match each family to what its members share.',
         bins: [{ id: 'g1', label: 'Group 1', sub: 'Li, Na, K' }, { id: 'g2', label: 'Group 2', sub: 'Be, Mg, Ca' }, { id: 'g17', label: 'Group 17', sub: 'F, Cl, Br' }, { id: 'g18', label: 'Group 18', sub: 'He, Ne, Ar' }],
         items: [
-          { id: 'a', label: 'Soft metals stored under oil because they react quickly with water', bin: 'g1' },
+          { id: 'a', label: 'Soft metals kept sealed away because they react quickly with air and water', bin: 'g1' },
           { id: 'b', label: 'Soft enough to cut with a knife', bin: 'g1' },
-          { id: 'c', label: 'Metals that react with water more gently than their group 1 neighbors', bin: 'g2' },
+          { id: 'c', label: 'Metals that react with water more gently than group 1, or (like beryllium) hardly at all', bin: 'g2' },
           { id: 'd', label: 'Calcium compounds from this family are in bones and shells', bin: 'g2' },
           { id: 'e', label: 'Their name means “salt-former”: they team up with metals to make salts', bin: 'g17' },
           { id: 'f', label: 'Chlorine and its cousins: reactive nonmetals', bin: 'g17' },
@@ -128,8 +128,8 @@ function familyReunion() {
 }
 function hallOfPredictions() {
   const f = S.flags;
-  if (f.gapDone) return say([['sign', 'HALL OF PREDICTIONS. A plaque reads: “Predicted 1871. Found 1875. Measured, and re-measured.”']]);
-  say([['sign', 'HALL OF PREDICTIONS. A table of elements with one dark gap below aluminium.'], ['mom', 'In 1871, Dmitri Mendeleev left gaps in his table for elements nobody had found yet. He even predicted what they’d be like.']], () => missionIntro({
+  if (f.gapDone) return say([['sign', 'HALL OF PREDICTIONS. A plaque reads: “Predicted 1871. Found 1875. Measured: about 5.9, as predicted.”']]);
+  say([['sign', 'HALL OF PREDICTIONS. A table of elements with one dark gap below aluminium.'], ['mom', 'In 1869, Dmitri Mendeleev left gaps in his table for elements nobody had found yet. By 1871 he had predicted what they’d be like.']], () => missionIntro({
     eyebrow: 'Hall of Predictions', title: 'Mendeleev’s Gap',
     intro: `<p>A <b>prediction</b> is a careful guess based on patterns. A <b>measurement</b> is what you get when you actually test something. Science needs both, and keeps them labeled.</p>`,
     demo: [`<p>Elements in a column often have properties that change step by step. Aluminium (density 2.7 g/cm³) sits above the gap. Indium (7.3 g/cm³) sits below it.</p><p>So the missing element’s density is probably somewhere in between.</p>`],
@@ -240,7 +240,7 @@ function twinsWin() {
   grant({ flags: { twinsDone: true }, tokens: 5, once: 'twinsReward' }, () => endEncounter(() => say([
     ['C', 'I KNEW it. We’re carbon. Carbon-14 here just has two extra neutrons.'],
     ['mom', 'Carbon-14 is also radioactive: very slowly, over thousands of years, its nucleus changes. That’s a nuclear change.'],
-    ['mom', 'But radioactive doesn’t mean extra reactive. In chemistry, carbon-14 behaves just like carbon-12. Chemical reactions involve electrons, not the nucleus.'],
+    ['mom', 'But radioactive doesn’t mean extra reactive. In chemistry, carbon-14 behaves almost exactly like carbon-12. Chemical reactions involve electrons, not the nucleus.'],
     ['sign', 'There’s an exhibit about radioactivity near the middle of the mine, if you’re curious.']], () => { buildEnts(); updateObjective(); afterMinesStep(); })));
 }
 function sortingCarts() {
@@ -290,7 +290,7 @@ function afterMinesStep() {
   }
 }
 function curieExhibit() {
-  const lines = [['sign', 'EXHIBIT: RADIOACTIVITY. In the 1890s, scientists found that some elements give off radiation from their nuclei, all by themselves.'],
+  const lines = [['sign', 'EXHIBIT: RADIOACTIVITY. In the 1890s, scientists found that some elements give off radiation all by themselves. Later they learned it comes from the nucleus.'],
     ['sign', 'Marie Curie and Pierre Curie discovered two new radioactive elements, polonium and radium, in 1898.'],
     ['mom', 'Radioactivity comes from changes in an atom’s nucleus. That’s a different thing from how reactive an element is in chemistry.']];
   if (S.lums.includes('curie')) return say(lines.slice(0, 2));
@@ -372,12 +372,12 @@ function propertyLab() {
       $('[data-k=jobs]', p).onclick = () => sortPuzzle({
         eyebrow: 'Material Market', title: 'Give every material the right job',
         prompt: 'Use your test results. Tap a material, then tap its job.',
-        bins: [{ id: 'cu', label: 'Electric wire', sub: 'must conduct and bend' }, { id: 'gr', label: 'Pencil core & battery electrode', sub: 'must conduct; doesn’t need to bend' }, { id: 'fe', label: 'Magnet latch', sub: 'a magnet must grab it' }, { id: 'ru', label: 'Wire insulation', sub: 'must NOT conduct; must flex' }, { id: 'gl', label: 'Window', sub: 'clear; doesn’t need to conduct' }],
+        bins: [{ id: 'cu', label: 'Electric wire', sub: 'must conduct and bend' }, { id: 'gr', label: 'Pencil core & battery electrode', sub: 'the electrode must conduct; neither needs to bend' }, { id: 'fe', label: 'Magnet latch', sub: 'a magnet must grab it' }, { id: 'ru', label: 'Wire insulation', sub: 'must NOT conduct; must flex' }, { id: 'gl', label: 'Window', sub: 'clear; doesn’t need to conduct' }],
         items: MATERIALS.map(m => ({ id: m.id, label: m.name, sub: `${m.conducts ? 'conducts' : 'insulator'} • ${m.hammer}${m.magnet ? ' • magnetic' : ''}`, bin: m.id })),
         hints: ['Match each job’s needs to the test results.', 'Only one material is magnetic. Only two insulators: one flexes, one is clear.', 'Copper → wire. Graphite → pencil core. Iron → magnet latch. Rubber → insulation. Glass → window.'],
         explain: it => `Check ${it.label.toLowerCase()}’s test results against what that job needs.`,
         success: 'Every material has a job that fits its properties!',
-        onDone: () => grant({ flags: { jobsDone: true }, items: ['magnet', 'hammer'], friends: ['Cu', 'Fe'] }, () => say([['Cu', 'Finally! I’m a wire again. Electrons, flow!'], ['Fe', 'Magnet latch. Strong. Steady. Correct.'], ['C', 'And graphite gets to conduct in pencils and batteries. Carbon: not a metal, still useful.']], () => { buildEnts(); updateObjective(); })),
+        onDone: () => grant({ flags: { jobsDone: true }, items: ['magnet', 'hammer'], friends: ['Cu', 'Fe'] }, () => say([['Cu', 'Finally! I’m a wire again. Electrons, flow!'], ['Fe', 'Magnet latch. Strong. Steady. Correct.'], ['C', 'And graphite gets to work in pencils, and to conduct in battery electrodes. Carbon: not a metal, still useful.']], () => { buildEnts(); updateObjective(); })),
       });
     },
   }));
@@ -387,7 +387,7 @@ function benchOrders() {
   const f = S.flags;
   const order = ['co2', 'methane', 'ammonia'].find(m => !f[modelFlag(m)]);
   if (!order) return openBenchMenu();
-  const talk = { co2: [['bro', 'Bench order 1: carbon dioxide. It’s what you breathe out.']], methane: [['bro', 'Bench order 2: methane. Natural gas, mostly.']], ammonia: [['bro', 'Last order: ammonia. Nitrogen with three hydrogens.']] }[order];
+  const talk = { co2: [['bro', 'Bench order 1: carbon dioxide. It’s in every breath you breathe out.']], methane: [['bro', 'Bench order 2: methane. Natural gas, mostly.']], ammonia: [['bro', 'Last order: ammonia. Nitrogen with three hydrogens.']] }[order];
   say(talk, () => modelBuilder({
     model: order,
     hints: { co2: ['How many oxygen atoms does CO₂ have?', 'Carbon goes in the middle. Put one oxygen on each side.', 'Put C in the middle spot, then O in the left spot and O in the right spot.'], methane: ['CH₄ means one carbon and four hydrogens.', 'Carbon goes in the middle, with a hydrogen in every outer spot.', 'Put C in the middle, then H in all four outer spots.'], ammonia: ['NH₃ means one nitrogen and three hydrogens.', 'Nitrogen goes in the middle, with three hydrogens around it.', 'Put N in the middle and H in any three outer spots.'] }[order],

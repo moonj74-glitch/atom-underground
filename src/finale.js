@@ -104,7 +104,7 @@ function elementOfDay(date) {
   const p = openPanel(`${X}<div class="eyebrow">Bro’s element of the day</div><h2>${esc(e.name)} (${esc(k)})</h2>
     <div class="reveal">${squish(Object.assign({ id: 'el' }, elSpec(k)), { size: 110, bob: true })}</div>
     <p><b>Atomic number ${e.n}</b>: every ${esc(e.name.toLowerCase())} atom has ${e.n} proton${e.n === 1 ? '' : 's'}.</p><p>${esc(info.fact)}</p>
-    ${D && D.pred ? '<p class="tiny muted">Some of its properties have never been measured. Those are predictions.</p>' : ''}
+    ${D && D.pred ? '<p class="tiny muted">Some of its properties have never been measured. Those are predictions, and its family is the column it sits in.</p>' : ''}
     <p class="${met ? 'good' : 'muted'}">${met ? 'You’ve met this one! It’s in your Dex.' : 'Not met yet. ' + esc(dexWhere(k).text)}</p>
     <p class="tiny muted">A new element every day. Come back tomorrow!</p><div class="row"><button class="btn" data-k="ok">Close</button></div>`, 'lesson', null);
   $('[data-k=ok]', p).onclick = () => closePanel(true);

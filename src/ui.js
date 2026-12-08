@@ -478,7 +478,7 @@ function showFriend(tb, k) {
   d.innerHTML = `<div class="card"><h3>${e.name} (${e.sym})${f.shiny ? ' <span class="shinytag">✨ shiny</span>' : ''}${lab ? ' <span class="tiny">• lab record (hologram)</span>' : ''}</h3>
     <p><b>Atomic number ${e.n}</b>: every ${e.name.toLowerCase()} atom has ${e.n} proton${e.n === 1 ? '' : 's'}. ${fr ? esc(fr.group) : esc(CATS[e.cat].name) + '.'}</p>
     ${fr ? `<p>${esc(fr.personality)}</p>` : ''}<p>${esc(info.fact)}</p>
-    ${D && D.pred ? '<p class="tiny muted">Some of this element’s properties have never been measured, because only a few atoms have ever been made. Those are predictions.</p>' : ''}
+    ${D && D.pred ? '<p class="tiny muted">Some of this element’s properties have never been measured, because only a few atoms have ever been made. Those are predictions. Its family here is the column it sits in.</p>' : ''}
     ${f.shiny ? '<p class="tiny muted">Shiny is a rare color for your collection. It’s the same element with the same protons, not a different isotope.</p>' : ''}
     <p class="tiny muted">Source: <a href="${srcFor(k)}" target="_blank" rel="noopener">Royal Society of Chemistry periodic table</a>. ${esc(w.text)}</p>
     <div class="row">${chats.length ? `<button class="btn ghost" data-k="chat">Hear a chat</button>` : ''}<button class="btn ghost" data-k="buddy">${S.flags.buddy === e.n ? 'Stop walking together' : 'Walk with me'}</button></div>${!chats.length && fr ? `<p class="tiny muted">Make more friends to hear ${e.name} chat with them.</p>` : ''}</div>`;
@@ -491,7 +491,7 @@ const ATLAS = [
   { flag: 'fogDone', name: 'Cytoplasm', desc: 'The jelly-like inside of a cell, where many jobs happen, including the first steps of breaking down glucose.', where: 'Animal, plant and bacterial cells' },
   { flag: 'copyDone', name: 'Nucleus', desc: 'Holds most of the cell’s DNA behind a double envelope with pores. (Mitochondria keep a little DNA of their own.)', where: 'Animal, plant and fungus cells, and protists (not bacteria)' },
   { flag: 'proteinDone', name: 'Ribosomes and rough ER', desc: 'Ribosomes read RNA and build proteins. Many sit on the rough endoplasmic reticulum.', where: 'Ribosomes: almost every kind of cell (a mature red blood cell has lost its own)' },
-  { flag: 'deliverDone', name: 'Golgi and vesicles', desc: 'The Golgi tags and sorts proteins; vesicles carry them where they’re needed.', where: 'Animal and plant cells' },
+  { flag: 'deliverDone', name: 'Golgi and vesicles', desc: 'The Golgi tags and sorts proteins; vesicles carry them where they’re needed.', where: 'Animal, plant and fungus cells, and most protists (not bacteria)' },
   { flag: 'junkDone', name: 'Lysosome', desc: 'A recycling center that breaks worn-out parts into reusable building blocks.', where: 'Animal cells (plants use their vacuole for some of this)' },
   { flag: 'respDone', name: 'Mitochondrion', desc: 'Releases energy from food molecules and captures it in ATP.', where: 'Animal, plant and fungus cells, and most protists (not bacteria)' },
   { flag: 'photoDone', name: 'Chloroplast', desc: 'Captures light energy and stores it in sugar (photosynthesis).', where: 'Plant cells (not animal cells)' },
@@ -532,7 +532,7 @@ const CELL_SIZES = [
   { need: 'cheekArrive', name: 'Cheek cell', lo: 54, hi: 77, text: 'tens of µm across; sizes vary (one study’s group averages: about 54 to 77 µm)', col: '#5a7ae0' }, // the bar spans those averages, not every cheek cell
   { need: 'pondArrive', name: 'Paramecium', lo: 200, hi: 300, text: '0.2 to 0.3 mm long', col: '#7ac4b8' },
   { need: 'muscleArrive', name: 'Muscle fiber', lo: 1000, hi: 300000, text: 'millimeters to tens of centimeters long', col: '#b0405a' },
-  { need: 'nerveArrive', name: 'Nerve cell', lo: 500000, hi: 1000000, text: 'its axon down the arm: up to about a meter', col: '#7a5ad0' }];
+  { need: 'nerveArrive', name: 'Nerve cell', lo: 500000, hi: 1000000, text: 'long axons: up to about a meter (spine to toe)', col: '#7a5ad0' }];
 const SIZE_TICKS = ['1 µm', '10 µm', '0.1 mm', '1 mm', '1 cm', '10 cm', '1 m'];
 function sizesHtml() {
   const got = CELL_SIZES.filter(c => S.flags[c.need]); if (!got.length) return '';

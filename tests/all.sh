@@ -10,6 +10,7 @@ if [ -n "$AU_SUITES" ]; then
 else
   run "build refuses missing modules; failures propagate" sh tests/runner.sh
   run "unit (Node, no browser)" node tests/unit.js
+  run "beta (Node, no browser)" node tests/beta.js
   run areas node tests/areas.js
   run "saves and handlers" node tests/saves.js
   run "explorer reward" node tests/explorer.js

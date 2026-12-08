@@ -81,7 +81,7 @@ const CODE = fs.readFileSync(path.join(__dirname, 'fixtures/act2-complete.txt'),
   check(!(await ev(() => __au.S.flags.glycoDone)), 'Splitter waits for Junk');
   check(await t.use(20, 8), 'found Junk'); await t.talkThrough();
   await t.cmd('act'); await t.sub('Deal with a pile of worn-out proteins'); await t.sub('Burn it all'); await p.waitForTimeout(100);
-  check(/isn’t fuel/.test(await msg()), '“burn the junk for energy” is rejected'); await t.settle();
+  check(/broken down in a lysosome first/.test(await msg()), '“burn the junk for energy” is rejected'); await t.settle();
   for (const j of ['a pile of worn-out proteins', 'a broken old mitochondrion', 'a sticky clump']) { await t.cmd('act'); await t.sub('Deal with ' + j); await t.sub('lysosome'); await t.settle(); }
   await t.talkThrough();
   check(await ev(() => __au.S.flags.junkDone), 'Junk recycled by lysosomes');

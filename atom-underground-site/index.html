@@ -428,7 +428,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = "2026-12-05-ed8be28";
+<script>const BUILD_ID = "2026-12-08-9ae2890+";
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -850,8 +850,8 @@ const LUMS = [
     story: 'Dorothy Crowfoot Hodgkin used X-ray crystallography to work out the 3D shapes of important molecules: penicillin, vitamin B12 and, after more than 30 years of work, insulin in 1969. She won the 1964 Nobel Prize in Chemistry.',
     link: 'https://en.wikipedia.org/wiki/Dorothy_Hodgkin', unlock: 'Build a protein at Ribosome Row' },
   { id: 'tu', name: 'Tu Youyou', short: 'Tu Youyou', years: 'born 1930', where: 'Living Layer', who: 'Pharmaceutical chemist',
-    story: 'Searching old Chinese medical texts for a malaria treatment, Tu Youyou’s team studied sweet wormwood (Artemisia annua). A recipe written about 1,700 years ago soaked the herb in cold water, which gave her the idea to extract it at a low temperature. That led to artemisinin, now a key malaria medicine. She shared the 2015 Nobel Prize in Physiology or Medicine.',
-    link: 'https://www.nobelprize.org/prizes/medicine/2015/tu/facts/', unlock: 'Find the sweet wormwood exhibit on the plant cell expedition' },
+    story: 'Searching old Chinese medical texts for a malaria treatment, Tu Youyou’s team studied sweet wormwood (Artemisia annua). A recipe written about 1,700 years ago just soaked the herb in water and squeezed out the juice. That made her think heat was harming the medicine, so she extracted it at a low temperature. That led to artemisinin, now a key malaria medicine. She shared the 2015 Nobel Prize in Physiology or Medicine.',
+    link: 'https://www.nobelprize.org/prizes/medicine/2015/tu/biographical/', unlock: 'Find the sweet wormwood exhibit on the plant cell expedition' },
   { id: 'barres', name: 'Ben Barres', years: '1954–2017', where: 'Living Layer', who: 'Neuroscientist',
     story: 'Ben Barres showed that glial cells such as astrocytes, long thought to be just “support” cells in the brain, help neurons build and remove their connections (synapses). He was transgender, spoke out against bias in science, and in 2013 became the first openly transgender member of the US National Academy of Sciences.',
     link: 'https://en.wikipedia.org/wiki/Ben_Barres', unlock: 'Look through the Neighbor Window in the Living Layer' },
@@ -866,6 +866,7 @@ const MODEL_NOTES = [
   ['Attack styles', 'Each squish’s attack style is character flavor and game difficulty. It is not a measurement of how reactive the real element is.'],
   ['Shiny squishes', 'A shiny is a rare color variant for collecting. It is not an isotope and says nothing about neutrons.'],
   ['The Underground is a model', 'Real atoms are tiny, roughly a tenth of a nanometer across, and they don’t have towns. The Underground is a map of ideas you can walk around in.'],
+  ['The Shrink Drive is make-believe', 'Nothing can really shrink a person to the size of a cell or an atom. The sizes the Shrink Drive and the grow pad tell you are real; the trip is not.'],
   ['Rarity is a game setting', 'How rare a squish is in this game is a game choice. It is not a measurement of how common the element is in nature.'],
   ['Lab records', 'Elements past uranium are made by nuclear reactions in reactors and particle accelerators (neptunium and plutonium also occur in tiny natural traces). Some, like plutonium, are made in large amounts; the heaviest only a few atoms at a time. The game keeps holograms of them. Some of their properties are predictions, and the Dex says which.'],
   ['Villains and pollution', 'Smog’s refinery mixes several real kinds of pollution into one place so you can compare them. Real cleanup depends on testing what is actually there.'],
@@ -1038,7 +1039,7 @@ const ELFACTS = {
   Rh: { fact: 'Rhodium is one of the rarest and most expensive metals. It is used in car catalytic converters to help break down harmful exhaust gases.' },
   Pd: { fact: 'Palladium is a platinum-group metal used in catalytic converters. It can soak up large amounts of hydrogen gas.' },
   Ag: { fact: 'Silver conducts electricity and heat better than any other metal. Its symbol, Ag, comes from argentum, the Latin word for silver.' },
-  Cd: { fact: 'Cadmium is used in rechargeable nickel–cadmium batteries and bright yellow paints. It’s toxic, so many countries now limit its use.' },
+  Cd: { fact: 'Cadmium is used in rechargeable nickel–cadmium batteries and some bright yellow artists’ paints. It’s toxic, so many countries now limit its use.' },
   In: { fact: 'Indium is soft enough to scratch with a fingernail. Indium tin oxide makes the clear, electrically conductive coating on many touch screens.' },
   Sn: { fact: 'Mixed with copper, tin makes bronze, used for thousands of years. Tin cans are actually steel coated with a thin layer of tin.' },
   Sb: { fact: 'Antimony is a metalloid. Its mineral stibnite was used in ancient eye makeup, and antimony compounds help some materials resist fire.' },
@@ -1053,7 +1054,7 @@ const ELFACTS = {
   Nd: { fact: 'Magnets made of neodymium, iron and boron are the strongest permanent magnets, used in headphones, electric motors and wind turbines.' },
   Pm: { fact: 'Promethium has no stable isotopes, so it’s extremely rare in nature. It was first identified in 1945 in material from a nuclear reactor, and it’s named after Prometheus.' },
   Sm: { fact: 'Samarium is used in magnets that keep working when hot. Named after the mineral samarskite, it was the first element named (indirectly) after a person.' },
-  Eu: { fact: 'Europium compounds glow red or blue and were used to make colors in TV screens. It’s named after Europe.' },
+  Eu: { fact: 'Europium compounds can glow red or blue. Red-glowing europium made the reds on older TV screens. It’s named after Europe.' },
   Gd: { fact: 'Gadolinium compounds can help some MRI scans show more detail. It’s named after the Finnish chemist Johan Gadolin.' },
   Tb: { fact: 'Terbium is used in green-glowing materials and in alloys that change shape in a magnetic field. Like yttrium, erbium and ytterbium, it is named after Ytterby, Sweden.' },
   Dy: { fact: 'Dysprosium is added to neodymium magnets so they keep working when hot, as in electric car motors. Its name means “hard to get at” in Greek.' },
@@ -1061,7 +1062,7 @@ const ELFACTS = {
   Er: { fact: 'Erbium boosts light signals traveling through fiber-optic cables. Erbium compounds can tint glass pink.' },
   Tm: { fact: 'Thulium is one of the least common lanthanides. It is used in some lasers and portable X-ray devices, and it’s named after Thule, an old name for the far north.' },
   Yb: { fact: 'Ytterbium atoms are used in some of the most precise experimental atomic clocks ever built.' },
-  Lu: { fact: 'Lutetium is one of the hardest and densest lanthanides. It’s named after Lutetia, the old Latin name for Paris.' },
+  Lu: { fact: 'Lutetium is the densest of the lanthanides. It’s named after Lutetia, the old Latin name for Paris.' },
   Hf: { fact: 'Hafnium absorbs neutrons well, so it’s used in control rods for some nuclear reactors. It’s named after Hafnia, Latin for Copenhagen.' },
   Ta: { fact: 'Tantalum resists corrosion very well and is used in tiny capacitors in phones and computers. It’s named after Tantalus from Greek myths.' },
   W: { fact: 'Tungsten has the highest melting point of any metal, about 3,400 °C, which is why it was used for light bulb filaments. Its symbol W comes from its other name, wolfram.' },
@@ -3698,7 +3699,7 @@ function showFriend(tb, k) {
   d.innerHTML = `<div class="card"><h3>${e.name} (${e.sym})${f.shiny ? ' <span class="shinytag">✨ shiny</span>' : ''}${lab ? ' <span class="tiny">• lab record (hologram)</span>' : ''}</h3>
     <p><b>Atomic number ${e.n}</b>: every ${e.name.toLowerCase()} atom has ${e.n} proton${e.n === 1 ? '' : 's'}. ${fr ? esc(fr.group) : esc(CATS[e.cat].name) + '.'}</p>
     ${fr ? `<p>${esc(fr.personality)}</p>` : ''}<p>${esc(info.fact)}</p>
-    ${D && D.pred ? '<p class="tiny muted">Some of this element’s properties have never been measured, because only a few atoms have ever been made. Those are predictions.</p>' : ''}
+    ${D && D.pred ? '<p class="tiny muted">Some of this element’s properties have never been measured, because only a few atoms have ever been made. Those are predictions. Its family here is the column it sits in.</p>' : ''}
     ${f.shiny ? '<p class="tiny muted">Shiny is a rare color for your collection. It’s the same element with the same protons, not a different isotope.</p>' : ''}
     <p class="tiny muted">Source: <a href="${srcFor(k)}" target="_blank" rel="noopener">Royal Society of Chemistry periodic table</a>. ${esc(w.text)}</p>
     <div class="row">${chats.length ? `<button class="btn ghost" data-k="chat">Hear a chat</button>` : ''}<button class="btn ghost" data-k="buddy">${S.flags.buddy === e.n ? 'Stop walking together' : 'Walk with me'}</button></div>${!chats.length && fr ? `<p class="tiny muted">Make more friends to hear ${e.name} chat with them.</p>` : ''}</div>`;
@@ -3711,7 +3712,7 @@ const ATLAS = [
   { flag: 'fogDone', name: 'Cytoplasm', desc: 'The jelly-like inside of a cell, where many jobs happen, including the first steps of breaking down glucose.', where: 'Animal, plant and bacterial cells' },
   { flag: 'copyDone', name: 'Nucleus', desc: 'Holds most of the cell’s DNA behind a double envelope with pores. (Mitochondria keep a little DNA of their own.)', where: 'Animal, plant and fungus cells, and protists (not bacteria)' },
   { flag: 'proteinDone', name: 'Ribosomes and rough ER', desc: 'Ribosomes read RNA and build proteins. Many sit on the rough endoplasmic reticulum.', where: 'Ribosomes: almost every kind of cell (a mature red blood cell has lost its own)' },
-  { flag: 'deliverDone', name: 'Golgi and vesicles', desc: 'The Golgi tags and sorts proteins; vesicles carry them where they’re needed.', where: 'Animal and plant cells' },
+  { flag: 'deliverDone', name: 'Golgi and vesicles', desc: 'The Golgi tags and sorts proteins; vesicles carry them where they’re needed.', where: 'Animal, plant and fungus cells, and most protists (not bacteria)' },
   { flag: 'junkDone', name: 'Lysosome', desc: 'A recycling center that breaks worn-out parts into reusable building blocks.', where: 'Animal cells (plants use their vacuole for some of this)' },
   { flag: 'respDone', name: 'Mitochondrion', desc: 'Releases energy from food molecules and captures it in ATP.', where: 'Animal, plant and fungus cells, and most protists (not bacteria)' },
   { flag: 'photoDone', name: 'Chloroplast', desc: 'Captures light energy and stores it in sugar (photosynthesis).', where: 'Plant cells (not animal cells)' },
@@ -3752,7 +3753,7 @@ const CELL_SIZES = [
   { need: 'cheekArrive', name: 'Cheek cell', lo: 54, hi: 77, text: 'tens of µm across; sizes vary (one study’s group averages: about 54 to 77 µm)', col: '#5a7ae0' }, // the bar spans those averages, not every cheek cell
   { need: 'pondArrive', name: 'Paramecium', lo: 200, hi: 300, text: '0.2 to 0.3 mm long', col: '#7ac4b8' },
   { need: 'muscleArrive', name: 'Muscle fiber', lo: 1000, hi: 300000, text: 'millimeters to tens of centimeters long', col: '#b0405a' },
-  { need: 'nerveArrive', name: 'Nerve cell', lo: 500000, hi: 1000000, text: 'its axon down the arm: up to about a meter', col: '#7a5ad0' }];
+  { need: 'nerveArrive', name: 'Nerve cell', lo: 500000, hi: 1000000, text: 'long axons: up to about a meter (spine to toe)', col: '#7a5ad0' }];
 const SIZE_TICKS = ['1 µm', '10 µm', '0.1 mm', '1 mm', '1 cm', '10 cm', '1 m'];
 function sizesHtml() {
   const got = CELL_SIZES.filter(c => S.flags[c.need]); if (!got.length) return '';
@@ -4258,7 +4259,7 @@ function latticeBuilder(o) {
 const MODELS = {
   water: { name: 'Water', formula: 'H2O', center: 'O', arms: ['H', 'H'], bonds: 1, note: 'Bent, with oxygen in the middle.' },
   co2: { name: 'Carbon dioxide', formula: 'CO2', center: 'C', arms: ['O', 'O'], bonds: 2, note: 'Straight: O=C=O. Each line pair is a double bond.' },
-  methane: { name: 'Methane', formula: 'CH4', center: 'C', arms: ['H', 'H', 'H', 'H'], bonds: 1, note: 'Really a 3D pyramid shape (a tetrahedron). This flat model shows the connections.' },
+  methane: { name: 'Methane', formula: 'CH4', center: 'C', arms: ['H', 'H', 'H', 'H'], bonds: 1, note: 'Really a 3D shape called a tetrahedron, with carbon in the center. This flat model shows the connections.' },
   ammonia: { name: 'Ammonia', formula: 'NH3', center: 'N', arms: ['H', 'H', 'H'], bonds: 1, note: 'Really a low 3D pyramid. This flat model shows the connections.' },
 };
 function modelBuilder(o) {
@@ -5092,7 +5093,7 @@ Object.assign(FRIENDS, {
     fact: 'Argon makes up a little under 1 percent of the air. Because it generally doesn’t react, it is used to protect hot metal during welding and inside some light bulbs.',
     spec: { shape: 'wide', body: ['#c08aff', '#f2e6ff'], eyes: 'sleepy', mouth: 'smile', f: ['halo', 'label'], label: 'Ar' }, pix: ['#c08aff', '#ecdcff'], pattern: 'spot' },
   Ga: { sym: 'Ga', name: 'Gallium', n: 31, group: 'Group 13. A metal.',
-    personality: 'Melts under pressure. Literally. Proud to have been predicted before anyone found it.',
+    personality: 'Melts on a warm day. Literally. Proud to have been predicted before anyone found it.',
     fact: 'Gallium melts at about 30 °C (86 °F), just above room temperature. Mendeleev predicted its properties in 1871, four years before it was discovered.',
     spec: { shape: 'round', body: ['#9fb4c8', '#eef4fa'], eyes: 'happy', mouth: 'o', f: ['metal', 'label'], label: 'Ga' }, pix: ['#9fb4c8', '#e2ebf3'], pattern: 'beams' },
   Mg: { sym: 'Mg', name: 'Magnesium', n: 12, group: 'Group 2, the alkaline earth metals.',
@@ -5150,7 +5151,7 @@ function talkGateAfter() {
 /* ===================== PERIODIC PASS ===================== */
 const FAMILY = [['Li', 8, 4, 'GAS'], ['K', 16, 5, 'GLOW'], ['Be', 12, 5, 'SALT'], ['Ca', 24, 4, 'BALLOON'], ['F', 10, 9, 'NAP'], ['Br', 20, 9, 'FLOAT'], ['He', 26, 7, 'METAL'], ['Ar', 5, 9, 'REACT']];
 const FAMILY_TALK = {
-  Li: ['My tag says GAS. I’m a metal! A soft one. You could cut me with a butter knife.', 'Group 1 forever! We react with water, so we’re stored under oil.'],
+  Li: ['My tag says GAS. I’m a metal! A soft one. You could cut me with a knife.', 'Group 1 forever! We react with water and air, so we’re kept sealed away from both.'],
   K: ['GLOW? I don’t glow. I fizz! Ask anyone who dropped me in water. Actually, don’t.', 'Back with my family. Lithium, sodium and me: all soft, all splashy.'],
   Be: ['SALT? I’m beryllium. Light and tough. Drab clearly guessed.', 'Group 2! We’re metals too, just calmer in water than group 1.'],
   Ca: ['BALLOON?! I’m calcium. I hold up skeletons. Well, calcium compounds do.', 'Calcium compounds are in bones, teeth and seashells. Proud family.'],
@@ -5185,9 +5186,9 @@ function familyReunion() {
         prompt: 'Now match each family to what its members share.',
         bins: [{ id: 'g1', label: 'Group 1', sub: 'Li, Na, K' }, { id: 'g2', label: 'Group 2', sub: 'Be, Mg, Ca' }, { id: 'g17', label: 'Group 17', sub: 'F, Cl, Br' }, { id: 'g18', label: 'Group 18', sub: 'He, Ne, Ar' }],
         items: [
-          { id: 'a', label: 'Soft metals stored under oil because they react quickly with water', bin: 'g1' },
+          { id: 'a', label: 'Soft metals kept sealed away because they react quickly with air and water', bin: 'g1' },
           { id: 'b', label: 'Soft enough to cut with a knife', bin: 'g1' },
-          { id: 'c', label: 'Metals that react with water more gently than their group 1 neighbors', bin: 'g2' },
+          { id: 'c', label: 'Metals that react with water more gently than group 1, or (like beryllium) hardly at all', bin: 'g2' },
           { id: 'd', label: 'Calcium compounds from this family are in bones and shells', bin: 'g2' },
           { id: 'e', label: 'Their name means “salt-former”: they team up with metals to make salts', bin: 'g17' },
           { id: 'f', label: 'Chlorine and its cousins: reactive nonmetals', bin: 'g17' },
@@ -5208,8 +5209,8 @@ function familyReunion() {
 }
 function hallOfPredictions() {
   const f = S.flags;
-  if (f.gapDone) return say([['sign', 'HALL OF PREDICTIONS. A plaque reads: “Predicted 1871. Found 1875. Measured, and re-measured.”']]);
-  say([['sign', 'HALL OF PREDICTIONS. A table of elements with one dark gap below aluminium.'], ['mom', 'In 1871, Dmitri Mendeleev left gaps in his table for elements nobody had found yet. He even predicted what they’d be like.']], () => missionIntro({
+  if (f.gapDone) return say([['sign', 'HALL OF PREDICTIONS. A plaque reads: “Predicted 1871. Found 1875. Measured: about 5.9, as predicted.”']]);
+  say([['sign', 'HALL OF PREDICTIONS. A table of elements with one dark gap below aluminium.'], ['mom', 'In 1869, Dmitri Mendeleev left gaps in his table for elements nobody had found yet. By 1871 he had predicted what they’d be like.']], () => missionIntro({
     eyebrow: 'Hall of Predictions', title: 'Mendeleev’s Gap',
     intro: `<p>A <b>prediction</b> is a careful guess based on patterns. A <b>measurement</b> is what you get when you actually test something. Science needs both, and keeps them labeled.</p>`,
     demo: [`<p>Elements in a column often have properties that change step by step. Aluminium (density 2.7 g/cm³) sits above the gap. Indium (7.3 g/cm³) sits below it.</p><p>So the missing element’s density is probably somewhere in between.</p>`],
@@ -5320,7 +5321,7 @@ function twinsWin() {
   grant({ flags: { twinsDone: true }, tokens: 5, once: 'twinsReward' }, () => endEncounter(() => say([
     ['C', 'I KNEW it. We’re carbon. Carbon-14 here just has two extra neutrons.'],
     ['mom', 'Carbon-14 is also radioactive: very slowly, over thousands of years, its nucleus changes. That’s a nuclear change.'],
-    ['mom', 'But radioactive doesn’t mean extra reactive. In chemistry, carbon-14 behaves just like carbon-12. Chemical reactions involve electrons, not the nucleus.'],
+    ['mom', 'But radioactive doesn’t mean extra reactive. In chemistry, carbon-14 behaves almost exactly like carbon-12. Chemical reactions involve electrons, not the nucleus.'],
     ['sign', 'There’s an exhibit about radioactivity near the middle of the mine, if you’re curious.']], () => { buildEnts(); updateObjective(); afterMinesStep(); })));
 }
 function sortingCarts() {
@@ -5370,7 +5371,7 @@ function afterMinesStep() {
   }
 }
 function curieExhibit() {
-  const lines = [['sign', 'EXHIBIT: RADIOACTIVITY. In the 1890s, scientists found that some elements give off radiation from their nuclei, all by themselves.'],
+  const lines = [['sign', 'EXHIBIT: RADIOACTIVITY. In the 1890s, scientists found that some elements give off radiation all by themselves. Later they learned it comes from the nucleus.'],
     ['sign', 'Marie Curie and Pierre Curie discovered two new radioactive elements, polonium and radium, in 1898.'],
     ['mom', 'Radioactivity comes from changes in an atom’s nucleus. That’s a different thing from how reactive an element is in chemistry.']];
   if (S.lums.includes('curie')) return say(lines.slice(0, 2));
@@ -5452,12 +5453,12 @@ function propertyLab() {
       $('[data-k=jobs]', p).onclick = () => sortPuzzle({
         eyebrow: 'Material Market', title: 'Give every material the right job',
         prompt: 'Use your test results. Tap a material, then tap its job.',
-        bins: [{ id: 'cu', label: 'Electric wire', sub: 'must conduct and bend' }, { id: 'gr', label: 'Pencil core & battery electrode', sub: 'must conduct; doesn’t need to bend' }, { id: 'fe', label: 'Magnet latch', sub: 'a magnet must grab it' }, { id: 'ru', label: 'Wire insulation', sub: 'must NOT conduct; must flex' }, { id: 'gl', label: 'Window', sub: 'clear; doesn’t need to conduct' }],
+        bins: [{ id: 'cu', label: 'Electric wire', sub: 'must conduct and bend' }, { id: 'gr', label: 'Pencil core & battery electrode', sub: 'the electrode must conduct; neither needs to bend' }, { id: 'fe', label: 'Magnet latch', sub: 'a magnet must grab it' }, { id: 'ru', label: 'Wire insulation', sub: 'must NOT conduct; must flex' }, { id: 'gl', label: 'Window', sub: 'clear; doesn’t need to conduct' }],
         items: MATERIALS.map(m => ({ id: m.id, label: m.name, sub: `${m.conducts ? 'conducts' : 'insulator'} • ${m.hammer}${m.magnet ? ' • magnetic' : ''}`, bin: m.id })),
         hints: ['Match each job’s needs to the test results.', 'Only one material is magnetic. Only two insulators: one flexes, one is clear.', 'Copper → wire. Graphite → pencil core. Iron → magnet latch. Rubber → insulation. Glass → window.'],
         explain: it => `Check ${it.label.toLowerCase()}’s test results against what that job needs.`,
         success: 'Every material has a job that fits its properties!',
-        onDone: () => grant({ flags: { jobsDone: true }, items: ['magnet', 'hammer'], friends: ['Cu', 'Fe'] }, () => say([['Cu', 'Finally! I’m a wire again. Electrons, flow!'], ['Fe', 'Magnet latch. Strong. Steady. Correct.'], ['C', 'And graphite gets to conduct in pencils and batteries. Carbon: not a metal, still useful.']], () => { buildEnts(); updateObjective(); })),
+        onDone: () => grant({ flags: { jobsDone: true }, items: ['magnet', 'hammer'], friends: ['Cu', 'Fe'] }, () => say([['Cu', 'Finally! I’m a wire again. Electrons, flow!'], ['Fe', 'Magnet latch. Strong. Steady. Correct.'], ['C', 'And graphite gets to work in pencils, and to conduct in battery electrodes. Carbon: not a metal, still useful.']], () => { buildEnts(); updateObjective(); })),
       });
     },
   }));
@@ -5467,7 +5468,7 @@ function benchOrders() {
   const f = S.flags;
   const order = ['co2', 'methane', 'ammonia'].find(m => !f[modelFlag(m)]);
   if (!order) return openBenchMenu();
-  const talk = { co2: [['bro', 'Bench order 1: carbon dioxide. It’s what you breathe out.']], methane: [['bro', 'Bench order 2: methane. Natural gas, mostly.']], ammonia: [['bro', 'Last order: ammonia. Nitrogen with three hydrogens.']] }[order];
+  const talk = { co2: [['bro', 'Bench order 1: carbon dioxide. It’s in every breath you breathe out.']], methane: [['bro', 'Bench order 2: methane. Natural gas, mostly.']], ammonia: [['bro', 'Last order: ammonia. Nitrogen with three hydrogens.']] }[order];
   say(talk, () => modelBuilder({
     model: order,
     hints: { co2: ['How many oxygen atoms does CO₂ have?', 'Carbon goes in the middle. Put one oxygen on each side.', 'Put C in the middle spot, then O in the left spot and O in the right spot.'], methane: ['CH₄ means one carbon and four hydrogens.', 'Carbon goes in the middle, with a hydrogen in every outer spot.', 'Put C in the middle, then H in all four outer spots.'], ammonia: ['NH₃ means one nitrogen and three hydrogens.', 'Nitrogen goes in the middle, with three hydrogens around it.', 'Put N in the middle and H in any three outer spots.'] }[order],
@@ -5809,7 +5810,7 @@ function muckWin() {
   grant({ flags: { muckDone: true }, tokens: first ? 10 : 0, once: 'muckReward' }, () => endEncounter(() => say([
     ['res', '…blub. I feel so much clearer.'],
     ['mom', 'That was a mixture: the parts were never chemically joined, so each kept its own properties. That’s why you could pull them apart one by one.'],
-    ['mom', 'And notice the filter couldn’t catch the salt. When salt dissolves, its ions spread out among the water molecules. A filter only stops things bigger than its holes.']], () => { buildEnts(); updateObjective(); afterMarshStep(); })));
+    ['mom', 'And notice the filter couldn’t catch the salt. When salt dissolves, its ions spread out among the water molecules. A filter catches bits of solid, not things dissolved in the water.']], () => { buildEnts(); updateObjective(); afterMarshStep(); })));
 }
 function changeChecker() {
   if (S.flags.changeDone) return say([['sign', 'THE CHANGE CHECKER. Every card is in the right column. Someone added a sticker: “Still water!” next to boiling.']]);
@@ -5825,7 +5826,7 @@ function changeChecker() {
         { id: 'c', label: 'Water boiling (bubbles!)', bin: 'phys' }, { id: 'd', label: 'Sand settling to the bottom', bin: 'phys' },
         { id: 'e', label: 'Iron rusting', bin: 'chem' }, { id: 'f', label: 'Wood burning', bin: 'chem' },
         { id: 'g', label: 'Baking soda and vinegar fizzing', bin: 'chem' }, { id: 'h', label: 'An egg cooking', bin: 'chem' }],
-      hints: ['Ask: is there a new substance afterward?', 'Melting, boiling and dissolving change the state or mix things, but it’s the same substance. Rusting, burning, fizzing and cooking make new ones.', 'Physical: ice melting, salt dissolving, water boiling, sand settling. Chemical: rusting, burning, baking soda + vinegar, cooking an egg.'],
+      hints: ['Ask: is there a new substance afterward?', 'Melting, boiling and dissolving change the state or mix things, but it’s the same substance. Rusting, burning, baking soda fizzing in vinegar and cooking make new ones.', 'Physical: ice melting, salt dissolving, water boiling, sand settling. Chemical: rusting, burning, baking soda + vinegar, cooking an egg.'],
       explain: it => it.bin === 'phys' ? `“${it.label}” keeps the same substance, so it’s physical.` : `“${it.label}” makes new substances, so it’s chemical.`,
       success: 'Every change in its place!',
       onDone: () => { const first = learn('changes'); grant({ flags: { changeDone: true }, tokens: first ? 5 : 0, once: 'changeReward' }, afterMarshStep); },
@@ -5857,14 +5858,14 @@ defArea('marsh', {
   onArrive: () => say([['sign', 'The drain pipe empties into a brown, bubbling marsh.'], ['dad', 'Whew. That smell. Definitely Smog.'], ['mom', 'This is the Reaction Wastes, Captain. Smog’s pollution flows through here. Let’s follow it back to its source.'], ['bro', 'Campfire’s up. My separation kit is in your pack.']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.muckDone) o.push('Separate the Muck Monster (by the outfall).'); if (!f.changeDone) o.push('Fix the Change Checker board.'); if (f.marshDone) o.push('Take the east path to the Rearrangement Works.'); return o; },
   hints: f => !f.muckDone ? ['A gloopy monster sits by the outfall pipe.', 'Talk to it, SCAN it, then use KIT tools that match each part’s properties.', 'Skimmer for oil, Magnet for iron, Sand filter for sand, then Evaporator for the dissolved salt.']
-    : !f.changeDone ? ['The Change Checker is a console in the middle of the marsh.', 'Sort each change by asking whether a new substance forms.', 'Physical: melting, dissolving, boiling, settling. Chemical: rusting, burning, fizzing, cooking.']
+    : !f.changeDone ? ['The Change Checker is a console in the middle of the marsh.', 'Sort each change by asking whether a new substance forms.', 'Physical: melting, dissolving, boiling, settling. Chemical: rusting, burning, baking soda + vinegar, cooking.']
       : ['The east path is open.', 'Head to the right edge of the marsh.', 'Walk out through the opening at the bottom right.'],
 });
 
 /* ===================== REARRANGEMENT WORKS ===================== */
 function reactorLog() {
   if (S.flags.balanceDone) return say([['sign', 'THE REACTOR LOG. Every equation balances now. Atoms in = atoms out.']]);
-  say([['sign', 'SMOG’S REACTOR LOG: “2 H₂ + O₂ → H₂O. Two water molecules’ worth of atoms just… vanished. Efficient!”'], ['mom', 'Atoms don’t vanish. In a reaction, they rearrange. Let’s fix his log.']], () => missionIntro({
+  say([['sign', 'SMOG’S REACTOR LOG: “2 H₂ + O₂ → H₂O. One water molecule’s worth of atoms just… vanished. Efficient!”'], ['mom', 'Atoms don’t vanish. In a reaction, they rearrange. Let’s fix his log.']], () => missionIntro({
     eyebrow: 'Rearrangement Works', title: 'Balance the reactions',
     intro: '<p>In a chemical reaction, atoms are rearranged into new substances. None are created or destroyed, so every atom on the left must show up on the right.</p><p>To balance an equation, change <b>how many</b> of each molecule there are (the big numbers in front). Never change a formula’s small numbers: that would make a different substance.</p>',
     demo: ['<p>H₂ + O₂ → H₂O has 2 oxygen atoms on the left but only 1 on the right.</p><p>Make it 2 H₂O: now 2 oxygens on each side… but 4 hydrogens on the right and only 2 on the left.</p><p>Make it 2 H₂: 2 H₂ + O₂ → 2 H₂O. Four H and two O on each side. All six atoms are still there!</p>'],
@@ -5900,7 +5901,7 @@ function catalystLab() {
   say([['res:ON STRIKE', 'The catalytic converter test is stuck. Smog says the platinum “gets used up,” so he keeps throwing it away!'], ['mom', 'A catalyst speeds up a reaction and comes out unchanged. Let’s prove it.']], () => missionIntro({
     eyebrow: 'Catalyst Lab', title: 'The catalyst test',
     intro: '<p>A <b>catalyst</b> helps a reaction happen faster, often at a lower temperature, by giving it an easier path. The catalyst isn’t used up: it’s still there at the end.</p><p>Cars’ catalytic converters use metals like platinum to turn poisonous carbon monoxide (CO) into carbon dioxide (CO₂).</p>',
-    demo: ['<p>Without a catalyst, carbon monoxide and oxygen react only very slowly in cool exhaust.</p><p>On a platinum surface, the reaction goes much faster. Afterward, the platinum is still there, ready for the next molecules.</p>'],
+    demo: ['<p>Without a catalyst, carbon monoxide and oxygen react only very slowly at exhaust temperatures.</p><p>On a platinum surface, the reaction goes much faster. Afterward, the platinum is still there, ready for the next molecules.</p>'],
     run: () => balancer({ eyebrow: 'Catalyst Lab', title: 'Balance the converter reaction', left: ['CO', 'O2'], right: ['CO2'], prompt: 'Platinum helps this reaction along. Balance it first.',
       hints: ['Count the oxygens on each side.', 'Two CO₂ molecules use 4 oxygens: 2 from the CO and 2 from O₂.', '2 CO + O₂ → 2 CO₂.'], success: 'Balanced: 2 CO + O₂ → 2 CO₂.',
       onDone: () => choicePanel({ eyebrow: 'Catalyst Lab', title: 'After the reaction', prompt: '<p>The converter ran all day on 1 gram of platinum. How much platinum is left at the end?</p>',
@@ -5980,7 +5981,7 @@ function phDoser(o) {
 function neutralizer() {
   if (S.flags.neutralDone) return say([['sign', 'THE NEUTRALIZER. The runoff reads pH 7.0, and a sign says “NEUTRAL ≠ DRINKABLE. KEEP TESTING.”']]);
   if (!S.flags.indicatorDone) return say([['sign', 'THE NEUTRALIZER. A tank of Smog’s acidic runoff.'], ['mom', 'Test the samples at the testing station first, so we know what we’re dealing with.']]);
-  say([['Ca', 'Need to calm down some acid? That’s my specialty. Well, calcium carbonate’s specialty. Limestone!'], ['mom', 'Farmers and lake managers add limestone to acidic water. It reacts with the acid and raises the pH.']], () => grant({ items: ['limestone'] }, () => phDoser({
+  say([['Ca', 'Need to calm down some acid? That’s my specialty. Well, calcium carbonate’s specialty. Limestone!'], ['mom', 'Farmers add limestone to acidic soil, and lake managers add it to acidic lakes. It reacts with the acid and raises the pH.']], () => grant({ items: ['limestone'] }, () => phDoser({
     hints: ['Each scoop raises the pH a little.', 'Keep adding scoops until the reading is between 6.5 and 7.5.', 'Four scoops brings it from 3.0 to 7.0. Then press Done.'],
     onDone: () => choicePanel({ eyebrow: 'Acid Springs', title: 'Neutral now. Is it safe to drink?', prompt: '<p>The runoff now reads pH 7.0. Smog’s note says: “Neutral = clean. Drink up!” Is he right?</p>',
       choices: [{ label: 'Yes: pH 7 means it’s clean', why: 'pH only measures how acidic or basic it is. Dissolved metals, salts or germs can still be in neutral water.' },
@@ -6013,7 +6014,7 @@ defArea('springs', {
     add({ id: 'nurse', x: 24, y: 10, spr: 'blob', pal: blobPal('#ff9a9a', '#ffe0e0'), talk: fieldClinic });
     add(wildSpot('springs', 16, 3)); add(wildSpot('springs', 14, 14));
   },
-  onArrive: () => say([['sign', 'Steam curls up from yellow-green pools. The air smells sour.'], ['mom', 'Acid Springs. Smog’s acidic runoff collects here, and so does the rain from his stacks.'], ['S', 'Sulfur dioxide from his stacks dissolves in rain and makes it acidic. I’m not proud of my compounds right now.']], () => updateObjective()),
+  onArrive: () => say([['sign', 'Steam curls up from yellow-green pools. The air smells sour.'], ['mom', 'Acid Springs. Smog’s acidic runoff collects here, and so does the rain from his stacks.'], ['S', 'Sulfur dioxide from his stacks reacts with water and oxygen in the air and makes the rain acidic. I’m not proud of my compounds right now.']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.indicatorDone) o.push('Test the samples at the testing station.'); else if (!f.neutralDone) o.push('Neutralize the runoff with Calcium (south).'); if (f.springsDone) o.push('Take the east path to Smog’s Refinery.'); return o; },
   hints: f => !f.indicatorDone ? ['The testing station is near the top middle of the springs.', 'Sort samples by their pH: below 7, 7, above 7.', 'Lemon, runoff and rain are acidic; pure water is neutral; baking soda and soapy water are basic.']
     : !f.neutralDone ? ['Calcium is by the rocks in the south, near the Neutralizer console.', 'Add limestone a scoop at a time until the pH is close to 7. Then think about what pH 7 really means.', 'Four scoops reaches pH 7.0. Neutral doesn’t mean safe to drink.']
@@ -6103,10 +6104,10 @@ function smogCommand(c) {
       if (k === 'scrubber') return encResult(s.problem === 'pm' ? 'A scrubber is built to catch sulfur dioxide gas. Soot needs a particle filter.' : 'The scrubber cleans stack gas, not wastewater.', 'dodge');
       encResult('That treatment is for wastewater, not stack gases.', 'dodge');
     } })), `Pick a treatment for ${s.what} (${SMOG_PROB[s.problem]}).`) })));
-    if (c === 'act') return encSub([{ label: 'Accept the Universal Mega-Filter', fn: () => { SFX.no(); say([['smog', 'One filter for EVERYTHING! Bargain!']], () => encResult('A filter only catches particles bigger than its holes. Gases and dissolved metals go straight through. Each stream needs its own treatment.', 'dodge')); } }]);
-    if (c === 'build') return balancer({ eyebrow: 'Scrubber tune-up (optional)', title: 'How limestone neutralizes acid', left: ['CaCO3', 'HCl'], right: ['CaCl2', 'H2O', 'CO2'], prompt: 'Limestone (calcium carbonate) reacting with an acid. Balance it to tune the scrubber’s dosing.',
-      hints: ['Count chlorine atoms on each side.', 'CaCl₂ has 2 chlorines, so you need 2 HCl.', 'CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂.'], success: 'Balanced! The scrubber’s dosing is tuned. (A bonus repair: this one is optional.)',
-      onDone: () => { setMode('enc'); D.tuned = true; encResult('Scrubber dosing tuned. Now give each stream its treatment with KIT.', null); } });
+    if (c === 'act') return encSub([{ label: 'Accept the Universal Mega-Filter', fn: () => { SFX.no(); say([['smog', 'One filter for EVERYTHING! Bargain!']], () => encResult('A particle filter catches solid and liquid bits. Gases and dissolved metals go straight through. Each stream needs its own treatment.', 'dodge')); } }]);
+    if (c === 'build') return balancer({ eyebrow: 'Neutralizer tune-up (optional)', title: 'How limestone neutralizes acid', left: ['CaCO3', 'HCl'], right: ['CaCl2', 'H2O', 'CO2'], prompt: 'Limestone (calcium carbonate) reacting with an acid, like the acid in Pipe C. Balance it to tune the neutralizer’s dosing.',
+      hints: ['Count chlorine atoms on each side.', 'CaCl₂ has 2 chlorines, so you need 2 HCl.', 'CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂.'], success: 'Balanced! The neutralizer’s dosing is tuned. (A bonus repair: this one is optional.)',
+      onDone: () => { setMode('enc'); D.tuned = true; encResult('Neutralizer dosing tuned. Now give each stream its treatment with KIT.', null); } });
   }
   if (ph === 2) {
     if (c === 'act') return encSub([1, 2, 3].filter(v => !D['v' + v]).map(v => ({ label: `Close release valve ${v}`, fn: () => { SFX.ok(); SFX.stamp(); D['v' + v] = true; smogNext(`Valve ${v} clanks shut.`); } })).concat([{ label: 'Just build taller smokestacks', fn: () => { SFX.no(); encResult('Taller stacks only spread pollution farther. Stop it at the source.', 'dodge'); } }]));
@@ -6224,7 +6225,7 @@ function carbonCheck() {
   }));
 }
 function bertozziExhibit() {
-  const lines = [['sign', 'AN EXHIBIT: “Chemistry inside living things.” Glowing tags light up sugar chains on the surface of a cell.'], ['mom', 'Most chemical reactions would wreck a living cell. Carolyn Bertozzi designed reactions that work inside living things without disturbing them, so scientists can watch molecules in action.']];
+  const lines = [['sign', 'AN EXHIBIT: “Chemistry inside living things.” Glowing tags light up sugar chains on the surface of a cell.'], ['mom', 'Most lab chemistry would wreck a living cell or get tangled up in its own chemistry. Carolyn Bertozzi designed reactions that work inside living things without disturbing them, so scientists can watch molecules in action.']];
   if (S.lums.includes('bertozzi')) return say(lines);
   say(lines, () => grant({ lums: ['bertozzi'] }));
 }
@@ -6295,7 +6296,7 @@ function membraneGate() {
       hints: ['Small and uncharged slips through. Charged or big needs a protein. Uphill needs a pump.', 'Oxygen and carbon dioxide slip through. Glucose and the leaking potassium go through a carrier or channel. Anything pushed toward “already more” needs the pump.', 'Through: O₂, CO₂. Channel or carrier: glucose, K⁺ leaking out. Pump: K⁺ pushed in, Na⁺ pushed out.'],
       explain: it => it.bin === 'thru' ? `${it.label} is small and uncharged, so it slips through.` : it.bin === 'door' ? `${it.label} ${it.sub}: that’s downhill, through a protein channel or carrier.` : `${it.label} ${it.sub}: that’s uphill, so it needs the pump and ATP.`,
       success: 'Every traveler routed! The membrane folds around you in a bubble and carries you inside.',
-      onDone: () => { const first = learn('transport'); grant({ flags: { transportDone: true }, tokens: first ? 5 : 0, once: 'transportReward' }, () => { loadMap('membrane', P.x, P.y, P.dir); say([['sign', 'The membrane bends inward and pinches off around the crew: a vesicle. A gap opens in the wall of the cell.'], ['bro', 'We just got eaten by a cell. On purpose! That’s called endocytosis.'], ['mom', 'Fog is inside. Let’s find it.']], () => { buildEnts(); updateObjective(); }); }); } }),
+      onDone: () => { const first = learn('transport'); grant({ flags: { transportDone: true }, tokens: first ? 5 : 0, once: 'transportReward' }, () => { loadMap('membrane', P.x, P.y, P.dir); say([['sign', 'The membrane bends inward and pinches off around the crew: a vesicle. It carries you through the membrane to the inside of the cell.'], ['bro', 'We just got eaten by a cell. On purpose! That’s called endocytosis.'], ['mom', 'Fog is inside. Let’s find it.']], () => { buildEnts(); updateObjective(); }); }); } }),
   }));
 }
 const FOG_TRAVELERS = [
@@ -6366,7 +6367,7 @@ function libraryCopy() {
   if (f.copyDone) return say([['sign', 'THE NUCLEUS LIBRARY. The nucleus’s DNA stays here, safe. Copies go out as messenger RNA.']]);
   say([['sign', 'THE NUCLEUS LIBRARY: long strands of DNA, coiled up and labeled. One gene is flashing: “MEMBRANE CHANNEL • NEEDED.”'], ['P', 'Hi! I’m Phosphorus. I hold the backbone of every DNA strand together. Very important job. Very sticky.'], ['mom', 'This gene’s DNA stays in the nucleus. The cell copies the gene into RNA, called messenger RNA, and sends the copy out. (Mitochondria keep a little DNA of their own, but this gene is here.)']], () => missionIntro({
     eyebrow: 'Nucleus Library', title: 'Copy the gene',
-    intro: '<p>A gene is a stretch of DNA that holds instructions for making something, often a protein.</p><p>To copy it, the cell builds a matching strand of <b>RNA</b>, base by base. The pairing rules: DNA <b>A</b> → RNA <b>U</b>, DNA <b>T</b> → RNA <b>A</b>, DNA <b>C</b> → RNA <b>G</b>, DNA <b>G</b> → RNA <b>C</b>.</p><p class="tiny muted">This is a short teaching fragment: real genes are hundreds or thousands of bases long. The DNA shown is the gene’s template strand, read 3′ → 5′; the RNA copy is built 5′ → 3′.</p>',
+    intro: '<p>A gene is a stretch of DNA that holds instructions for making something, often a protein.</p><p>To copy it, the cell builds a matching strand of <b>RNA</b>, base by base. The pairing rules: DNA <b>A</b> → RNA <b>U</b>, DNA <b>T</b> → RNA <b>A</b>, DNA <b>C</b> → RNA <b>G</b>, DNA <b>G</b> → RNA <b>C</b>.</p><p class="tiny muted">This is a short teaching fragment: real genes are usually thousands to tens of thousands of bases long, and a few run to millions. The DNA shown is the gene’s template strand, read 3′ → 5′; the RNA copy is built 5′ → 3′.</p>',
     demo: ['<p>DNA strand: <b>T A C</b></p><p>T pairs with A, A pairs with U (RNA has no T), C pairs with G.</p><p>RNA copy: <b>A U G</b>. That happens to be the “start” signal.</p>'],
     run: () => pairPuzzle({ title: 'Copy the gene into RNA', dna: GENE, legend: 'Top row: a 12-base teaching fragment of the DNA template strand, read 3′ → 5′. Bottom row: your RNA copy, 5′ → 3′.', prompt: 'Build the RNA copy. Tap a spot (or let it move along), then tap the RNA base that pairs with the DNA above it.',
       hints: ['Look at each DNA base and use the pairing rules.', 'T→A, A→U, C→G, G→C. Groups of three are just there to make reading easier.', 'TAC CCG AAA ATT copies to AUG GGC UUU UAA.'],
@@ -6374,7 +6375,7 @@ function libraryCopy() {
       onDone: () => grant({ flags: { copyDone: true }, friends: ['P'], lums: ['franklin'] }, () => say([['P', 'A perfect copy! I’m coming with you. Every ATP has phosphate groups in it too, so I’m kind of a big deal.'], ['mom', 'Now the message has to get out through a nuclear pore… and Static is sitting in it.']], () => { buildEnts(); updateObjective(); })) }),
   }));
 }
-function franklinExhibit() { say([['sign', 'An X-ray picture of DNA fibers: an X-shaped pattern of smudges, labeled “Photo 51.”'], ['mom', 'Rosalind Franklin’s X-ray measurements showed DNA is a helix and gave key numbers for its shape. Watson and Crick used her data, along with other evidence, to build their model.']]); }
+function franklinExhibit() { say([['sign', 'An X-ray picture of DNA fibers: an X-shaped pattern of smudges, labeled “Photo 51.”'], ['mom', 'Rosalind Franklin’s X-ray work, including Photo 51, showed DNA is a helix and gave key numbers for its shape. Watson and Crick used her data, along with other evidence, to build their model.']]); }
 const STATIC_STEPS = [
   { id: 'what', q: 'Static is grabbing at everything near the pore. What should leave the nucleus?', opts: [['The messenger RNA copy', true, 'Right: the copy goes out; the nucleus’s DNA stays protected.'], ['The DNA itself', false, 'The gene’s DNA stays in the nucleus, safe. Only copies go out. If the original got damaged out there, the cell would lose it.'], ['Both, to be safe', false, 'The gene’s DNA stays home. The copy is what travels.']] },
   { id: 'start', q: 'Static scrambled where the message starts. Where does the ribosome begin reading?', opts: [['At the start codon, AUG', true, 'Yes. Reading starts at AUG and goes three bases at a time.'], ['At any letter at all', false, 'Starting one letter off would make every codon after it wrong.'], ['From the end, backward', false, 'Ribosomes read in one direction, from the start codon.']] },
@@ -6454,7 +6455,7 @@ defArea('nucleus', {
   onArrive: () => say([['sign', 'A huge round chamber with a double wall: the nucleus. Long coiled strands glow inside.'], ['mom', 'The nucleus stores most of the cell’s DNA: its instructions. The membrane needs a new channel protein. Let’s get the instructions for one.'], ['static', 'KSSHHH. Instructions? I’ll make them… interesting.']], () => updateObjective()),
   objectives: f => !f.copyDone ? ['Copy the gene in the Nucleus Library (inside the nucleus).'] : !f.staticDone ? ['Get past Static in the nuclear pore.'] : !f.proteinDone ? ['Build the protein at Ribosome Row.'] : !f.deliverDone ? ['Ship the protein at the Golgi (east).'] : ['On to the mitochondria (bottom right).'],
   hints: f => !f.copyDone ? ['The library consoles are inside the nucleus, near the top. Enter through the pore in the bottom wall.', 'Pair each DNA base with its RNA partner: T→A, A→U, C→G, G→C.', 'TAC CCG AAA ATT copies to AUG GGC UUU UAA.']
-    : !f.staticDone ? ['Static is stuck in the pore on the nucleus’s east wall.', 'Talk to Static from inside or outside the nucleus. the gene’s DNA stays in; messages start at AUG and end at a stop codon.', 'ACT → the messenger RNA copy; the start codon AUG; a stop codon like UAA.']
+    : !f.staticDone ? ['Static is stuck in the pore on the nucleus’s east wall.', 'Talk to Static from inside or outside the nucleus. The gene’s DNA stays in; messages start at AUG and end at a stop codon.', 'ACT → the messenger RNA copy; the start codon AUG; a stop codon like UAA.']
       : !f.proteinDone ? ['Ribosome Row is the console right of the rough ER.', 'Find each codon on the chart in order.', 'AUG = Met, GGC = Gly, UUU = Phe, UAA = STOP.']
         : !f.deliverDone ? ['The Golgi console is southeast of Ribosome Row.', 'Build, fold, ship to the Golgi, tag and sort, ship to the membrane.', 'Build → fold → vesicle to Golgi → Golgi tags and sorts → vesicle to membrane.']
           : ['The way to the mitochondria is open.', 'Head to the bottom right.', 'Walk out through the opening at the bottom right.'],
@@ -6484,7 +6485,7 @@ function junkEncounter() {
         if (c === 'scan') { SFX.scan(); D.scanned = true; return encResult('<b>SCAN • Junk piles</b><br>' + JUNK_PILES.filter(j => !D[j.id]).map(j => `${j.name[0].toUpperCase() + j.name.slice(1)}: ${j.scan}.`).join('<br>'), 'dodge'); }
         if (c === 'act') return encSub(JUNK_PILES.filter(j => !D[j.id]).map(j => ({ label: `Deal with ${j.name}`, fn: () => encSub(Object.entries(JUNK_ROUTES).map(([k, label]) => ({ label, fn: () => {
           if (k === 'lyso') { SFX.ok(); D[j.id] = true; encMeter(); const t = j.id === 'mito' ? 'The lysosome breaks down the old mitochondrion. Cells really do recycle worn-out mitochondria this way.' : 'The lysosome breaks it into building blocks the cell can reuse.'; if (JUNK_PILES.every(x => D[x.id])) return encResult(t + '<br><b>All clear!</b> The mitochondria are free.', () => junkWin()); return encResult(t, 'dodge'); }
-          SFX.no(); encResult(k === 'nuc' ? 'The nucleus guards the DNA. Junk doesn’t go there.' : k === 'keep' ? 'Leaving it just keeps the power line jammed.' : 'Junk isn’t fuel. Mitochondria need glucose pieces and oxygen.', 'dodge');
+          SFX.no(); encResult(k === 'nuc' ? 'The nucleus guards the DNA. Junk doesn’t go there.' : k === 'keep' ? 'Leaving it just keeps the power line jammed.' : 'Not in one go. Junk has to be broken down in a lysosome first. Only then can its pieces be reused, and some of them burned as fuel.', 'dodge');
         } })), `What should happen to ${j.name}?`) })));
         if (c === 'kit' || c === 'build') { SFX.no(); return encResult('Use ACT to send each pile where it belongs.', null); }
       },
@@ -6689,7 +6690,7 @@ function bactCheck() {
     items: [{ id: 'a', label: 'Ribosomes', bin: 'yes' }, { id: 'b', label: 'DNA', sub: 'loose in a region called the nucleoid', bin: 'yes' }, { id: 'c', label: 'Cell membrane', bin: 'yes' }, { id: 'd', label: 'Cell wall', sub: 'most bacteria have one', bin: 'yes' },
       { id: 'e', label: 'A nucleus', bin: 'no' }, { id: 'f', label: 'Mitochondria', bin: 'no' }],
     hints: ['Look for a nuclear envelope around the DNA. Is there one?', 'Bacteria have DNA, ribosomes, a membrane and usually a wall. They have no nucleus and no mitochondria.', 'Has it: ribosomes, DNA, membrane, cell wall. Doesn’t: nucleus, mitochondria.'],
-    explain: it => ({ a: 'Bacteria have ribosomes: a cell needs them to build its proteins.', b: 'Bacteria do have DNA. It just isn’t inside a nucleus.', c: 'Every cell, bacteria included, has a cell membrane.', d: 'Most bacteria have a cell wall outside the membrane.', e: 'There’s no envelope around this DNA: no nucleus.', f: 'Bacteria have no mitochondria. They make ATP using their own cell membrane.' })[it.id],
+    explain: it => ({ a: 'Bacteria have ribosomes: a cell needs them to build its proteins.', b: 'Bacteria do have DNA. It just isn’t inside a nucleus.', c: 'Every cell, bacteria included, has a cell membrane.', d: 'Most bacteria have a cell wall outside the membrane.', e: 'There’s no envelope around this DNA: no nucleus.', f: 'Bacteria have no mitochondria. They make much of their ATP at their own cell membrane instead.' })[it.id],
     success: 'Ribosomes everywhere! But no nucleus and no mitochondria.',
     onDone: () => { const first = learn('cells'); (cap => grant({ flags: { bactSortDone: true }, tokens: first ? 10 : 5, once: 'bactSortReward', cos: cap }, () => expeditionCheck('bactSortDone', cap.length > 0)))(capstoneCos({ bactSortDone: true }, [])); } });
 }
@@ -6845,11 +6846,11 @@ defArea('blood', {
   rows: ['WWWWWWWWWWWWWWWWWWWWWWWW', 'W......................W', 'W..YY.....YY.....YY....W', 'W..YY.....YY.....YY....W', 'W....m............m....W', 'W......................W', '>..........s...........W', 'W....YY.........YY.....W', 'W....YY.........YY.....W', 'W.c.......m............W', 'W..YY...........YY.....W', 'W..YY...........YY.....W', 'W......................W', 'WWWWWWWWWWWWWWWWWWWWWWWW'],
   start: { x: 1, y: 6 },
   exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
-  signs: { '11,6': 'A HUMAN RED BLOOD CELL, from a drop of Dad’s blood. A single drop holds millions of these.' },
+  signs: { '11,6': 'A HUMAN RED BLOOD CELL, from a drop of Dad’s blood. A single drop holds hundreds of millions of these.' },
   use: { '5,4': bloodSort, '18,4': bloodOxygen, '10,9': () => say([['sign', 'A red blood cell is a flexible disc, thinner in the middle, about 7 to 8 micrometers across. It can squeeze through blood vessels narrower than itself.'], ['sign', 'Blood is red because of heme, the iron-holding part of hemoglobin. It’s brightest red when it’s carrying oxygen.'], ['sign', 'With no nucleus and no ribosomes, a mature red blood cell can’t divide or make new proteins. It lasts about four months; your bone marrow makes new ones all the time.']]) },
   tiles: { W: () => say([['sign', 'The cell membrane. No cell wall here: the membrane bends, so the cell can squeeze through.']]), Y: () => say([['sign', 'Hemoglobin, packed in everywhere. Each one has four little irons, each ready to hold an oxygen.']]) },
   ents: (f, add) => {
-    add({ id: 'hemo', x: 14, y: 9, spr: 'blob', pal: blobPal('#e0405a', '#ffd0d8'), talk: () => say([['res', 'I’m a hemoglobin! There are millions of us packed in here. Oxygen on in the lungs, oxygen off in the body. Repeat, repeat, repeat.']]) });
+    add({ id: 'hemo', x: 14, y: 9, spr: 'blob', pal: blobPal('#e0405a', '#ffd0d8'), talk: () => say([['res', 'I’m a hemoglobin! There are hundreds of millions of us packed in here. Oxygen on in the lungs, oxygen off in the body. Repeat, repeat, repeat.']]) });
     if (S.friends.Fe && buddySym() !== 'Fe') add({ id: 'bloodFe', x: 8, y: 5, spr: 'blob', pal: blobPal(...FRIENDS.Fe.pix), label: 'Fe', name: FRIENDS.Fe.name, talk: () => say([['Fe', 'This is where I really shine. Every hemoglobin has four of me, and each one of me holds on to an oxygen.']]) });
   },
   onArrive: () => say([['sign', 'Everything is red and crowded. No nucleus, no mitochondria: just hemoglobin, packed in wall to wall.'], ['bro', 'This is a red blood cell from Dad. He pricked his finger on a guitar string, so I put a drop on a slide.'], ['dad', 'It was a very small drop. I’m fine. Totally fine.'], ['mom', 'A human red blood cell. Compare it with the earthworm cell: what has it kept, and what has it given up?']], () => updateObjective()),
@@ -6936,7 +6937,7 @@ defArea('nerve', {
   ents: (f, add) => {
     add({ id: 'messenger', x: 23, y: 4, spr: 'blob', pal: blobPal('#78f0c6', '#d7fff0'), float: true, talk: () => say([['res', 'I’m a chemical messenger! I wait at the end of the axon, then I float across the gap to the muscle fiber. Very important. Very small.']]) });
     const bud = buddySym();
-    if (S.friends.Na && bud !== 'Na') add({ id: 'nerveNa', x: 24, y: 6, spr: 'blob', pal: blobPal(...FRIENDS.Na.pix), label: 'Na', name: FRIENDS.Na.name, talk: () => say([['Na', 'Every signal starts with ME rushing in! In! In! Then the pump sends me back out so I can do it again.']]) });
+    if (S.friends.Na && bud !== 'Na') add({ id: 'nerveNa', x: 24, y: 6, spr: 'blob', pal: blobPal(...FRIENDS.Na.pix), label: 'Na', name: FRIENDS.Na.name, talk: () => say([['Na', 'Every signal starts with ME rushing in! In! In! The pump keeps sending me back out, all the time, so the cell is always ready.']]) });
     if (S.friends.K && bud !== 'K') add({ id: 'nerveK', x: 24, y: 8, spr: 'blob', pal: blobPal(...FRIENDS.K.pix), label: 'K', name: FRIENDS.K.name, talk: () => say([['K', 'And right after Sodium rushes in, I flow out. In, out, in, out: I told you I never stay still.']]) });
   },
   // the signal, flashing from gap to gap down the axon (none with Reduce motion)
@@ -7115,14 +7116,14 @@ defArea('skin', {
   start: { x: 1, y: 6 },
   exits: [{ x: 0, y: 6, to: 'gate', tx: 26, ty: 10, dir: 'left', note: 'Back to the Carbon Gate' }],
   signs: { '8,2': 'THE CAPTAIN’S SKIN, the back of the hand, its outer layer from bottom to top. Enlarged a great deal. No tickling.' },
-  use: { '13,2': skinOrder, '12,10': skinSun, '23,10': () => say([['sign', 'Your skin’s outer layer renews itself every few weeks: new cells start at the bottom and work their way up.'], ['sign', 'The top layer is dead, flat cells packed with keratin, with fats sealing the gaps between them: tough and waterproof. You shed tens of thousands of them every minute, and never notice.'], ['sign', 'Melanin is made by melanocytes, the cells with long arms in the bottom layer. They hand it out to the skin cells around them.']]) },
+  use: { '13,2': skinOrder, '12,10': skinSun, '23,10': () => say([['sign', 'Your skin’s outer layer renews itself every few weeks: new cells start at the bottom and work their way up.'], ['sign', 'The top layer is dead, flat cells packed with keratin, with fats sealing the gaps between them: tough and waterproof. You shed huge numbers of them every minute (estimates run from tens of thousands to millions), and never notice.'], ['sign', 'Melanin is made by melanocytes, the cells with long arms in the bottom layer. They hand it out to the skin cells around them.']]) },
   tiles: { '1': () => say([['sign', 'Flat, dead skin cells, packed with keratin and stacked like roof tiles, with fats sealing the gaps: a tough, waterproof shield. They’ll flake off soon.']]), '5': () => say([['sign', 'The Captain’s skin goes on and on this way. The expedition only covers this tiny patch.']]), '2': () => say([['sign', 'Skin cells on their way up, filling with keratin and getting flatter. Each still has its nucleus, with a cap of melanin on top.']]), '3': () => say([['sign', 'Cells in the bottom layer. When one divides, a new skin cell starts its trip to the top.']]), '4': () => say([['sign', 'A melanocyte: it makes melanin and reaches out with long arms to hand it to the skin cells around it.']]), '9': () => say([['sign', 'The bottom of the outer layer. Below it is the dermis, with blood vessels that bring food and oxygen.']]) },
   ents: (f, add) => {
     add({ id: 'deadcell', x: 2, y: 1, spr: 'blob', pal: blobPal('#e8d8c8', '#fff4ea'), talk: () => say([['res', 'I’m a flat, dead skin cell at the top. Don’t be sad! This is my job: tough, waterproof, on guard. Any day now, I’ll flake off.']]) });
     add({ id: 'melanin', x: 9, y: 7, spr: 'blob', pal: blobPal('#5a3a2a', '#a07858'), talk: () => say([['res', 'I’m a melanin granule, on my way from the melanocyte to a skin cell. Once I’m there, I sit on top of its nucleus and soak up sunlight. Basically, a tiny umbrella.']]) });
     if (S.friends.S && buddySym() !== 'S') add({ id: 'skinS', x: 20, y: 5, spr: 'blob', pal: blobPal(...FRIENDS.S.pix), label: 'S', name: FRIENDS.S.name, talk: () => say([['S', 'Keratin gets some of its toughness from bonds between my atoms. Hair and nails have even more of them. Finally, some respect.']]) });
   },
-  onArrive: () => say([['sign', 'Layers of cells, stacked like a wall: rounder ones at the bottom, flatter ones higher up, and flat, tough scales on top.'], ['bro', S.cos.includes('familytour') ? 'The family tour missed someone. Everyone’s cells, except the Captain’s!' : 'Today it’s the Captain’s turn. Very, very up close.'], ['mom', 'We’re in a tiny patch on the back of the Captain’s hand, from the bottom layer to the top.'], ['dad', 'Don’t worry, Captain, you won’t feel a thing. You shed tens of thousands of these every minute anyway.']], () => updateObjective()),
+  onArrive: () => say([['sign', 'Layers of cells, stacked like a wall: rounder ones at the bottom, flatter ones higher up, and flat, tough scales on top.'], ['bro', S.cos.includes('familytour') ? 'The family tour missed someone. Everyone’s cells, except the Captain’s!' : 'Today it’s the Captain’s turn. Very, very up close.'], ['mom', 'We’re in a tiny patch on the back of the Captain’s hand, from the bottom layer to the top.'], ['dad', 'Don’t worry, Captain, you won’t feel a thing. You shed thousands of these every minute anyway.']], () => updateObjective()),
   objectives: f => { const o = []; if (!f.skinOrderDone) o.push('Answer the console at the top (north).'); if (!f.skinSunDone) o.push('Answer the console near the melanocyte (south).'); if (!o.length) o.push('Head back to the Carbon Gate whenever you like.'); return o; },
   hints: f => !f.skinOrderDone ? ['The console is in the top corridor, under the flat cells.', 'Cells start at the bottom and end at the top.', 'Made at the bottom → pushed up → keratin, flatter → no nucleus, dead → flakes off.'] : !f.skinSunDone ? ['The console is in the bottom corridor, near the dark cell with long arms.', 'What’s inside the nucleus that’s worth protecting from sunlight?', 'It soaks up ultraviolet light from the sun, like an umbrella over the DNA in the nucleus.'] : ['You’ve finished this expedition. The exit back to the Carbon Gate is on the left.', 'Talk to the melanin granule, or the flat cell at the top.', 'Walk left to the exit.'],
 });
@@ -7135,7 +7136,10 @@ MODEL_NOTES.push(
   ['Yeast and bread', 'The yeast expedition shows the carbon dioxide that makes dough rise. Yeast also makes about as much alcohol, most of which bakes off, and in the oven, steam and the heated gas puff the bread up more. The bubbles themselves start as tiny pockets of air worked in by kneading.'],
   ['Paramecium', 'The paramecium expedition shows one contractile vacuole near each end and a few food vacuoles. A real one has many food vacuoles at once, and far more cilia than any map can show.'],
   ['Skin', 'The skin expedition shows a few layers of cells with corridors to walk through. Real skin cells are tightly joined, with many more layers, and the outer layer’s thickness varies a lot over the body.'],
-  ['Map sizes', 'Expedition maps are squeezed to fit a screen. A real axon can be a meter long, and a real cell holds far more parts than any map can show.']);
+  ['Map sizes', 'Expedition maps are squeezed to fit a screen. A real axon can be a meter long, and a real cell holds far more parts than any map can show.'],
+  ['Fuel in the cell', 'In this game the mitochondria run on glucose, and ATP stands in for all the energy the cell spends. Real cells also burn fats and pieces of proteins, and some jobs use other energy carriers too.'],
+  ['Glucose at the membrane', 'At the Membrane Gate, glucose always goes in through a carrier, from more to less. Some cells, in the gut and kidneys, also pull glucose in toward where there is already more, by letting sodium carry it along.'],
+  ['Typical sizes', 'Cells, earthworms and people come in many sizes. The game gives one typical, rounded number for each, so a real one may be bigger or smaller.']);
 
 Object.assign(FLAG_FRIENDS, { fogDone: ['K'], copyDone: ['P'] });
 Object.assign(LESSON_REVIEW, {
@@ -7252,7 +7256,7 @@ function elementOfDay(date) {
   const p = openPanel(`${X}<div class="eyebrow">Bro’s element of the day</div><h2>${esc(e.name)} (${esc(k)})</h2>
     <div class="reveal">${squish(Object.assign({ id: 'el' }, elSpec(k)), { size: 110, bob: true })}</div>
     <p><b>Atomic number ${e.n}</b>: every ${esc(e.name.toLowerCase())} atom has ${e.n} proton${e.n === 1 ? '' : 's'}.</p><p>${esc(info.fact)}</p>
-    ${D && D.pred ? '<p class="tiny muted">Some of its properties have never been measured. Those are predictions.</p>' : ''}
+    ${D && D.pred ? '<p class="tiny muted">Some of its properties have never been measured. Those are predictions, and its family is the column it sits in.</p>' : ''}
     <p class="${met ? 'good' : 'muted'}">${met ? 'You’ve met this one! It’s in your Dex.' : 'Not met yet. ' + esc(dexWhere(k).text)}</p>
     <p class="tiny muted">A new element every day. Come back tomorrow!</p><div class="row"><button class="btn" data-k="ok">Close</button></div>`, 'lesson', null);
   $('[data-k=ok]', p).onclick = () => closePanel(true);

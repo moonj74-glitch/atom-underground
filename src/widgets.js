@@ -167,7 +167,7 @@ function latticeBuilder(o) {
 const MODELS = {
   water: { name: 'Water', formula: 'H2O', center: 'O', arms: ['H', 'H'], bonds: 1, note: 'Bent, with oxygen in the middle.' },
   co2: { name: 'Carbon dioxide', formula: 'CO2', center: 'C', arms: ['O', 'O'], bonds: 2, note: 'Straight: O=C=O. Each line pair is a double bond.' },
-  methane: { name: 'Methane', formula: 'CH4', center: 'C', arms: ['H', 'H', 'H', 'H'], bonds: 1, note: 'Really a 3D pyramid shape (a tetrahedron). This flat model shows the connections.' },
+  methane: { name: 'Methane', formula: 'CH4', center: 'C', arms: ['H', 'H', 'H', 'H'], bonds: 1, note: 'Really a 3D shape called a tetrahedron, with carbon in the center. This flat model shows the connections.' },
   ammonia: { name: 'Ammonia', formula: 'NH3', center: 'N', arms: ['H', 'H', 'H'], bonds: 1, note: 'Really a low 3D pyramid. This flat model shows the connections.' },
 };
 function modelBuilder(o) {

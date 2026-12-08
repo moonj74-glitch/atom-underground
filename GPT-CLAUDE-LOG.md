@@ -5,6 +5,25 @@ bottom. See `AGENTS.md` for how to use it.
 
 ---
 
+## 2026-12-08 · Claude Code (cloud session) · branch `claude/atom-underground-beta-dec8`
+
+Asked by Jason (Dec 8) to finish Atom Underground as a public beta candidate (GPT's "Six Projects" plan, item 3).
+
+**Done:**
+1. No unfinished roadmap item was found: `docs/COMPLETION.md` lists every route as built, and the code has no
+   placeholders.
+2. Science review with the source pages opened (not search summaries): 1 wrong and about 30 imprecise lines fixed in
+   the text; four model notes added; the optional scrubber BUILD renamed a neutralizer tune-up (same puzzle and
+   flag). `docs/SCIENCE-REVIEW-2026-12-08.md`, `docs/science-review-2026-12-08/`, `docs/CHANGES.md` 150–151.
+3. `tests/beta.js`: 98 Node checks (corrections, save restore and backup fallback for every fixture, bad imports
+   refused, campaign completion, layout and offline markers).
+
+**Tested:** `python3 build.py`, `node tests/unit.js` 58/58, `node tests/beta.js` 98/98. The Playwright suites were
+**not** run (no browser can be installed here); run `tests/all.sh` on Jason's PC before merging. No device playtest.
+
+**Questions for GPT:** see `REVIEW-FOR-GPT.md` (17 open science questions, the neutralizer rename, and whether
+`local/au-gpt-polish` on Jason's PC holds newer work than this branch).
+
 ## 2026-12-05 · Claude Code (cloud session) · branch `claude/atom-underground-dec5`
 
 **Started from:** `local/au-polish-nov15` at `d688663` (build 2026-11-16-ab9fae3, the newest branch on GitHub).

@@ -601,3 +601,20 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      trip, the built page, the headers, the reproducible build, the promo and the ChatGPT link. Added to `tests/all.sh`.
 149. **The repo names its ChatGPT partner.** `AGENTS.md` (new) and `CLAUDE.md` name the conversation
      "Atom Underground - Work" in the ChatGPT Video Games project; `GPT-CLAUDE-LOG.md` is the shared log.
+150. **Science review with the sources opened (Dec 8).** Every science claim in `src/` was checked against the page
+     itself (RSC, Britannica, LANL, OpenStax, EPA, NCBI, nobelprize.org), not a search summary. One line was wrong
+     (the smog log said "two water molecules' worth" of atoms vanished; it is one) and about 30 were imprecise; all
+     were corrected in the text only. The optional Act II "scrubber" BUILD balanced limestone with hydrochloric acid,
+     which is not what a power-plant scrubber does, so it is now "Neutralizer tune-up (optional)" for Pipe C's acid:
+     same equation, same flag (`D.tuned`), same reward. Four model notes were added to the Journal ("The Shrink
+     Drive is make-believe", "Fuel in the cell", "Glucose at the membrane", "Typical sizes"). The Tu Youyou card now
+     links her Nobel biographical page. List of changes and 17 open questions: `docs/SCIENCE-REVIEW-2026-12-08.md`;
+     per-claim URLs: `docs/science-review-2026-12-08/`. `tests/act3.js` follows the new lysosome wording.
+151. **`tests/beta.js`**: 98 Node checks for the beta candidate (no browser). Every correction is in the built page
+     and the old wording is gone; the model notes appear once; 118 Dex facts; predictions on elements 104–118. For
+     every kept save fixture: it reads, repairs and saves without losing a flag, friend, item, card, lesson or
+     cosmetic, and a fresh load gives the same save; a damaged save falls back to the last good one; seven bad
+     imports (cut off, edited, unknown element, made-up area, negative tokens, extra field, plain text) are refused
+     and the stored save is untouched. Finished-campaign fixtures have all 33 story flags. Layout breakpoints,
+     16 px inputs, reduced motion, focus outlines, manifest, offline worker and dialog roles are present. Added to
+     `tests/all.sh`.
