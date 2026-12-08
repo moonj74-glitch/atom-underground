@@ -1,5 +1,21 @@
 # Test results — build 2026-11-16-ab9fae3
 
+## Dec 8 beta candidate: build 2026-12-08-ed9a009 (Node checks only)
+
+Branch `claude/atom-underground-beta-dec8`, source commit `ed9a009`; `index.html` SHA-256
+`5c95c64b3b83586aef4238d4c8c691edd1997554d3904a03c3bf95bf0219bf37` (950,368 bytes). Cloud Linux, Node v22.23.5.
+
+```
+python3 build.py         built, build 2026-12-08-ed9a009
+node tests/unit.js       58/58 checks passed
+node tests/beta.js       98/98 checks passed
+```
+
+**Not run:** every Playwright suite in `tests/all.sh` (no browser can be installed on this machine), so nothing was
+clicked through in a browser, and no phone, tablet or desktop layout was looked at on screen. The layout checks in
+`beta.js` only confirm the breakpoints, input sizes and accessibility styles are in the built page. Run
+`sh tests/all.sh` on Jason's PC, then a device playtest, before merging.
+
 **Status: local candidate** (branch `local/au-polish-nov15`; not reviewed, packaged or deployed).
 
 * Source commit `ab9fae3`; title screen shows `build 2026-11-16-ab9fae3`. `index.html` SHA-256
