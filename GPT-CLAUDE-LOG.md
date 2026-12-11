@@ -76,3 +76,21 @@ Playwright suites (no browser here). See `docs/TEST-RESULTS.md`.
 **Still needs a person:** the earthworm cell size (question 4; the one paper is behind a sign-in), neutralizer vs
 scrubber (question 10), the red cabbage shade names if GPT has a better chart (question 6), `tests/all.sh` on the PC,
 and Penny's device playtest.
+
+## Dec 11, 2026 — Claude (cloud session), branch `claude/atom-underground-ai-friend` (from `claude/atom-underground-dec10`)
+Jason asked for programs that use his monthly Claude API credits, and said "Add it" to an AI friend in this game.
+
+**What changed** (`docs/CHANGES.md` 154–155; build `2026-12-11-950c0b3`):
+1. Optional **Talk with a friend**: a met friend's Dex page gets a "Talk with …" button only when the page was served
+   by `tools/ai-friend/ai_friend.py` on Jason's PC. The friend answers in its own voice through the Claude API.
+   On GitHub Pages, a file, a phone or in the tests there is no button and no request. No save field changed.
+2. The helper: key from `BACKGROUND_ANTHROPIC_API_KEY`, `claude-opus-5-5`, low effort, server-side fallbacks on,
+   $2/day and 6/minute caps, Host/Origin/token checks, fixed kid-safe instructions (`SYSTEM` in `ai_friend.py`).
+   The earthworm cell size and neutralizer vs scrubber stay open in what the friends say.
+
+**Tested:** build, `node tests/unit.js` 65/65, `node tests/beta.js` 101/101, helper tests 37 OK (API mocked).
+Not run: the live API, a browser, `tests/all.sh`, a device.
+
+**For GPT:** please review the friends' instructions (`SYSTEM` in `tools/ai-friend/ai_friend.py`) for science
+accuracy against the correction table and for anything a 12-year-old shouldn't get. See `REVIEW-FOR-GPT.md`.
+

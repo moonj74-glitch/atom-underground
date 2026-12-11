@@ -1,5 +1,21 @@
 # Test results — build 2026-11-16-ab9fae3
 
+## Dec 11: build 2026-12-11-950c0b3, Talk with a friend (Node and Python checks, API mocked)
+
+Branch `claude/atom-underground-ai-friend`, source commit `950c0b3`; `index.html` SHA-256
+`05902db4b9522774361e5b6d4c941f6e1a3c919593aa4d4df8b66b8c545c7acb` (955,792 bytes). Cloud Linux, Node v22.23.5.
+
+```
+python3 build.py                                         built, build 2026-12-11-950c0b3
+node tests/unit.js                                       65/65 checks passed (section F: friend talk off unless the helper served the page)
+node tests/beta.js                                       101/101 checks passed
+python3.13 -m unittest discover -s tools/ai-friend       37 tests OK (anthropic SDK 2.20.0 request built with a mock transport)
+python3.10 / python3.14, same                            OK, 1 skipped (no SDK installed there)
+```
+
+**Not run:** the live Claude API (no key here, by design); the Talk panel in a real browser; every Playwright suite in
+`tests/all.sh`; a device playtest. On the PC: `sh tests/all.sh`, then start the helper and talk with one friend.
+
 ## Dec 11: build 2026-12-11-ef9dfe7 (Node checks only)
 
 Branch `claude/atom-underground-dec10`, source commit `ef9dfe7`; `index.html` SHA-256

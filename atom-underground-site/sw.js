@@ -13,8 +13,9 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  if (u.origin === self.location.origin) {
-    e.respondWith(fetch(r).then(res => { if (res.ok) keep(r, res); return res; }).catch(() =>
+  // Jason's local Talk-with-a-friend helper marks its pages no-store and answers under /ai-friend/: never cached.
+  if (u.origin === self.location.origin && !u.pathname.startsWith('/ai-friend/')) {
+    e.respondWith(fetch(r).then(res => { if (res.ok && !/no-store/i.test(res.headers.get('Cache-Control') || '')) keep(r, res); return res; }).catch(() =>
       caches.match(r, { ignoreSearch: true }).then(m => m || (r.mode === 'navigate' ? caches.match('./index.html') : null)).then(m => m || Response.error())));
   }
 });

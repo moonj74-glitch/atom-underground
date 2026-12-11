@@ -394,6 +394,8 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 .lum a{display:inline-block;padding:10px 0}
 .sl input[type=range]{min-height:40px}
 .seg.mini button{font-size:min(1em,17px)}
+/* Talk with a friend (only with the helper on Jason's PC) */
+.aif-log{display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto;margin:.6em 0}.aif-line{max-width:85%;padding:8px 12px;border-radius:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}.aif-line.friend{align-self:flex-start;background:var(--panel);border:2px solid var(--line)}.aif-line.you{align-self:flex-end;background:linear-gradient(135deg,var(--butter),var(--pink));color:#2b0a2a}.aif-line.wait{opacity:.65;font-style:italic}.aif-form{display:flex;gap:8px}.aif-form input{flex:1;min-width:0;min-height:44px;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid var(--line)}
 </style>
 </head>
 <body data-mode="title">
@@ -428,7 +430,7 @@ body.reduced #actcard .ac-band{transform:none;transition:none}
 </div>
 <div id="rotate" role="alert"><div><span class="rot-ic" aria-hidden="true">&#128241;</span><b>Turn your phone upright</b><span>Atom Underground plays in portrait. Your game is paused.</span></div></div>
 <div id="toast" role="status"></div>
-<script>const BUILD_ID = "2026-12-11-ef9dfe7";
+<script>const BUILD_ID = "2026-12-11-950c0b3";
 /* ===== Squish Cosmos shared art + music (copied unchanged from squishcosmos.netlify.app/play) ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function NF(n){const m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
@@ -3702,8 +3704,9 @@ function showFriend(tb, k) {
     ${D && D.pred ? '<p class="tiny muted">Some of this element’s properties have never been measured, because only a few atoms have ever been made. Those are predictions. Its family here is the column it sits in.</p>' : ''}
     ${f.shiny ? '<p class="tiny muted">Shiny is a rare color for your collection. It’s the same element with the same protons, not a different isotope.</p>' : ''}
     <p class="tiny muted">Source: <a href="${srcFor(k)}" target="_blank" rel="noopener">Royal Society of Chemistry periodic table</a>. ${esc(w.text)}</p>
-    <div class="row">${chats.length ? `<button class="btn ghost" data-k="chat">Hear a chat</button>` : ''}<button class="btn ghost" data-k="buddy">${S.flags.buddy === e.n ? 'Stop walking together' : 'Walk with me'}</button></div>${!chats.length && fr ? `<p class="tiny muted">Make more friends to hear ${e.name} chat with them.</p>` : ''}</div>`;
+    <div class="row">${aiFriendReady() ? `<button class="btn ghost" data-k="talk">Talk with ${esc(e.name)}</button>` : ''}${chats.length ? `<button class="btn ghost" data-k="chat">Hear a chat</button>` : ''}<button class="btn ghost" data-k="buddy">${S.flags.buddy === e.n ? 'Stop walking together' : 'Walk with me'}</button></div>${!chats.length && fr ? `<p class="tiny muted">Make more friends to hear ${e.name} chat with them.</p>` : ''}</div>`;
   const bb = $('[data-k=buddy]', d); if (bb) bb.onclick = () => { setBuddy(k); showFriend(tb, k); };
+  const tk = $('[data-k=talk]', d); if (tk) tk.onclick = () => openFriendTalk(k, () => openMenu('dex'));
   const cb = $('[data-k=chat]', d);
   if (cb) cb.onclick = () => { const c = chats[(rnd() * chats.length) | 0]; closePanel(true); say([[c[0], c[2]], [c[1], c[3]]], () => openMenu('dex')); };
 }
@@ -8171,6 +8174,68 @@ function partyPostcard(x, cx, cy, px, py) {
   for (let i = 0; i < 26; i++) { x.fillStyle = PARTY_COLS[i % PARTY_COLS.length]; x.fillRect((i * 53) % W, (i * 37 + 11) % H, 2, 2); }
 }
 POSTCARDS.push({ id: 'party', need: 'partyDone', map: 'town', who: 'Ne', note: '“A Noble Evening,” starring the Captain. Encore! Encore!', at: [6, 3], spot: [6, 6], extra: partyPostcard, guests: PARTY_GUESTS.map(g => g.k) });
+
+/* ---------- Talk with a friend (optional; uses Jason's Claude API credits) ----------
+   A met friend can talk back, in its own voice, through the helper program in tools/ai-friend on Jason's PC.
+   The helper adds a small au-ai-friend meta tag to the page it serves at http://127.0.0.1. Without that tag
+   (GitHub Pages, a file, a phone, the tests) aiFriendReady() is false: no button, no request, nothing saved.
+   The API key stays in the helper. The game sends only the friend's own Dex card, what the Captain typed,
+   the last few turns and the area's name. Nothing said is saved. */
+const AIF_MAX = 300, AIF_TURNS = 6, AIF_WAIT = 30000;
+function aiFriendToken() {
+  if (typeof location === 'undefined' || location.protocol !== 'http:' || !/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return '';
+  const m = document.querySelector('meta[name="au-ai-friend"]');
+  const t = m ? m.getAttribute('content') || '' : '';
+  return /^[A-Za-z0-9_-]{16,64}$/.test(t) ? t : '';
+}
+function aiFriendReady() { return !!aiFriendToken(); }
+function aiFriendCard(sym) {
+  const e = BYSYM[sym], F = FRIENDS[sym], info = friendInfo(sym);
+  return { sym, name: e.name, n: e.n, group: F ? F.group : CATS[e.cat].name, personality: F ? F.personality : '', fact: info.fact };
+}
+function aiFriendPlace() { return S.pos && MAPS[S.pos.map] ? MAPS[S.pos.map].name : ''; }
+const AIF_TALKS = {}; // in memory only, per friend, cleared on reload
+function openFriendTalk(sym, back) {
+  const token = aiFriendToken(), e = BYSYM[sym];
+  if (!token || !e || !S.friends[sym]) return;
+  const talk = AIF_TALKS[sym] || (AIF_TALKS[sym] = []);
+  const p = openPanel(`${X}<h2>Talk with ${esc(e.name)}</h2>
+    <p class="tiny muted aif-note">${esc(e.name)} is played by a computer helper, not a person. Keep your real name, school and address to yourself. If something is bothering you, tell a grown-up you trust.</p>
+    <div class="aif-log" aria-live="polite"></div>
+    <form class="aif-form"><input class="aif-in" type="text" maxlength="${AIF_MAX}" autocomplete="off" aria-label="What you want to say to ${esc(e.name)}" placeholder="Ask ${esc(e.name)} something…" autofocus><button class="btn" type="submit">Say it</button></form>`, 'aif', back || null);
+  const log = $('.aif-log', p), form = $('.aif-form', p), input = $('.aif-in', p), send = $('button[type=submit]', p);
+  const line = (who, text, cls) => { const d = document.createElement('div'); d.className = 'aif-line ' + (who === 'you' ? 'you' : 'friend') + (cls ? ' ' + cls : ''); d.textContent = text; log.append(d); log.scrollTop = log.scrollHeight; return d; };
+  line('friend', `Hi, Captain! It's ${e.name}. What do you want to know?`);
+  talk.forEach(t => line(t.from === 'you' ? 'you' : 'friend', t.text));
+  // The game ignores keys typed in a text field; Escape still closes this panel.
+  input.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); closePanel(); } });
+  let busy = false;
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    const message = input.value.replace(/\s+/g, ' ').trim().slice(0, AIF_MAX);
+    if (!message || busy) return;
+    busy = true; send.disabled = true; input.value = '';
+    line('you', message);
+    const wait = line('friend', `${e.name} is thinking…`, 'wait');
+    let reply = `${e.name} can’t hear you right now. Try again in a little while!`;
+    const stop = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = stop ? setTimeout(() => stop.abort(), AIF_WAIT) : 0;
+    try {
+      const r = await fetch('/ai-friend/ask', {
+        method: 'POST', cache: 'no-store', credentials: 'same-origin', signal: stop ? stop.signal : undefined,
+        headers: { 'Content-Type': 'application/json', 'X-AI-Friend-Token': token },
+        body: JSON.stringify({ friend: aiFriendCard(sym), message, history: talk.slice(-AIF_TURNS), place: aiFriendPlace() })
+      });
+      if (r.ok) { const d = await r.json(); if (d && typeof d.reply === 'string' && d.reply.trim()) reply = d.reply.trim().slice(0, 800); }
+    } catch (err) { /* keep the friendly line */ }
+    if (timer) clearTimeout(timer);
+    if (!log.isConnected) return; // the panel was closed while waiting
+    wait.remove(); line('friend', reply);
+    talk.push({ from: 'you', text: message }, { from: 'friend', text: reply });
+    if (talk.length > AIF_TURNS * 2) talk.splice(0, talk.length - AIF_TURNS * 2);
+    busy = false; send.disabled = false; input.focus();
+  };
+}
 
 /* ===================== ATOM UNDERGROUND — TITLE, PLAYERS, BOOT ===================== */
 function toTitle() {

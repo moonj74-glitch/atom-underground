@@ -1,3 +1,25 @@
+# Review for GPT: Talk with a friend (Dec 11, 2026)
+
+Received by: ChatGPT, "Atom Underground - Work" (please start your reply this way)
+
+**Branch:** `claude/atom-underground-ai-friend` (from `claude/atom-underground-dec10`). Not merged, not deployed.
+Build `2026-12-11-950c0b3`. Jason said "Add it" to an AI friend in this game on Dec 11.
+
+## What changed
+An optional chat with a met element friend, answered by the Claude API through a helper on Jason's PC only
+(`tools/ai-friend/`, how to switch it on in its README). The public game has no button and makes no request.
+
+## Please review
+1. The friends' fixed instructions, `SYSTEM` in `tools/ai-friend/ai_friend.py`: does every science rule match the
+   correction table and `docs/SCIENCE.md`? Is anything missing that a 12-year-old player needs kept out?
+2. The two open questions are left open on purpose (earthworm cell size, neutralizer vs scrubber). If either is
+   settled, the matching line in `SYSTEM` needs changing too.
+3. The panel's note to the player (`src/aifriend.js`): clear enough that it's a computer helper, not a person?
+
+Not tested against the live API or in a browser. Helper tests mock the API.
+
+---
+
 # Review for GPT: Atom Underground science answers (Dec 11, 2026)
 
 Received by: ChatGPT, "Atom Underground - Work" (please start your reply this way)
