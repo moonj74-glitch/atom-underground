@@ -481,8 +481,9 @@ function showFriend(tb, k) {
     ${D && D.pred ? '<p class="tiny muted">Some of this element’s properties have never been measured, because only a few atoms have ever been made. Those are predictions. Its family here is the column it sits in.</p>' : ''}
     ${f.shiny ? '<p class="tiny muted">Shiny is a rare color for your collection. It’s the same element with the same protons, not a different isotope.</p>' : ''}
     <p class="tiny muted">Source: <a href="${srcFor(k)}" target="_blank" rel="noopener">Royal Society of Chemistry periodic table</a>. ${esc(w.text)}</p>
-    <div class="row">${chats.length ? `<button class="btn ghost" data-k="chat">Hear a chat</button>` : ''}<button class="btn ghost" data-k="buddy">${S.flags.buddy === e.n ? 'Stop walking together' : 'Walk with me'}</button></div>${!chats.length && fr ? `<p class="tiny muted">Make more friends to hear ${e.name} chat with them.</p>` : ''}</div>`;
+    <div class="row">${aiFriendReady() ? `<button class="btn ghost" data-k="talk">Talk with ${esc(e.name)}</button>` : ''}${chats.length ? `<button class="btn ghost" data-k="chat">Hear a chat</button>` : ''}<button class="btn ghost" data-k="buddy">${S.flags.buddy === e.n ? 'Stop walking together' : 'Walk with me'}</button></div>${!chats.length && fr ? `<p class="tiny muted">Make more friends to hear ${e.name} chat with them.</p>` : ''}</div>`;
   const bb = $('[data-k=buddy]', d); if (bb) bb.onclick = () => { setBuddy(k); showFriend(tb, k); };
+  const tk = $('[data-k=talk]', d); if (tk) tk.onclick = () => openFriendTalk(k, () => openMenu('dex'));
   const cb = $('[data-k=chat]', d);
   if (cb) cb.onclick = () => { const c = chats[(rnd() * chats.length) | 0]; closePanel(true); say([[c[0], c[2]], [c[1], c[3]]], () => openMenu('dex')); };
 }

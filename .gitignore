@@ -1,3 +1,6 @@
 tests/shots/
 *.zip
 node_modules/
+tools/ai-friend/usage.json
+tools/ai-friend/usage.tmp
+__pycache__/

@@ -627,3 +627,22 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
 153. **The Journal's cell-size ruler no longer says "Every cell you've visited"**: the earthworm cell and the
      Captain's skin have no row, so after the ninth expedition it read "(8 of 8)". It now says "The cells you've
      measured so far, on one ruler". `tests/beta.js` checks items 152–153 (101 checks).
+154. **Dec 11: Talk with a friend (optional, local only).** Jason asked for an AI friend in the game, built like
+     Living Earth's Fern ("Add it", Dec 11). On a met friend's Dex page, **Talk with …** opens a small chat panel
+     where that element answers in its own voice. The button appears only when the page came from the helper in
+     `tools/ai-friend/` on Jason's PC: the helper adds a per-run token in a meta tag, and the game also checks that
+     it is at `http://127.0.0.1` or `http://localhost`. On GitHub Pages, a file, a phone or in the tests there is
+     no button and no request. The panel says the friend is played by a computer helper and to keep a real name,
+     school and address private. Conversations live in memory only; nothing is saved and no save field changed.
+     New `src/aifriend.js` (after `party.js` in the build), the button in `showFriend` (`src/ui.js`), `.aif-*`
+     styles with 16 px input. The offline worker never caches `/ai-friend/` or a `no-store` page.
+155. **The helper** (`tools/ai-friend/ai_friend.py`, Python standard library plus the `anthropic` package) serves
+     `atom-underground-site` at `http://127.0.0.1:8766/` and answers `POST /ai-friend/ask`. Key from
+     `BACKGROUND_ANTHROPIC_API_KEY` only; model `claude-opus-5-5`, low effort, server-side fallbacks on; at most
+     $2.00 a day (the highest possible cost is held before each request) and 6 questions a minute. Fixed
+     instructions keep the Captain rule, the correction table, defeated villains, cosmetic shinies, no recipes for
+     real experiments or anything dangerous, no personal details, and leave the earthworm cell size and the
+     neutralizer/scrubber question open. Host, Origin and token checks; 8 KB body limit; the friend card is
+     checked (symbol, atomic number 1–118, short text lines). `Start Talk with a friend.bat` never opens a browser.
+     Tests: `tools/ai-friend/test_ai_friend.py` (API mocked) and `tests/unit.js` section F (feature off unless the
+     helper served the page; no token or key in the deployed page).

@@ -122,6 +122,22 @@ const quiet = { log() { }, warn() { }, error() { } };
     check(/GPT-CLAUDE-LOG\.md/.test(ag) && /claude\/atom-underground-dec5/.test(log), 'the shared log exists and records this branch');
   }
 
+  // ---------- F. Talk with a friend stays off unless Jason's local helper served the page
+  {
+    const { ctx } = load({ console: quiet });
+    const tok = 'abcdefghijklmnopqrstuvwx_-12';
+    const meta = t => ({ querySelector: sel => sel === 'meta[name="au-ai-friend"]' && t !== null ? { getAttribute: () => t } : null });
+    const at = (protocol, hostname, t) => { ctx.location = { protocol, hostname, hash: '' }; ctx.document = meta(t); return ctx.run('aiFriendReady()'); };
+    check(ctx.run('aiFriendReady()') === false, 'no friend talk when the game is opened from a file');
+    check(at('http:', '127.0.0.1', tok) === true && at('http:', 'localhost', tok) === true, 'friend talk is on only when the local helper served the page with its token');
+    check(at('https:', 'moonj74-glitch.github.io', tok) === false && at('http:', 'example.com', tok) === false && at('https:', '127.0.0.1', tok) === false, 'friend talk stays off on GitHub Pages and any other web address');
+    check(at('http:', '127.0.0.1', null) === false && at('http:', '127.0.0.1', 'short') === false && at('http:', '127.0.0.1', 'bad token with spaces "<>') === false, 'friend talk stays off without a well-formed token');
+    const page = rd('atom-underground-site/index.html'), sw = rd('atom-underground-site/sw.js');
+    check(!page.includes('<meta name="au-ai-friend"') && !/sk-ant|BACKGROUND_ANTHROPIC_API_KEY/.test(page), 'the deployed page carries no helper token and no key');
+    check(/aiFriendReady\(\) \? `<button class="btn ghost" data-k="talk">/.test(page), 'the Talk button is drawn only when friend talk is on');
+    check(/startsWith\('\/ai-friend\/'\)/.test(sw) && /no-store/.test(sw), 'the offline cache never stores friend talk or the helper\'s no-store pages');
+  }
+
   console.log(`\n${n - fails}/${n} checks passed`);
   if (fails) { console.log('FAILED'); process.exitCode = 1; } else console.log('NO ERRORS');
 })().catch(e => { console.error(e); process.exitCode = 1; });
