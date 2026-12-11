@@ -537,7 +537,7 @@ const SIZE_TICKS = ['1 µm', '10 µm', '0.1 mm', '1 mm', '1 cm', '10 cm', '1 m']
 function sizesHtml() {
   const got = CELL_SIZES.filter(c => S.flags[c.need]); if (!got.length) return '';
   const at = v => (Math.log10(v) / 6 * 100).toFixed(2);
-  return `<h3>Cell sizes</h3><p class="tiny muted">Every cell you’ve visited, on one ruler (${got.length} of ${CELL_SIZES.length}). Each step along it is ten times bigger than the one before. The dashed line is about the smallest thing you can see without a microscope (0.1 mm).</p>
+  return `<h3>Cell sizes</h3><p class="tiny muted">The cells you’ve measured so far, on one ruler (${got.length} of ${CELL_SIZES.length}). Each step along it is ten times bigger than the one before. The dashed line is about the smallest thing you can see without a microscope (0.1 mm).</p>
     <div class="sizes">${got.map(c => `<div class="szr"><div><b>${esc(c.name)}</b> <span class="tiny muted">${esc(c.text)}</span></div><div class="szt" aria-hidden="true"><i style="left:${at(c.lo)}%;width:${(at(c.hi) - at(c.lo)).toFixed(2)}%;background:${c.col}"></i></div></div>`).join('')}
     <div class="szax" aria-hidden="true">${SIZE_TICKS.map((l, i) => `<span style="left:${(i / 6 * 100).toFixed(2)}%">${l}</span>`).join('')}</div></div>`;
 }
