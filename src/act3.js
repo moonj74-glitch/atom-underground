@@ -255,7 +255,7 @@ function ribosomeRow() {
   if (!f.staticDone) return say([['sign', 'RIBOSOME ROW. The ribosomes are idle: no message has arrived.'], ['mom', 'The message is stuck in the nucleus. Static is blocking the pore.']]);
   say([['sign', 'RIBOSOME ROW. Ribosomes stud the rough endoplasmic reticulum (ER) like beads.'], ['mom', 'A ribosome reads the RNA three bases at a time. Each three-base “codon” stands for one amino acid. The chain of amino acids is the protein.']], () => missionIntro({
     eyebrow: 'Ribosome Row', title: 'Build the protein',
-    intro: '<p>The ribosome starts at the start codon <b>AUG</b>, adds one amino acid for each codon, and stops at a <b>stop codon</b>.</p><p>Use the codon chart to find each one.</p><p class="tiny muted">A real channel protein is hundreds of amino acids long. This model builds the first few.</p>',
+    intro: '<p>The ribosome starts at the start codon <b>AUG</b>, adds one amino acid for each codon, and stops at a <b>stop codon</b>.</p><p>Use the codon chart to find each one.</p><p class="tiny muted">A real channel protein is hundreds to thousands of amino acids long. This model builds the first few.</p>',
     demo: ['<p>Codon AUG → the chart says Met (methionine), the start.</p><p>Next codon → find it on the chart → add that amino acid to the chain.</p><p>At a STOP codon, the ribosome lets go of the finished chain.</p>'],
     run: () => codonPuzzle({ title: 'Read the message', codons: ['AUG', 'GGC', 'UUU', 'UAA'], chart: CODON_CHART, prompt: 'Tap the chart entry for each codon in order, starting with the highlighted one.',
       hints: ['Find the highlighted codon on the chart.', 'AUG is the start. Then GGC, then UUU, then UAA.', 'AUG = Met (methionine), GGC = Gly (glycine), UUU = Phe (phenylalanine), UAA = STOP.'],
@@ -925,7 +925,7 @@ defArea('pond', {
 
 /* ---------- the ninth beacon: the Captain's own skin, a tiny patch from the back of the hand, bottom layer to top
    The epidermis: new cells are made when cells in the bottom layer divide; they're pushed up, fill with keratin and
-   flatten, lose their nucleus and die, and the tough, flat dead scales on top flake off (tens of thousands a minute) as
+   flatten, lose their nucleus and die, and the tough, flat dead scales on top flake off (estimates vary widely) as
    new ones come up from below; the layer renews every few weeks. Melanocytes at the bottom hand melanin to the cells
    around them, and it gathers over each nucleus like an umbrella, soaking up much of the sun's ultraviolet light. Not one
    of the family-tour trips, but it puts the Captain on the trophy wall's family collage. Flags skinArrive, skinOrderDone,

@@ -376,7 +376,7 @@ function smogCommand(c) {
       onDone: () => { setMode('enc'); D.tuned = true; encResult('Neutralizer dosing tuned. Now give each stream its treatment with KIT.', null); } });
   }
   if (ph === 2) {
-    if (c === 'act') return encSub([1, 2, 3].filter(v => !D['v' + v]).map(v => ({ label: `Close release valve ${v}`, fn: () => { SFX.ok(); SFX.stamp(); D['v' + v] = true; smogNext(`Valve ${v} clanks shut.`); } })).concat([{ label: 'Just build taller smokestacks', fn: () => { SFX.no(); encResult('Taller stacks only spread pollution farther. Stop it at the source.', 'dodge'); } }]));
+    if (c === 'act') return encSub([1, 2, 3].filter(v => !D['v' + v]).map(v => ({ label: `Close release valve ${v}`, fn: () => { SFX.ok(); SFX.stamp(); D['v' + v] = true; smogNext(`Valve ${v} clanks shut.`); } })).concat([{ label: 'Just build taller smokestacks', fn: () => { SFX.no(); encResult('Taller stacks don’t remove pollution. They just spread it farther. Stop it at the source.', 'dodge'); } }]));
     if (c === 'kit' || c === 'build') { SFX.no(); return encResult('The treatments are running. Now stop the releases: ACT on the valves.', null); }
   }
 }

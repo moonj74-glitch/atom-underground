@@ -44,6 +44,9 @@ const FIXED = [
   ['just soaked the herb in water and squeezed out the juice', 'soaked the herb in cold water'],
   ['nobelprize.org/prizes/medicine/2015/tu/biographical/', 'nobelprize.org/prizes/medicine/2015/tu/facts/'],
   ['A single drop holds hundreds of millions of these.', 'A single drop holds millions of these.'],
+  // Dec 11 2026 (docs/SCIENCE-REVIEW-2026-12-08.md, Dec 11 answers)
+  ['A real channel protein is hundreds to thousands of amino acids long.', 'A real channel protein is hundreds of amino acids long.'],
+  ['Taller stacks don’t remove pollution. They just spread it farther.', 'Taller stacks only spread pollution farther.'],
 ];
 for (const [good, bad] of FIXED) check(html.includes(good) && (!bad || !html.includes(bad)), `science fix in the built page: “${good.slice(0, 60)}”`);
 {
