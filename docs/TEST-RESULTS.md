@@ -1,5 +1,22 @@
 # Test results — build 2026-11-16-ab9fae3
 
+## Dec 11: build 2026-12-11-ef9dfe7 (Node checks only)
+
+Branch `claude/atom-underground-dec10`, source commit `ef9dfe7`; `index.html` SHA-256
+`6da726dabaab6a3ce75c95b5f8a530bce09dcc6bf539a89a0d06ab0c02a8b45c` (950,407 bytes). Cloud Linux, Node v22.23.5.
+
+```
+python3 build.py         built, build 2026-12-11-ef9dfe7
+node tests/unit.js       58/58 checks passed
+node tests/beta.js       101/101 checks passed
+sh tests/runner.sh       build checks 2/2 ok; its browser-based checks fail here (no browser can start)
+```
+
+**Not run:** every Playwright suite in `tests/all.sh` (areas, saves, explorer, content, families, sims, offline,
+quiz, crew, quests, party, flair, the seven expedition suites, monkey, campaign, regress, devices, storage, inputs,
+playthrough, repairs, phone, fixes) and the browser half of `runner.sh`. The three changed lines were not seen on
+screen. Run `sh tests/all.sh` on Jason's PC, then a device playtest, before merging.
+
 ## Dec 8 beta candidate: build 2026-12-08-ed9a009 (Node checks only)
 
 Branch `claude/atom-underground-beta-dec8`, source commit `ed9a009`; `index.html` SHA-256

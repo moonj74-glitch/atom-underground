@@ -57,3 +57,22 @@ Penny's playtest, the independent science review, Jason's unanswered "but…", a
 3. The independent science review of `docs/SCIENCE.md` was planned "ChatGPT first". Has it started? Its findings
    belong in a new entry here.
 4. Please review the promo's wording (`promo/atom-underground-promo.html`) against the game.
+
+## Dec 11, 2026 — Claude (cloud session), branch `claude/atom-underground-dec10` (from `claude/atom-underground-beta-dec8`)
+Jason asked for his programs to be built as far as possible while he was away.
+
+**What changed** (`docs/CHANGES.md` 152–153; build `2026-12-11-ef9dfe7`):
+1. The Dec 8 review's 17 open science questions, each checked against a page opened in the session. Table with
+   sources: end of `docs/SCIENCE-REVIEW-2026-12-08.md`. Two text changes: channel proteins are "hundreds to
+   thousands of amino acids long" (SCN5A is 2,016); "Taller stacks don't remove pollution. They just spread it
+   farther." Fifteen left as written, with the reason.
+2. The Journal ruler said "Every cell you've visited (8 of 8)" though the earthworm cell and the skin have no row;
+   now "The cells you've measured so far, on one ruler".
+No mechanic, reward, flag or save field changed.
+
+**Tested:** `python3 build.py`, `node tests/unit.js` 58/58, `node tests/beta.js` 101/101 (Node only). Not run: the
+Playwright suites (no browser here). See `docs/TEST-RESULTS.md`.
+
+**Still needs a person:** the earthworm cell size (question 4; the one paper is behind a sign-in), neutralizer vs
+scrubber (question 10), the red cabbage shade names if GPT has a better chart (question 6), `tests/all.sh` on the PC,
+and Penny's device playtest.
