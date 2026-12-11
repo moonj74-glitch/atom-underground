@@ -20,8 +20,8 @@ you need from the other side. Don't rewrite someone else's entry; answer it with
 ## Rules for any AI
 - Check for changes other AIs made (newest branch, `git log --all`, this log) before editing, and never overwrite
   work you didn't make: bring it in by hand and say so.
-- One repo per game. Work on a branch; don't merge to `main`, deploy to Netlify or publish anything unless Jason says
-  so in his own words. The live site is https://atomunderground.netlify.app; never rename it (saves are tied to it).
+- One repo per game. Work on a branch; don't merge to `main` or publish anything unless Jason says
+  so in his own words. Never use Netlify (Jason's rule, Dec 8, 2026); public hosting is GitHub Pages (see CLAUDE.md, Hosting).
 - Keep the decisions in `CLAUDE.md` (villains defeated not redeemed, "the Captain", PIN "lose it, restart", cosmetic
   shinies, science corrections, no paid services, Penny's name only in dev notes).
 - Report test results exactly: which build, which command, browser emulation or Node only. A Node or emulation pass

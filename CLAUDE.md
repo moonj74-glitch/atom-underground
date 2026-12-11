@@ -1,6 +1,6 @@
 # Squish Cosmos: Atom Underground
 
-A free, browser-based chemistry adventure for Jason's daughter Penny (ages 12+). Undertale-inspired (original art and text only, nothing copied). Standalone sequel to Squish Cosmos (live at https://squishcosmos.netlify.app, game at /play/). Design source: `docs/Atom Underground - Game Pitch v4.docx`.
+A free, browser-based chemistry adventure for Jason's daughter Penny (ages 12+). Undertale-inspired (original art and text only, nothing copied). Standalone sequel to Squish Cosmos (its old Netlify site is being shut down; Jason's rule since Dec 8, 2026 is never Netlify, host on GitHub Pages). Design source: `docs/Atom Underground - Game Pitch v4.docx`.
 
 ## Partner AIs
 ChatGPT's partner conversation for this game is **"Atom Underground - Work"** (Jason's ChatGPT "Video Games" project). `AGENTS.md` says who does what; `GPT-CLAUDE-LOG.md` is the shared log: read it before starting, add an entry when you finish, and never overwrite another AI's work.
@@ -55,7 +55,7 @@ ChatGPT's partner conversation for this game is **"Atom Underground - Work"** (J
 - `docs/` — the pitch, `COMPLETION.md`, `SCIENCE.md`, `CHANGES.md`, `TEST-RESULTS.md`, and `PLAYTEST.md` (the real-device playtest guide).
 
 ## Deploy
-Live at **https://atomunderground.netlify.app** (its own Netlify site, separate from Squish Cosmos). Update it with Netlify drag-and-drop: drag the `atom-underground-site` folder onto that site's Deploys page. Never rename the site: saves are tied to the web address. The folder includes `sw.js` (offline play) and `_headers` (security headers Netlify reads); deploy the whole folder so it stays in step with `index.html`.
+Hosting (Dec 11, 2026): Jason's rule since Dec 8 is **never use Netlify; host on GitHub Pages**. The old Netlify site (https://atomunderground.netlify.app) is being shut down, so don't deploy there. The planned public test home is the games-beta repo on GitHub Pages (https://moonj74-glitch.github.io/games-beta/, live once Jason makes that repo public and turns on Pages). Two things change with the move: saves are tied to the web address, so players' Netlify saves won't carry over (a backup code or export is the only bridge); and GitHub Pages ignores `_headers`, so the security policy has to go in a `<meta http-equiv="Content-Security-Policy">` tag (frame-ancestors can't be set that way). Deploy the whole `atom-underground-site` folder so `sw.js` stays in step with `index.html`. Nothing goes live without Jason's word.
 
 As of Oct 18 the live site was still the Oct 8 build; the current build is the one in this repo. On iPhone, a home-screen web app keeps its own saves separate from Safari's, so pick one place to play (or move progress with a Save Code).
 
