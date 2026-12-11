@@ -618,3 +618,12 @@ Asked for on Oct 31: keep improving the graphics, the story and the characters. 
      and the stored save is untouched. Finished-campaign fixtures have all 33 story flags. Layout breakpoints,
      16 px inputs, reduced motion, focus outlines, manifest, offline worker and dialog roles are present. Added to
      `tests/all.sh`.
+152. **Dec 11: answers to the Dec 8 review's 17 open science questions**, each checked against a page opened in the
+     session (table at the end of `docs/SCIENCE-REVIEW-2026-12-08.md`). Two lines changed: the codon puzzle's note
+     now says a real channel protein is "hundreds to thousands of amino acids long" (the heart sodium channel is
+     2,016), and the smog boss's "taller smokestacks" answer now says "Taller stacks don't remove pollution. They
+     just spread it farther." The other fifteen stay as written, with the reason recorded; the earthworm cell size and
+     the neutralizer/scrubber choice still need a person. Text only.
+153. **The Journal's cell-size ruler no longer says "Every cell you've visited"**: the earthworm cell and the
+     Captain's skin have no row, so after the ninth expedition it read "(8 of 8)". It now says "The cells you've
+     measured so far, on one ruler". `tests/beta.js` checks items 152–153 (101 checks).

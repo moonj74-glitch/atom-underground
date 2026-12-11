@@ -95,3 +95,34 @@ field or flag changed. `tests/beta.js` checks every correction is in the built p
 
 Two source pages have their own errors (not the game's): RSC's rutherfordium page credits Rutherford with fission, and
 RSC's flerovium page names "Georgy" Flerov (Georgy Flyorov). The game's cards don't repeat either.
+
+## Dec 11, 2026: answers to the 17 questions (Claude, cloud session, branch `claude/atom-underground-dec10`)
+
+Each page below was opened in this session. Still not an independent expert review. Two lines changed in the game
+text; the other fifteen stay as they are, for the reason given.
+
+| # | Question | Outcome | Source opened |
+|---|---|---|---|
+| 1 | Skin shedding rate | **Left (hedged).** No primary measurement found; popular figures still disagree. The code comment in act3.js now matches the hedge ("estimates vary widely"). | (Dec 8 sources; no primary measurement found in this pass) |
+| 2 | Arm axon length | **Left.** The ruler's "up to about a meter (spine to toe)" is the supported figure; a forearm figure is a design choice, not a science fix. | (Dec 8 sources) |
+| 3 | Contractile vacuole "every few seconds" | **Left.** LibreTexts/Boundless: "One cycle takes several seconds, depending on the species and the environment's osmolarity." The slower 20–55 s figures are for isolated vacuoles, not whole cells. | https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_(Boundless)/41:_Osmotic_Regulation_and_the_Excretory_System/41.07:__Excretion_Systems_-_Contractile_Vacuoles_in_Microorganisms ; J Exp Biol 203:239 (isolated vacuoles, about 30 s) |
+| 4 | Earthworm cell "about 20 µm" | **Left, unsettled.** The one histology paper found (Coggeshall 1966, J Cell Biol 28:95) is behind a sign-in; its abstract gives no size. 20 µm is inside OpenStax's 10–100 µm eukaryote range. Needs a human with the paper. | https://pmc.ncbi.nlm.nih.gov/articles/PMC2106887 |
+| 5 | Channel protein length | **Changed.** The heart sodium channel SCN5A (UniProt Q14524) is 2,016 amino acids. Now: "hundreds to thousands of amino acids long." | https://www.proteinatlas.org/ENSG00000183873-SCN5A/structure |
+| 6 | Red cabbage colours; baking soda 8.5, soap 10 | **Left.** Sources name the shades differently: Scientific American gives pH 4 purple, 8 blue, 10 blue-green; Warwick says acids go pink then red and bases blue, green, then yellow; RSC gives pH 10–12 green/yellow and baking powder blue/green; Aberdeen gives bicarbonate blue. The game already says colours are "a rough guide". LibreTexts: baking soda "close to 8", soap "slightly greater than 9"; the cards' 8.5 and 10 are pH-meter readings within that range. | https://www.scientificamerican.com/article/bring-science-home-cabbage-chemistry/ ; https://warwick.ac.uk/fac/sci/chemistry/outreach/primary/cabbageindicator ; https://edu.rsc.org/download?ac=512306 ; https://abdn.ac.uk/media/site/rowett/documents/Cabbage_Chemistry_Teacher.pdf ; https://chem.libretexts.org/Ancillary_Materials/Exemplars_and_Case_Studies/Exemplars/Foods/pH_and_Taste |
+| 7 | "Taller stacks only spread pollution farther" | **Changed.** Tall stacks did lower pollution near the plants, but removed none and carried it "hundreds or thousands of miles", feeding acid rain. Now: "Taller stacks don't remove pollution. They just spread it farther. Stop it at the source." | https://encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/tall-stacks |
+| 8 | Salt dissolving sorted as physical | **Left.** Matches the usual school treatment (OpenStax counts dissolving as physical); a chemistry teacher's sign-off is still welcome. | (Dec 8 source) |
+| 9 | Water molecule 0.2 or 0.3 nm | **Left at about 0.3 nm.** BioNumbers gives a diameter of about 2.8 Å (0.28 nm; another source 2.63 Å). | https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103723 |
+| 10 | Neutralizer vs scrubber | **Left: waits on Jason/GPT** (a design choice and a balancer data change). | n/a |
+| 11 | Tennessine never tested | **Left.** Wikipedia (Dec 2026 copy): "no properties of tennessine or its compounds have been measured"; only predictions exist. | https://en.wikipedia.org/wiki/Tennessine |
+| 12 | Ben Barres "the first" | **Left.** Scientific American's obituary: elected to the NAS in 2013, "the first openly transgendered member"; the Dec 8 Stanford page says the same. | https://www.scientificamerican.com/article/ben-barres-1955-2017/ |
+| 13 | Samarium named (indirectly) after a person | **Left.** Elementymology: Samarsky-Bykhovets was "the first individual to give his name to a chemical element", via samarskite. | https://vanderkrogt.net/elements/element.php?sym=Sm |
+| 14 | Gallium years | **Left.** The game reads gap 1869, prediction by 1871, found 1875, consistent with the Dec 8 sources (WebElements 1871; RSC 1875). | (Dec 8 sources) |
+| 15 | Cadmium yellows today | **Left (present tense is right).** About 39 tonnes of cadmium artists' paints a year were still sold in Europe; ECHA's committees found an EU restriction not the right measure and the Commission ended the process. | https://pmc.ncbi.nlm.nih.gov/articles/PMC5044963/ |
+| 16 | Krypton glow colour | **Left.** Sources differ (bluish-white, lavender); "whitish" is defensible. Style choice. | (Dec 8 sources) |
+| 17 | Astatine self-vaporising | **Left.** "Scientists think" is an adequate hedge. | (Dec 8 sources) |
+
+Note on 12: Scientific American's header gives 1955 as Barres's birth year; Stanford gives 1954 (died at 63 in
+December 2017). The card's 1954 stays.
+
+Also fixed (not a science question): the Journal ruler said "Every cell you've visited (8 of 8)" though the earthworm
+cell and the skin have no row; it now says "The cells you've measured so far, on one ruler".
